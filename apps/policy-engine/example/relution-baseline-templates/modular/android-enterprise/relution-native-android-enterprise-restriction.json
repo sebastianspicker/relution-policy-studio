@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "modular-target",
     "platform": "ANDROID_ENTERPRISE",
-    "generatedAt": "2026-09-07T10:51:35Z",
+    "generatedAt": "2026-11-16T15:29:40Z",
     "module": {
       "kind": "relution-native",
       "target": "ANDROID_ENTERPRISE_RESTRICTION",
@@ -58,10 +58,12 @@
           "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-restriction",
           "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, vendor.",
+          "reason": "Consolidates exact mappings from bsi, cis, vendor.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
             "it-grundschutz-checklists-2023",
+            "cis-google-android-1-6-0",
+            "cis-google-android-family",
             "google-android-enterprise-feature-list"
           ],
           "sourceRules": [
@@ -69,6 +71,18 @@
               "source": "bsi",
               "ruleId": "bsi-android-enterprise-android-enterprise-restriction-aggregate",
               "sourceRecommendationId": "bsi-android-enterprise-android-enterprise-restriction-aggregate",
+              "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-948562bc28e8",
+              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
+              "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-b41919c3152a",
+              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
             },
             {

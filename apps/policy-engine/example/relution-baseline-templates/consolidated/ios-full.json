@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "consolidated-platform",
     "platform": "IOS",
-    "generatedAt": "2026-09-07T10:51:35Z"
+    "generatedAt": "2026-11-16T15:29:40Z"
   },
   "consolidation": {
     "platform": "IOS",
@@ -30588,7 +30588,7 @@
           "id": "cis:cis-apple-ios-17-ipados-17-intune-1-0-0-2-2-2",
           "title": "2.2.2 Ensure \"Require Safari fraud warnings\" is set to \"Yes\"",
           "informational": true,
-          "reason": "Fraudulent websites masquerade as legitimate instances of financial, business, or other sensitive sites. They are designed to capture user credentials, often through phishing campaigns. Safari's fraudulent website warning feature helps protect end users from such sites. For increased security, the Safari web browser should be used to enforce fraud warnings.",
+          "reason": "Fraudulent websites masquerade as legitimate instances of financial, business, or other sensitive sites. They are designed to capture user credentials, often through phishing campaigns. Safari's fraudulent website warning feature helps protect end users from such sites.\n\nFor increased security, the Safari web browser should be used to enforce fraud warnings.",
           "recommendedValue": "Yes",
           "sourceIds": [
             "cis-apple-ios-17-ipados-17-intune-1-0-0",
@@ -36863,7 +36863,7 @@
           "id": "cis:cis-apple-ios-17-ipados-17-intune-1-0-0-3-2-2",
           "title": "3.2.2 Ensure \"Require Safari fraud warnings\" is set to \"Yes\"",
           "informational": true,
-          "reason": "Fraudulent websites masquerade as legitimate instances of financial, business, or other sensitive sites. They are designed to capture user credentials, often through phishing campaigns. Safari's fraudulent website warning feature helps protect end users from such sites. For increased security, the Safari web browser should be used to enforce fraud warnings.",
+          "reason": "Fraudulent websites masquerade as legitimate instances of financial, business, or other sensitive sites. They are designed to capture user credentials, often through phishing campaigns. Safari's fraudulent website warning feature helps protect end users from such sites.\n\nFor increased security, the Safari web browser should be used to enforce fraud warnings.",
           "recommendedValue": "Yes",
           "sourceIds": [
             "cis-apple-ios-17-ipados-17-intune-1-0-0",
@@ -37371,7 +37371,7 @@
           "id": "cis:cis-apple-ios-17-ipados-17-intune-1-0-0-3-3-11",
           "title": "3.3.11 Ensure \"Block iCloud Keychain sync\" is set to \"Yes\"",
           "informational": true,
-          "reason": "Enterprise credentials may be stored within Keychain, resulting in these credentials being stored within a user's Apple ID. Managed devices are often connected to personal iCloud accounts. This is expected and normal. The credentials from managed devices, however, should not co-mingle with the end-user's personal data. This creates a potential avenue for intentional or unintentional data leakage.",
+          "reason": "Enterprise credentials may be stored within Keychain, resulting in these credentials being stored within a user's Apple ID.\n\nManaged devices are often connected to personal iCloud accounts. This is expected and normal. The credentials from managed devices, however, should not co-mingle with the end-user's personal data. This creates a potential avenue for intentional or unintentional data leakage.",
           "recommendedValue": "Yes",
           "sourceIds": [
             "cis-apple-ios-17-ipados-17-intune-1-0-0",
@@ -46935,7 +46935,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-2-2-1-3",
           "title": "2.2.1.3 Ensure \"Force encrypted backups\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised. Use of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
+          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised.\n\nUse of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -54663,7 +54663,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-3-2-1-22",
           "title": "3.2.1.22 Ensure \"Treat AirDrop as unmanaged destination\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation. The terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
+          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation.\n\nThe terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -56229,7 +56229,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-3-2-1-3",
           "title": "3.2.1.3 Ensure \"Allow iCloud backup\" is set to \"Disabled\"",
           "informational": true,
-          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage. Use of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
+          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage.\n\nUse of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -60591,7 +60591,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-3-9-1",
           "title": "3.9.1 Ensure \"If Lost, Return to...\" Message is \"Configured\"",
           "informational": true,
-          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device. This message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
+          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device.\n\nThis message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -60796,7 +60796,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-4-1-2",
           "title": "4.1.2 (L2) Review Emergency Reset",
           "informational": true,
-          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing. Monitoring smartphones is a common tactic in domestic-abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible mitigating the risks of being stalked or exposed.",
+          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing.\n\nMonitoring smartphones is a common tactic in domestic-abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible mitigating the risks of being stalked or exposed.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -61462,7 +61462,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-4-10",
           "title": "4.10 Verify iPhone Mirroring Settings",
           "informational": true,
-          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device. This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS has been approved (or vice- versa). If iPhone Mirroring is currently in use on an iOS device, the lock scree with have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
+          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device. This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS has been approved (or vice- versa).\n\nIf iPhone Mirroring is currently in use on an iOS device, the lock scree with have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -61837,7 +61837,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-4-5",
           "title": "4.5 Review \"iCloud Private Relay\" settings",
           "informational": true,
-          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history. Hiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
+          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history.\n\nHiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -62141,7 +62141,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-4-6",
           "title": "4.6 Review \"Mail Privacy Protection\" settings",
           "informational": true,
-          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent. Hiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
+          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent.\n\nHiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -62328,7 +62328,7 @@
           "id": "cis:cis-apple-ios-18-2-0-0-4-8",
           "title": "4.8 Ensure \"Find My iPhone/iPad\" is set to \"Enabled\" on end user-owned devices",
           "informational": true,
-          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss. This is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
+          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss.\n\nThis is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ios-18-2-0-0",
@@ -64354,7 +64354,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-2-2-1-3",
           "title": "2.2.1.3 Ensure \"Force encrypted backups\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised. Use of backups is strongly advised as they allow the creation of a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recover from an unexpected event.",
+          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised.\n\nUse of backups is strongly advised as they allow the creation of a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recover from an unexpected event.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -72082,7 +72082,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-3-2-1-22",
           "title": "3.2.1.22 Ensure \"Treat AirDrop as unmanaged destination\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation. The terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
+          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation.\n\nThe terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -73648,7 +73648,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-3-2-1-3",
           "title": "3.2.1.3 Ensure \"Allow iCloud backup\" is set to \"Disabled\"",
           "informational": true,
-          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage. Use of backups is strongly advised as they allow the creation of a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
+          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage.\n\nUse of backups is strongly advised as they allow the creation of a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -78010,7 +78010,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-3-9-1",
           "title": "3.9.1 Ensure \"If Lost, Return to...\" Message is \"Configured\"",
           "informational": true,
-          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device. This message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
+          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device.\n\nThis message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -78215,7 +78215,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-4-1-2",
           "title": "4.1.2 Review Emergency Reset",
           "informational": true,
-          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing. Monitoring smartphones is a common tactic in domestic abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible to mitigate the risks of being stalked or exposed.",
+          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing.\n\nMonitoring smartphones is a common tactic in domestic abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible to mitigate the risks of being stalked or exposed.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -78881,7 +78881,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-4-10",
           "title": "4.10 Verify iPhone Mirroring Settings",
           "informational": true,
-          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device. This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS has been approved (or vice- versa). If iPhone Mirroring is currently in use on an iOS device, the lock screen with have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
+          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device. This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS has been approved (or vice- versa).\n\nIf iPhone Mirroring is currently in use on an iOS device, the lock screen with have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -78954,7 +78954,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-4-11",
           "title": "4.11 Ensure RCS Messaging Is Enabled Instead of SMS/MMS Where Available",
           "informational": true,
-          "reason": "Enabling RCS is a direct security and feature upgrade over relying on the decades-old, insecure SMS/MMS protocol for non-Messages conversations. Note: When sending a message in Messages the text entry box will alert the user to what protocol is being used:\n\n• SMS - Contacts in the To: field will be blue if using iMessage, red if using RCS, and Green if using SMS/MMS and will default • RCS - All contacts in the To: field will be green • iMessage - All contacts in the To: field will be blue\n\nThe most secure common protocol will be used.",
+          "reason": "Enabling RCS is a direct security and feature upgrade over relying on the decades-old, insecure SMS/MMS protocol for non-Messages conversations.\n\nNote: When sending a message in Messages the text entry box will alert the user to what protocol is being used:\n\n• SMS - Contacts in the To: field will be blue if using iMessage, red if using RCS, and Green if using SMS/MMS and will default • RCS - All contacts in the To: field will be green • iMessage - All contacts in the To: field will be blue\n\nThe most secure common protocol will be used.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -79342,7 +79342,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-4-5",
           "title": "4.5 Review \"iCloud Private Relay\" settings",
           "informational": true,
-          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history. Hiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
+          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history.\n\nHiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -79646,7 +79646,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-4-6",
           "title": "4.6 Review \"Mail Privacy Protection\" settings",
           "informational": true,
-          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent. Hiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
+          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent.\n\nHiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -79833,7 +79833,7 @@
           "id": "cis:cis-apple-ios-26-1-0-0-4-8",
           "title": "4.8 Ensure \"Find My iPhone/iPad\" is set to \"Enabled\" on end user-owned devices",
           "informational": true,
-          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss. This is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
+          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss.\n\nThis is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ios-26-1-0-0",
@@ -82232,7 +82232,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-2-2-1-4",
           "title": "2.2.1.4 Ensure \"Force encrypted backups\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised. Use of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
+          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised.\n\nUse of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -89882,7 +89882,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-3-2-1-23",
           "title": "3.2.1.23 Ensure \"Treat AirDrop as unmanaged destination\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation. The terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
+          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation.\n\nThe terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -91962,7 +91962,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-3-2-1-4",
           "title": "3.2.1.4 Ensure \"Allow iCloud backup\" is set to \"Disabled\"",
           "informational": true,
-          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage. Use of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
+          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage.\n\nUse of back-ups is strongly advised as they allow to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Back-up copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -95860,7 +95860,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-3-9-1",
           "title": "3.9.1 Ensure \"If Lost, Return to...\" Message is \"Configured\"",
           "informational": true,
-          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device. This message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
+          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device.\n\nThis message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -96065,7 +96065,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-4-1-2",
           "title": "4.1.2 (L2) Review Emergency Reset",
           "informational": true,
-          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing. Monitoring smartphones is a common tactic in domestic-abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible mitigating the risks of being stalked or exposed.",
+          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing.\n\nMonitoring smartphones is a common tactic in domestic-abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible mitigating the risks of being stalked or exposed.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -97184,7 +97184,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-4-5",
           "title": "4.5 Review \"iCloud Private Relay\" settings",
           "informational": true,
-          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history. Hiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
+          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history.\n\nHiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -97488,7 +97488,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-4-6",
           "title": "4.6 Review \"Mail Privacy Protection\" settings",
           "informational": true,
-          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent. Hiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
+          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent.\n\nHiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -97675,7 +97675,7 @@
           "id": "cis:cis-apple-ipados-18-2-0-0-4-8",
           "title": "4.8 Ensure \"Find My iPhone/iPad\" is set to \"Enabled\" on end user-owned devices",
           "informational": true,
-          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss. This is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
+          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss.\n\nThis is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ipados-18-2-0-0",
@@ -100074,7 +100074,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-2-2-1-4",
           "title": "2.2.1.4 Ensure \"Force encrypted backups\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised. Use of backups is strongly advised as they allow the user to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help in recovering from an unexpected event.",
+          "reason": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised.\n\nUse of backups is strongly advised as they allow the user to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help in recovering from an unexpected event.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -107724,7 +107724,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-3-2-1-23",
           "title": "3.2.1.23 Ensure \"Treat AirDrop as unmanaged destination\" is set to \"Enabled\"",
           "informational": true,
-          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation. The terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
+          "reason": "This recommendation pertains to AirDrop in the context of Apple's managed app implementation.\n\nThe terms \"managed\" and \"unmanaged\" refer to application classifications made through Managed Open In, a feature introduced in iOS 7. Managed Open In provides for data containerization. Institutionally-provisioned applications are designated as managed. Applications elected by the end user are designated as unmanaged.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -109804,7 +109804,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-3-2-1-4",
           "title": "3.2.1.4 Ensure \"Allow iCloud backup\" is set to \"Disabled\"",
           "informational": true,
-          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage. Use of backups is strongly advised as they allow the user to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
+          "reason": "iCloud backups are encrypted in transit and at rest within Apple's infrastructure, but there is no protection against restoring a backup to an unmanaged device. This potentially allows for data leakage.\n\nUse of backups is strongly advised as they allow the user to create a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, or a human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recovering from an unexpected event.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -113702,7 +113702,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-3-9-1",
           "title": "3.9.1 Ensure \"If Lost, Return to...\" Message is \"Configured\"",
           "informational": true,
-          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device. This message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
+          "reason": "A lock screen message will allow an honest bystander to more easily return a lost device.\n\nThis message need not identify the owner by name, but should reference a phone number or email address to contact (for example, the help desk of an organization).",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -113907,7 +113907,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-4-1-2",
           "title": "4.1.2 Review Emergency Reset",
           "informational": true,
-          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing. Monitoring smartphones is a common tactic in domestic abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible to mitigate the risks of being stalked or exposed.",
+          "reason": "Emergency Reset is designed for people who are experiencing or at risk of domestic abuse, but it’s also useful for anyone who has ever shared their location or data with partners in the past. The tool is a centralized dashboard of controls meant to simplify resetting privacy permissions, revoking location access and auditing data sharing.\n\nMonitoring smartphones is a common tactic in domestic abuse situations because it takes advantage of everyday tools, such as iCloud or location sharing. By cutting off an abuser’s access to a device it is possible to mitigate the risks of being stalked or exposed.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -114724,7 +114724,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-4-10",
           "title": "4.10 Ensure RCS Messaging Is Enabled Instead of SMS/MMS Where Available",
           "informational": true,
-          "reason": "Enabling RCS is a direct security and feature upgrade over relying on the decades-old, insecure SMS/MMS protocol for non-Messages conversations. Note: When sending a message in Messages the text entry box will alert the user to what protocol is being used:\n\n• SMS - Contacts in the To: field will be blue if using iMessage, red if using RCS, and Green if using SMS/MMS and will default • RCS - All contacts in the To: field will be green • iMessage - All contacts in the To: field will be blue\n\nThe most secure common protocol will be used.",
+          "reason": "Enabling RCS is a direct security and feature upgrade over relying on the decades-old, insecure SMS/MMS protocol for non-Messages conversations.\n\nNote: When sending a message in Messages the text entry box will alert the user to what protocol is being used:\n\n• SMS - Contacts in the To: field will be blue if using iMessage, red if using RCS, and Green if using SMS/MMS and will default • RCS - All contacts in the To: field will be green • iMessage - All contacts in the To: field will be blue\n\nThe most secure common protocol will be used.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -115112,7 +115112,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-4-5",
           "title": "4.5 Review \"iCloud Private Relay\" settings",
           "informational": true,
-          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history. Hiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
+          "reason": "While browsing the Web, information contained in the Web traffic, such as DNS records and IP address, can be seen by a network provider and by any websites visited. This information could be used to determine a user's identity and build a profile of their location and browsing history.\n\nHiding this information prevents the tracking and profiling of users, resulting in an increased level of privacy while browsing the Web.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -115416,7 +115416,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-4-6",
           "title": "4.6 Review \"Mail Privacy Protection\" settings",
           "informational": true,
-          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent. Hiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
+          "reason": "By enabling Mail Privacy, senders cannot build a profile of a user's online activity or determine their location. Such a feature also prevents senders from seeing if users have opened the email they sent.\n\nHiding user IP addresses prevents user tracking and profiling, which results in an increased level of privacy while using the Mail app.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",
@@ -115603,7 +115603,7 @@
           "id": "cis:cis-apple-ipados-26-1-0-0-4-8",
           "title": "4.8 Ensure \"Find My iPhone/iPad\" is set to \"Enabled\" on end user-owned devices",
           "informational": true,
-          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss. This is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
+          "reason": "The ability to locate, lock, and erase a device remotely helps mitigate the impact of device theft and loss, as well as the likelihood of permanent loss.\n\nThis is only recommended for end user-owned devices. Institutionally-owned devices should not be erasable by end users.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "cis-apple-ipados-26-1-0-0",

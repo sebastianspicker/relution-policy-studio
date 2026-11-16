@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Relution Bidirectional Semantic Index",
-  "generatedAt": "2026-09-07T10:51:30Z",
+  "generatedAt": "2026-11-16T15:29:38Z",
   "concepts": [
     {
       "id": "administration_procedures",
@@ -1452,7 +1452,6 @@
         "cis:cis-apple-macos-15-sequoia-2-0-0-2-5-2-2",
         "cis:cis-apple-macos-26-tahoe-1-0-0-2-5-2-1",
         "cis:cis-apple-macos-26-tahoe-1-0-0-2-5-2-2",
-        "cis:cis-google-android-1-6-0-3-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-1-1-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-11-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-59-3",
@@ -1493,6 +1492,7 @@
         "cis:cis-google-android-1-6-0-2-4",
         "cis:cis-google-android-1-6-0-2-5",
         "cis:cis-google-android-1-6-0-2-9",
+        "cis:cis-google-android-1-6-0-3-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-17-2-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-43-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-5-1",
@@ -7190,6 +7190,8 @@
         "cis:cis-google-android-1-6-0-1-5",
         "cis:cis-google-android-1-6-0-1-8",
         "cis:cis-google-android-1-6-0-2-11",
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2",
         "cis:cis-google-android-1-6-0-3-3",
         "cis:cis-google-android-1-6-0-3-5",
         "cis:cis-microsoft-defender-antivirus-1-0-0-1-6-1-14",
@@ -7275,6 +7277,8 @@
         "cis:cis-google-android-1-6-0-1-5",
         "cis:cis-google-android-1-6-0-1-8",
         "cis:cis-google-android-1-6-0-2-11",
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2",
         "cis:cis-google-android-1-6-0-3-3",
         "cis:cis-google-android-1-6-0-3-5",
         "cis:cis-microsoft-defender-antivirus-1-0-0-1-6-1-14",
@@ -7352,9 +7356,7 @@
         "cis:cis-google-android-1-6-0-3-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-5-6"
       ],
-      "exactRecommendationIds": [
-        "cis:cis-google-android-1-6-0-3-2"
-      ],
+      "exactRecommendationIds": [],
       "candidateRecommendationIds": [
         "bsi:android-enterprise-sys-3-2-1-a19",
         "bsi:android-enterprise-sys-3-2-2-a19",
@@ -7375,7 +7377,8 @@
         "cis:cis-google-android-1-6-0-1-15",
         "cis:cis-google-android-1-6-0-1-16",
         "cis:cis-google-android-1-6-0-1-26",
-        "cis:cis-google-android-1-6-0-2-11"
+        "cis:cis-google-android-1-6-0-2-11",
+        "cis:cis-google-android-1-6-0-3-2"
       ]
     },
     {
@@ -12037,6 +12040,7 @@
         "cis:cis-google-android-1-6-0-1-13",
         "cis:cis-google-android-1-6-0-1-19",
         "cis:cis-google-android-1-6-0-1-21",
+        "cis:cis-google-android-1-6-0-1-22",
         "cis:cis-google-android-1-6-0-1-24",
         "cis:cis-google-android-1-6-0-1-25",
         "cis:cis-google-android-1-6-0-1-26",
@@ -12533,6 +12537,7 @@
         "cis:cis-google-android-1-6-0-1-13",
         "cis:cis-google-android-1-6-0-1-19",
         "cis:cis-google-android-1-6-0-1-21",
+        "cis:cis-google-android-1-6-0-1-22",
         "cis:cis-google-android-1-6-0-1-24",
         "cis:cis-google-android-1-6-0-1-25",
         "cis:cis-google-android-1-6-0-1-26",
@@ -14017,6 +14022,7 @@
         "cis:cis-google-android-1-6-0-2-8",
         "cis:cis-google-android-1-6-0-2-9",
         "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2",
         "cis:cis-google-android-1-6-0-3-3",
         "cis:cis-google-android-1-6-0-3-4",
         "cis:cis-google-android-1-6-0-3-5",
@@ -14097,7 +14103,6 @@
         "bsi:windows-sys-2-1-a42",
         "bsi:windows-sys-2-2-3-a4",
         "bsi:windows-sys-2-2-3-a6",
-        "cis:cis-google-android-1-6-0-3-1",
         "vendor:windows-0319-privilegeuseauditsensitiveprivilegeuse",
         "vendor:windows-0442-msialwaysinstallwithelevatedprivileges",
         "vendor:windows-0445-letappsactivatewithvoiceabovelock"
@@ -14196,6 +14201,8 @@
         "cis:cis-google-android-1-6-0-2-7",
         "cis:cis-google-android-1-6-0-2-8",
         "cis:cis-google-android-1-6-0-2-9",
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2",
         "cis:cis-google-android-1-6-0-3-3",
         "cis:cis-google-android-1-6-0-3-4",
         "cis:cis-google-android-1-6-0-3-5",
@@ -15514,7 +15521,6 @@
         "cis:cis-apple-macos-26-tahoe-1-0-0-1-3",
         "cis:cis-apple-macos-26-tahoe-1-0-0-1-4",
         "cis:cis-apple-macos-26-tahoe-1-0-0-1-5",
-        "cis:cis-google-android-1-6-0-1-22",
         "vendor:android-008-offerautomaticotasystemupdates",
         "vendor:android-009-useamaintenancewindowforotasystemupdates",
         "vendor:android-010-postponeotasystemupdatesforupto30days",
@@ -15609,6 +15615,7 @@
         "cis:cis-google-android-1-6-0-1-18",
         "cis:cis-google-android-1-6-0-1-19",
         "cis:cis-google-android-1-6-0-1-21",
+        "cis:cis-google-android-1-6-0-1-22",
         "cis:cis-google-android-1-6-0-1-23",
         "cis:cis-google-android-1-6-0-1-24",
         "cis:cis-google-android-1-6-0-1-25",
@@ -106970,7 +106977,9 @@
         "network_connectivity"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-1-22"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-alwaysonvpnlockdownexemption",
@@ -106987,7 +106996,9 @@
         "network_connectivity"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-1-22"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-appuuid",
@@ -107022,7 +107033,9 @@
         "updates"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-1-22"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-autoupdatemode-lockdownenabled-alwaysonvpnapp-packagename",
@@ -107422,7 +107435,9 @@
         "network_connectivity"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-1-22"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-usercontrolsettings",
@@ -107566,6 +107581,7 @@
         "bsi:android-enterprise-sys-3-2-4-a6",
         "bsi:android-enterprise-sys-3-2-4-a7",
         "cis:cis-google-android-1-6-0-1-21",
+        "cis:cis-google-android-1-6-0-1-22",
         "cis:cis-google-android-1-6-0-1-26",
         "cis:cis-google-android-1-6-0-1-7",
         "cis:cis-google-android-1-6-0-2-10",
@@ -109292,7 +109308,8 @@
         "bsi:android-enterprise-sys-3-2-1-a16",
         "bsi:android-enterprise-sys-3-2-1-a19",
         "bsi:android-enterprise-sys-3-2-1-a3",
-        "cis:cis-google-android-1-6-0-1-21"
+        "cis:cis-google-android-1-6-0-1-21",
+        "cis:cis-google-android-1-6-0-3-1"
       ]
     },
     {
@@ -109649,7 +109666,9 @@
       "conceptIds": [],
       "exactRecommendationIds": [],
       "candidateRecommendationIds": [
-        "cis:cis-google-android-1-6-0-1-4"
+        "cis:cis-google-android-1-6-0-1-4",
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2"
       ]
     },
     {
@@ -110645,7 +110664,10 @@
         "kiosk"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-kiosk-mode-enabled",
@@ -111745,7 +111767,9 @@
         "location"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-3-2"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-location-sharing-management-locationmode",
@@ -111761,9 +111785,7 @@
       "conceptIds": [
         "location"
       ],
-      "exactRecommendationIds": [
-        "cis:cis-google-android-1-6-0-3-2"
-      ],
+      "exactRecommendationIds": [],
       "candidateRecommendationIds": [
         "bsi:android-enterprise-sys-3-2-1-a19",
         "bsi:android-enterprise-sys-3-2-2-a19",
@@ -111771,7 +111793,8 @@
         "cis:cis-google-android-1-6-0-1-15",
         "cis:cis-google-android-1-6-0-1-16",
         "cis:cis-google-android-1-6-0-1-26",
-        "cis:cis-google-android-1-6-0-2-11"
+        "cis:cis-google-android-1-6-0-2-11",
+        "cis:cis-google-android-1-6-0-3-2"
       ]
     },
     {
@@ -112520,6 +112543,8 @@
         "cis:cis-google-android-1-6-0-2-7",
         "cis:cis-google-android-1-6-0-2-8",
         "cis:cis-google-android-1-6-0-2-9",
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2",
         "cis:cis-google-android-1-6-0-3-3",
         "cis:cis-google-android-1-6-0-3-4",
         "cis:cis-google-android-1-6-0-3-5",
@@ -112541,7 +112566,9 @@
         "permissions_privacy"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-3-1"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-permission-management-wellknownpermissions",
@@ -112834,7 +112861,8 @@
         "bsi:android-enterprise-sys-3-2-2-a19",
         "cis:cis-google-android-1-6-0-1-13",
         "cis:cis-google-android-1-6-0-1-15",
-        "cis:cis-google-android-1-6-0-2-11"
+        "cis:cis-google-android-1-6-0-2-11",
+        "cis:cis-google-android-1-6-0-3-2"
       ]
     },
     {
@@ -112870,7 +112898,6 @@
         "updates"
       ],
       "exactRecommendationIds": [
-        "cis:cis-google-android-1-6-0-1-22",
         "vendor:android-019-installappupdatesimmediatelywhenapproved"
       ],
       "candidateRecommendationIds": [
@@ -112879,6 +112906,7 @@
         "cis:cis-google-android-1-6-0-1-11",
         "cis:cis-google-android-1-6-0-1-18",
         "cis:cis-google-android-1-6-0-1-21",
+        "cis:cis-google-android-1-6-0-1-22",
         "cis:cis-google-android-1-6-0-1-7",
         "vendor:android-007-usecompliancepoliciestokeepdevicescurrent",
         "vendor:android-011-configureannualfreezeperiodsforupdateblackoutwin"
@@ -112976,6 +113004,7 @@
         "bsi:android-enterprise-sys-3-2-4-a5",
         "cis:cis-google-android-1-6-0-1-18",
         "cis:cis-google-android-1-6-0-1-19",
+        "cis:cis-google-android-1-6-0-1-22",
         "cis:cis-google-android-1-6-0-1-23",
         "cis:cis-google-android-1-6-0-1-24",
         "cis:cis-google-android-1-6-0-1-25",
@@ -113856,7 +113885,10 @@
         "permissions_privacy"
       ],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled",
@@ -114336,10 +114368,11 @@
         "camera_microphone",
         "permissions_privacy"
       ],
-      "exactRecommendationIds": [
-        "cis:cis-google-android-1-6-0-3-1"
-      ],
-      "candidateRecommendationIds": []
+      "exactRecommendationIds": [],
+      "candidateRecommendationIds": [
+        "cis:cis-google-android-1-6-0-3-1",
+        "cis:cis-google-android-1-6-0-3-2"
+      ]
     },
     {
       "id": "android-enterprise-relution-native-android-enterprise-restriction-mobilenetworksconfigdisabled",
@@ -116019,7 +116052,8 @@
         "bsi:android-enterprise-sys-3-2-1-a16",
         "bsi:android-enterprise-sys-3-2-1-a19",
         "bsi:android-enterprise-sys-3-2-1-a3",
-        "cis:cis-google-android-1-6-0-2-5"
+        "cis:cis-google-android-1-6-0-2-5",
+        "cis:cis-google-android-1-6-0-3-1"
       ]
     },
     {
@@ -116315,6 +116349,7 @@
         "bsi:android-enterprise-sys-3-2-2-a7",
         "cis:cis-google-android-1-6-0-1-1",
         "cis:cis-google-android-1-6-0-1-11",
+        "cis:cis-google-android-1-6-0-1-22",
         "vendor:android-007-usecompliancepoliciestokeepdevicescurrent",
         "vendor:android-011-configureannualfreezeperiodsforupdateblackoutwin"
       ]
@@ -154113,12 +154148,20 @@
       "platform": "ANDROID_ENTERPRISE",
       "title": "Keep device Apps up to date",
       "semanticConceptIds": [
-        "updates"
+        "updates",
+        "network_connectivity"
       ],
-      "exactTargetIds": [
-        "android-enterprise-relution-native-android-enterprise-play-store-management-appautoupdatepolicy"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "android-enterprise-relution-native-android-enterprise-play-store-management-restrictedplaystoremode-appautoupdatepolicy",
+        "android-enterprise-relution-native-android-enterprise-system-update-systemupdatetype-startminutes-endminutes-freezeperiods",
+        "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-autoupdatemode",
+        "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-source",
+        "android-enterprise-relution-native-android-enterprise-play-store-management-appautoupdatepolicy",
+        "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp",
+        "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-alwaysonvpnlockdownexemption",
+        "android-enterprise-relution-native-android-enterprise-always-on-vpn-lockdownenabled-alwaysonvpnapp-packagename"
+      ]
     },
     {
       "source": "cis",
@@ -154622,13 +154665,21 @@
       "platform": "ANDROID_ENTERPRISE",
       "title": "Ensure 'Microphone' is set to 'Enabled'",
       "semanticConceptIds": [
+        "permissions_privacy",
         "camera_microphone",
-        "permissions_privacy"
+        "kiosk"
       ],
-      "exactTargetIds": [
-        "android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "android-enterprise-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-wellknownpermissions-custompermissions",
+        "android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission",
+        "android-enterprise-relution-native-android-enterprise-home-screen-layout-devicesettings",
+        "android-enterprise-relution-native-android-enterprise-kiosk-mode-devicesettings",
+        "android-enterprise-relution-native-android-enterprise-restriction-cameraaccesspermission",
+        "android-enterprise-relution-native-android-enterprise-permission-management-enabled",
+        "android-enterprise-relution-native-android-enterprise-disable-cameras-cameradisabled",
+        "android-enterprise-relution-native-android-enterprise-system-audio-management-unmutemicrophonedisabled"
+      ]
     },
     {
       "source": "cis",
@@ -154636,12 +154687,21 @@
       "platform": "ANDROID_ENTERPRISE",
       "title": "Ensure 'Location' is set to 'Enabled'",
       "semanticConceptIds": [
+        "permissions_privacy",
+        "kiosk",
         "location"
       ],
-      "exactTargetIds": [
-        "android-enterprise-relution-native-android-enterprise-location-sharing-management-locationmode"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "android-enterprise-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-wellknownpermissions-custompermissions",
+        "android-enterprise-relution-native-android-enterprise-restriction-cameraaccesspermission",
+        "android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission",
+        "android-enterprise-relution-native-android-enterprise-home-screen-layout-devicesettings",
+        "android-enterprise-relution-native-android-enterprise-kiosk-mode-devicesettings",
+        "android-enterprise-relution-native-android-enterprise-location-sharing-management-enabled",
+        "android-enterprise-relution-native-android-enterprise-location-sharing-management-locationmode",
+        "android-enterprise-relution-native-android-enterprise-personal-usage-personalplaystoremode"
+      ]
     },
     {
       "source": "cis",

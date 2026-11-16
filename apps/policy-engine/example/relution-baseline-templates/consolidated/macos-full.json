@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "consolidated-platform",
     "platform": "MACOS",
-    "generatedAt": "2026-09-07T10:51:35Z"
+    "generatedAt": "2026-11-16T15:29:40Z"
   },
   "consolidation": {
     "platform": "MACOS",
@@ -25683,7 +25683,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-1-6",
           "title": "1.6 Ensure Software Update Deferment Is Less Than or Equal to 30 Days",
           "informational": true,
-          "reason": "Apple software updates almost always include security updates. Attackers evaluate updates to create exploit code in order to attack unpatched systems. The longer a system remains unpatched, the greater an exploit possibility exists in which there are publicly reported vulnerabilities. Software updates being deferred are specifically referring to OS updates and not either major upgrades (ex. upgrading from macOS 15.0 to macOS 26) or applications from the App Store.",
+          "reason": "Apple software updates almost always include security updates. Attackers evaluate updates to create exploit code in order to attack unpatched systems. The longer a system remains unpatched, the greater an exploit possibility exists in which there are publicly reported vulnerabilities.\n\nSoftware updates being deferred are specifically referring to OS updates and not either major upgrades (ex. upgrading from macOS 15.0 to macOS 26) or applications from the App Store.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -27237,7 +27237,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-2-1-2",
           "title": "2.1.2 Audit App Store Password Settings",
           "informational": true,
-          "reason": "With Mac OS X 10.11, Apple added settings for password storage for the App Store in macOS. These settings parallel the settings in iOS. As with iOS, the choices are a requirement to provide a password after every purchase or to have a 15-minute grace period, and whether or not to require a password for free purchases. The response to this setting is stored in a cookie and processed by iCloud. There is plenty of risk information on the wisdom of this setting for parents with children buying games on iPhones and iPads. The most relevant information here is the likelihood that users who are not authorized to download software may have physical access to an unlocked computer where someone who is authorized recently made a purchase. If that is a concern, a password should be required at all times for App Store access in the Password Settings controls.",
+          "reason": "With Mac OS X 10.11, Apple added settings for password storage for the App Store in macOS. These settings parallel the settings in iOS. As with iOS, the choices are a requirement to provide a password after every purchase or to have a 15-minute grace period, and whether or not to require a password for free purchases. The response to this setting is stored in a cookie and processed by iCloud.\n\nThere is plenty of risk information on the wisdom of this setting for parents with children buying games on iPhones and iPads. The most relevant information here is the likelihood that users who are not authorized to download software may have physical access to an unlocked computer where someone who is authorized recently made a purchase. If that is a concern, a password should be required at all times for App Store access in the Password Settings controls.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -27801,7 +27801,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-2-10-2",
           "title": "2.10.2 Ensure Power Nap Is Disabled for Intel Macs",
           "informational": true,
-          "reason": "Disabling this feature mitigates the risk of an attacker remotely waking the system and gaining access. The use of Power Nap adds to the risk of compromised physical and logical security. The user should be able to decrypt FileVault and have the applications download what is required when the computer is actively used. The control to prevent computer sleep has been retired for this version of the Benchmark. Forcing the computer to stay on and use energy in case a management push is needed is contrary to most current management processes. Only keep computers awake if after hours pushes are required on closed LANs.",
+          "reason": "Disabling this feature mitigates the risk of an attacker remotely waking the system and gaining access.\n\nThe use of Power Nap adds to the risk of compromised physical and logical security. The user should be able to decrypt FileVault and have the applications download what is required when the computer is actively used.\n\nThe control to prevent computer sleep has been retired for this version of the Benchmark. Forcing the computer to stay on and use energy in case a management push is needed is contrary to most current management processes. Only keep computers awake if after hours pushes are required on closed LANs.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -31371,7 +31371,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-2-3-3-11",
           "title": "2.3.3.11 Ensure Computer Name Does Not Contain PII or Protected Organizational Information",
           "informational": true,
-          "reason": "Part of IT security is having visibility into all of the devices for which an organization is responsible. Without a complete inventory, it is impossible to ensure all security controls are met on all organizational devices. Default macOS naming deconfliction controls can create issues for appropriate management and tracking as well as privacy exposure. By default, the name of a macOS computer is derived from the first user created. If the user has multiple computers or an image is used without an appropriate name change, there will be multiple computers with names derived from the same user for discovery deconfliction. How many \"Ron Colvin's MacBook Pro\" should there be, and are any missing?\n\nLocal network auto renaming to avoid collisions also allows for the enumeration of local computer names. Computers should not be named after their users, especially on untrusted networks. For social engineering purposes, the computer name should not provide a full name of the user or an identifiable name that might be used to assist in targeted user attacks. A documented plan to better enable a complete device inventory without exposing user or organizational information is part of mature security.",
+          "reason": "Part of IT security is having visibility into all of the devices for which an organization is responsible. Without a complete inventory, it is impossible to ensure all security controls are met on all organizational devices.\n\nDefault macOS naming deconfliction controls can create issues for appropriate management and tracking as well as privacy exposure. By default, the name of a macOS computer is derived from the first user created. If the user has multiple computers or an image is used without an appropriate name change, there will be multiple computers with names derived from the same user for discovery deconfliction. How many \"Ron Colvin's MacBook Pro\" should there be, and are any missing?\n\nLocal network auto renaming to avoid collisions also allows for the enumeration of local computer names. Computers should not be named after their users, especially on untrusted networks. For social engineering purposes, the computer name should not provide a full name of the user or an identifiable name that might be used to assist in targeted user attacks.\n\nA documented plan to better enable a complete device inventory without exposing user or organizational information is part of mature security.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -31988,7 +31988,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-2-3-3-4",
           "title": "2.3.3.4 Ensure Remote Login Is Disabled",
           "informational": true,
-          "reason": "Disabling Remote Login mitigates the risk of an unauthorized person gaining access to the system via Secure Shell (SSH). While SSH is an industry standard to connect to POSIX servers, the scope of the benchmark is for Apple macOS clients, not servers. macOS does have an IP-based firewall available (pf, ipfw has been deprecated) that is not enabled or configured. There are more details and links in the Network sub-section. macOS no longer has TCP Wrappers support built in and does not have strong Brute- Force password guessing mitigations, or frequent patching of OpenSSH by Apple. Since most macOS computers are mobile workstations, managing IP-based firewall rules on mobile devices can be very resource intensive. All of these factors can be parts of running a hardened SSH server.",
+          "reason": "Disabling Remote Login mitigates the risk of an unauthorized person gaining access to the system via Secure Shell (SSH). While SSH is an industry standard to connect to POSIX servers, the scope of the benchmark is for Apple macOS clients, not servers.\n\nmacOS does have an IP-based firewall available (pf, ipfw has been deprecated) that is not enabled or configured. There are more details and links in the Network sub-section. macOS no longer has TCP Wrappers support built in and does not have strong Brute- Force password guessing mitigations, or frequent patching of OpenSSH by Apple. Since most macOS computers are mobile workstations, managing IP-based firewall rules on mobile devices can be very resource intensive. All of these factors can be parts of running a hardened SSH server.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -34515,7 +34515,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-2-6-1-2",
           "title": "2.6.1.2 Ensure 'Show Location Icon in Control Center when System Services Request Your Location' Is Enabled",
           "informational": true,
-          "reason": "Apple has fully integrated location services into macOS. When user applications access location an arrow is displayed next to the Control Center in the menu bar to give users an indication when their location is being accessed. By default system services like time zones, weather, travel times, geolocation, \"Find my Mac,\" and advertising services do not indicate the location is accessed. Enabling the “Show location icon in the menu bar when System Services request your location” setting will show an arrow in the control center when a system service accesses the location. Although an indication that location was accessed, Control Center will only say that it was accessed by \"System Services\" and not the individual service. Looking in System Settings > Location Services > System Services > Details… will expose exactly which system services have accessed Location Services in the last 24 hours. Third-party tools will be shown individually when they access location services.",
+          "reason": "Apple has fully integrated location services into macOS. When user applications access location an arrow is displayed next to the Control Center in the menu bar to give users an indication when their location is being accessed. By default system services like time zones, weather, travel times, geolocation, \"Find my Mac,\" and advertising services do not indicate the location is accessed.\n\nEnabling the “Show location icon in the menu bar when System Services request your location” setting will show an arrow in the control center when a system service accesses the location. Although an indication that location was accessed, Control Center will only say that it was accessed by \"System Services\" and not the individual service. Looking in System Settings > Location Services > System Services > Details… will expose exactly which system services have accessed Location Services in the last 24 hours. Third-party tools will be shown individually when they access location services.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -37018,7 +37018,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-2-7-2",
           "title": "2.7.2 Audit iPhone Mirroring",
           "informational": true,
-          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device (ex Image Capture). This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS device has been approved (or vice-versa). If iPhone Mirroring is currently in use on an iOS device, the lock screen will have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
+          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device (ex Image Capture). This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS device has been approved (or vice-versa).\n\nIf iPhone Mirroring is currently in use on an iOS device, the lock screen will have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -37080,7 +37080,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-2-8-1",
           "title": "2.8.1 Audit Universal Control Settings",
           "informational": true,
-          "reason": "The use of devices together when some are organizational and some are not may complicate device management standards. Universal control settings may also enable a user to share their clipboard across multiple devices authenticated to the same Apple Account, so disabling that should be discussed by the organization.",
+          "reason": "The use of devices together when some are organizational and some are not may complicate device management standards.\n\nUniversal control settings may also enable a user to share their clipboard across multiple devices authenticated to the same Apple Account, so disabling that should be discussed by the organization.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -37417,7 +37417,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-3-2",
           "title": "3.2 Ensure Security Auditing Flags For User-Attributable Events Are Configured Per Local Organizational Requirements",
           "informational": true,
-          "reason": "Maintaining an audit trail of system activity logs can help identify configuration errors, troubleshoot service disruptions, and analyze compromises or attacks that have occurred, have begun, or are about to begin. Audit logs are necessary to provide a trail of evidence in case the system or network is compromised. Depending on the governing authority, organizations can have vastly different auditing requirements. In this control we have selected a minimal set of audit flags that should be a part of any organizational requirements. The flags selected below may not adequately meet organizational requirements for users of this benchmark. The auditing checks for the flags proposed here will not impact additional flags that are selected.",
+          "reason": "Maintaining an audit trail of system activity logs can help identify configuration errors, troubleshoot service disruptions, and analyze compromises or attacks that have occurred, have begun, or are about to begin. Audit logs are necessary to provide a trail of evidence in case the system or network is compromised.\n\nDepending on the governing authority, organizations can have vastly different auditing requirements. In this control we have selected a minimal set of audit flags that should be a part of any organizational requirements. The flags selected below may not adequately meet organizational requirements for users of this benchmark. The auditing checks for the flags proposed here will not impact additional flags that are selected.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -37753,7 +37753,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-3-6",
           "title": "3.6 Audit Software Inventory",
           "informational": true,
-          "reason": "Part of comprehensive IT security involves device management and ensuring that all software is authorized and patched. Checking for macOS updates and app updates are relatively simple for the end user, and can even be updated with minimal privileges from trusted sources, if enabled. Remote monitoring of the patch status for software maintained through Apple is very well supported by management applications. Neither Apple capabilities nor third-party patch management solutions will cover all mission- necessary software for most organizations. Full visibility into software present on the system enables vulnerability and risk management. P.S. Don't forget about browser plugins/extensions for all installed software.",
+          "reason": "Part of comprehensive IT security involves device management and ensuring that all software is authorized and patched. Checking for macOS updates and app updates are relatively simple for the end user, and can even be updated with minimal privileges from trusted sources, if enabled. Remote monitoring of the patch status for software maintained through Apple is very well supported by management applications. Neither Apple capabilities nor third-party patch management solutions will cover all mission- necessary software for most organizations. Full visibility into software present on the system enables vulnerability and risk management.\n\nP.S. Don't forget about browser plugins/extensions for all installed software.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -39360,7 +39360,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-5-1-7",
           "title": "5.1.7 Ensure No World Writable Folders Exist in the Library Folder",
           "informational": true,
-          "reason": "Folders in /System/Volumes/Data/Library should not be world-writable. The audit check excludes folders where the sticky bit is set by Apple. These folders are required by the operating system to run and should not be modified. Some security vendors use a world-writable folder for their security extension tool. This will be considered compliant due to the tools themselves not allowing a user to write to their folders. This is against the standard practice on POSIX systems. It is considered compliant here because of additional security vendor controls that are controlled through industry standard mitigations.",
+          "reason": "Folders in /System/Volumes/Data/Library should not be world-writable. The audit check excludes folders where the sticky bit is set by Apple. These folders are required by the operating system to run and should not be modified.\n\nSome security vendors use a world-writable folder for their security extension tool. This will be considered compliant due to the tools themselves not allowing a user to write to their folders. This is against the standard practice on POSIX systems. It is considered compliant here because of additional security vendor controls that are controlled through industry standard mitigations.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -42358,7 +42358,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-5-5",
           "title": "5.5 Ensure a Separate Timestamp Is Enabled for Each User/tty Combo",
           "informational": true,
-          "reason": "In combination with removing the sudo timeout grace period, a further mitigation should be in place to reduce the possibility of a background process using elevated rights when a user elevates to root in an explicit context or tty. Additional mitigation should be in place to reduce the risk of privilege escalation of background processes.",
+          "reason": "In combination with removing the sudo timeout grace period, a further mitigation should be in place to reduce the possibility of a background process using elevated rights when a user elevates to root in an explicit context or tty.\n\nAdditional mitigation should be in place to reduce the risk of privilege escalation of background processes.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -43198,7 +43198,7 @@
           "id": "cis:cis-apple-macos-15-sequoia-2-0-0-6-2-1",
           "title": "6.2.1 Ensure Protect Mail Activity in Mail Is Enabled",
           "informational": true,
-          "reason": "Email is routinely abused by attackers, spammers and marketers. The \"Protect Mail Activity\" control reduces risk by hiding the current IP address of your Mac and privately downloading remote content. The Protect Mail Activity function of privately downloading remote content is not applicable for those users that do not download any remote content. Typical Internet email is no longer plain text and will not render properly without remote content. Personal email or mailing list email may function without complaint by blocking remote content.",
+          "reason": "Email is routinely abused by attackers, spammers and marketers. The \"Protect Mail Activity\" control reduces risk by hiding the current IP address of your Mac and privately downloading remote content.\n\nThe Protect Mail Activity function of privately downloading remote content is not applicable for those users that do not download any remote content. Typical Internet email is no longer plain text and will not render properly without remote content. Personal email or mailing list email may function without complaint by blocking remote content.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
@@ -45891,7 +45891,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-1-6",
           "title": "1.6 Ensure Software Update Deferment Is Less Than or Equal to 30 Days",
           "informational": true,
-          "reason": "Apple software updates almost always include security updates. Attackers evaluate updates to create exploit code in order to attack unpatched systems. The longer a system remains unpatched, the greater an exploit possibility exists in which there are publicly reported vulnerabilities. Software updates being deferred are specifically referring to OS updates and not either major upgrades (ex. upgrading from macOS 15.0 to macOS 26) or applications from the App Store.",
+          "reason": "Apple software updates almost always include security updates. Attackers evaluate updates to create exploit code in order to attack unpatched systems. The longer a system remains unpatched, the greater an exploit possibility exists in which there are publicly reported vulnerabilities.\n\nSoftware updates being deferred are specifically referring to OS updates and not either major upgrades (ex. upgrading from macOS 15.0 to macOS 26) or applications from the App Store.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -47445,7 +47445,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-2-1-2",
           "title": "2.1.2 Audit App Store Password Settings",
           "informational": true,
-          "reason": "With Mac OS X 10.11, Apple added settings for password storage for the App Store in macOS. These settings parallel the settings in iOS. As with iOS, the choices are a requirement to provide a password after every purchase or to have a 15-minute grace period, and whether or not to require a password for free purchases. The response to this setting is stored in a cookie and processed by iCloud. There is plenty of risk information on the wisdom of this setting for parents with children buying games on iPhones and iPads. The most relevant information here is the likelihood that users who are not authorized to download software may have physical access to an unlocked computer where someone who is authorized recently made a purchase. If that is a concern, a password should be required at all times for App Store access in the Password Settings controls.",
+          "reason": "With Mac OS X 10.11, Apple added settings for password storage for the App Store in macOS. These settings parallel the settings in iOS. As with iOS, the choices are a requirement to provide a password after every purchase or to have a 15-minute grace period, and whether or not to require a password for free purchases. The response to this setting is stored in a cookie and processed by iCloud.\n\nThere is plenty of risk information on the wisdom of this setting for parents with children buying games on iPhones and iPads. The most relevant information here is the likelihood that users who are not authorized to download software may have physical access to an unlocked computer where someone who is authorized recently made a purchase. If that is a concern, a password should be required at all times for App Store access in the Password Settings controls.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -48009,7 +48009,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-2-10-2",
           "title": "2.10.2 Ensure Power Nap Is Disabled for Intel Macs",
           "informational": true,
-          "reason": "Disabling this feature mitigates the risk of an attacker remotely waking the system and gaining access. The use of Power Nap adds to the risk of compromised physical and logical security. The user should be able to decrypt FileVault and have the applications download what is required when the computer is actively used. The control to prevent computer sleep has been retired for this version of the Benchmark. Forcing the computer to stay on and use energy in case a management push is needed is contrary to most current management processes. Only keep computers awake if after hours pushes are required on closed LANs.",
+          "reason": "Disabling this feature mitigates the risk of an attacker remotely waking the system and gaining access.\n\nThe use of Power Nap adds to the risk of compromised physical and logical security. The user should be able to decrypt FileVault and have the applications download what is required when the computer is actively used.\n\nThe control to prevent computer sleep has been retired for this version of the Benchmark. Forcing the computer to stay on and use energy in case a management push is needed is contrary to most current management processes. Only keep computers awake if after hours pushes are required on closed LANs.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -51579,7 +51579,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-2-3-3-11",
           "title": "2.3.3.11 Ensure Computer Name Does Not Contain PII or Protected Organizational Information",
           "informational": true,
-          "reason": "Part of IT security is having visibility into all of the devices for which an organization is responsible. Without a complete inventory, it is impossible to ensure all security controls are met on all organizational devices. Default macOS naming deconfliction controls can create issues for appropriate management and tracking as well as privacy exposure. By default, the name of a macOS computer is derived from the first user created. If the user has multiple computers or an image is used without an appropriate name change, there will be multiple computers with names derived from the same user for discovery deconfliction. How many \"Ron Colvin's MacBook Pro\" should there be, and are any missing?\n\nLocal network auto renaming to avoid collisions also allows for the enumeration of local computer names. Computers should not be named after their users, especially on untrusted networks. For social engineering purposes, the computer name should not provide a full name of the user or an identifiable name that might be used to assist in targeted user attacks. A documented plan to better enable a complete device inventory without exposing user or organizational information is part of mature security.",
+          "reason": "Part of IT security is having visibility into all of the devices for which an organization is responsible. Without a complete inventory, it is impossible to ensure all security controls are met on all organizational devices.\n\nDefault macOS naming deconfliction controls can create issues for appropriate management and tracking as well as privacy exposure. By default, the name of a macOS computer is derived from the first user created. If the user has multiple computers or an image is used without an appropriate name change, there will be multiple computers with names derived from the same user for discovery deconfliction. How many \"Ron Colvin's MacBook Pro\" should there be, and are any missing?\n\nLocal network auto renaming to avoid collisions also allows for the enumeration of local computer names. Computers should not be named after their users, especially on untrusted networks. For social engineering purposes, the computer name should not provide a full name of the user or an identifiable name that might be used to assist in targeted user attacks.\n\nA documented plan to better enable a complete device inventory without exposing user or organizational information is part of mature security.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -52196,7 +52196,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-2-3-3-4",
           "title": "2.3.3.4 Ensure Remote Login Is Disabled",
           "informational": true,
-          "reason": "Disabling Remote Login mitigates the risk of an unauthorized person gaining access to the system via Secure Shell (SSH). While SSH is an industry standard to connect to POSIX servers, the scope of the benchmark is for Apple macOS clients, not servers. macOS does have an IP-based firewall available (pf, ipfw has been deprecated) that is not enabled or configured. There are more details and links in the Network sub-section. macOS no longer has TCP Wrappers support built in and does not have strong Brute- Force password guessing mitigations, or frequent patching of OpenSSH by Apple. Since most macOS computers are mobile workstations, managing IP-based firewall rules on mobile devices can be very resource intensive. All of these factors can be parts of running a hardened SSH server.",
+          "reason": "Disabling Remote Login mitigates the risk of an unauthorized person gaining access to the system via Secure Shell (SSH). While SSH is an industry standard to connect to POSIX servers, the scope of the benchmark is for Apple macOS clients, not servers.\n\nmacOS does have an IP-based firewall available (pf, ipfw has been deprecated) that is not enabled or configured. There are more details and links in the Network sub-section. macOS no longer has TCP Wrappers support built in and does not have strong Brute- Force password guessing mitigations, or frequent patching of OpenSSH by Apple. Since most macOS computers are mobile workstations, managing IP-based firewall rules on mobile devices can be very resource intensive. All of these factors can be parts of running a hardened SSH server.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -54723,7 +54723,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-2-6-1-2",
           "title": "2.6.1.2 Ensure 'Show Location Icon in Control Center when System Services Request Your Location' Is Enabled",
           "informational": true,
-          "reason": "Apple has fully integrated location services into macOS. When user applications access location an arrow is displayed next to the Control Center in the menu bar to give users an indication when their location is being accessed. By default system services like time zones, weather, travel times, geolocation, \"Find my Mac,\" and advertising services do not indicate the location is accessed. Enabling the “Show location icon in the menu bar when System Services request your location” setting will show an arrow in the control center when a system service accesses the location. Although an indication that location was accessed, Control Center will only say that it was accessed by \"System Services\" and not the individual service. Looking in System Settings > Location Services > System Services > Details… will expose exactly which system services have accessed Location Services in the last 24 hours. Third-party tools will be shown individually when they access location services.",
+          "reason": "Apple has fully integrated location services into macOS. When user applications access location an arrow is displayed next to the Control Center in the menu bar to give users an indication when their location is being accessed. By default system services like time zones, weather, travel times, geolocation, \"Find my Mac,\" and advertising services do not indicate the location is accessed.\n\nEnabling the “Show location icon in the menu bar when System Services request your location” setting will show an arrow in the control center when a system service accesses the location. Although an indication that location was accessed, Control Center will only say that it was accessed by \"System Services\" and not the individual service. Looking in System Settings > Location Services > System Services > Details… will expose exactly which system services have accessed Location Services in the last 24 hours. Third-party tools will be shown individually when they access location services.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -57314,7 +57314,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-2-7-2",
           "title": "2.7.2 Audit iPhone Mirroring",
           "informational": true,
-          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device (ex Image Capture). This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS device has been approved (or vice-versa). If iPhone Mirroring is currently in use on an iOS device, the lock screen will have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
+          "reason": "Enabling iPhone Mirroring may allow a macOS device to capture data from an iOS device (ex Image Capture). This would occur where the macOS device has not been approved to access that information by your organization's policies and the iOS device has been approved (or vice-versa).\n\nIf iPhone Mirroring is currently in use on an iOS device, the lock screen will have a notification that states iPhone in Use and state what device is using it. If iPhone Mirroring was in use on an iOS device but is no longer in use, the first time the user unlocks the iOS device it will notify the user that iPhone was used from Mac.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -57376,7 +57376,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-2-8-1",
           "title": "2.8.1 Audit Universal Control Settings",
           "informational": true,
-          "reason": "The use of devices together when some are organizational and some are not may complicate device management standards. Universal control settings may also enable a user to share their clipboard across multiple devices authenticated to the same Apple Account, so disabling that should be discussed by the organization.",
+          "reason": "The use of devices together when some are organizational and some are not may complicate device management standards.\n\nUniversal control settings may also enable a user to share their clipboard across multiple devices authenticated to the same Apple Account, so disabling that should be discussed by the organization.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -57713,7 +57713,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-3-2",
           "title": "3.2 Ensure Security Auditing Flags For User-Attributable Events Are Configured Per Local Organizational Requirements",
           "informational": true,
-          "reason": "Maintaining an audit trail of system activity logs can help identify configuration errors, troubleshoot service disruptions, and analyze compromises or attacks that have occurred, have begun, or are about to begin. Audit logs are necessary to provide a trail of evidence in case the system or network is compromised. Depending on the governing authority, organizations can have vastly different auditing requirements. In this control we have selected a minimal set of audit flags that should be a part of any organizational requirements. The flags selected below may not adequately meet organizational requirements for users of this benchmark. The auditing checks for the flags proposed here will not impact additional flags that are selected.",
+          "reason": "Maintaining an audit trail of system activity logs can help identify configuration errors, troubleshoot service disruptions, and analyze compromises or attacks that have occurred, have begun, or are about to begin. Audit logs are necessary to provide a trail of evidence in case the system or network is compromised.\n\nDepending on the governing authority, organizations can have vastly different auditing requirements. In this control we have selected a minimal set of audit flags that should be a part of any organizational requirements. The flags selected below may not adequately meet organizational requirements for users of this benchmark. The auditing checks for the flags proposed here will not impact additional flags that are selected.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -58049,7 +58049,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-3-6",
           "title": "3.6 Audit Software Inventory",
           "informational": true,
-          "reason": "Part of comprehensive IT security involves device management and ensuring that all software is authorized and patched. Checking for macOS updates and app updates are relatively simple for the end user, and can even be updated with minimal privileges from trusted sources, if enabled. Remote monitoring of the patch status for software maintained through Apple is very well supported by management applications. Neither Apple capabilities nor third-party patch management solutions will cover all mission- necessary software for most organizations. Full visibility into software present on the system enables vulnerability and risk management. P.S. Don't forget about browser plugins/extensions for all installed software.",
+          "reason": "Part of comprehensive IT security involves device management and ensuring that all software is authorized and patched. Checking for macOS updates and app updates are relatively simple for the end user, and can even be updated with minimal privileges from trusted sources, if enabled. Remote monitoring of the patch status for software maintained through Apple is very well supported by management applications. Neither Apple capabilities nor third-party patch management solutions will cover all mission- necessary software for most organizations. Full visibility into software present on the system enables vulnerability and risk management.\n\nP.S. Don't forget about browser plugins/extensions for all installed software.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -59656,7 +59656,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-5-1-7",
           "title": "5.1.7 Ensure No World Writable Folders Exist in the Library Folder",
           "informational": true,
-          "reason": "Folders in /System/Volumes/Data/Library should not be world-writable. The audit check excludes folders where the sticky bit is set by Apple. These folders are required by the operating system to run and should not be modified. Some security vendors use a world-writable folder for their security extension tool. This will be considered compliant due to the tools themselves not allowing a user to write to their folders. This is against the standard practice on POSIX systems. It is considered compliant here because of additional security vendor controls that are controlled through industry standard mitigations.",
+          "reason": "Folders in /System/Volumes/Data/Library should not be world-writable. The audit check excludes folders where the sticky bit is set by Apple. These folders are required by the operating system to run and should not be modified.\n\nSome security vendors use a world-writable folder for their security extension tool. This will be considered compliant due to the tools themselves not allowing a user to write to their folders. This is against the standard practice on POSIX systems. It is considered compliant here because of additional security vendor controls that are controlled through industry standard mitigations.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -62654,7 +62654,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-5-5",
           "title": "5.5 Ensure a Separate Timestamp Is Enabled for Each User/tty Combo",
           "informational": true,
-          "reason": "In combination with removing the sudo timeout grace period, a further mitigation should be in place to reduce the possibility of a background process using elevated rights when a user elevates to root in an explicit context or tty. Additional mitigation should be in place to reduce the risk of privilege escalation of background processes.",
+          "reason": "In combination with removing the sudo timeout grace period, a further mitigation should be in place to reduce the possibility of a background process using elevated rights when a user elevates to root in an explicit context or tty.\n\nAdditional mitigation should be in place to reduce the risk of privilege escalation of background processes.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",
@@ -63494,7 +63494,7 @@
           "id": "cis:cis-apple-macos-26-tahoe-1-0-0-6-2-1",
           "title": "6.2.1 Ensure Protect Mail Activity in Mail Is Enabled",
           "informational": true,
-          "reason": "Email is routinely abused by attackers, spammers and marketers. The \"Protect Mail Activity\" control reduces risk by hiding the current IP address of your Mac and privately downloading remote content. The Protect Mail Activity function of privately downloading remote content is not applicable for those users that do not download any remote content. Typical Internet email is no longer plain text and will not render properly without remote content. Personal email or mailing list email may function without complaint by blocking remote content.",
+          "reason": "Email is routinely abused by attackers, spammers and marketers. The \"Protect Mail Activity\" control reduces risk by hiding the current IP address of your Mac and privately downloading remote content.\n\nThe Protect Mail Activity function of privately downloading remote content is not applicable for those users that do not download any remote content. Typical Internet email is no longer plain text and will not render properly without remote content. Personal email or mailing list email may function without complaint by blocking remote content.",
           "recommendedValue": null,
           "sourceIds": [
             "cis-apple-macos-26-tahoe-1-0-0",

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Relution Recommendation Achievability Matrix",
-  "generatedAt": "2026-09-07T10:51:24Z",
+  "generatedAt": "2026-11-16T15:29:33Z",
   "rows": [
     {
       "source": "bsi",
@@ -38673,25 +38673,21 @@
       "recommendationId": "cis-google-android-1-6-0-1-22",
       "platform": "ANDROID_ENTERPRISE",
       "title": "Keep device Apps up to date",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
         "ANDROID_ENTERPRISE_SYSTEM_UPDATE",
-        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
-        "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
-        "ANDROID_ENTERPRISE_WIFI_MANAGEMENT"
+        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     },
     {
       "source": "cis",
@@ -39237,47 +39233,48 @@
       "recommendationId": "cis-google-android-1-6-0-3-1",
       "platform": "ANDROID_ENTERPRISE",
       "title": "Ensure 'Microphone' is set to 'Enabled'",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "ANDROID_ENTERPRISE_RESTRICTION"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
+        "ANDROID_ENTERPRISE_RESTRICTION",
+        "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+        "ANDROID_ENTERPRISE_KIOSK_MODE",
         "ANDROID_ENTERPRISE_DISABLE_CAMERAS",
-        "ANDROID_ENTERPRISE_SYSTEM_AUDIO_MANAGEMENT",
-        "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT"
+        "ANDROID_ENTERPRISE_SYSTEM_AUDIO_MANAGEMENT"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     },
     {
       "source": "cis",
       "recommendationId": "cis-google-android-1-6-0-3-2",
       "platform": "ANDROID_ENTERPRISE",
       "title": "Ensure 'Location' is set to 'Enabled'",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
-        "ANDROID_ENTERPRISE_PERSONAL_USAGE",
-        "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT"
+        "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
+        "ANDROID_ENTERPRISE_RESTRICTION",
+        "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+        "ANDROID_ENTERPRISE_KIOSK_MODE",
+        "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
+        "ANDROID_ENTERPRISE_PERSONAL_USAGE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     },
     {
       "source": "cis",
@@ -51183,8 +51180,8 @@
       "ANDROID": 19
     },
     "byCategory": {
-      "relution-partial": 1437,
-      "relution-achievable": 648,
+      "relution-partial": 1440,
+      "relution-achievable": 645,
       "gap": 4,
       "helper-only": 43
     },

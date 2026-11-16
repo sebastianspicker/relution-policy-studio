@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Guideline Source Change Report",
-  "generatedAt": "2026-09-07T10:51:32Z",
+  "generatedAt": "2026-11-16T15:29:40Z",
   "comparisonMode": "current-manifest-baseline",
   "description": "Compares current checked-in BSI/CIS/vendor source manifests and maps source ids to affected recommendations.",
   "rows": [

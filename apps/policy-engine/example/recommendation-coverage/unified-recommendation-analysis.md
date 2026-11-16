@@ -1,13 +1,13 @@
 # Unified Recommendation Semantic Analysis
 
-Generated: `2026-09-07T10:51:30Z`
+Generated: `2026-11-16T15:29:38Z`
 
 ## Summary
 
 - Common semantic groups: `104`
-- Hard contradictions: `2`
-- Differences noted: `107`
-- BSI-authoritative differences: `107`
+- Hard contradictions: `1`
+- Differences noted: `109`
+- BSI-authoritative differences: `109`
 - Source recommendation counts: `{"bsi": 278, "cis": 1336, "vendor": 518}`
 
 ## BSI Precedence
@@ -49,7 +49,6 @@ BSI is authoritative for interpretation. This report annotates conflicts and dif
 
 ## Hard Contradictions
 
-- `ANDROID_ENTERPRISE` `ANDROID_ENTERPRISE_RESTRICTION` `microphoneAccessPermission`: sources `bsi, cis`. BSI wins; mappings are unchanged.
 - `ANDROID_ENTERPRISE` `ANDROID_ENTERPRISE_SYSTEM_UPDATE` `systemUpdateType`: sources `bsi, vendor`. BSI wins; mappings are unchanged.
 
 ## Differences
@@ -58,9 +57,11 @@ BSI is authoritative for interpretation. This report annotates conflicts and dif
 - `WINDOWS` `WINDOWS_PASSCODE` `history` differs across `bsi, cis`.
 - `WINDOWS` `WINDOWS_PASSCODE` `minLength` differs across `bsi, cis`.
 - `ANDROID_ENTERPRISE` `browser_restrictions` support differs: `{"bsi": "exact", "cis": "candidate", "vendor": "candidate"}`. BSI wins for interpretation.
-- `ANDROID_ENTERPRISE` `location` support differs: `{"bsi": "candidate", "cis": "exact"}`. BSI wins for interpretation.
+- `ANDROID_ENTERPRISE` `camera_microphone` support differs: `{"bsi": "exact", "cis": "candidate"}`. BSI wins for interpretation.
 - `ANDROID_ENTERPRISE` `passcode_authentication` support differs: `{"bsi": "exact", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
+- `ANDROID_ENTERPRISE` `permissions_privacy` support differs: `{"bsi": "exact", "cis": "candidate"}`. BSI wins for interpretation.
 - `ANDROID_ENTERPRISE` `policy_governance` support differs: `{"bsi": "candidate", "vendor": "concept-only"}`. BSI wins for interpretation.
+- `ANDROID_ENTERPRISE` `updates` support differs: `{"bsi": "exact", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
 - `IOS` `app_allowlist` support differs: `{"bsi": "candidate", "cis": "exact"}`. BSI wins for interpretation.
 - `IOS` `encryption` support differs: `{"bsi": "candidate", "cis": "concept-only"}`. BSI wins for interpretation.
 - `IOS` `external_media` support differs: `{"bsi": "candidate", "cis": "exact"}`. BSI wins for interpretation.
@@ -92,5 +93,3 @@ BSI is authoritative for interpretation. This report annotates conflicts and dif
 - `WINDOWS` `mdm_compliance` support differs: `{"bsi": "candidate", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
 - `WINDOWS` `mfa` support differs: `{"bsi": "candidate", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
 - `WINDOWS` `network_connectivity` support differs: `{"bsi": "candidate", "cis": "exact", "vendor": "exact"}`. BSI wins for interpretation.
-- `WINDOWS` `permissions_privacy` support differs: `{"bsi": "exact", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
-- `WINDOWS` `secure_boot_hardware` support differs: `{"bsi": "exact", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.

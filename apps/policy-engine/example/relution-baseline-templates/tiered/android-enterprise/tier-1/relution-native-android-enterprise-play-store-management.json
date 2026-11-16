@@ -21,7 +21,7 @@
       "slug": "relution-native-android-enterprise-play-store-management",
       "label": "Android Enterprise Play Store Management"
     },
-    "generatedAt": "2026-09-07T10:51:35Z"
+    "generatedAt": "2026-11-16T15:29:40Z"
   },
   "consolidation": {
     "platform": "ANDROID_ENTERPRISE",
@@ -63,12 +63,10 @@
           "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-play-store-management",
           "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, cis, vendor.",
+          "reason": "Consolidates exact mappings from bsi, vendor.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
             "it-grundschutz-checklists-2023",
-            "cis-google-android-1-6-0",
-            "cis-google-android-family",
             "google-android-enterprise-feature-list"
           ],
           "sourceRules": [
@@ -76,18 +74,6 @@
               "source": "bsi",
               "ruleId": "bsi-android-enterprise-android-enterprise-play-store-management-aggregate",
               "sourceRecommendationId": "bsi-android-enterprise-android-enterprise-play-store-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate--policy-948562bc28e8",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate--policy-b41919c3152a",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
             },
             {

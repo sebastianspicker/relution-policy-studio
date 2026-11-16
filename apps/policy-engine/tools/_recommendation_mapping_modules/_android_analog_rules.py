@@ -4,7 +4,6 @@ from ._mapping_models import AndroidAnalogRule
 from ._semantic_matching_metadata import (
     ANDROID_ADVANCED_SECURITY,
     ANDROID_KEYGUARD,
-    ANDROID_LOCATION,
     ANDROID_PLAY_STORE,
     ANDROID_RESTRICTION,
 )
@@ -79,25 +78,15 @@ ANDROID_ANALOG_RULES: tuple[AndroidAnalogRule, ...] = (
                 "app updates",
                 "install app updates",
             ),
-            ("update apps", "always", "immediately"),
+            # Not "update apps": CIS Android 1.22 accepts automatic updates over
+            # Wi-Fi, so that wording does not require ALWAYS.
+            ("always", "immediately"),
         ),
     ),
-    AndroidAnalogRule(
-        ANDROID_LOCATION,
-        (("locationMode", "LOCATION_ENFORCED"),),
-        (("location is set to enabled", "location"), ("enabled", "enforced")),
-        excluded=(
-            "location history",
-            "remotely locate",
-            "find my device",
-            "geofencing",
-        ),
-    ),
-    AndroidAnalogRule(
-        ANDROID_RESTRICTION,
-        (("microphoneAccessPermission", "MICROPHONE_ACCESS_ENFORCED"),),
-        (("microphone", "mikrofon"), ("enabled", "enforced", "aktiviert")),
-    ),
+    # No rule maps "Location"/"Microphone ... Enabled" to a device setting: in the
+    # CIS Android benchmark these titles (3.1, 3.2) are Chrome site permissions
+    # ("a site asks before accessing ..."), and no benchmark asks to force the
+    # device microphone or location on.
     AndroidAnalogRule(
         ANDROID_KEYGUARD,
         (("keyguardDisabledFeatures", ["TRUST_AGENTS"]),),

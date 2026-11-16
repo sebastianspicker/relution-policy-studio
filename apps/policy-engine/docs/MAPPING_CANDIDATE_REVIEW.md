@@ -1,6 +1,6 @@
 # Offline Bilingual Mapping Candidate Review
 
-Generated: `2026-09-07T10:51:32Z`
+Generated: `2026-11-16T15:29:40Z`
 
 ## Scope
 
@@ -8,11 +8,11 @@ This deterministic artifact uses existing exact BSI, CIS, and vendor mappings as
 
 ## Summary
 
-- Exact reference mappings: `654`
-- Reviewed non-exact recommendations: `1484`
-- Exact references by source: `{"bsi": 31, "cis": 431, "vendor": 192}`
-- Exact references by language: `{"de": 31, "en": 484, "unknown": 139}`
-- Review actions: `{"review-near-exact-reference": 855, "review-partial-candidates": 602, "supply-local-parameters": 27}`
+- Exact reference mappings: `651`
+- Reviewed non-exact recommendations: `1487`
+- Exact references by source: `{"bsi": 31, "cis": 428, "vendor": 192}`
+- Exact references by language: `{"de": 31, "en": 481, "unknown": 139}`
+- Review actions: `{"review-near-exact-reference": 853, "review-partial-candidates": 607, "supply-local-parameters": 27}`
 
 ## Promotion Rule
 
@@ -28,6 +28,6 @@ Candidate similarity is advisory. Exact mappings require a validated entry in `e
 
 ## Top Review Queues
 
-- `review-near-exact-reference`: `855`
-- `review-partial-candidates`: `602`
+- `review-near-exact-reference`: `853`
+- `review-partial-candidates`: `607`
 - `supply-local-parameters`: `27`

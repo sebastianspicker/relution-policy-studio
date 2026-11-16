@@ -15,7 +15,7 @@
     "securityLevel": "standard-hardening",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-09-07T10:51:35Z"
+    "generatedAt": "2026-11-16T15:29:40Z"
   },
   "consolidation": {
     "platform": "ANDROID_ENTERPRISE",
@@ -57,26 +57,6 @@
       "vendor": 0
     },
     "suppressedConflictRules": [
-      {
-        "source": "cis",
-        "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-948562bc28e8",
-        "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-        "target": "ANDROID_ENTERPRISE_RESTRICTION",
-        "conflictingPaths": [
-          "microphoneAccessPermission"
-        ],
-        "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-      },
-      {
-        "source": "cis",
-        "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-b41919c3152a",
-        "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-        "target": "ANDROID_ENTERPRISE_RESTRICTION",
-        "conflictingPaths": [
-          "microphoneAccessPermission"
-        ],
-        "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-      },
       {
         "source": "vendor",
         "ruleId": "vendor-android-enterprise-android-enterprise-system-update-systemupdatetype-postpone-aggregate",
@@ -290,12 +270,10 @@
           "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-play-store-management",
           "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, cis, vendor.",
+          "reason": "Consolidates exact mappings from bsi, vendor.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
             "it-grundschutz-checklists-2023",
-            "cis-google-android-1-6-0",
-            "cis-google-android-family",
             "google-android-enterprise-feature-list"
           ],
           "sourceRules": [
@@ -303,18 +281,6 @@
               "source": "bsi",
               "ruleId": "bsi-android-enterprise-android-enterprise-play-store-management-aggregate",
               "sourceRecommendationId": "bsi-android-enterprise-android-enterprise-play-store-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate--policy-948562bc28e8",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate--policy-b41919c3152a",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
             },
             {
@@ -359,10 +325,12 @@
           "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-restriction",
           "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, vendor.",
+          "reason": "Consolidates exact mappings from bsi, cis, vendor.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
             "it-grundschutz-checklists-2023",
+            "cis-google-android-1-6-0",
+            "cis-google-android-family",
             "google-android-enterprise-feature-list"
           ],
           "sourceRules": [
@@ -370,6 +338,18 @@
               "source": "bsi",
               "ruleId": "bsi-android-enterprise-android-enterprise-restriction-aggregate",
               "sourceRecommendationId": "bsi-android-enterprise-android-enterprise-restriction-aggregate",
+              "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-948562bc28e8",
+              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
+              "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-b41919c3152a",
+              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
             },
             {

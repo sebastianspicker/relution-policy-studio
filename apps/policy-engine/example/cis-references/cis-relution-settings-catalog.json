@@ -729,46 +729,6 @@
       "mergeStrategy": "deep-merge-with-explicit-variants"
     },
     {
-      "bundleId": "cis-android-enterprise-android-enterprise-location-sharing-management",
-      "source": "cis",
-      "sourcePlatform": "ANDROID_ENTERPRISE",
-      "policyPlatform": "ANDROID_ENTERPRISE",
-      "targetType": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
-      "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT.json",
-      "details": {
-        "type": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
-        "locationMode": "LOCATION_ENFORCED"
-      },
-      "derivedFromRecommendationIds": [
-        "cis-google-android-1-6-0-3-2"
-      ],
-      "sourceIds": [
-        "cis-google-android-1-6-0",
-        "cis-google-android-family"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "cis-android-enterprise-android-enterprise-play-store-management",
-      "source": "cis",
-      "sourcePlatform": "ANDROID_ENTERPRISE",
-      "policyPlatform": "ANDROID_ENTERPRISE",
-      "targetType": "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
-      "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT.json",
-      "details": {
-        "type": "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
-        "appAutoUpdatePolicy": "ALWAYS"
-      },
-      "derivedFromRecommendationIds": [
-        "cis-google-android-1-6-0-1-22"
-      ],
-      "sourceIds": [
-        "cis-google-android-1-6-0",
-        "cis-google-android-family"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
       "bundleId": "cis-android-enterprise-android-enterprise-restriction",
       "source": "cis",
       "sourcePlatform": "ANDROID_ENTERPRISE",
@@ -777,12 +737,10 @@
       "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_RESTRICTION.json",
       "details": {
         "type": "ANDROID_ENTERPRISE_RESTRICTION",
-        "androidAutoDateAndTimeZoneSetting": "AUTO_DATE_AND_TIME_ZONE_ENFORCED",
-        "microphoneAccessPermission": "MICROPHONE_ACCESS_ENFORCED"
+        "androidAutoDateAndTimeZoneSetting": "AUTO_DATE_AND_TIME_ZONE_ENFORCED"
       },
       "derivedFromRecommendationIds": [
-        "cis-google-android-1-6-0-1-14",
-        "cis-google-android-1-6-0-3-1"
+        "cis-google-android-1-6-0-1-14"
       ],
       "sourceIds": [
         "cis-google-android-1-6-0",
@@ -10242,6 +10200,18 @@
       ]
     },
     {
+      "recommendationId": "cis-google-android-1-6-0-1-22",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
+        "ANDROID_ENTERPRISE_SYSTEM_UPDATE",
+        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN"
+      ],
+      "notes": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
+    },
+    {
       "recommendationId": "cis-google-android-1-6-0-1-23",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -10535,6 +10505,36 @@
         "ANDROID_ENTERPRISE_APP_POLICY",
         "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
         "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT"
+      ],
+      "notes": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
+    },
+    {
+      "recommendationId": "cis-google-android-1-6-0-3-1",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
+        "ANDROID_ENTERPRISE_RESTRICTION",
+        "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+        "ANDROID_ENTERPRISE_KIOSK_MODE",
+        "ANDROID_ENTERPRISE_DISABLE_CAMERAS",
+        "ANDROID_ENTERPRISE_SYSTEM_AUDIO_MANAGEMENT"
+      ],
+      "notes": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
+    },
+    {
+      "recommendationId": "cis-google-android-1-6-0-3-2",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
+        "ANDROID_ENTERPRISE_RESTRICTION",
+        "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+        "ANDROID_ENTERPRISE_KIOSK_MODE",
+        "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
+        "ANDROID_ENTERPRISE_PERSONAL_USAGE"
       ],
       "notes": [
         "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."

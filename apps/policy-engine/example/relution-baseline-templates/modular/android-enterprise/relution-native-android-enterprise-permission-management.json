@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "modular-target",
     "platform": "ANDROID_ENTERPRISE",
-    "generatedAt": "2026-09-07T10:51:35Z",
+    "generatedAt": "2026-11-16T15:29:40Z",
     "module": {
       "kind": "relution-native",
       "target": "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",

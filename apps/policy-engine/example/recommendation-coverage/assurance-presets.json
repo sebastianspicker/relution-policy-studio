@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "artifactVersion": "1.0.0",
   "catalogArtifactVersion": "1.0.0",
-  "catalogDigest": "c780f7375d703676f486f9fb6950b16a83835434f62eb1b964ce1c664ad7072b",
+  "catalogDigest": "4f42c2fd3b82700dc8a6031fc2041a8c255c570c67f867560a046119785e279b",
   "presets": [
     {
       "id": "essential",
@@ -4277,7 +4277,7 @@
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-1-22",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-1-23",
@@ -4377,11 +4377,11 @@
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-1",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-2",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-3",
@@ -8676,7 +8676,7 @@
           },
           "parameterDefaults": {},
           "settingRationales": {
-            "/forceEncryptedBackup": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised. Use of backups is strongly advised as they allow the creation of a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recover from an unexpected event."
+            "/forceEncryptedBackup": "Data that are stored securely on an iOS or iPadOS device may be trivially accessed from a local computer backup. Forcing the encryption of backups protects data from being compromised if the local host computer is compromised.\n\nUse of backups is strongly advised as they allow the creation of a copy of data that can be recovered in the event of failures, such as hardware or software failure, data corruption, human-caused event, or accidental deletion of data. Backup copies allow data to be restored from an earlier point in time to help recover from an unexpected event."
           },
           "overrideJustifications": {
             "/forceEncryptedBackup": null
@@ -12861,7 +12861,7 @@
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-1-22",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-1-23",
@@ -12961,11 +12961,11 @@
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-1",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-2",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-3",
@@ -21396,7 +21396,7 @@
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-1-22",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-1-23",
@@ -21496,11 +21496,11 @@
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-1",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-2",
-          "reason": "supported: Validated exact mapping and source evidence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-google-android-1-6-0-3-3",

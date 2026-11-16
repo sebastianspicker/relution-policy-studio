@@ -15,7 +15,7 @@
     "securityLevel": "grundschutz",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-09-07T10:51:35Z"
+    "generatedAt": "2026-11-16T15:29:40Z"
   },
   "consolidation": {
     "platform": "ANDROID_ENTERPRISE",
@@ -48,7 +48,7 @@
     },
     "actionableRuleCounts": {
       "bsi": 7,
-      "cis": 7,
+      "cis": 5,
       "vendor": 13
     },
     "informationalRuleCounts": {
@@ -64,26 +64,6 @@
         "target": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
         "conflictingPaths": [
           "keyguardDisabledFeatures"
-        ],
-        "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-      },
-      {
-        "source": "cis",
-        "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-948562bc28e8",
-        "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-        "target": "ANDROID_ENTERPRISE_RESTRICTION",
-        "conflictingPaths": [
-          "microphoneAccessPermission"
-        ],
-        "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-      },
-      {
-        "source": "cis",
-        "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-b41919c3152a",
-        "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-        "target": "ANDROID_ENTERPRISE_RESTRICTION",
-        "conflictingPaths": [
-          "microphoneAccessPermission"
         ],
         "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
       },
@@ -270,39 +250,6 @@
           ]
         },
         {
-          "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-location-sharing-management",
-          "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
-          "informational": false,
-          "reason": "Consolidates exact mappings from cis.",
-          "sourceIds": [
-            "cis-google-android-1-6-0",
-            "cis-google-android-family"
-          ],
-          "sourceRules": [
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-location-sharing-management-aggregate--policy-948562bc28e8",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-location-sharing-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-location-sharing-management-aggregate--policy-b41919c3152a",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-location-sharing-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "locationMode": "LOCATION_ENFORCED"
-              },
-              "type": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT"
-            }
-          ]
-        },
-        {
           "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-permission-management",
           "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
           "informational": false,
@@ -334,12 +281,10 @@
           "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-play-store-management",
           "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, cis, vendor.",
+          "reason": "Consolidates exact mappings from bsi, vendor.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
             "it-grundschutz-checklists-2023",
-            "cis-google-android-1-6-0",
-            "cis-google-android-family",
             "google-android-enterprise-feature-list"
           ],
           "sourceRules": [
@@ -347,18 +292,6 @@
               "source": "bsi",
               "ruleId": "bsi-android-enterprise-android-enterprise-play-store-management-aggregate",
               "sourceRecommendationId": "bsi-android-enterprise-android-enterprise-play-store-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate--policy-948562bc28e8",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate--policy-b41919c3152a",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-play-store-management-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT"
             },
             {
@@ -396,10 +329,12 @@
           "id": "consolidated-android-enterprise-relution-native-merged-android-enterprise-restriction",
           "title": "Consolidated Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, vendor.",
+          "reason": "Consolidates exact mappings from bsi, cis, vendor.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
             "it-grundschutz-checklists-2023",
+            "cis-google-android-1-6-0",
+            "cis-google-android-family",
             "google-android-enterprise-feature-list"
           ],
           "sourceRules": [
@@ -407,6 +342,18 @@
               "source": "bsi",
               "ruleId": "bsi-android-enterprise-android-enterprise-restriction-aggregate",
               "sourceRecommendationId": "bsi-android-enterprise-android-enterprise-restriction-aggregate",
+              "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-948562bc28e8",
+              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
+              "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-b41919c3152a",
+              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
             },
             {
@@ -537,58 +484,6 @@
             "target": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
             "conflictingPaths": [
               "keyguardDisabledFeatures"
-            ],
-            "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-          }
-        },
-        {
-          "id": "suppressed-cis-cis-android-enterprise-android-enterprise-restriction-aggregate-policy-948562bc28e8",
-          "title": "Suppressed conflict: Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION",
-          "informational": true,
-          "reason": "Aggregates exact Relution mappings from cis-google-android-1-6-0-1-14, cis-google-android-1-6-0-3-1.",
-          "sourceIds": [
-            "cis-google-android-1-6-0",
-            "cis-google-android-family"
-          ],
-          "mappings": [],
-          "generatedIdentity": {
-            "baseRuleId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-            "policyName": "Android CIS Benchmarks (keyguarddisabledfeatures-trust-agents)"
-          },
-          "source": "cis",
-          "conflict": {
-            "source": "cis",
-            "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-948562bc28e8",
-            "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-            "target": "ANDROID_ENTERPRISE_RESTRICTION",
-            "conflictingPaths": [
-              "microphoneAccessPermission"
-            ],
-            "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-          }
-        },
-        {
-          "id": "suppressed-cis-cis-android-enterprise-android-enterprise-restriction-aggregate-policy-b41919c3152a",
-          "title": "Suppressed conflict: Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION",
-          "informational": true,
-          "reason": "Aggregates exact Relution mappings from cis-google-android-1-6-0-1-14, cis-google-android-1-6-0-3-1.",
-          "sourceIds": [
-            "cis-google-android-1-6-0",
-            "cis-google-android-family"
-          ],
-          "mappings": [],
-          "generatedIdentity": {
-            "baseRuleId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-            "policyName": "Android CIS Benchmarks (keyguarddisabledfeatures-notifications)"
-          },
-          "source": "cis",
-          "conflict": {
-            "source": "cis",
-            "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-b41919c3152a",
-            "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-            "target": "ANDROID_ENTERPRISE_RESTRICTION",
-            "conflictingPaths": [
-              "microphoneAccessPermission"
             ],
             "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
           }

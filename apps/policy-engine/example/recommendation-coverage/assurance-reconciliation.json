@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "artifactVersion": "1.0.0",
-  "catalogDigest": "c780f7375d703676f486f9fb6950b16a83835434f62eb1b964ce1c664ad7072b",
+  "catalogDigest": "4f42c2fd3b82700dc8a6031fc2041a8c255c570c67f867560a046119785e279b",
   "recommendationCount": 2132,
-  "mappingCount": 15206,
-  "settingCount": 27058,
+  "mappingCount": 15215,
+  "settingCount": 27062,
   "presetReconciliation": {
     "essential": {
       "inherited": 0,
@@ -219672,39 +219672,15 @@
     },
     {
       "recommendationId": "cis:cis-google-android-1-6-0-1-22",
-      "declaredMappingStatus": "exact",
-      "disposition": "supported",
+      "declaredMappingStatus": "suggested",
+      "disposition": "candidate",
       "selectable": false,
       "mappingCounts": {
-        "exactDeclared": 1,
-        "candidatesDeclared": 5,
-        "settingsDeclared": 16
+        "exactDeclared": 0,
+        "candidatesDeclared": 8,
+        "settingsDeclared": 13
       },
       "mappings": [
-        {
-          "mappingId": "cis:cis-google-android-1-6-0-1-22#exact-0001",
-          "role": "exact",
-          "family": "relution-native",
-          "target": "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
-          "outcome": "valid",
-          "reasons": [],
-          "settings": [
-            {
-              "path": "/appAutoUpdatePolicy",
-              "value": "ALWAYS",
-              "outcome": "valid",
-              "schemaPath": "appAutoUpdatePolicy"
-            }
-          ],
-          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
-          "semanticEvidence": {
-            "outcome": "verified",
-            "kind": "curated-android-analog",
-            "score": 100,
-            "reason": "Curated Android Enterprise analog matched managed-device recommendation wording."
-          },
-          "constraints": []
-        },
         {
           "mappingId": "cis:cis-google-android-1-6-0-1-22#candidate-0001",
           "role": "candidate",
@@ -219713,6 +219689,11 @@
           "outcome": "candidate-only",
           "reasons": [],
           "settings": [
+            {
+              "path": "/restrictedPlayStoreMode",
+              "outcome": "candidate-only",
+              "schemaPath": "restrictedPlayStoreMode"
+            },
             {
               "path": "/appAutoUpdatePolicy",
               "outcome": "candidate-only",
@@ -219771,14 +219752,9 @@
           "reasons": [],
           "settings": [
             {
-              "path": "/lockdownEnabled",
+              "path": "/alwaysOnVpnApp/autoUpdateMode",
               "outcome": "candidate-only",
-              "schemaPath": "lockdownEnabled"
-            },
-            {
-              "path": "/alwaysOnVpnApp/packageName",
-              "outcome": "candidate-only",
-              "schemaPath": "alwaysOnVpnApp.packageName"
+              "schemaPath": "alwaysOnVpnApp.autoUpdateMode"
             }
           ],
           "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
@@ -219792,37 +219768,17 @@
           "mappingId": "cis:cis-google-android-1-6-0-1-22#candidate-0004",
           "role": "candidate",
           "family": "relution-native",
-          "target": "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
+          "target": "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
           "outcome": "candidate-only",
           "reasons": [],
           "settings": [
             {
-              "path": "/usbDataAccess",
+              "path": "/alwaysOnVpnApp/source",
               "outcome": "candidate-only",
-              "schemaPath": "usbDataAccess"
-            },
-            {
-              "path": "/configureWifi",
-              "outcome": "candidate-only",
-              "schemaPath": "configureWifi"
-            },
-            {
-              "path": "/wifiDirectSettings",
-              "outcome": "candidate-only",
-              "schemaPath": "wifiDirectSettings"
-            },
-            {
-              "path": "/tetheringSettings",
-              "outcome": "candidate-only",
-              "schemaPath": "tetheringSettings"
-            },
-            {
-              "path": "/apnPolicy",
-              "outcome": "candidate-only",
-              "schemaPath": "apnPolicy"
+              "schemaPath": "alwaysOnVpnApp.source"
             }
           ],
-          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
           "semanticEvidence": {
             "outcome": "candidate-only",
             "kind": "declared-candidate",
@@ -219833,27 +219789,85 @@
           "mappingId": "cis:cis-google-android-1-6-0-1-22#candidate-0005",
           "role": "candidate",
           "family": "relution-native",
-          "target": "ANDROID_ENTERPRISE_WIFI_MANAGEMENT",
+          "target": "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
           "outcome": "candidate-only",
           "reasons": [],
           "settings": [
             {
-              "path": "/ssid",
+              "path": "/appAutoUpdatePolicy",
               "outcome": "candidate-only",
-              "schemaPath": "ssid"
-            },
-            {
-              "path": "/securityType",
-              "outcome": "candidate-only",
-              "schemaPath": "securityType"
-            },
-            {
-              "path": "/passphrase",
-              "outcome": "candidate-only",
-              "schemaPath": "passphrase"
+              "schemaPath": "appAutoUpdatePolicy"
             }
           ],
-          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_WIFI_MANAGEMENT",
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-1-22#candidate-0006",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/alwaysOnVpnApp",
+              "outcome": "candidate-only",
+              "schemaPath": "alwaysOnVpnApp"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-1-22#candidate-0007",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/alwaysOnVpnApp/alwaysOnVpnLockdownExemption",
+              "outcome": "candidate-only",
+              "schemaPath": "alwaysOnVpnApp.alwaysOnVpnLockdownExemption"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-1-22#candidate-0008",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/lockdownEnabled",
+              "outcome": "candidate-only",
+              "schemaPath": "lockdownEnabled"
+            },
+            {
+              "path": "/alwaysOnVpnApp/packageName",
+              "outcome": "candidate-only",
+              "schemaPath": "alwaysOnVpnApp.packageName"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
           "semanticEvidence": {
             "outcome": "candidate-only",
             "kind": "declared-candidate",
@@ -223935,41 +223949,48 @@
     },
     {
       "recommendationId": "cis:cis-google-android-1-6-0-3-1",
-      "declaredMappingStatus": "exact",
-      "disposition": "supported",
+      "declaredMappingStatus": "suggested",
+      "disposition": "candidate",
       "selectable": false,
       "mappingCounts": {
-        "exactDeclared": 1,
-        "candidatesDeclared": 4,
-        "settingsDeclared": 7
+        "exactDeclared": 0,
+        "candidatesDeclared": 8,
+        "settingsDeclared": 10
       },
       "mappings": [
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-1#exact-0001",
-          "role": "exact",
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0001",
+          "role": "candidate",
           "family": "relution-native",
-          "target": "ANDROID_ENTERPRISE_RESTRICTION",
-          "outcome": "valid",
+          "target": "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
+          "outcome": "candidate-only",
           "reasons": [],
           "settings": [
             {
-              "path": "/microphoneAccessPermission",
-              "value": "MICROPHONE_ACCESS_ENFORCED",
-              "outcome": "valid",
-              "schemaPath": "microphoneAccessPermission"
+              "path": "/defaultPermissionPolicy",
+              "outcome": "candidate-only",
+              "schemaPath": "defaultPermissionPolicy"
+            },
+            {
+              "path": "/wellKnownPermissions",
+              "outcome": "candidate-only",
+              "schemaPath": "wellKnownPermissions"
+            },
+            {
+              "path": "/customPermissions",
+              "outcome": "candidate-only",
+              "schemaPath": "customPermissions"
             }
           ],
-          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_RESTRICTION",
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
           "semanticEvidence": {
-            "outcome": "verified",
-            "kind": "curated-android-analog",
-            "score": 100,
-            "reason": "Curated Android Enterprise analog matched managed-device recommendation wording."
-          },
-          "constraints": []
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
         },
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0001",
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0002",
           "role": "candidate",
           "family": "relution-native",
           "target": "ANDROID_ENTERPRISE_RESTRICTION",
@@ -223990,7 +224011,91 @@
           }
         },
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0002",
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0003",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/deviceSettings",
+              "outcome": "candidate-only",
+              "schemaPath": "deviceSettings"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0004",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_KIOSK_MODE",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/deviceSettings",
+              "outcome": "candidate-only",
+              "schemaPath": "deviceSettings"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_KIOSK_MODE",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0005",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_RESTRICTION",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/cameraAccessPermission",
+              "outcome": "candidate-only",
+              "schemaPath": "cameraAccessPermission"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_RESTRICTION",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0006",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/enabled",
+              "outcome": "candidate-only",
+              "schemaPath": "enabled"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0007",
           "role": "candidate",
           "family": "relution-native",
           "target": "ANDROID_ENTERPRISE_DISABLE_CAMERAS",
@@ -224011,7 +224116,7 @@
           }
         },
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0003",
+          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0008",
           "role": "candidate",
           "family": "relution-native",
           "target": "ANDROID_ENTERPRISE_SYSTEM_AUDIO_MANAGEMENT",
@@ -224030,9 +224135,23 @@
             "kind": "declared-candidate",
             "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
           }
-        },
+        }
+      ],
+      "suppressionTrace": []
+    },
+    {
+      "recommendationId": "cis:cis-google-android-1-6-0-3-2",
+      "declaredMappingStatus": "suggested",
+      "disposition": "candidate",
+      "selectable": false,
+      "mappingCounts": {
+        "exactDeclared": 0,
+        "candidatesDeclared": 8,
+        "settingsDeclared": 10
+      },
+      "mappings": [
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-1#candidate-0004",
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0001",
           "role": "candidate",
           "family": "relution-native",
           "target": "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
@@ -224061,47 +224180,114 @@
             "kind": "declared-candidate",
             "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
           }
-        }
-      ],
-      "suppressionTrace": []
-    },
-    {
-      "recommendationId": "cis:cis-google-android-1-6-0-3-2",
-      "declaredMappingStatus": "exact",
-      "disposition": "supported",
-      "selectable": false,
-      "mappingCounts": {
-        "exactDeclared": 1,
-        "candidatesDeclared": 3,
-        "settingsDeclared": 6
-      },
-      "mappings": [
+        },
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-2#exact-0001",
-          "role": "exact",
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0002",
+          "role": "candidate",
           "family": "relution-native",
-          "target": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
-          "outcome": "valid",
+          "target": "ANDROID_ENTERPRISE_RESTRICTION",
+          "outcome": "candidate-only",
           "reasons": [],
           "settings": [
             {
-              "path": "/locationMode",
-              "value": "LOCATION_ENFORCED",
-              "outcome": "valid",
-              "schemaPath": "locationMode"
+              "path": "/cameraAccessPermission",
+              "outcome": "candidate-only",
+              "schemaPath": "cameraAccessPermission"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_RESTRICTION",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0003",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_RESTRICTION",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/microphoneAccessPermission",
+              "outcome": "candidate-only",
+              "schemaPath": "microphoneAccessPermission"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_RESTRICTION",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0004",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/deviceSettings",
+              "outcome": "candidate-only",
+              "schemaPath": "deviceSettings"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0005",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_KIOSK_MODE",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/deviceSettings",
+              "outcome": "candidate-only",
+              "schemaPath": "deviceSettings"
+            }
+          ],
+          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_KIOSK_MODE",
+          "semanticEvidence": {
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
+        },
+        {
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0006",
+          "role": "candidate",
+          "family": "relution-native",
+          "target": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
+          "outcome": "candidate-only",
+          "reasons": [],
+          "settings": [
+            {
+              "path": "/enabled",
+              "outcome": "candidate-only",
+              "schemaPath": "enabled"
             }
           ],
           "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
           "semanticEvidence": {
-            "outcome": "verified",
-            "kind": "curated-android-analog",
-            "score": 100,
-            "reason": "Curated Android Enterprise analog matched managed-device recommendation wording."
-          },
-          "constraints": []
+            "outcome": "candidate-only",
+            "kind": "declared-candidate",
+            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
+          }
         },
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0001",
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0007",
           "role": "candidate",
           "family": "relution-native",
           "target": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
@@ -224122,7 +224308,7 @@
           }
         },
         {
-          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0002",
+          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0008",
           "role": "candidate",
           "family": "relution-native",
           "target": "ANDROID_ENTERPRISE_PERSONAL_USAGE",
@@ -224136,37 +224322,6 @@
             }
           ],
           "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_PERSONAL_USAGE",
-          "semanticEvidence": {
-            "outcome": "candidate-only",
-            "kind": "declared-candidate",
-            "reason": "Candidate field paths remain review evidence and do not establish semantic equivalence."
-          }
-        },
-        {
-          "mappingId": "cis:cis-google-android-1-6-0-3-2#candidate-0003",
-          "role": "candidate",
-          "family": "relution-native",
-          "target": "ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
-          "outcome": "candidate-only",
-          "reasons": [],
-          "settings": [
-            {
-              "path": "/defaultPermissionPolicy",
-              "outcome": "candidate-only",
-              "schemaPath": "defaultPermissionPolicy"
-            },
-            {
-              "path": "/wellKnownPermissions",
-              "outcome": "candidate-only",
-              "schemaPath": "wellKnownPermissions"
-            },
-            {
-              "path": "/customPermissions",
-              "outcome": "candidate-only",
-              "schemaPath": "customPermissions"
-            }
-          ],
-          "schemaEvidence": "data/relution-26.1.1/template-bundle.json#configurationTypes/ANDROID_ENTERPRISE_PERMISSION_MANAGEMENT",
           "semanticEvidence": {
             "outcome": "candidate-only",
             "kind": "declared-candidate",

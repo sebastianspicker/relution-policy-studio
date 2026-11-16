@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Relution Baseline Import Templates",
-  "generatedAt": "2026-09-07T10:51:35Z",
+  "generatedAt": "2026-11-16T15:29:40Z",
   "format": "relution-ruleset-json",
   "platforms": [
     "windows",
@@ -41,10 +41,10 @@
       "path": "example/relution-baseline-templates/consolidated/android-enterprise-full.json",
       "platform": "ANDROID_ENTERPRISE",
       "policyCount": 1,
-      "ruleCount": 208,
-      "actionableRuleCount": 10,
-      "informationalRuleCount": 198,
-      "suppressedConflictRuleCount": 5
+      "ruleCount": 205,
+      "actionableRuleCount": 9,
+      "informationalRuleCount": 196,
+      "suppressedConflictRuleCount": 3
     }
   ],
   "modularBundleTemplates": [
@@ -78,11 +78,11 @@
     {
       "path": "example/relution-baseline-templates/modular/android-enterprise-modules.json",
       "platform": "ANDROID_ENTERPRISE",
-      "policyCount": 10,
-      "ruleCount": 10,
-      "actionableRuleCount": 10,
+      "policyCount": 9,
+      "ruleCount": 9,
+      "actionableRuleCount": 9,
       "informationalRuleCount": 0,
-      "suppressedConflictRuleCount": 5
+      "suppressedConflictRuleCount": 3
     }
   ],
   "modularTemplates": [
@@ -492,21 +492,6 @@
       "suppressedConflictRuleCount": 0
     },
     {
-      "path": "example/relution-baseline-templates/modular/android-enterprise/relution-native-android-enterprise-location-sharing-management.json",
-      "platform": "ANDROID_ENTERPRISE",
-      "policyCount": 1,
-      "ruleCount": 1,
-      "actionableRuleCount": 1,
-      "informationalRuleCount": 0,
-      "module": {
-        "kind": "relution-native",
-        "target": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
-        "slug": "relution-native-android-enterprise-location-sharing-management",
-        "label": "Android Enterprise Location Sharing Management"
-      },
-      "suppressedConflictRuleCount": 0
-    },
-    {
       "path": "example/relution-baseline-templates/modular/android-enterprise/relution-native-android-enterprise-permission-management.json",
       "platform": "ANDROID_ENTERPRISE",
       "policyCount": 1,
@@ -713,29 +698,29 @@
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-1-full.json",
       "platform": "ANDROID_ENTERPRISE",
       "policyCount": 1,
-      "ruleCount": 15,
-      "actionableRuleCount": 10,
-      "informationalRuleCount": 5,
+      "ruleCount": 12,
+      "actionableRuleCount": 9,
+      "informationalRuleCount": 3,
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 5
+      "suppressedConflictRuleCount": 3
     },
     {
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-2-full.json",
       "platform": "ANDROID_ENTERPRISE",
       "policyCount": 1,
-      "ruleCount": 11,
+      "ruleCount": 9,
       "actionableRuleCount": 7,
-      "informationalRuleCount": 4,
+      "informationalRuleCount": 2,
       "tier": 2,
       "tierLabel": "Tier 2 - strengthened BSI baseline",
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-3-full.json",
@@ -882,16 +867,16 @@
     {
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-1-modules.json",
       "platform": "ANDROID_ENTERPRISE",
-      "policyCount": 10,
-      "ruleCount": 10,
-      "actionableRuleCount": 10,
+      "policyCount": 9,
+      "ruleCount": 9,
+      "actionableRuleCount": 9,
       "informationalRuleCount": 0,
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 5
+      "suppressedConflictRuleCount": 3
     },
     {
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-2-modules.json",
@@ -905,7 +890,7 @@
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-3-modules.json",
@@ -2095,26 +2080,6 @@
         "target": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
         "slug": "relution-native-android-enterprise-keyguard-feature-management",
         "label": "Android Enterprise Keyguard Feature Management"
-      },
-      "tier": 1,
-      "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
-      "securityLevel": "grundschutz",
-      "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 0
-    },
-    {
-      "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-1/relution-native-android-enterprise-location-sharing-management.json",
-      "platform": "ANDROID_ENTERPRISE",
-      "policyCount": 1,
-      "ruleCount": 1,
-      "actionableRuleCount": 1,
-      "informationalRuleCount": 0,
-      "module": {
-        "kind": "relution-native",
-        "target": "ANDROID_ENTERPRISE_LOCATION_SHARING_MANAGEMENT",
-        "slug": "relution-native-android-enterprise-location-sharing-management",
-        "label": "Android Enterprise Location Sharing Management"
       },
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",

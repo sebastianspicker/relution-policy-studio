@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Recommendation to Relution Mapping Update Plan",
-  "generatedAt": "2026-09-07T10:51:32Z",
+  "generatedAt": "2026-11-16T15:29:40Z",
   "mode": "offline-safe-mapping-update-plan",
   "description": "Review-gated plan for recommendation-to-Relution mapping drift. Candidate similarity does not promote exact mappings.",
   "inputs": {
@@ -10,13 +10,727 @@
     "mappingCandidateReviewPath": "example/recommendation-coverage/mapping-candidate-review.json",
     "manualPromotionLedgerPath": "example/recommendation-coverage/manual-mapping-promotions.json"
   },
-  "rows": [],
+  "rows": [
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-1",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-1",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "vendor-android-008-offerautomaticotasystemupdates-relution-native-android-enterprise-system-update-systemupdatetype-systemupdatetype-automatic"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-11",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-11",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced",
+        "bsi-android-enterprise-sys-3-2-1-a4-relution-native-android-enterprise-device-passcode-enabled-maxfailedpasswordsforwipe-minlength-passcodehistory-quality-enabled-true-maxfailedpasswordsforwipe-10-minlength-8-passcodehistory-5-quality-alphanumeric"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-13",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-13",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-15",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-15",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-16",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-16",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-19",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-19",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-17-relution-native-android-enterprise-advanced-security-overrides-googleplayprotectverifyapps-googleplayprotectverifyapps-verify-apps-enforced",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-21",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-21",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-1-a8-relution-native-android-enterprise-advanced-security-overrides-enabled-googleplayprotectverifyapps-untrustedappspolicy-enabled-true-googleplayprotectverifyapps-verify-apps-enforced-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-22",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-22",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "status-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "exact",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-play-store-management-appautoupdatepolicy-enabled-appautoupdatepolicy-always-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-system-update-enabled-systemupdatetype-enabled-true-systemupdatetype-automatic",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Exact mapping status, target, or value drift requires manual ledger review."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-24",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-24",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-17-relution-native-android-enterprise-advanced-security-overrides-googleplayprotectverifyapps-googleplayprotectverifyapps-verify-apps-enforced",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-25",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-25",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-4-a2-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-26",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-26",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-play-store-management-appautoupdatepolicy-enabled-appautoupdatepolicy-always-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-system-update-enabled-systemupdatetype-enabled-true-systemupdatetype-automatic"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-28",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-28",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "unknown",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-4-a2-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-6",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-6",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-17-relution-native-android-enterprise-advanced-security-overrides-googleplayprotectverifyapps-googleplayprotectverifyapps-verify-apps-enforced",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-7",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-7",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-1-a8-relution-native-android-enterprise-advanced-security-overrides-enabled-googleplayprotectverifyapps-untrustedappspolicy-enabled-true-googleplayprotectverifyapps-verify-apps-enforced-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-1-8",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-1-8",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-4-a2-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-10",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-10",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-17-relution-native-android-enterprise-advanced-security-overrides-googleplayprotectverifyapps-googleplayprotectverifyapps-verify-apps-enforced",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-play-store-management-appautoupdatepolicy-enabled-appautoupdatepolicy-always-enabled-true"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-11",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-11",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-play-store-management-appautoupdatepolicy-enabled-appautoupdatepolicy-always-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-system-update-enabled-systemupdatetype-enabled-true-systemupdatetype-automatic"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-2",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-2",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-3",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-3",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-4",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-4",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-5",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-5",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-6",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-6",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-7",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-7",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-8",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-8",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-2-9",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-2-9",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-4-a2-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-3-1",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-3-1",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "status-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "exact",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Exact mapping status, target, or value drift requires manual ledger review."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-3-2",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-3-2",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "status-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "exact",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Exact mapping status, target, or value drift requires manual ledger review."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-3-3",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-3-3",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-17-relution-native-android-enterprise-advanced-security-overrides-googleplayprotectverifyapps-googleplayprotectverifyapps-verify-apps-enforced",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-3-4",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-3-4",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced",
+        "cis-cis-google-android-1-6-0-1-17-relution-native-android-enterprise-advanced-security-overrides-googleplayprotectverifyapps-googleplayprotectverifyapps-verify-apps-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-3-5",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-3-5",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-9-relution-native-android-enterprise-advanced-security-overrides-developersettings-developersettings-developer-settings-disabled",
+        "cis-cis-google-android-1-6-0-1-17-relution-native-android-enterprise-advanced-security-overrides-googleplayprotectverifyapps-googleplayprotectverifyapps-verify-apps-enforced",
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "cis",
+      "recommendationId": "cis-google-android-1-6-0-3-6",
+      "globalRecommendationId": "cis:cis-google-android-1-6-0-3-6",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "en",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "cis-cis-google-android-1-6-0-1-10-relution-native-android-enterprise-advanced-security-overrides-untrustedappspolicy-untrustedappspolicy-disallow-install",
+        "cis-cis-google-android-1-6-0-1-12-relution-native-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-keyguarddisabledfeatures-trust-agents",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true",
+        "cis-cis-google-android-1-6-0-1-14-relution-native-android-enterprise-restriction-androidautodateandtimezonesetting-androidautodateandtimezonesetting-auto-date-and-time-zone-enforced"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    },
+    {
+      "source": "vendor",
+      "recommendationId": "android-018-useapnoverridestorestricttraffictoapprovednetwor",
+      "globalRecommendationId": "vendor:android-018-useapnoverridestorestricttraffictoapprovednetwor",
+      "platform": "ANDROID_ENTERPRISE",
+      "language": "unknown",
+      "changeClassification": "candidate-target-changed",
+      "currentMappingStatus": "suggested",
+      "previousMappingStatus": "suggested",
+      "confidenceTier": "manual-ledger-needed",
+      "requiredAction": "review-manual-ledger",
+      "exactMappingIds": [],
+      "candidateReferenceIds": [
+        "bsi-android-enterprise-sys-3-2-1-a8-relution-native-android-enterprise-advanced-security-overrides-enabled-googleplayprotectverifyapps-untrustedappspolicy-enabled-true-googleplayprotectverifyapps-verify-apps-enforced-untrustedappspolicy-disallow-install",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-play-store-management-appautoupdatepolicy-enabled-appautoupdatepolicy-always-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a5-relution-native-android-enterprise-system-update-enabled-systemupdatetype-enabled-true-systemupdatetype-automatic",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled-defaultpermissionpolicy-deny-enabled-true",
+        "bsi-android-enterprise-sys-3-2-1-a6-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled-cameraaccesspermission-camera-access-user-choice-enabled-true-microphoneaccesspermission-microphone-access-user-choice-screencapturedisabled-true-sharelocationdisabled-true"
+      ],
+      "proposedPatch": null,
+      "reason": "Candidate target drift is advisory and must not promote exact mappings automatically."
+    }
+  ],
   "summary": {
-    "totalChangedRecommendations": 0,
-    "proposedUpdates": 0,
-    "bySource": {},
-    "byPlatform": {},
-    "byRequiredAction": {},
-    "byConfidenceTier": {}
+    "totalChangedRecommendations": 32,
+    "proposedUpdates": 32,
+    "bySource": {
+      "cis": 31,
+      "vendor": 1
+    },
+    "byPlatform": {
+      "ANDROID_ENTERPRISE": 32
+    },
+    "byRequiredAction": {
+      "review-manual-ledger": 32
+    },
+    "byConfidenceTier": {
+      "manual-ledger-needed": 32
+    }
   }
 }

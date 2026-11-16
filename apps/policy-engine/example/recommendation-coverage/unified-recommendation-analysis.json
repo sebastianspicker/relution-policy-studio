@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unified Recommendation Semantic Analysis",
-  "generatedAt": "2026-09-07T10:51:30Z",
+  "generatedAt": "2026-11-16T15:29:38Z",
   "precedence": {
     "authoritativeSource": "bsi",
     "behavior": "rank-and-annotate",
@@ -7342,7 +7342,7 @@
       "authoritativeSource": "bsi",
       "sourceCounts": {
         "bsi": 41,
-        "cis": 22,
+        "cis": 23,
         "vendor": 2
       },
       "recommendationsBySource": {
@@ -7395,6 +7395,7 @@
           "cis:cis-google-android-1-6-0-1-13",
           "cis:cis-google-android-1-6-0-1-19",
           "cis:cis-google-android-1-6-0-1-21",
+          "cis:cis-google-android-1-6-0-1-22",
           "cis:cis-google-android-1-6-0-1-24",
           "cis:cis-google-android-1-6-0-1-25",
           "cis:cis-google-android-1-6-0-1-26",
@@ -7493,12 +7494,16 @@
           "android-enterprise-relution-native-android-enterprise-wifi-management-ssid-securitytype-passphrase"
         ],
         "cis": [
+          "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp",
+          "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-alwaysonvpnlockdownexemption",
+          "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-autoupdatemode",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-connectedworkandpersonalapp",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-customappconfig-useruninstallsettings",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-disabled",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-installpriority",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-installtype",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-locktaskallowed",
+          "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-source",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-usercontrolsettings",
           "android-enterprise-relution-native-android-enterprise-always-on-vpn-lockdownenabled-alwaysonvpnapp-packagename",
           "android-enterprise-relution-native-android-enterprise-device-connectivity-bluetoothsharing",
@@ -7789,9 +7794,7 @@
           "android-enterprise-relution-native-android-enterprise-play-store-management-appautoupdatepolicy-enabled",
           "android-enterprise-relution-native-android-enterprise-system-update-enabled-systemupdatetype"
         ],
-        "cis": [
-          "android-enterprise-relution-native-android-enterprise-play-store-management-appautoupdatepolicy"
-        ],
+        "cis": [],
         "vendor": [
           "android-enterprise-relution-native-android-enterprise-play-store-management-appautoupdatepolicy",
           "android-enterprise-relution-native-android-enterprise-system-update-systemupdatetype"
@@ -7805,6 +7808,7 @@
           "android-enterprise-relution-native-android-enterprise-system-update-systemupdatetype-startminutes-endminutes-freezeperiods"
         ],
         "cis": [
+          "android-enterprise-relution-native-android-enterprise-always-on-vpn-alwaysonvpnapp-autoupdatemode",
           "android-enterprise-relution-native-android-enterprise-play-store-management-appautoupdatepolicy",
           "android-enterprise-relution-native-android-enterprise-play-store-management-restrictedplaystoremode-appautoupdatepolicy",
           "android-enterprise-relution-native-android-enterprise-system-update-systemupdatetype-startminutes-endminutes-freezeperiods"
@@ -13993,9 +13997,7 @@
         "bsi": [
           "android-enterprise-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled"
         ],
-        "cis": [
-          "android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission"
-        ]
+        "cis": []
       },
       "candidateTargetIdsBySource": {
         "bsi": [
@@ -14009,6 +14011,8 @@
           "android-enterprise-relution-native-android-enterprise-disable-cameras-cameradisabled",
           "android-enterprise-relution-native-android-enterprise-personal-usage-cameradisabled",
           "android-enterprise-relution-native-android-enterprise-personal-usage-cameradisabled-screencapturedisabled-personalplaystoremode-allowbluetoothsharing",
+          "android-enterprise-relution-native-android-enterprise-restriction-cameraaccesspermission",
+          "android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission",
           "android-enterprise-relution-native-android-enterprise-system-audio-management-unmutemicrophonedisabled"
         ]
       },
@@ -14433,9 +14437,7 @@
       ],
       "exactTargetIdsBySource": {
         "bsi": [],
-        "cis": [
-          "android-enterprise-relution-native-android-enterprise-location-sharing-management-locationmode"
-        ]
+        "cis": []
       },
       "candidateTargetIdsBySource": {
         "bsi": [
@@ -14443,6 +14445,7 @@
           "android-enterprise-relution-native-android-enterprise-personal-usage-personalplaystoremode"
         ],
         "cis": [
+          "android-enterprise-relution-native-android-enterprise-location-sharing-management-enabled",
           "android-enterprise-relution-native-android-enterprise-location-sharing-management-locationmode",
           "android-enterprise-relution-native-android-enterprise-personal-usage-personalplaystoremode"
         ]
@@ -14835,7 +14838,7 @@
       "authoritativeSource": "bsi",
       "sourceCounts": {
         "bsi": 4,
-        "cis": 18
+        "cis": 19
       },
       "recommendationsBySource": {
         "bsi": [
@@ -14859,6 +14862,7 @@
           "cis:cis-google-android-1-6-0-2-8",
           "cis:cis-google-android-1-6-0-2-9",
           "cis:cis-google-android-1-6-0-3-1",
+          "cis:cis-google-android-1-6-0-3-2",
           "cis:cis-google-android-1-6-0-3-3",
           "cis:cis-google-android-1-6-0-3-4",
           "cis:cis-google-android-1-6-0-3-5",
@@ -14908,16 +14912,17 @@
           "android-enterprise-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-enabled",
           "android-enterprise-relution-native-android-enterprise-restriction-cameraaccesspermission-enabled-microphoneaccesspermission-screencapturedisabled-sharelocationdisabled"
         ],
-        "cis": [
-          "android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission"
-        ]
+        "cis": []
       },
       "candidateTargetIdsBySource": {
         "bsi": [
           "android-enterprise-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-wellknownpermissions-custompermissions"
         ],
         "cis": [
-          "android-enterprise-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-wellknownpermissions-custompermissions"
+          "android-enterprise-relution-native-android-enterprise-permission-management-defaultpermissionpolicy-wellknownpermissions-custompermissions",
+          "android-enterprise-relution-native-android-enterprise-permission-management-enabled",
+          "android-enterprise-relution-native-android-enterprise-restriction-cameraaccesspermission",
+          "android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission"
         ]
       },
       "sharedRelutionTargetIds": [
@@ -15130,39 +15135,6 @@
   ],
   "contradictions": [
     {
-      "id": "hard-android-enterprise-relution-native-android-enterprise-restriction-microphoneaccesspermission",
-      "type": "hard-exact-value-contradiction",
-      "severity": "error",
-      "platform": "ANDROID_ENTERPRISE",
-      "kind": "relution-native",
-      "target": "ANDROID_ENTERPRISE_RESTRICTION",
-      "fieldPath": "microphoneAccessPermission",
-      "sources": [
-        "bsi",
-        "cis"
-      ],
-      "authoritativeSource": "bsi",
-      "resolution": "BSI is authoritative for interpretation; this analysis does not rewrite CIS or vendor mappings.",
-      "valuesBySource": {
-        "bsi": [
-          {
-            "recommendationId": "android-enterprise-sys-3-2-1-a6",
-            "title": "Datenschutzeinstellungen und Berechtigungen",
-            "value": "MICROPHONE_ACCESS_USER_CHOICE",
-            "constraints": []
-          }
-        ],
-        "cis": [
-          {
-            "recommendationId": "cis-google-android-1-6-0-3-1",
-            "title": "Ensure 'Microphone' is set to 'Enabled'",
-            "value": "MICROPHONE_ACCESS_ENFORCED",
-            "constraints": []
-          }
-        ]
-      }
-    },
-    {
       "id": "hard-android-enterprise-relution-native-android-enterprise-system-update-systemupdatetype",
       "type": "hard-exact-value-contradiction",
       "severity": "error",
@@ -15358,18 +15330,18 @@
       "resolution": "Support-level differences are evidence for review; exact mappings remain source-owned."
     },
     {
-      "id": "support-android-enterprise-location",
+      "id": "support-android-enterprise-camera-microphone",
       "type": "mapping-support-difference",
       "severity": "info",
       "platform": "ANDROID_ENTERPRISE",
-      "conceptId": "location",
+      "conceptId": "camera_microphone",
       "sources": [
         "bsi",
         "cis"
       ],
       "supportBySource": {
-        "bsi": "candidate",
-        "cis": "exact"
+        "bsi": "exact",
+        "cis": "candidate"
       },
       "authoritativeSource": "bsi",
       "resolution": "Support-level differences are evidence for review; exact mappings remain source-owned."
@@ -15394,6 +15366,23 @@
       "resolution": "Support-level differences are evidence for review; exact mappings remain source-owned."
     },
     {
+      "id": "support-android-enterprise-permissions-privacy",
+      "type": "mapping-support-difference",
+      "severity": "info",
+      "platform": "ANDROID_ENTERPRISE",
+      "conceptId": "permissions_privacy",
+      "sources": [
+        "bsi",
+        "cis"
+      ],
+      "supportBySource": {
+        "bsi": "exact",
+        "cis": "candidate"
+      },
+      "authoritativeSource": "bsi",
+      "resolution": "Support-level differences are evidence for review; exact mappings remain source-owned."
+    },
+    {
       "id": "support-android-enterprise-policy-governance",
       "type": "mapping-support-difference",
       "severity": "info",
@@ -15406,6 +15395,25 @@
       "supportBySource": {
         "bsi": "candidate",
         "vendor": "concept-only"
+      },
+      "authoritativeSource": "bsi",
+      "resolution": "Support-level differences are evidence for review; exact mappings remain source-owned."
+    },
+    {
+      "id": "support-android-enterprise-updates",
+      "type": "mapping-support-difference",
+      "severity": "info",
+      "platform": "ANDROID_ENTERPRISE",
+      "conceptId": "updates",
+      "sources": [
+        "bsi",
+        "cis",
+        "vendor"
+      ],
+      "supportBySource": {
+        "bsi": "exact",
+        "cis": "candidate",
+        "vendor": "exact"
       },
       "authoritativeSource": "bsi",
       "resolution": "Support-level differences are evidence for review; exact mappings remain source-owned."
@@ -17100,9 +17108,9 @@
       "bsi+vendor": 9,
       "cis+vendor": 1
     },
-    "hardContradictions": 2,
-    "differences": 107,
-    "bsiAuthoritativeDifferences": 107,
+    "hardContradictions": 1,
+    "differences": 109,
+    "bsiAuthoritativeDifferences": 109,
     "sourceRecommendationCounts": {
       "bsi": 278,
       "cis": 1336,

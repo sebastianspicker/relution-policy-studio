@@ -1,0 +1,3824 @@
+{
+ "schemaVersion": 1,
+ "items": {
+  "gspp:02df7412-74de-45a2-abfd-aa8cf94ff93d": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowEnterpriseAppTrust": false,
+      "allowMarketplaceAppInstallation": false,
+      "allowWebDistributionAppInstallation": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_SYSTEM_POLICY_CONTROL",
+     "values": {
+      "enableAssessment": true,
+      "allowIdentifiedDevelopers": true
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
+     "values": {
+      "untrustedAppsPolicy": "DISALLOW_INSTALL"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "SmartScreen EnableSmartScreenInShell",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/SmartScreen/EnableSmartScreenInShell</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/SmartScreen/EnableSmartScreenInShell</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowEnterpriseAppTrust",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowMarketplaceAppInstallation",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowWebDistributionAppInstallation",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableAssessment",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowIdentifiedDevelopers",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/untrustedAppsPolicy",
+     "operator": "equals",
+     "value": "DISALLOW_INSTALL",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "SmartScreen EnableSmartScreenInShell",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/SmartScreen/EnableSmartScreenInShell</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/SmartScreen/EnableSmartScreenInShell</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Run only trusted apps?",
+   "asks": "Only trusted apps can run",
+   "why": "Unauthorised programs are how most malware starts.",
+   "effect": {
+    "comply": "Untrusted app sources are blocked and checks are on.",
+    "deviate": "Apps from any source can run."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "5307f427c9eb60db9a9db83e6af1b1415e0ee322f4f7de4ce4cb6c88a7f277f5"
+  },
+  "gspp:0ca16c9c-e998-420b-9006-417e155d30d6": {
+   "question": "Can a device be reset to its initial state?",
+   "asks": "Devices can be reset to a defined state",
+   "why": "A returned device must not carry the last user's data.",
+   "effect": {
+    "comply": "You can erase the device through Relution.",
+    "deviate": "No reset procedure exists."
+   },
+   "pin": "ed94b82434fa21b6d84c56fa27826580cb84c8de486a564029d92b0dd58abc70"
+  },
+  "gspp:0e183da9-8671-492b-ba81-f95ff6d90a26": {
+   "needs": [
+    "WINDOWS: Microsoft Edge's policy definitions (ADMX) must be installed on the PC before this setting arrives, through a custom setting on ./Device/Vendor/MSFT/Policy/ConfigOperations/ADMXInstall/MicrosoftEdge/Policy/EdgeAdmx; Relution's \"Windows Group Policy Definitions\" policy does that"
+   ],
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowUntrustedTLSPrompt": false
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "MicrosoftEdge~Policy~microsoft_edge SSLErrorOverrideAllowed",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/SSLErrorOverrideAllowed</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<disabled/>]]></Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/SSLErrorOverrideAllowed</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowUntrustedTLSPrompt",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "MicrosoftEdge~Policy~microsoft_edge SSLErrorOverrideAllowed",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/SSLErrorOverrideAllowed</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<disabled/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/SSLErrorOverrideAllowed</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Stop people from clicking through certificate warnings?",
+   "asks": "Untrusted certificates cannot be accepted",
+   "why": "A click-through lets a fake site look real.",
+   "effect": {
+    "comply": "The browser blocks pages with bad certificates.",
+    "deviate": "People can accept an untrusted certificate."
+   },
+   "pin": "c4b0973d8816d0a0f838dc90f39b1ad7e25fde1e0138e9bee361a8a77a430bfe"
+  },
+  "gspp:13d83a70-bce9-4027-8d4b-d16ee051cfd5": {
+   "sets": [
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "LocalPoliciesSecurityOptions NetworkAccess_DoNotAllowStorageOfPasswordsAndCredentialsForNetworkAuthentication",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LocalPoliciesSecurityOptions/NetworkAccess_DoNotAllowStorageOfPasswordsAndCredentialsForNetworkAuthentication</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LocalPoliciesSecurityOptions/NetworkAccess_DoNotAllowStorageOfPasswordsAndCredentialsForNetworkAuthentication</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "LocalPoliciesSecurityOptions NetworkAccess_DoNotAllowStorageOfPasswordsAndCredentialsForNetworkAuthentication",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LocalPoliciesSecurityOptions/NetworkAccess_DoNotAllowStorageOfPasswordsAndCredentialsForNetworkAuthentication</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LocalPoliciesSecurityOptions/NetworkAccess_DoNotAllowStorageOfPasswordsAndCredentialsForNetworkAuthentication</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "6210599ca48c5eb462eb772143a0a70992f8d5699f326d3b78986437186a0b01"
+  },
+  "gspp:1aec3d83-b204-4999-88f5-abf1e140a925": {
+   "question": "Do you monitor application updates automatically?",
+   "asks": "App update levels are monitored",
+   "why": "Old app versions stay unnoticed.",
+   "effect": {
+    "comply": "Out-of-date apps are reported or flagged.",
+    "deviate": "App update levels are not monitored."
+   },
+   "pin": "c9fcdebc363aa12fef0e50ffa1b9b6a7101d296936e7415fd9cf6cc4f9e8b8a3"
+  },
+  "gspp:1ce9e25d-e51a-453a-8383-ecdbac044b7a": {
+   "attest": true,
+   "question": "Is memory protection against exploits in place?",
+   "asks": "The system protects memory against exploits",
+   "why": "Memory protections make known bugs harder to use.",
+   "effect": {
+    "comply": "The operating system protects memory by default.",
+    "deviate": "Memory protections are missing or switched off."
+   },
+   "pin": "5a835f859d2043046904308a4a1f90fffffcfbea8bfcc6380bc5206f6e773150"
+  },
+  "gspp:205d7828-80e7-4f02-963c-582a8a38eb4d": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowCloudDocumentSync": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowCloudDocumentSync": false
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "modifyAccountsDisabled": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_RESTRICTION",
+     "values": {
+      "allowSyncMySettings": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowCloudDocumentSync",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/modifyAccountsDisabled",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowSyncMySettings",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Limit online storage and sync services?",
+   "asks": "Cloud storage and sync services are restricted",
+   "why": "Company files copied to private storage leave your control.",
+   "effect": {
+    "comply": "Cloud document sync and extra accounts are blocked.",
+    "deviate": "People can sync files to online storage."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "4d78ced982e70ce06e1196eec29aadd805e448a0a0e8fb29eecb248c2a60f9b1"
+  },
+  "gspp:276b2d5d-5317-4cc6-b106-c65c764da6f6": {
+   "attest": true,
+   "question": "Does the system accept only signed code in its core?",
+   "asks": "The system core loads only signed code",
+   "why": "Unsigned drivers can hide malware deep in the system.",
+   "effect": {
+    "comply": "The operating system enforces signed code.",
+    "deviate": "Unsigned kernel code can load."
+   },
+   "pin": "b4a4796c289ac9ee910d3718c8e6dc7ccfa451e754ad42fe5286f86b066b0916"
+  },
+  "gspp:2e782e35-d708-49c3-b022-76616ae204be": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowRemoteAppleEventsModification": false
+     }
+    },
+    {
+     "platform": "TVOS",
+     "family": "relution-native",
+     "target": "TVOS_RESTRICTION",
+     "values": {
+      "allowRemoteAppPairing": false
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
+     "values": {
+      "developerSettings": "DEVELOPER_SETTINGS_DISABLED"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_REMOTE_DESKTOP",
+     "values": {
+      "allowToConnectRemotely": false
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "UnsolicitedRemoteAssistance",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/RemoteAssistance/UnsolicitedRemoteAssistance</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<disabled/>]]></Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/RemoteAssistance/UnsolicitedRemoteAssistance</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowRemoteAppleEventsModification",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowRemoteAppPairing",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/developerSettings",
+     "operator": "equals",
+     "value": "DEVELOPER_SETTINGS_DISABLED",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowToConnectRemotely",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "UnsolicitedRemoteAssistance",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/RemoteAssistance/UnsolicitedRemoteAssistance</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<disabled/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/RemoteAssistance/UnsolicitedRemoteAssistance</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Switch off remote access features?",
+   "asks": "Remote access features are off",
+   "why": "Remote control gives an attacker a way in if it is left on.",
+   "effect": {
+    "comply": "Remote screen, pairing or desktop access is blocked.",
+    "deviate": "Remote access features stay available."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "f0eb6de2f886bbde2f3c1a50652973d7f6a4f6d4d80ec0face7b4184b71178e6"
+  },
+  "gspp:327ca27d-e60f-47d1-8840-5bcb09340030": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_WEB_CONTENT_FILTER",
+     "values": {
+      "filterType": "BUILTIN"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_ANTIVIRUS",
+     "values": {
+      "enableNetworkProtection": "ON"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/filterType",
+     "operator": "equals",
+     "value": "BUILTIN",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableNetworkProtection",
+     "operator": "equals",
+     "value": "ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Filter the websites devices can open?",
+   "asks": "A web filter is switched on",
+   "why": "A filter keeps known bad and unwanted sites away from the device.",
+   "effect": {
+    "comply": "The built-in web filter is active.",
+    "deviate": "Websites are not filtered on the device."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "bea4a6a598535a3c2e2dfbd565079abce30282c76765695f333866a34557200d"
+  },
+  "gspp:35875b35-0c23-473e-b1d6-1741c315dc88": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowCloudDocumentSync": false,
+      "allowCloudKeychainSync": false,
+      "allowCloudPhotoLibrary": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowCloudDocumentSync": false,
+      "allowCloudKeychainSync": false,
+      "allowCloudPhotoLibrary": false,
+      "allowCloudDesktopAndDocuments": false
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_RESTRICTION",
+     "values": {
+      "allowSyncMySettings": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowCloudDocumentSync",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowCloudKeychainSync",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowCloudPhotoLibrary",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowCloudDesktopAndDocuments",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowSyncMySettings",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Switch off cloud sync that is not needed?",
+   "asks": "Cloud sync and backup connections are off",
+   "why": "Each cloud link is another place where company data can end up.",
+   "effect": {
+    "comply": "Document, keychain and photo sync are blocked.",
+    "deviate": "Cloud sync stays available."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "bb68b963b166fd09b5b66e62d22e0ccee17fd549e09edb6b7a0ec7b9f43311bc"
+  },
+  "gspp:3cc8cb7f-eeb1-4d12-a87b-3081587e4b93": {
+   "question": "Do you test regularly that protection works?",
+   "asks": "Protection is tested regularly",
+   "why": "A switched-off scanner looks the same as a working one.",
+   "effect": {
+    "comply": "A regular check confirms that protection is on and current.",
+    "deviate": "No such test runs."
+   },
+   "pin": "6a858f196b4be2ad7f5e084a23b656eb0c2d8f4aec5d29b391d7c8106ba536b6"
+  },
+  "gspp:3d12c2e5-94bd-48d2-bf9c-a5797e4f0378": {
+   "sets": [
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
+     "values": {
+      "restrictedPlayStoreMode": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/restrictedPlayStoreMode",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Allow only approved apps?",
+   "asks": "Only approved apps can be installed",
+   "why": "Unchecked apps bring in unknown code and data leaks.",
+   "effect": {
+    "comply": "Apps come only from the managed store or your assignments.",
+    "deviate": "People can install apps on their own."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "74240ba5a55958c7f76b9476038ee450c4f89c944fb2782f2ca6bffd3a18ced5"
+  },
+  "gspp:3eb3dc59-6fdb-41d2-80da-65490c0156d7": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "safariForceFraudWarning": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_ANTIVIRUS",
+     "values": {
+      "enableNetworkProtection": "ON"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "WebThreatDefense ServiceEnabled",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/ServiceEnabled</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/ServiceEnabled</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/safariForceFraudWarning",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableNetworkProtection",
+     "operator": "equals",
+     "value": "ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "WebThreatDefense ServiceEnabled",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/ServiceEnabled</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/ServiceEnabled</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Warn about known malicious websites?",
+   "asks": "Known malicious websites are blocked or flagged",
+   "why": "Phishing and malware sites are a common way in.",
+   "effect": {
+    "comply": "The browser or the system protection blocks or warns about known bad sites.",
+    "deviate": "Known bad sites open without a warning."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "2a051c8548023ded57b76f48b3d67b297ffad3d96e06c200483f6fe58493bd12"
+  },
+  "gspp:3fefd9d3-8925-4c08-b2b3-c92775b0279a": {
+   "sets": [
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
+     "values": {
+      "googlePlayProtectVerifyApps": "VERIFY_APPS_ENFORCED"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/googlePlayProtectVerifyApps",
+     "operator": "equals",
+     "value": "VERIFY_APPS_ENFORCED",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Scan the device regularly for malware?",
+   "asks": "Regular malware scans run",
+   "why": "A periodic scan finds what a first check missed.",
+   "effect": {
+    "comply": "Regular scans or app checks are enforced.",
+    "deviate": "No regular scan is enforced."
+   },
+   "pin": "ee7ae55e7cc6501c9cb2c15145343e2b6aefaca757d1411ab128d7f66acab4ba"
+  },
+  "gspp:4483f020-da27-44af-ae23-edf7d676d72f": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowFingerprintForUnlock": false
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
+     "values": {
+      "keyguardDisabledFeatures": [
+       "TRUST_AGENTS"
+      ]
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowFingerprintForUnlock",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/keyguardDisabledFeatures",
+     "operator": "containsAll",
+     "value": [
+      "TRUST_AGENTS"
+     ],
+     "strength": {
+      "comparison": "set",
+      "strongerDirection": "superset"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Turn off biometric unlock?",
+   "asks": "Fingerprint and face unlock are switched off",
+   "why": "Biometrics alone can be forced or faked, so some groups want the code every time.",
+   "effect": {
+    "comply": "People unlock with the code only.",
+    "deviate": "People can unlock with fingerprint or face."
+   },
+   "pin": "12acf3b7f202140d91a6688062c0af5b334a1e37f1b3b332222d03b31ba03685"
+  },
+  "gspp:45bb11ba-1018-430e-be4f-7cae54407f3c": {
+   "sets": [
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_RADIO_STATE",
+     "values": {
+      "minimumWifiSecurityLevel": "PERSONAL_NETWORK_SECURITY"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/minimumWifiSecurityLevel",
+     "operator": "equals",
+     "value": "PERSONAL_NETWORK_SECURITY",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Refuse Wi-Fi networks that are not password protected?",
+   "asks": "Devices only join protected Wi-Fi networks",
+   "why": "Traffic on an open network can be read by anyone nearby.",
+   "effect": {
+    "comply": "The device refuses open Wi-Fi networks.",
+    "deviate": "People can join open networks."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "9601550f1e18e29cf74170e63218922db396c131ac40b43bb877b2fe9e7bf73f"
+  },
+  "gspp:4757578a-1000-49e7-96fa-d91affa2c768": {
+   "question": "Can you lock or erase a device remotely?",
+   "asks": "Devices can be locked or erased remotely",
+   "why": "A lost device must be shut off quickly.",
+   "effect": {
+    "comply": "Your Relution server can lock and erase the device.",
+    "deviate": "No remote lock or erase is possible."
+   },
+   "pin": "6ef77e35b60d25d81c7ece04410f80615b85f27d1727f2b2f5d6571dfd81709d"
+  },
+  "gspp:4a18939a-0972-4ac7-9584-18fffde38db6": {
+   "question": "Can you locate a lost device?",
+   "asks": "Devices can be located remotely",
+   "why": "Finding a lost device is faster than replacing it.",
+   "effect": {
+    "comply": "You can locate the device or use lost mode.",
+    "deviate": "Devices cannot be located."
+   },
+   "pin": "22055129bc3e5e97484a9cf1b5346db1bd104b97a3ded231534b41fd22286d9e"
+  },
+  "gspp:54314ee4-e904-4ae2-b348-7460f6ebb338": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "APPLE_DISK_MANAGEMENT_SETTINGS",
+     "values": {
+      "restrictions": {
+       "externalStorage": "READ_ONLY"
+      }
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "mountPhysicalMediaDisabled": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "Autoplay TurnOffAutoPlay",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Autoplay/TurnOffAutoPlay</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/><data id=\"Autorun_Box\" value=\"255\"/>]]></Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Autoplay/TurnOffAutoPlay</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/restrictions/externalStorage",
+     "operator": "equals",
+     "value": "READ_ONLY",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/mountPhysicalMediaDisabled",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "Autoplay TurnOffAutoPlay",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Autoplay/TurnOffAutoPlay</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/><data id=\"Autorun_Box\" value=\"255\"/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Autoplay/TurnOffAutoPlay</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Restrict removable media?",
+   "asks": "Removable media are blocked or read-only",
+   "why": "Drives and cards carry malware and take data away.",
+   "effect": {
+    "comply": "External storage is blocked or read-only.",
+    "deviate": "Removable media can be used freely."
+   },
+   "pin": "ba9f1e749e67043c0707e6f1adb048efb45c2fc068848ed4ff97f61508e11f3c"
+  },
+  "gspp:5a8998f1-d49f-45aa-8b08-7eafd9b17415": {
+   "sets": [
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
+     "values": {
+      "appAutoUpdatePolicy": "WIFI_ONLY"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_RESTRICTION",
+     "values": {
+      "allowAppStoreAutoUpdate": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/appAutoUpdatePolicy",
+     "operator": "equals",
+     "value": "WIFI_ONLY",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowAppStoreAutoUpdate",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Update apps automatically?",
+   "asks": "Apps update by themselves",
+   "why": "Old app versions keep known holes.",
+   "effect": {
+    "comply": "App updates install on their own.",
+    "deviate": "Apps update only when people do it."
+   },
+   "pin": "9ab70443c5f3231362907629b50d2be571c19f406100df36a5ea7c158b7f269f"
+  },
+  "gspp:5c63c101-f2d6-479c-963c-0280bd2fb8a7": {
+   "attest": true,
+   "question": "Do the devices keep keys in secure hardware?",
+   "asks": "Keys are kept in secure hardware",
+   "why": "Keys in secure hardware cannot be copied off the device.",
+   "effect": {
+    "comply": "The device hardware holds the keys.",
+    "deviate": "Keys are kept in software only."
+   },
+   "pin": "df90412f3b6fd1c010f94f92d57f9cb47cfa157b3d2e40efacef160c634e158b"
+  },
+  "gspp:6056a588-6f3c-402e-a0ac-f1f169030659": {
+   "sets": [
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/FileExplorer/TurnOffDataExecutionPreventionForExplorer</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/FileExplorer/TurnOffDataExecutionPreventionForExplorer</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<disabled/>]]></Data>\n  </Item>\n</Replace>",
+      "name": "TurnOffDataExecutionPreventionForExplorer",
+      "wrapInAtomic": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/FileExplorer/TurnOffDataExecutionPreventionForExplorer</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/FileExplorer/TurnOffDataExecutionPreventionForExplorer</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<disabled/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "TurnOffDataExecutionPreventionForExplorer",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "pin": "00e3aaf9f87c8bbd61db016fb94601f546765a84ee1943d015aef88665062bb2"
+  },
+  "gspp:6089e247-2518-4c90-b991-df8cbb24585f": {
+   "sets": [
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/CredentialsDelegation/RemoteHostAllowsDelegationOfNonExportableCredentials</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/CredentialsDelegation/RemoteHostAllowsDelegationOfNonExportableCredentials</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
+      "name": "RemoteHostAllowsDelegationOfNonExportableCredentials",
+      "wrapInAtomic": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/CredentialsDelegation/RemoteHostAllowsDelegationOfNonExportableCredentials</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/CredentialsDelegation/RemoteHostAllowsDelegationOfNonExportableCredentials</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "RemoteHostAllowsDelegationOfNonExportableCredentials",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "8ce4133127e99e908464a7d8055a0e5f901f441ffc6a1d4c04ae5fbf48a2df8e"
+  },
+  "gspp:6bb8fed8-6745-4b58-81cb-ddff66da28d9": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowEnterpriseAppTrust": false,
+      "allowMarketplaceAppInstallation": false,
+      "allowWebDistributionAppInstallation": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_SYSTEM_POLICY_CONTROL",
+     "values": {
+      "enableAssessment": true,
+      "allowIdentifiedDevelopers": true
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
+     "values": {
+      "untrustedAppsPolicy": "DISALLOW_INSTALL"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "ApplicationManagement MSIAlwaysInstallWithElevatedPrivileges",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowEnterpriseAppTrust",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowMarketplaceAppInstallation",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowWebDistributionAppInstallation",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableAssessment",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowIdentifiedDevelopers",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/untrustedAppsPolicy",
+     "operator": "equals",
+     "value": "DISALLOW_INSTALL",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "ApplicationManagement MSIAlwaysInstallWithElevatedPrivileges",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Limit where apps can be installed from?",
+   "asks": "Apps install only from trusted sources",
+   "why": "Apps from unknown sources bypass your checks.",
+   "effect": {
+    "comply": "Sideloading and untrusted sources are blocked.",
+    "deviate": "People can install from other sources."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "a69346a65c57a082e9a6ca1e8522de164f7bbfbc7d1aceac122c849a3d573b38"
+  },
+  "gspp:71f7d8c3-4e50-45b8-a01a-5ee7b957d31b": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_GLOBAL_PREFERENCES",
+     "values": {
+      "multipleSessionEnabled": false
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "addUserDisabled": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/multipleSessionEnabled",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/addUserDisabled",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Block several people signed in at once?",
+   "asks": "Only one account is signed in at a time",
+   "why": "Parallel sessions blur who did what.",
+   "effect": {
+    "comply": "Fast switching and extra users are off.",
+    "deviate": "More than one account can be signed in."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "e07b1166ec6aec79168174ccdb813f65a82c9bdbedc6114bfd30b25e4f60f807"
+  },
+  "gspp:7356791e-0f8c-4f3a-82f9-37f55a2d66b2": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_SYSTEM_POLICY_CONTROL",
+     "values": {
+      "enableAssessment": true
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
+     "values": {
+      "googlePlayProtectVerifyApps": "VERIFY_APPS_ENFORCED"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_ANTIVIRUS",
+     "values": {
+      "allowRealtimeMonitoring": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enableAssessment",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/googlePlayProtectVerifyApps",
+     "operator": "equals",
+     "value": "VERIFY_APPS_ENFORCED",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowRealtimeMonitoring",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Scan files automatically for malware?",
+   "asks": "Real-time malware protection is on",
+   "why": "Malware is easiest to stop when it arrives.",
+   "effect": {
+    "comply": "Files are checked when they are opened or installed.",
+    "deviate": "Files are not checked automatically."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "bcb964346fcf07f9ac214abf9d9a9c33259ac693b507940e74e4fbd68616d7c2"
+  },
+  "gspp:73cfb678-122c-4bca-a8b0-70673e70d285": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_FIREWALL",
+     "values": {
+      "enableFirewall": true,
+      "enableStealthMode": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_FIREWALL",
+     "values": {
+      "domainProfile": {
+       "profileType": "DOMAIN_PROFILE",
+       "configureProfileProperties": true,
+       "enableFirewall": true,
+       "allowDefaultInboundAction": false
+      },
+      "privateProfile": {
+       "profileType": "PRIVATE_PROFILE",
+       "configureProfileProperties": true,
+       "enableFirewall": true,
+       "allowDefaultInboundAction": false
+      },
+      "publicProfile": {
+       "profileType": "PUBLIC_PROFILE",
+       "configureProfileProperties": true,
+       "enableFirewall": true,
+       "allowDefaultInboundAction": false
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enableFirewall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableStealthMode",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/domainProfile/profileType",
+     "operator": "equals",
+     "value": "DOMAIN_PROFILE",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/domainProfile/configureProfileProperties",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/domainProfile/enableFirewall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/domainProfile/allowDefaultInboundAction",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/privateProfile/profileType",
+     "operator": "equals",
+     "value": "PRIVATE_PROFILE",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/privateProfile/configureProfileProperties",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/privateProfile/enableFirewall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/privateProfile/allowDefaultInboundAction",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/publicProfile/profileType",
+     "operator": "equals",
+     "value": "PUBLIC_PROFILE",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/publicProfile/configureProfileProperties",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/publicProfile/enableFirewall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/publicProfile/allowDefaultInboundAction",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Switch on the local firewall?",
+   "asks": "The firewall is on and blocks incoming connections",
+   "why": "A firewall closes ports that nobody should reach.",
+   "effect": {
+    "comply": "The firewall is on and unwanted incoming traffic is blocked.",
+    "deviate": "The firewall can be off or open."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "0f6d705b81ed8d9d69eb1a7a9410b8fda045252af74726324c6fa66a09906a98"
+  },
+  "gspp:75a9c947-c417-4dc7-a942-c27340f20ade": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowFilesUSBDriveAccess": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "APPLE_DISK_MANAGEMENT_SETTINGS",
+     "values": {
+      "restrictions": {
+       "externalStorage": "READ_ONLY"
+      }
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
+     "values": {
+      "usbDataAccess": "DISALLOW_USB_FILE_TRANSFER"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_BITLOCKER",
+     "values": {
+      "removableDrivesRequireEncryption": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowFilesUSBDriveAccess",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/restrictions/externalStorage",
+     "operator": "equals",
+     "value": "READ_ONLY",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/usbDataAccess",
+     "operator": "equals",
+     "value": "DISALLOW_USB_FILE_TRANSFER",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/removableDrivesRequireEncryption",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Restrict USB and other peripherals?",
+   "asks": "Connected USB devices are restricted",
+   "why": "A plugged-in drive can copy data out or bring malware in.",
+   "effect": {
+    "comply": "USB storage and file transfer are blocked or restricted.",
+    "deviate": "Any USB device can be used."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "cf08d11bd0cdcf27f28cd5aa6d11d600a24804baf4dcec3bfa665ae5a0178bc3"
+  },
+  "gspp:77690b80-cd45-47dd-9540-b8de5d67cbbe": {
+   "needs": [
+    "WINDOWS: Microsoft Edge's policy definitions (ADMX) must be installed on the PC before this setting arrives, through a custom setting on ./Device/Vendor/MSFT/Policy/ConfigOperations/ADMXInstall/MicrosoftEdge/Policy/EdgeAdmx; Relution's \"Windows Group Policy Definitions\" policy does that"
+   ],
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "APPLE_SAFARI_SETTINGS",
+     "values": {
+      "acceptCookies": "VISITED_WEBSITES"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "MicrosoftEdge~Policy~microsoft_edge BlockThirdPartyCookies",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/BlockThirdPartyCookies</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/BlockThirdPartyCookies</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/acceptCookies",
+     "operator": "equals",
+     "value": "VISITED_WEBSITES",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "MicrosoftEdge~Policy~microsoft_edge BlockThirdPartyCookies",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/BlockThirdPartyCookies</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MicrosoftEdge~Policy~microsoft_edge/BlockThirdPartyCookies</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Limit cookies in the browser?",
+   "asks": "Cookies are limited to the sites visited",
+   "why": "Third-party cookies track people across sites.",
+   "effect": {
+    "comply": "The browser takes cookies only from the site being visited.",
+    "deviate": "All cookies are accepted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "ae8b1df7e8c36b3163a8d205bf24522de89043237b5c950577a89be1f18d5712"
+  },
+  "gspp:77b66ddb-2066-47f6-b6f7-b5b447287b59": {
+   "question": "Do you check devices for tampering?",
+   "asks": "Devices are checked for jailbreak, root or tampering",
+   "why": "A tampered device cannot be trusted with company data.",
+   "effect": {
+    "comply": "A regular tamper check runs.",
+    "deviate": "No tamper check runs."
+   },
+   "pin": "4809dd8fd34555da4082e54cb0e994118e211739bd1ae18a653d9783778d90d3"
+  },
+  "gspp:7dba0afd-96c5-4484-8b48-12fc45294247": {
+   "question": "Is there a procedure for lost devices?",
+   "asks": "A lost-device procedure exists",
+   "why": "A set procedure gets lost devices locked and reported fast.",
+   "effect": {
+    "comply": "Staff know what to do, and Relution can lock, locate or erase.",
+    "deviate": "There is no fixed procedure."
+   },
+   "pin": "b6ed77dfaa07cc7765150fd09184f341c8ba8d1e6cc843b9e81667df90d1c074"
+  },
+  "gspp:884ebdea-7054-48bf-932a-bb4f704baa8e": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "safariAllowAutoFill": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "safariAllowAutoFill": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/safariAllowAutoFill",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Turn off form autofill in the browser?",
+   "asks": "Browser autofill is off",
+   "why": "Autofill hands names, addresses and cards to a malicious form.",
+   "effect": {
+    "comply": "The browser does not fill in forms automatically.",
+    "deviate": "Autofill stays on."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "1b2a03aba9ff72a2d473acbaef934ae9ad195790186ebb9cbfb59be02082613f"
+  },
+  "gspp:89f6db4b-b55b-4218-aad6-6f5c33a49ee6": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_FILE_VAULT",
+     "values": {
+      "fdeFileVault": {
+       "enable": "ON"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/fdeFileVault/enable",
+     "operator": "equals",
+     "value": "ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Ask for a login before the system starts?",
+   "asks": "A login is asked before the system starts",
+   "why": "Encryption only helps if the key is protected before the system loads.",
+   "effect": {
+    "comply": "Disk encryption asks for a login at start.",
+    "deviate": "The system starts without an earlier login."
+   },
+   "pin": "d6c317166c9472fd6613a8d2e8fb4210d1dee4ab0b066846f28e6dc1f704aad4"
+  },
+  "gspp:8d460d82-f7db-42c5-b213-625df4381ff3": {
+   "attest": true,
+   "question": "Do the devices start only trusted software?",
+   "asks": "Secure boot is active",
+   "why": "A trusted boot chain stops malware that starts before the system.",
+   "effect": {
+    "comply": "Secure boot is on by default.",
+    "deviate": "Secure boot is off or missing."
+   },
+   "pin": "ee1665c81ce1cb92a54ee7266798ed5b477f56990a2b160db1b768b45f636267"
+  },
+  "gspp:92eee157-2b9b-4a80-8f17-4b124590d72f": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceAutomaticDateAndTime": true
+     }
+    },
+    {
+     "platform": "TVOS",
+     "family": "relution-native",
+     "target": "TVOS_RESTRICTION",
+     "values": {
+      "forceAutomaticDateAndTime": true
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "androidAutoDateAndTimeZoneSetting": "AUTO_DATE_AND_TIME_ZONE_ENFORCED"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/forceAutomaticDateAndTime",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/androidAutoDateAndTimeZoneSetting",
+     "operator": "equals",
+     "value": "AUTO_DATE_AND_TIME_ZONE_ENFORCED",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Set the clock from the network automatically?",
+   "asks": "Date and time are set automatically",
+   "why": "A wrong clock breaks certificates and log trails.",
+   "effect": {
+    "comply": "Date and time follow the network and cannot be changed by hand.",
+    "deviate": "People can change the date and time."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "ab315d5cb1c228cddd9326a54fe070d4143b55000913b8eb76aa918523c03d48"
+  },
+  "gspp:93d5129d-c905-439f-b7cf-2ddcd92fac5a": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceAuthenticationBeforeAutoFill": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/forceAuthenticationBeforeAutoFill",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Ask for authentication before filling saved passwords?",
+   "asks": "Saved credentials need a check before they are filled in",
+   "why": "A saved password helps anyone who picks up an unlocked device.",
+   "effect": {
+    "comply": "Filling saved passwords needs the code or biometrics.",
+    "deviate": "Saved passwords fill in without a check."
+   },
+   "pin": "d4f95af557ba4b02d8605988d2e518c16765ddee0a9491bea6860c3499560c06"
+  },
+  "gspp:9a9b1174-5e40-49a5-8c4b-599c394a8de7": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installSecurityUpdate": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installSecurityUpdate": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "TVOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installSecurityUpdate": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_SYSTEM_UPDATE",
+     "values": {
+      "systemUpdateType": "AUTOMATIC"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_UPDATE",
+     "values": {
+      "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticActions/installSecurityUpdate",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/systemUpdateType",
+     "operator": "equals",
+     "value": "AUTOMATIC",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/autoUpdateType",
+     "operator": "equals",
+     "value": "AUTO_INSTALL_AND_RESTART",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Install security updates automatically?",
+   "asks": "Security updates install by themselves",
+   "why": "Waiting for people to update leaves gaps open for weeks.",
+   "effect": {
+    "comply": "Security updates install on their own.",
+    "deviate": "Security updates wait for the user."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "7b9c3f185cecda4dd3239ebba9cc1dd33bfc3fadadb11e0e93bd1d074b029205"
+  },
+  "gspp:9b157336-4f35-43f5-90e2-704c00d452e5": {
+   "attest": true,
+   "question": "Does the browser isolate web pages from the system?",
+   "asks": "The browser sandbox is active",
+   "why": "A sandbox keeps a bad page from reaching the rest of the device.",
+   "effect": {
+    "comply": "The browser sandboxes pages by default.",
+    "deviate": "The sandbox is off or not guaranteed."
+   },
+   "pin": "ab734842cccf0c2e8c713820931e29a98941d68af8bd5099f26863d1138dc943"
+  },
+  "gspp:9ec7a448-9f0e-45bb-b71d-537fe2ef7f0c": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_UPDATE",
+     "values": {
+      "configDataInstall": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_ANTIVIRUS",
+     "values": {
+      "checkForSignaturesBeforeRunningScan": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/configDataInstall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/checkForSignaturesBeforeRunningScan",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    },
+    {
+     "id": "in-place",
+     "label": "Already in place by other means",
+     "needsReason": true
+    }
+   ],
+   "question": "Update malware protection automatically?",
+   "asks": "Protection data updates itself",
+   "why": "Old signatures miss new malware.",
+   "effect": {
+    "comply": "Protection updates install on their own.",
+    "deviate": "Protection data can get stale."
+   },
+   "pin": "54147e2e01287748d9fb5e1bcefb15ad078ffafaa2f9a3292ebc7b52bed9e4be"
+  },
+  "gspp:a0afaca3-947c-4b5b-8bc0-c29f623075e0": {
+   "sets": [
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "name": "WebThreatDefense NotifyMalicious",
+      "wrapInAtomic": true,
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/NotifyMalicious</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/NotifyMalicious</LocURI>\n    </Target>\n  </Item>\n</Delete>"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "WebThreatDefense NotifyMalicious",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/NotifyMalicious</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WebThreatDefense/NotifyMalicious</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "1ea11965854f5a5be1a3c29c11ed3c62b2045a3261ff97ca06c278f0bbca0fdb"
+  },
+  "gspp:a37d5c17-d296-4810-ac13-4a15e7b40e97": {
+   "question": "Do you compare the device configuration with the target?",
+   "asks": "The device configuration is compared with the target",
+   "why": "Settings drift away from the policy unseen.",
+   "effect": {
+    "comply": "A regular comparison runs.",
+    "deviate": "No comparison runs."
+   },
+   "pin": "ba9f08a31581cddebf92f53b76cbc239be28c5ba25640f66ffb587cbc2e6e8df"
+  },
+  "gspp:aeea856c-cbc3-47a2-bc60-56515be30f12": {
+   "question": "Is there a way to delete data for good?",
+   "asks": "Devices are erased in a defined way",
+   "why": "Retired devices must not leak data.",
+   "effect": {
+    "comply": "Encrypted storage is erased through Relution.",
+    "deviate": "No deletion procedure exists."
+   },
+   "pin": "1e5033aa67a20089abcb808a9eab05100d54f567e382b10b1feef1ea9f2045c5"
+  },
+  "gspp:af5ba77a-8d77-4a4f-8842-23ba9dedb829": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "minLength": 15,
+      "requireAlphanumeric": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/minLength",
+     "operator": "atLeast",
+     "value": 15,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    },
+    {
+     "path": "/requireAlphanumeric",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Require a strong code?",
+   "asks": "The code has a minimum length and complexity",
+   "why": "Short or simple codes are quickly guessed.",
+   "effect": {
+    "comply": "A new code must be long enough and meet the rules.",
+    "deviate": "Short or simple codes are accepted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "3fb1484aa6577e8bf4f30766a210e18e36e8eb88e2be11e9792fd81383595e80"
+  },
+  "gspp:b10fc10c-a3be-4b30-977a-6a2d020760d6": {
+   "question": "Do you keep an inventory of the systems?",
+   "asks": "A device inventory is kept",
+   "why": "You cannot protect what you do not know about.",
+   "effect": {
+    "comply": "Relution lists every device and its details.",
+    "deviate": "No complete device inventory exists."
+   },
+   "pin": "244af42bf6db7a41f67801a89256eca82d525dbb1ba5da6b5dc267ad7b234113"
+  },
+  "gspp:b26ab0d5-9daf-41e8-9b93-b8cfc58a2c4c": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "download": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_UPDATE",
+     "values": {
+      "automaticCheckEnabled": true
+     }
+    },
+    {
+     "platform": "TVOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "download": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_SYSTEM_UPDATE",
+     "values": {
+      "systemUpdateType": "AUTOMATIC"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_UPDATE",
+     "values": {
+      "enablePauseUpdates": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticActions/download",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/automaticCheckEnabled",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/systemUpdateType",
+     "operator": "equals",
+     "value": "AUTOMATIC",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enablePauseUpdates",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Check for updates automatically?",
+   "asks": "The device checks for updates by itself",
+   "why": "A check only helps if it happens without someone remembering.",
+   "effect": {
+    "comply": "The device looks for updates on its own.",
+    "deviate": "People must look for updates themselves."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "0387542d4acce8293d7a57f909adb19fe9e380a7b87b8f063364e1de0ba86459"
+  },
+  "gspp:b2c08460-0038-4f49-b459-dba756e55ae9": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installOSUpdates": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installOSUpdates": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "TVOS",
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installOSUpdates": "ALWAYS_ON"
+      }
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_SYSTEM_UPDATE",
+     "values": {
+      "systemUpdateType": "AUTOMATIC"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_UPDATE",
+     "values": {
+      "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticActions/installOSUpdates",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/systemUpdateType",
+     "operator": "equals",
+     "value": "AUTOMATIC",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/autoUpdateType",
+     "operator": "equals",
+     "value": "AUTO_INSTALL_AND_RESTART",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Install system updates promptly?",
+   "asks": "System updates install automatically",
+   "why": "Unpatched systems are the easiest target.",
+   "effect": {
+    "comply": "Updates install on their own.",
+    "deviate": "Updates wait until someone starts them."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "9796010183f4477334aa980e40876a55f11ac50ab81422c9ea654e5bfca319b5"
+  },
+  "gspp:b443fd60-5e58-454b-8d57-baec8a876d22": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceEncryptedBackup": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/forceEncryptedBackup",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Require encrypted device backups?",
+   "asks": "Backups made from a computer are encrypted",
+   "why": "An unencrypted backup exposes what the device protects.",
+   "effect": {
+    "comply": "Backups need a password and are encrypted.",
+    "deviate": "Backups can be stored unencrypted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "92e0a6e4d812fd3a1d992d7389240cf6b04ef67702173cbb232b54b6c6e5baf8"
+  },
+  "gspp:be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1": {
+   "question": "Do you discover installed software automatically?",
+   "asks": "Installed software is discovered automatically",
+   "why": "Manual lists go out of date at once.",
+   "effect": {
+    "comply": "Relution refreshes installed apps at each check-in.",
+    "deviate": "Software is only listed by hand."
+   },
+   "pin": "f3b6be2b91bc68e80a5f127157976209acd576f88fe0613cbb7335912f1d8bac"
+  },
+  "gspp:c1cfa733-340c-497d-a3b6-8480d78e1278": {
+   "question": "Do people get an approved password manager?",
+   "asks": "An approved password manager is provided",
+   "why": "A manager removes the need to reuse passwords.",
+   "effect": {
+    "comply": "An approved password manager is deployed.",
+    "deviate": "No password manager is provided."
+   },
+   "pin": "cd84b1ec68e9891759b65b5776a6c350daf0d336adbe4229799209cd3122c60d"
+  },
+  "gspp:c209d678-2ee3-48f9-8fce-016b4f49481c": {
+   "question": "Are the devices managed by an MDM?",
+   "asks": "All devices are enrolled in the MDM",
+   "why": "Unmanaged devices cannot be configured or checked.",
+   "effect": {
+    "comply": "Every device is enrolled in Relution.",
+    "deviate": "Some devices are not managed."
+   },
+   "pin": "119342260b49863f075244bb1d73420ac0eafd5c6172a3f5a66bac12c7179e12"
+  },
+  "gspp:c37f30d1-8fd7-4497-b3f1-07d8f54b717c": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxFailedAttempts": 5
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/maxFailedAttempts",
+     "operator": "atMost",
+     "value": 5,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "question": "Limit failed unlock attempts?",
+   "asks": "Unlock attempts are limited",
+   "why": "A limit stops people from guessing the code.",
+   "effect": {
+    "comply": "After too many wrong codes the device locks or erases.",
+    "deviate": "Wrong codes can be tried without a limit."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "c6ef091bc4160c978b890a34fa86270f4e45c6fa05ebee0f6d3e50f2f75a7a2b"
+  },
+  "gspp:c6ea1218-1fc7-472f-96e5-df42b2acafa9": {
+   "sets": [
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_ANTIVIRUS",
+     "values": {
+      "allowBehaviorMonitoring": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowBehaviorMonitoring",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Watch device behaviour for attacks?",
+   "asks": "Behaviour monitoring is on",
+   "why": "Behaviour monitoring spots malware that no signature knows yet.",
+   "effect": {
+    "comply": "Defender behaviour monitoring is active.",
+    "deviate": "Behaviour monitoring is off."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "c5a82e9f13d3dcb63978277f4cb0cdbe49c0559bfe420fbaaf3e290ab6391932"
+  },
+  "gspp:cc0d5002-8ef3-434c-b19f-15f0f226a6cb": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "forcePIN": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Power/RequirePasswordWhenComputerWakesPluggedIn</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Power/RequirePasswordWhenComputerWakesPluggedIn</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
+      "name": "RequirePasswordWhenComputerWakesPluggedIn",
+      "wrapInAtomic": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/forcePIN",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Power/RequirePasswordWhenComputerWakesPluggedIn</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Power/RequirePasswordWhenComputerWakesPluggedIn</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "RequirePasswordWhenComputerWakesPluggedIn",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Require a code to use the device?",
+   "asks": "A passcode is required",
+   "why": "Without a code, anyone who holds the device can use it.",
+   "effect": {
+    "comply": "Devices ask for a code.",
+    "deviate": "Devices can run without a code."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "40bd730cb361da7b27551b00d0db812a244ff5062213f3842b1706e8b8d85a73"
+  },
+  "gspp:ccb6bfb1-1b49-4d03-9705-2d05bca018b5": {
+   "sets": [
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
+     "values": {
+      "privateDnsSettings": {
+       "privateDnsMode": "PRIVATE_DNS_AUTOMATIC"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/privateDnsSettings/privateDnsMode",
+     "operator": "equals",
+     "value": "PRIVATE_DNS_AUTOMATIC",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Encrypt DNS lookups?",
+   "asks": "DNS lookups are encrypted when the network supports it",
+   "why": "Plain DNS shows which sites a device visits and can be tampered with.",
+   "effect": {
+    "comply": "The phone uses encrypted DNS when it is offered.",
+    "deviate": "DNS lookups go out unencrypted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "9314b464494713333f8645966b7023e6832fe03ce7003d8426ce045fb5047d1f"
+  },
+  "gspp:d55d7e49-436e-4783-9ad0-5f92619da743": {
+   "question": "Do you keep an inventory of the applications?",
+   "asks": "An app inventory is kept",
+   "why": "Unknown apps cannot be patched or reviewed.",
+   "effect": {
+    "comply": "Relution lists the installed apps.",
+    "deviate": "No complete app inventory exists."
+   },
+   "pin": "fd9fee42bcc9a471349229757edc06e8a189cbaf32c5559966b8375bd76cced8"
+  },
+  "gspp:d652bc78-8f87-42ef-a52a-7bdd9a43212f": {
+   "question": "Do you monitor system updates automatically?",
+   "asks": "OS update levels are monitored",
+   "why": "You need to know which devices are behind.",
+   "effect": {
+    "comply": "Out-of-date devices are reported or flagged.",
+    "deviate": "Update levels are not monitored."
+   },
+   "pin": "d06ab57f90e3703c6cc86ce86dc3fbe2e4972aa0c45a7535d9df290720ac7317"
+  },
+  "gspp:d7c76736-0c1d-4693-92d5-894a8b740204": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "pinHistory": 24
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_PASSCODE",
+     "values": {
+      "history": 24
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/pinHistory",
+     "operator": "atLeast",
+     "value": 24,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    },
+    {
+     "path": "/history",
+     "operator": "atLeast",
+     "value": 24,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    }
+   ],
+   "question": "Stop people from reusing old codes?",
+   "asks": "Recent codes cannot be reused",
+   "why": "Reusing a leaked code gives an attacker a second chance.",
+   "effect": {
+    "comply": "A new code must differ from the last ones.",
+    "deviate": "People can go back to an old code."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "12dc11de1b89611fcaffd1311241b474f0d2b3b1f2acba52c39292d2640ea4fe"
+  },
+  "gspp:dd5c811a-37c3-450f-b391-029bbe503afa": {
+   "question": "Are apps that are no longer needed removed?",
+   "asks": "Unneeded apps are removed",
+   "why": "Old apps keep old holes.",
+   "effect": {
+    "comply": "Apps are removed when they are no longer assigned.",
+    "deviate": "Unneeded apps stay on the device."
+   },
+   "pin": "fbf2fa209c3266f9b0dc12591c17d972a39d6506120510526b55a46b97a67138"
+  },
+  "gspp:de11e8f3-d1fa-4b11-a6b0-e0d327b42849": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxInactivityMinutes": 5
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DISPLAY",
+     "values": {
+      "screenTimeout": 120000,
+      "screenTimeoutMode": "SCREEN_TIMEOUT_ENFORCED"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+     "values": {
+      "inactivityTimeUntilScreenSaver": 15
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/maxInactivityMinutes",
+     "operator": "atMost",
+     "value": 5,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    },
+    {
+     "path": "/screenTimeout",
+     "operator": "atMost",
+     "value": 120000,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    },
+    {
+     "path": "/screenTimeoutMode",
+     "operator": "equals",
+     "value": "SCREEN_TIMEOUT_ENFORCED",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/inactivityTimeUntilScreenSaver",
+     "operator": "atMost",
+     "value": 15,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "question": "Lock the screen after a short idle time?",
+   "asks": "The screen locks after inactivity",
+   "why": "An unlocked device left alone gives access to anyone passing by.",
+   "effect": {
+    "comply": "The device locks itself after the set idle time.",
+    "deviate": "The screen stays unlocked for as long as people want."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "4d2bced8e41df1784aadee9ad38f98ace67ec3d9736dba08ea3e019ea42381c8"
+  },
+  "gspp:e699dfd7-ecc7-4ca6-bce8-3cd1ba44804d": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowFilesUSBDriveAccess": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "APPLE_DISK_MANAGEMENT_SETTINGS",
+     "values": {
+      "restrictions": {
+       "externalStorage": "READ_ONLY"
+      }
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
+     "values": {
+      "usbDataAccess": "DISALLOW_USB_FILE_TRANSFER",
+      "bluetoothSharing": "BLUETOOTH_SHARING_DISALLOWED"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_BITLOCKER",
+     "values": {
+      "removableDrivesRequireEncryption": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowFilesUSBDriveAccess",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/restrictions/externalStorage",
+     "operator": "equals",
+     "value": "READ_ONLY",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/usbDataAccess",
+     "operator": "equals",
+     "value": "DISALLOW_USB_FILE_TRANSFER",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/bluetoothSharing",
+     "operator": "equals",
+     "value": "BLUETOOTH_SHARING_DISALLOWED",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/removableDrivesRequireEncryption",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Restrict connected devices?",
+   "asks": "Connections to USB and Bluetooth devices are restricted",
+   "why": "Peripherals can leak data or inject input.",
+   "effect": {
+    "comply": "USB, pairing or Bluetooth sharing is limited.",
+    "deviate": "Peripherals connect freely."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "7604ab5035d551ef5fe378e8d89fdbadf8b4e9653f1eaeb3cacb9a06c55b9750"
+  },
+  "gspp:e6dd6f93-4901-41bd-86ed-ba88ff5c5bf3": {
+   "sets": [
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_ANTIVIRUS",
+     "values": {
+      "enableNetworkProtection": "ON"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enableNetworkProtection",
+     "operator": "equals",
+     "value": "ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Watch network traffic for attacks?",
+   "asks": "Network protection is on",
+   "why": "Blocking known bad connections stops many attacks.",
+   "effect": {
+    "comply": "Network protection is active.",
+    "deviate": "Network protection is off."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "d1ef711e99c15e7d20c047456699280733d7ef20fa0dbdcdcd9c9de0897bacfd"
+  },
+  "gspp:e760f62d-1c68-4665-b07b-5b2846550d59": {
+   "sets": [
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "MACOS_FILE_VAULT",
+     "values": {
+      "fdeFileVault": {
+       "enable": "ON"
+      }
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
+     "values": {
+      "encryptionPolicy": "ENABLED_WITH_PASSWORD"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_BITLOCKER",
+     "values": {
+      "requireDeviceEncryption": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/fdeFileVault/enable",
+     "operator": "equals",
+     "value": "ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/encryptionPolicy",
+     "operator": "equals",
+     "value": "ENABLED_WITH_PASSWORD",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/requireDeviceEncryption",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Make sure storage is encrypted?",
+   "asks": "Device storage is encrypted",
+   "why": "A lost device would otherwise give up its data.",
+   "effect": {
+    "comply": "Storage encryption is required and enforced.",
+    "deviate": "Encryption is left to the user or the default."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "eda94e22ff3d4c3bdfa07e8510b5a5864d3adc8430aacd05d6c908550d45c9cb"
+  },
+  "gspp:e9bd0b40-47ed-4e4d-a747-ad71884f076f": {
+   "attest": true,
+   "question": "Is the firmware protected by a password?",
+   "asks": "The firmware or recovery mode needs a password",
+   "why": "Anyone who can change the firmware can bypass the system.",
+   "effect": {
+    "comply": "A firmware or recovery lock is set during staging or by a device action.",
+    "deviate": "The firmware is open."
+   },
+   "pin": "1aef3a9b819197adb58f4ec8c0101c801e67a4fbccdbc9160e759dbfae73c2a0"
+  },
+  "gspp:f0722999-f8c4-4c75-810b-94d7563dd698": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "allowSimple": false
+     }
+    },
+    {
+     "platform": "MACOS",
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "allowSimple": false
+     }
+    },
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_PASSCODE",
+     "values": {
+      "quality": "COMPLEX"
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_PASSCODE",
+     "values": {
+      "allowSimplePassword": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowSimple",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/quality",
+     "operator": "equals",
+     "value": "COMPLEX",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowSimplePassword",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Block trivial codes?",
+   "asks": "Simple codes like 1234 are blocked",
+   "why": "Trivial codes are the first ones anyone tries.",
+   "effect": {
+    "comply": "Obvious codes are refused.",
+    "deviate": "Simple codes are accepted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "8eb02f42f36381cad7a454f2ce3ad5773e91bc2192f11403edec63f3a02b1297"
+  },
+  "gspp:f129ae20-1423-4df0-a735-db8365592cd1": {
+   "sets": [
+    {
+     "platform": "ANDROID_ENTERPRISE",
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "credentialsConfigDisabled": true,
+      "safeBootDisabled": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+     "values": {
+      "runAllAdminsInAdminApprovalMode": true,
+      "useAdminApprovalModeForAdminAcc": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/credentialsConfigDisabled",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/safeBootDisabled",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/runAllAdminsInAdminApprovalMode",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/useAdminApprovalModeForAdminAcc",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Restrict powerful system functions?",
+   "asks": "Powerful system functions are restricted",
+   "why": "Admin rights and low-level options let malware dig in.",
+   "effect": {
+    "comply": "Users cannot reach the restricted functions.",
+    "deviate": "People can use the powerful functions."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "8f3b265a1b1a80fe880b35e1bdfc7eefcb06d047c02f3ca1b7037f9d66fa5709"
+  },
+  "gspp:f3ccc5ee-2b5d-47a0-80cb-3ad5b510b50d": {
+   "question": "Do you check returned devices against the policy?",
+   "asks": "Returned devices are checked against the policy",
+   "why": "A device that came back changed may not meet the rules.",
+   "effect": {
+    "comply": "A check runs when a device is returned.",
+    "deviate": "Returned devices are not checked."
+   },
+   "pin": "170c9f38120cdce2a231861d6e1cb9879708acba1f899836b9ed97b82223891a"
+  },
+  "gspp:f66bbf9d-76ba-423f-b2e5-25cc775c16c6": {
+   "sets": [
+    {
+     "platform": "IOS",
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "safariAllowJavaScript": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/safariAllowJavaScript",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Turn off JavaScript in the browser?",
+   "asks": "JavaScript is off in the browser",
+   "why": "JavaScript is the main way web pages run attacker code.",
+   "effect": {
+    "comply": "Pages open without scripts, and many sites break.",
+    "deviate": "JavaScript stays on."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "94d2133692109e828de383960596c6927a8549f4b7eeba8a7f8a7e03864a78b1"
+  },
+  "gspp:f835dc6a-5af1-424d-994a-219141d268d7": {
+   "sets": [
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_ANTIVIRUS",
+     "values": {
+      "allowScriptScanning": true
+     }
+    },
+    {
+     "platform": "WINDOWS",
+     "family": "relution-native",
+     "target": "WINDOWS_CUSTOM_CSP",
+     "values": {
+      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WindowsPowerShell/TurnOnPowerShellScriptBlockLogging</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WindowsPowerShell/TurnOnPowerShellScriptBlockLogging</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/><data id=\"EnableScriptBlockInvocationLogging\" value=\"false\"/>]]></Data>\n  </Item>\n</Replace>",
+      "name": "TurnOnPowerShellScriptBlockLogging",
+      "wrapInAtomic": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowScriptScanning",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/deleteSyncML",
+     "operator": "equals",
+     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WindowsPowerShell/TurnOnPowerShellScriptBlockLogging</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/installSyncML",
+     "operator": "equals",
+     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/WindowsPowerShell/TurnOnPowerShellScriptBlockLogging</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/><data id=\"EnableScriptBlockInvocationLogging\" value=\"false\"/>]]></Data>\n  </Item>\n</Replace>",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/name",
+     "operator": "equals",
+     "value": "TurnOnPowerShellScriptBlockLogging",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/wrapInAtomic",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Check scripts before they run?",
+   "asks": "Script scanning is on",
+   "why": "Scripts are a common way to run malware without a file.",
+   "effect": {
+    "comply": "Scripts are scanned before they run.",
+    "deviate": "Scripts run without a scan."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, set it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, keep it different"
+    }
+   ],
+   "pin": "5609bdd7acdb399ca45f785fc3ff6a87ec65258ddc0501fceb13aa70e66fad9d"
+  },
+  "gspp:fceb6b0b-2cf9-4644-9f48-c6b307b2d0ad": {
+   "question": "Is the device configuration applied automatically?",
+   "asks": "The MDM applies and re-applies the configuration",
+   "why": "Manual setups drift and miss devices.",
+   "effect": {
+    "comply": "Relution pushes and re-applies the configuration.",
+    "deviate": "Configuration is done by hand."
+   },
+   "pin": "9f1810a64446b9de70cf0596cc3158a0aba3d251f32c9572782a02c4a3c30ea1"
+  },
+  "gspp:ffc45c05-597f-4be9-9358-124b4a008e50": {
+   "question": "Do devices lock or erase themselves when they stay away?",
+   "asks": "Devices lock or erase automatically when they do not check in",
+   "why": "A lost device should shut itself off.",
+   "effect": {
+    "comply": "A rule locks or erases silent devices.",
+    "deviate": "Devices stay usable until someone acts."
+   },
+   "pin": "60d5d10c65de32c2a75bd03e8fd76414b6ba81cb892267b50b6992e915b36f1a"
+  }
+ },
+ "bundles": []
+}

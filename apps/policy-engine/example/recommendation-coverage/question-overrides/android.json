@@ -1,0 +1,1043 @@
+{
+ "schemaVersion": 1,
+ "items": {
+  "cis:cis-google-android-1-6-0-1-1": {
+   "attest": true,
+   "pin": "470e23d21641667aba9a8f2286c16c9859ff49173bf8f762ad3fd1db2b95c661"
+  },
+  "cis:cis-google-android-1-6-0-1-10": {
+   "question": "Block apps from unknown sources?",
+   "asks": "Installing apps from unknown sources is not allowed",
+   "why": "Apps from outside the managed store are the usual way malware reaches a phone.",
+   "effect": {
+    "comply": "Apps can only come from the managed Play Store; downloaded APK files do not install.",
+    "deviate": "People can install apps from any source they choose."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "pin": "3c02d7c409d21623685de13be8125def8537e7181efd91a9fefe4d2f15ed4b3f"
+  },
+  "cis:cis-google-android-1-6-0-1-11": {
+   "defaultMeets": true,
+   "pin": "4ce569ced4439f6a40f67a0662f30d0899f3098e9e224a01e47d50dfd1e9373c"
+  },
+  "cis:cis-google-android-1-6-0-1-12": {
+   "question": "Turn off Smart Lock?",
+   "asks": "Smart Lock cannot keep the phone unlocked",
+   "why": "Smart Lock keeps a phone open near a trusted place or device, even with a passcode set.",
+   "effect": {
+    "comply": "People unlock the phone by hand every time; trusted places and devices no longer skip the lock.",
+    "deviate": "Smart Lock can keep the phone unlocked in trusted situations."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, turn it off"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "pin": "89fdd9a7addcda4464938cb5f7f9f9ff802d59b1a76e3b4c22fa1daa145b4617"
+  },
+  "cis:cis-google-android-1-6-0-1-13": {
+   "attest": true,
+   "pin": "7bc9e34aaf3c0cc9358c1b6cf7e59469c6729bb740dcdd0992a657947ec72770"
+  },
+  "cis:cis-google-android-1-6-0-1-14": {
+   "question": "Take date and time from the network?",
+   "asks": "Date, time and time zone come from the network",
+   "why": "Wrong clocks break certificates and make logs hard to trust.",
+   "effect": {
+    "comply": "People cannot set the date, time or time zone by hand.",
+    "deviate": "People can set the clock themselves."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, use network time"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow manual time"
+    }
+   ],
+   "pin": "effbc9d304289aa1e3f6797c199ec239bdff99474279f54b75e08c5395a36c7c"
+  },
+  "cis:cis-google-android-1-6-0-1-15": {
+   "defaultMeets": true,
+   "pin": "cd6762f8dea255744f345b06d452a82ba0248313272dc58635fa49b33ff8d6ad"
+  },
+  "cis:cis-google-android-1-6-0-1-16": {
+   "defaultMeets": true,
+   "pin": "6d47586a6ce2937fafeb711eca4be83a75ec56873d7b74916975f784a92a017a"
+  },
+  "cis:cis-google-android-1-6-0-1-17": {
+   "question": "Force Google Play Protect scanning?",
+   "asks": "Google Play Protect scans the device for threats",
+   "why": "Play Protect checks installed apps against known malware.",
+   "effect": {
+    "comply": "Apps are scanned, and people cannot switch the scan off.",
+    "deviate": "People can turn the scan off."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, force it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it to people"
+    }
+   ],
+   "pin": "02706646330833faac6dd0287203205343624a07184767fda5ee21b98d5b7b84"
+  },
+  "cis:cis-google-android-1-6-0-1-18": {
+   "attest": true,
+   "pin": "f7514b70e2d5d4a6c5cb93a1e893d69af02dd663b413729de6b2906692f482a8"
+  },
+  "cis:cis-google-android-1-6-0-1-19": {
+   "attest": true,
+   "pin": "f14ebd7a0ee682cc38e898a364141058bd3527ff3ad0721961ca31277518a7ed"
+  },
+  "cis:cis-google-android-1-6-0-1-2": {
+   "question": "Require a complex screen lock?",
+   "asks": "A screen lock with a complex passcode is required",
+   "why": "A phone without a strong lock gives whoever finds it access to everything on it.",
+   "effect": {
+    "comply": "People must unlock the phone with a complex passcode; swipe, pattern and simple PINs are not accepted.",
+    "deviate": "People may pick a weaker lock, or none, within what the system allows."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, require it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it open"
+    }
+   ],
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_PASSCODE",
+     "values": {
+      "quality": "COMPLEX"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "5803201e0137088b677585336e8327313714965ff4eb593a79697adaf38acb89"
+  },
+  "cis:cis-google-android-1-6-0-1-20": {
+   "question": "Lock the screen after at most 2 minutes?",
+   "asks": "The screen times out after at most 2 minutes",
+   "why": "A phone left open on a desk is open to anyone who walks by.",
+   "effect": {
+    "comply": "The screen switches off and locks after two minutes or less, and people cannot change that.",
+    "deviate": "People can choose a longer screen timeout."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, 2 minutes or less"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow longer"
+    }
+   ],
+   "askIn": "normal",
+   "mapping": "verified",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DISPLAY",
+     "values": {
+      "screenTimeoutMode": "SCREEN_TIMEOUT_ENFORCED",
+      "screenTimeout": 120000
+     }
+    }
+   ],
+   "constraints": [
+    {
+     "path": "/screenTimeoutMode",
+     "operator": "equals",
+     "value": "SCREEN_TIMEOUT_ENFORCED",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/screenTimeout",
+     "operator": "atMost",
+     "value": 120000,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "pin": "c6d516ee6fd5fa7c530e77238826e20e99bc86ca07d36ac116e4ed9deeacd147"
+  },
+  "cis:cis-google-android-1-6-0-1-21": {
+   "attest": true,
+   "pin": "da598ab2bb9b3280f14e4f9d5076f94b2ae377146b0802959a45991645a46897"
+  },
+  "cis:cis-google-android-1-6-0-1-22": {
+   "question": "Update apps over Wi-Fi only, or always?",
+   "asks": "Apps are kept up to date automatically over Wi-Fi",
+   "why": "Outdated apps keep known security holes.",
+   "effect": {
+    "comply": "Apps update on their own, only while the phone is on Wi-Fi.",
+    "deviate": "App updates follow the user's choice or the store default."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Wi-Fi only"
+    },
+    {
+     "id": "deviate",
+     "label": "Not this way"
+    }
+   ],
+   "mapping": "verified",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
+     "values": {
+      "appAutoUpdatePolicy": "WIFI_ONLY"
+     }
+    }
+   ],
+   "pin": "45d6966a78c2d9e369881141986e67da3cb111520d987fc169fd83b116c278cd"
+  },
+  "cis:cis-google-android-1-6-0-1-23": {
+   "question": "Stop people from adding users?",
+   "asks": "Adding users from the lock screen is not allowed",
+   "why": "Extra users get their own data and apps outside the managed setup.",
+   "effect": {
+    "comply": "Nobody can add a user or a guest from the lock screen or the settings.",
+    "deviate": "People can add users and guests."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, stop it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "addUserDisabled": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "51426b42aa3698008a541b04cfbb2ee081831b2d1e04efc95318207044a49fa9"
+  },
+  "cis:cis-google-android-1-6-0-1-24": {
+   "question": "Stop people from adding users?",
+   "asks": "Guest profiles cannot exist",
+   "why": "A guest profile is a way around the managed lock and apps.",
+   "effect": {
+    "comply": "Nobody can add a user or a guest from the lock screen or the settings.",
+    "deviate": "People can add users and guests."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, stop it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "addUserDisabled": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "6784a767076f2ec05dc07b38190e1beeb0240b15e5c59e969fc7704cee555cbb"
+  },
+  "cis:cis-google-android-1-6-0-1-25": {
+   "attest": true,
+   "pin": "3a7de065efae829c5aef945f79cfcc1dce7426c9d56fdf6e29a8baa18b72cad7"
+  },
+  "cis:cis-google-android-1-6-0-1-26": {
+   "question": "Block new Bluetooth pairings?",
+   "asks": "Bluetooth pairing is locked down",
+   "why": "Pairing with an unknown device can open a path to the phone.",
+   "effect": {
+    "comply": "People cannot set up new Bluetooth connections; existing ones stay.",
+    "deviate": "People can pair new Bluetooth devices."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "askIn": "normal",
+   "mapping": "verified",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "bluetoothConfigDisabled": true
+     }
+    }
+   ],
+   "pin": "118f957251e1b284d7a9d2960fa20ea903b6b5382d2ed84f99e2ed494297deb3"
+  },
+  "cis:cis-google-android-1-6-0-1-27": {
+   "question": "Allow only the built-in keyboard?",
+   "asks": "No third-party keyboards are used",
+   "why": "A keyboard app sees everything that is typed, including passwords.",
+   "effect": {
+    "comply": "Only the keyboard that ships with the phone can be used.",
+    "deviate": "People can install and use any keyboard app."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, built-in only"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow others"
+    }
+   ],
+   "askIn": "normal",
+   "mapping": "verified",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_RESTRICTION",
+     "values": {
+      "permittedInputMethodsMode": "SYSTEM_ONLY"
+     }
+    }
+   ],
+   "pin": "159115f285dcec635fd7aa6ae4c62fa54b246b1d58f538d481259e122121de6c"
+  },
+  "cis:cis-google-android-1-6-0-1-28": {
+   "attest": true,
+   "pin": "9e4b238bd9f962cbe05a549aae667582ae24c0c89a726296462c32dbb10bcc3c"
+  },
+  "cis:cis-google-android-1-6-0-1-3": {
+   "question": "Require a complex screen lock?",
+   "asks": "Unlock patterns are not used, so nobody can read one off the screen",
+   "why": "A pattern leaves a trace on the glass that can be read in the right light.",
+   "effect": {
+    "comply": "The complex passcode rules out pattern locks.",
+    "deviate": "People may still choose an unlock pattern."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, no patterns"
+    },
+    {
+     "id": "deviate",
+     "label": "No, patterns are fine"
+    }
+   ],
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_PASSCODE",
+     "values": {
+      "quality": "COMPLEX"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "997d15a108db91ea8cff3dc3b70e61022157e4fa084e1a2917805dd6833a529c"
+  },
+  "cis:cis-google-android-1-6-0-1-4": {
+   "attest": true,
+   "pin": "468b9c2b798048f9059b1475db20b03b9c2e2e99cc7e0f3028f2f22eb9026acb"
+  },
+  "cis:cis-google-android-1-6-0-1-5": {
+   "defaultMeets": true,
+   "pin": "a94caf1517795b73d333ce34180eae8de80c922808e7a6a0dd84faef62520965"
+  },
+  "cis:cis-google-android-1-6-0-1-6": {
+   "question": "Show a message on the lock screen?",
+   "asks": "A message from the organization is set on the lock screen",
+   "why": "Someone who finds a lost phone can see whom to return it to without unlocking it.",
+   "effect": {
+    "comply": "The lock screen shows a short message that people cannot change.",
+    "deviate": "The lock screen shows no message of its own."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, show a message"
+    },
+    {
+     "id": "deviate",
+     "label": "No, show nothing"
+    }
+   ],
+   "askIn": "normal",
+   "mapping": "verified",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_LOCK_SCREEN_MESSAGES",
+     "values": {
+      "deviceOwnerLockScreenInfo": {
+       "defaultMessage": "This device is managed by your organization. If found, please return it to IT support."
+      }
+     }
+    }
+   ],
+   "constraints": [
+    {
+     "path": "/deviceOwnerLockScreenInfo/defaultMessage",
+     "operator": "equals",
+     "value": "This device is managed by your organization. If found, please return it to IT support.",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "parameter": {
+    "path": "/deviceOwnerLockScreenInfo/defaultMessage",
+    "valueType": "string",
+    "defaultValue": "This device is managed by your organization. If found, please return it to IT support."
+   },
+   "pin": "ddcca3640c33ae84a96f39f7d79e8bb9bb0c4a1d26bed04437e9a0de06798864"
+  },
+  "cis:cis-google-android-1-6-0-1-7": {
+   "question": "Refuse open and old Wi-Fi networks?",
+   "asks": "Only Wi-Fi networks with at least personal security are allowed",
+   "why": "Open Wi-Fi lets anyone nearby read or alter the traffic of the phone.",
+   "effect": {
+    "comply": "The phone will not join open or WEP networks, so some hotel and event networks stop working.",
+    "deviate": "People may join any Wi-Fi network, including open ones."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, refuse them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "askIn": "normal",
+   "mapping": "verified",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_RADIO_STATE",
+     "values": {
+      "minimumWifiSecurityLevel": "PERSONAL_NETWORK_SECURITY"
+     }
+    }
+   ],
+   "pin": "0f66671cd1b607eb3f8f3a139f4e82583d6ce97a2164d55eafefed09f8386e0b"
+  },
+  "cis:cis-google-android-1-6-0-1-8": {
+   "attest": true,
+   "pin": "999da8f4c16468cea80ffd854129ec52a90f5f19ad80cc5b11017ccb46645468"
+  },
+  "cis:cis-google-android-1-6-0-1-9": {
+   "question": "Block developer options?",
+   "asks": "Developer options are switched off",
+   "why": "Developer options open debugging and testing paths that bypass normal protections.",
+   "effect": {
+    "comply": "The developer menu is hidden and USB debugging cannot be turned on.",
+    "deviate": "People can switch on developer options and debugging."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "pin": "62db370a326178289ccc744b5e3af8b52bb20dad26fbf7774b50b51766527ac3"
+  },
+  "cis:cis-google-android-1-6-0-2-1": {
+   "question": "Hide notifications on the lock screen?",
+   "asks": "The lock screen shows no notifications",
+   "why": "Notifications can show message text or codes to anyone who looks at a locked phone.",
+   "effect": {
+    "comply": "A locked phone shows no notification at all until it is unlocked.",
+    "deviate": "Notifications appear on the lock screen."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, hide them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, show them"
+    }
+   ],
+   "pin": "22361e214739a321bee5cb89cff09ad95aa65e56dd8610939e1c9c182cd36036"
+  },
+  "cis:cis-google-android-1-6-0-2-10": {
+   "defaultMeets": true,
+   "pin": "2a2c04bb4f3402e5cd54277b767243cdddc352179a83548b218d1c8c2a3a5dd5"
+  },
+  "cis:cis-google-android-1-6-0-2-11": {
+   "defaultMeets": true,
+   "pin": "15dca9910be5244185e321d3dbf242c9563249186919c13d3bdbcfda037f7a7b"
+  },
+  "cis:cis-google-android-1-6-0-2-2": {
+   "defaultMeets": true,
+   "pin": "635636526002e79f72fcdbd8ab3ff9936274d9381cc0f19e3e940aa9820e3b6a"
+  },
+  "cis:cis-google-android-1-6-0-2-3": {
+   "attest": true,
+   "pin": "46312bed819b2af0bb2e5bbbd30bb513e117f77e3390d2d23630f9d3af9122f1"
+  },
+  "cis:cis-google-android-1-6-0-2-4": {
+   "attest": true,
+   "pin": "e00031734fff02a8940e1a8b2106ee7d3b2f2f228e3f97bf7bfa78ebf2f9db7e"
+  },
+  "cis:cis-google-android-1-6-0-2-5": {
+   "attest": true,
+   "pin": "61ff0d0da62788337f0e6852bda4cbf5ee09b04a7248621d03113bcc9573f342"
+  },
+  "cis:cis-google-android-1-6-0-2-6": {
+   "attest": true,
+   "pin": "a43fa3966895ad265c3f75c45c0eb2396dd324d34eb5c3db9848b89c3a65a19a"
+  },
+  "cis:cis-google-android-1-6-0-2-7": {
+   "attest": true,
+   "pin": "91c7d26c5f920477b326f65eb1ae62dc64c89055cc25be0046de58f08fe65256"
+  },
+  "cis:cis-google-android-1-6-0-2-8": {
+   "attest": true,
+   "pin": "2a36e0b3027ed55108159b9556b996ad6f111005926247cf8e4f2485afb2dcba"
+  },
+  "cis:cis-google-android-1-6-0-2-9": {
+   "attest": true,
+   "pin": "55e242596064330c17da1f671691a87b896ac7a40eafc1986f8683016dadac6e"
+  },
+  "vendor:android-001-enforcegoogleplayprotectonmanageddevices": {
+   "question": "Force Google Play Protect scanning?",
+   "asks": "Google Play Protect is enforced",
+   "why": "Play Protect checks installed apps against known malware.",
+   "effect": {
+    "comply": "Apps are scanned, and people cannot switch the scan off.",
+    "deviate": "People can turn the scan off."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, force it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it to people"
+    }
+   ],
+   "pin": "8742335f83719d85c31c329939548233a0dabb77c67631bd9e5e9a99a7aadabf"
+  },
+  "vendor:android-002-blockinstallationfromunknownsourcesbydefault": {
+   "question": "Block apps from unknown sources?",
+   "asks": "Unknown sources are blocked by default",
+   "why": "Apps from outside the managed store are the usual way malware reaches a phone.",
+   "effect": {
+    "comply": "Apps can only come from the managed Play Store; downloaded APK files do not install.",
+    "deviate": "People can install apps from any source they choose."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "pin": "35ecb2ba9c10793b6668981f3e6d14e9c8370c3805ebb3517cade88164ede95e"
+  },
+  "vendor:android-003-blockdebuggingfeaturesbydefault": {
+   "question": "Block developer options?",
+   "asks": "Debugging features are blocked",
+   "why": "Developer options open debugging and testing paths that bypass normal protections.",
+   "effect": {
+    "comply": "The developer menu is hidden and USB debugging cannot be turned on.",
+    "deviate": "People can switch on developer options and debugging."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "pin": "127949bb4a3866f8dc12c3676bcb2ba3487958dba20e17618db0592c74920b86"
+  },
+  "vendor:android-004-disablesafebootbydefault": {
+   "question": "Block safe mode?",
+   "asks": "Safe boot is disabled",
+   "why": "Safe mode starts the phone without managed apps and settings.",
+   "effect": {
+    "comply": "People cannot restart the phone in safe mode.",
+    "deviate": "People can restart in safe mode to get around the managed apps."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "f6a5f2b090fa202097b8df4a1acdaac01bf1b3e95a26175908edf8aeee5f9b2f"
+  },
+  "vendor:android-005-turnonverifyappsbydefault": {
+   "question": "Force Google Play Protect scanning?",
+   "asks": "Verify Apps is turned on",
+   "why": "Play Protect checks installed apps against known malware.",
+   "effect": {
+    "comply": "Apps are scanned, and people cannot switch the scan off.",
+    "deviate": "People can turn the scan off."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, force it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it to people"
+    }
+   ],
+   "pin": "4c2082f00489ac8550c5ce3c59c8715e964920fb95909a14854c83a6fa07cfcf"
+  },
+  "vendor:android-008-offerautomaticotasystemupdates": {
+   "question": "How should Android system updates be installed?",
+   "asks": "Updates install automatically as soon as they are available",
+   "why": "Updates close security holes, but they restart the phone, so the time they install matters.",
+   "effect": {
+    "comply": "Updates install on their own as soon as the phone has them, at any time of day.",
+    "deviate": "Another update type applies."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Install at once"
+    },
+    {
+     "id": "deviate",
+     "label": "Not this way"
+    }
+   ],
+   "pin": "a82dcdf6a28ef92c08edb3bf4d39fb80aad9d6d619bcf7aecb66af258e093547"
+  },
+  "vendor:android-009-useamaintenancewindowforotasystemupdates": {
+   "question": "How should Android system updates be installed?",
+   "asks": "Updates install in a nightly maintenance window",
+   "why": "Updates close security holes, but they restart the phone, so the time they install matters.",
+   "effect": {
+    "comply": "Updates wait for the daily window in the policy (early morning) and then install without a prompt.",
+    "deviate": "Another update type applies."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Nightly window"
+    },
+    {
+     "id": "deviate",
+     "label": "Not this way"
+    }
+   ],
+   "pin": "f28a0ec1ce9b0bbef01e6579e563796aab53a7a22b704442262f7023a6a34dfe"
+  },
+  "vendor:android-010-postponeotasystemupdatesforupto30days": {
+   "question": "How should Android system updates be installed?",
+   "asks": "Updates may be postponed for up to 30 days",
+   "why": "Updates close security holes, but they restart the phone, so the time they install matters.",
+   "effect": {
+    "comply": "The phone holds back system updates for up to 30 days and then installs them; security fixes arrive late.",
+    "deviate": "Another update type applies."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Postpone up to 30 days"
+    },
+    {
+     "id": "deviate",
+     "label": "Not this way"
+    }
+   ],
+   "pin": "6bca70e70c2b19058717bf7459578587d88170e64de2eaf2acc5df6db392d9b0"
+  },
+  "vendor:android-012-enforceautomaticdateandtimesettings": {
+   "question": "Take date and time from the network?",
+   "asks": "Automatic date and time are enforced",
+   "why": "Wrong clocks break certificates and make logs hard to trust.",
+   "effect": {
+    "comply": "People cannot set the date, time or time zone by hand.",
+    "deviate": "People can set the clock themselves."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, use network time"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow manual time"
+    }
+   ],
+   "pin": "ed77a766fd31460f22f76b1550a83544bb12fb62210a2a9fa398d436a5731ba4"
+  },
+  "vendor:android-014-useamanageddevicesecuritychallenge": {
+   "question": "Require a complex screen lock?",
+   "asks": "The device security challenge follows a complex passcode rule",
+   "why": "The passcode quality is what Android measures a device lock against.",
+   "effect": {
+    "comply": "People must set a complex passcode before they can use the phone.",
+    "deviate": "The passcode quality stays as the system or the user sets it."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, require it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it open"
+    }
+   ],
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "ANDROID_ENTERPRISE_DEVICE_PASSCODE",
+     "values": {
+      "quality": "COMPLEX"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "73519e0f8abbcbdc6421269e289259894fcd04c7e277b29fb441737dfb67b6e2"
+  },
+  "vendor:android-015-waitforhbkareissuancewhenpostureisunspecified": {
+   "attest": true,
+   "pin": "b342251f3cf88e031980e89d38de659b3694b253eb306678eb8c0cb530dd9105"
+  },
+  "vendor:android-016-lockthebootloaderwhenunknownosisreported": {
+   "attest": true,
+   "pin": "76e5591f90454c94d06394449824f95b4081ade9c6120ae41c277c30670813a4"
+  },
+  "vendor:android-019-installappupdatesimmediatelywhenapproved": {
+   "question": "Update apps over Wi-Fi only, or always?",
+   "asks": "Approved app updates install immediately, on any network",
+   "why": "Outdated apps keep known security holes.",
+   "effect": {
+    "comply": "Apps update as soon as an approved version exists, also over mobile data.",
+    "deviate": "App updates follow the user's choice or the store default."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Always, any network"
+    },
+    {
+     "id": "deviate",
+     "label": "Not this way"
+    }
+   ],
+   "pin": "f9e73be012322e05316c78cce01474725627077606b9c5c41edf9f354e072be5"
+  }
+ },
+ "bundles": [
+  {
+   "id": "android-device-lock",
+   "askIn": "quick",
+   "question": "How strict should the screen lock be?",
+   "why": "The lock is the first barrier when a phone is lost or left on a desk.",
+   "answers": [
+    {
+     "id": "strict",
+     "label": "Complex passcode, 2-minute timeout",
+     "effect": "A complex passcode is required and the screen locks after two minutes or less.",
+     "apply": "comply"
+    },
+    {
+     "id": "passcode-only",
+     "label": "Complex passcode, any timeout",
+     "effect": "A complex passcode is required; people choose how fast the screen locks.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-google-android-1-6-0-1-20": "deviate"
+     }
+    },
+    {
+     "id": "relaxed",
+     "label": "Leave it to people",
+     "effect": "People choose their own lock and timeout.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "passcode-only",
+    "managed": "strict",
+    "high": "strict"
+   },
+   "items": [
+    "cis:cis-google-android-1-6-0-1-2",
+    "cis:cis-google-android-1-6-0-1-3",
+    "vendor:android-014-useamanageddevicesecuritychallenge",
+    "cis:cis-google-android-1-6-0-1-20"
+   ]
+  },
+  {
+   "id": "android-lock-screen",
+   "askIn": "quick",
+   "question": "What may the lock screen show?",
+   "why": "Whatever the lock screen shows is visible to anyone who holds the phone.",
+   "answers": [
+    {
+     "id": "locked-down",
+     "label": "Message only",
+     "effect": "An owner message shows; no notifications, and Smart Lock is off.",
+     "apply": "comply"
+    },
+    {
+     "id": "notifications",
+     "label": "Message and notifications",
+     "effect": "An owner message and notifications show; Smart Lock is off.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-google-android-1-6-0-2-1": "deviate"
+     }
+    },
+    {
+     "id": "open",
+     "label": "No limits",
+     "effect": "Notifications and Smart Lock stay available and no message is set.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "notifications",
+    "managed": "locked-down",
+    "high": "locked-down"
+   },
+   "items": [
+    "cis:cis-google-android-1-6-0-1-6",
+    "cis:cis-google-android-1-6-0-1-12",
+    "cis:cis-google-android-1-6-0-2-1"
+   ]
+  },
+  {
+   "id": "android-app-sources",
+   "askIn": "quick",
+   "question": "Keep apps to the managed store and scan them?",
+   "why": "Apps from outside the store and a phone with debugging open are the usual ways in for malware.",
+   "answers": [
+    {
+     "id": "locked-down",
+     "label": "Yes, managed store and scanning",
+     "effect": "Unknown sources and developer options are blocked, Play Protect scanning is forced and safe mode is blocked.",
+     "apply": "comply"
+    },
+    {
+     "id": "keep-debugging",
+     "label": "Yes, but leave developer options",
+     "effect": "Unknown sources are blocked and scanning is forced; developer options stay available.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-google-android-1-6-0-1-9": "deviate",
+      "vendor:android-003-blockdebuggingfeaturesbydefault": "deviate"
+     }
+    },
+    {
+     "id": "open",
+     "label": "No limits",
+     "effect": "People can install from any source and use developer options.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "keep-debugging",
+    "managed": "locked-down",
+    "high": "locked-down"
+   },
+   "items": [
+    "cis:cis-google-android-1-6-0-1-9",
+    "vendor:android-003-blockdebuggingfeaturesbydefault",
+    "cis:cis-google-android-1-6-0-1-10",
+    "vendor:android-002-blockinstallationfromunknownsourcesbydefault",
+    "cis:cis-google-android-1-6-0-1-17",
+    "vendor:android-001-enforcegoogleplayprotectonmanageddevices",
+    "vendor:android-005-turnonverifyappsbydefault",
+    "vendor:android-004-disablesafebootbydefault"
+   ]
+  },
+  {
+   "id": "android-user-control",
+   "askIn": "quick",
+   "question": "How much may people change on the phone?",
+   "why": "Extra users, keyboards and Bluetooth pairings are ways to move data around the managed setup.",
+   "answers": [
+    {
+     "id": "locked-down",
+     "label": "Nothing extra",
+     "effect": "No added users or guests, only the built-in keyboard, and no new Bluetooth pairings.",
+     "apply": "comply"
+    },
+    {
+     "id": "no-users",
+     "label": "Block users only",
+     "effect": "No added users or guests; keyboards and Bluetooth pairings stay open.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-google-android-1-6-0-1-26": "deviate",
+      "cis:cis-google-android-1-6-0-1-27": "deviate"
+     }
+    },
+    {
+     "id": "open",
+     "label": "Leave it to people",
+     "effect": "People can add users, install keyboards and pair devices.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "no-users",
+    "managed": "locked-down",
+    "high": "locked-down"
+   },
+   "items": [
+    "cis:cis-google-android-1-6-0-1-23",
+    "cis:cis-google-android-1-6-0-1-24",
+    "cis:cis-google-android-1-6-0-1-26",
+    "cis:cis-google-android-1-6-0-1-27"
+   ]
+  },
+  {
+   "id": "android-network-time",
+   "askIn": "quick",
+   "question": "Require safe Wi-Fi and network time?",
+   "why": "Open networks and a wrong clock both weaken the connection of the phone.",
+   "answers": [
+    {
+     "id": "both",
+     "label": "Yes, both",
+     "effect": "Open Wi-Fi is refused and date and time come from the network.",
+     "apply": "comply"
+    },
+    {
+     "id": "time-only",
+     "label": "Network time only",
+     "effect": "Date and time come from the network; open Wi-Fi stays possible.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-google-android-1-6-0-1-7": "deviate"
+     }
+    },
+    {
+     "id": "neither",
+     "label": "Neither",
+     "effect": "People may join open Wi-Fi and set the clock by hand.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "time-only",
+    "managed": "both",
+    "high": "both"
+   },
+   "items": [
+    "cis:cis-google-android-1-6-0-1-7",
+    "cis:cis-google-android-1-6-0-1-14",
+    "vendor:android-012-enforceautomaticdateandtimesettings"
+   ]
+  },
+  {
+   "id": "android-platform-defaults",
+   "askIn": "quick",
+   "question": "Are Android's own defaults enough for locking, locating and Chrome?",
+   "why": "For these items the Android default already is the state the benchmark asks for; nothing is set.",
+   "answers": [
+    {
+     "id": "defaults",
+     "label": "Yes, the defaults do",
+     "effect": "Nothing is set; the Android default stays in force and counts as half met.",
+     "apply": "comply"
+    },
+    {
+     "id": "no",
+     "label": "No, we want more",
+     "effect": "These items stay open as deviations until a setting exists.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "defaults",
+    "managed": "defaults",
+    "high": "defaults"
+   },
+   "items": [
+    "cis:cis-google-android-1-6-0-1-5",
+    "cis:cis-google-android-1-6-0-1-11",
+    "cis:cis-google-android-1-6-0-1-15",
+    "cis:cis-google-android-1-6-0-1-16",
+    "cis:cis-google-android-1-6-0-2-2",
+    "cis:cis-google-android-1-6-0-2-10",
+    "cis:cis-google-android-1-6-0-2-11",
+    "cis:cis-google-android-1-6-0-3-1",
+    "cis:cis-google-android-1-6-0-3-2",
+    "cis:cis-google-android-1-6-0-3-4"
+   ]
+  }
+ ]
+}

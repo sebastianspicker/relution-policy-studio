@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "modular-target",
     "platform": "WINDOWS",
-    "generatedAt": "2026-11-16T15:29:40Z",
+    "generatedAt": "2026-11-16T16:36:16Z",
     "module": {
       "kind": "relution-native",
       "target": "WINDOWS_RESTRICTION",
@@ -65,8 +65,9 @@
             "sys-2-2-3-windows",
             "fd-aenderungen-2023",
             "it-grundschutz-errata-2023",
-            "cis-microsoft-windows-11-standalone-5-0-0",
+            "cis-microsoft-windows-11-enterprise-5-1-1",
             "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0",
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "sourceRules": [

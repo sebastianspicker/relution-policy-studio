@@ -47,6 +47,10 @@
       "type": "array",
       "maxItems": 1000,
       "items": { "type": "object" }
+    },
+    "wizard": {
+      "description": "Optional answers file of the policy wizard (devices, mode, one answer per item and device kind); its content is validated by the wizard.",
+      "type": "object"
     }
   },
   "additionalProperties": false,

@@ -14,7 +14,10 @@ import {SaveMap} from './SaveMap';
 import {ArtifactFlow} from './ArtifactFlow';
 import {download} from './api';
 import {usePendingAssuranceReceipt} from './assurance-receipts';
+import {Wizard} from './Wizard';
 const descriptions: Partial<Record<Section, string>> = {
+  Wizard:
+    'Choose devices, answer the questions of one mode, build one archive per device kind and read the score of the built files.',
   Institution:
     'Organizations, locations, cohorts and blueprints that scope can refer to. Identifiers stay stable when names change.',
   Intent: 'The outcomes policy has to achieve, recorded before any setting is chosen.',
@@ -56,9 +59,9 @@ export default function App() {
       window.scrollTo({top: 0});
     });
   }
-  function reloadWorkspace() {
+  function reloadWorkspace(view: Section = 'Changes') {
     const url = new URL(location.href);
-    url.searchParams.set('view', 'Changes');
+    url.searchParams.set('view', view);
     history.replaceState(null, '', url);
     location.reload();
   }
@@ -261,13 +264,15 @@ export default function App() {
         {!guided && section !== 'Overview' && (
           <header className="page-heading">
             <h1 tabIndex={-1}>
-              {section === 'Intent'
-                ? 'Policy intent'
-                : section === 'Review'
-                  ? 'Review package'
-                  : section === 'Policies' && c?.policy
-                    ? String(c.policy.document.name ?? 'Policy tools')
-                    : section}
+              {section === 'Wizard'
+                ? 'Policy wizard'
+                : section === 'Intent'
+                  ? 'Policy intent'
+                  : section === 'Review'
+                    ? 'Review package'
+                    : section === 'Policies' && c?.policy
+                      ? String(c.policy.document.name ?? 'Policy tools')
+                      : section}
             </h1>
             {descriptions[section] && <p>{descriptions[section]}</p>}
           </header>
@@ -360,6 +365,15 @@ export default function App() {
                 Go to projects
               </button>
             </Empty>
+          ) : section === 'Wizard' ? (
+            <Wizard
+              project={p.project}
+              update={p.update}
+              flush={p.flush}
+              refreshSaved={p.refreshSaved}
+              reloadWorkspace={reloadWorkspace}
+              c={c}
+            />
           ) : section === 'Institution' ? (
             <>
               <Institution project={p.project} update={p.update} />

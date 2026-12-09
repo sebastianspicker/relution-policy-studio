@@ -14,8 +14,8 @@ export function compressEntry(data: Buffer): Buffer {
   return deflateRawSync(data);
 }
 
-export function decompressEntry(name: string, method: number, compressedData: Buffer, expectedSize: number): Buffer {
-  if (expectedSize > MAX_ZIP_ENTRY_UNCOMPRESSED_BYTES) throw new Error(`ZIP entry ${name} exceeds the supported size limit (${String(MAX_ZIP_ENTRY_UNCOMPRESSED_BYTES)} bytes)`);
+export function decompressEntry(name: string, method: number, compressedData: Buffer, expectedSize: number, maxBytes = MAX_ZIP_ENTRY_UNCOMPRESSED_BYTES): Buffer {
+  if (expectedSize > maxBytes) throw new Error(`ZIP entry ${name} exceeds the supported size limit (${String(maxBytes)} bytes)`);
   if (method === METHOD_STORED) return assertExpectedSize(name, Buffer.from(compressedData), expectedSize, "stored");
   if (method === METHOD_DEFLATED) return inflateDeflatedEntry(name, compressedData, expectedSize);
   throw new Error(`Unsupported ZIP compression method ${method} for ${name}`);

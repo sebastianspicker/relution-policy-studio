@@ -108,7 +108,7 @@ def windows_source_context(title: str, help_by_title: dict[str, str]) -> dict[st
         }
     return {
         "sourceIds": source_ids,
-        "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+        "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
         "reasonSource": "microsoft-intune-windows-mdm-baseline-settings",
     }
 

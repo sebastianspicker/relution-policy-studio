@@ -17,6 +17,9 @@ export interface TemplateRefreshSourceOptions {
 
 const MAX_TEMPLATE_REFRESH_JAR_BYTES = 512 * 1024 * 1024;
 
+// Relution 27.x JARs exceed the default ZIP limits (10,256 entries, 365 MB, one 60 MB library); the JAR size cap above still bounds the read.
+export const TEMPLATE_REFRESH_ZIP_LIMITS = { maxEntries: 20_000, maxEntryUncompressedBytes: 128 * 1024 * 1024, maxTotalCompressedBytes: MAX_TEMPLATE_REFRESH_JAR_BYTES } as const;
+
 export function readTemplateRefreshSource(options: TemplateRefreshSourceOptions): TemplateRefreshSourceJar {
   if (options.jar !== undefined) {
     return {

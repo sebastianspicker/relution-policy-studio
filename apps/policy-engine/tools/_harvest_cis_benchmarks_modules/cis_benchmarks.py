@@ -140,6 +140,17 @@ BENCHMARKS: tuple[BenchmarkSpec, ...] = (
         ),
     ),
     BenchmarkSpec(
+        benchmark_id="cis-apple-macos-27-golden-gate-1-0-0",
+        file_name="CIS_Apple_macOS_27_Golden_Gate_Benchmark_v1.0.0.pdf",
+        benchmark_title="CIS Apple macOS 27 Golden Gate Benchmark",
+        platform="MACOS",
+        family_source_id="cis-apple-macos-family",
+        management_surface="APPLE_CONFIGURATION_PROFILE",
+        details=BenchmarkDetails(
+            os_family="MACOS", version="1.0.0", document_date="2026-10-30"
+        ),
+    ),
+    BenchmarkSpec(
         benchmark_id="cis-google-android-1-6-0",
         file_name="CIS_Google_Android_Benchmark_v1.6.0.pdf",
         benchmark_title="CIS Google Android Benchmark",
@@ -159,6 +170,17 @@ BENCHMARKS: tuple[BenchmarkSpec, ...] = (
         management_surface="WINDOWS_GROUP_POLICY",
         details=BenchmarkDetails(
             os_family="WINDOWS", version="1.0.0", document_date="2025-11-26"
+        ),
+    ),
+    BenchmarkSpec(
+        benchmark_id="cis-microsoft-windows-11-enterprise-5-1-1",
+        file_name="CIS_Microsoft_Windows_11_Enterprise_Benchmark_v5.1.1.pdf",
+        benchmark_title="CIS Microsoft Windows 11 Enterprise Benchmark",
+        platform="WINDOWS",
+        family_source_id="cis-windows-desktop-family",
+        management_surface="WINDOWS_GROUP_POLICY",
+        details=BenchmarkDetails(
+            os_family="WINDOWS", version="5.1.1", document_date="2026-11-03"
         ),
     ),
     BenchmarkSpec(

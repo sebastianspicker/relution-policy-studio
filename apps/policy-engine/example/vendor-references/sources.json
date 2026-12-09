@@ -6,7 +6,7 @@
     ],
     "title": "Security baselines",
     "document_date": "2025-08-18",
-    "verified_as_of": "2026-04-23",
+    "verified_as_of": "2026-11-16",
     "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines",
     "type": "framework-guide",
     "note": "Microsoft's current baseline principles and delivery overview for Windows security baselines."
@@ -18,10 +18,10 @@
     ],
     "title": "Microsoft Security Compliance Toolkit - How to use",
     "document_date": "2025-08-18",
-    "verified_as_of": "2026-04-23",
+    "verified_as_of": "2026-11-16",
     "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10",
     "type": "toolkit-guide",
-    "note": "Microsoft's official toolkit guide for downloading and applying Windows baselines."
+    "note": "Microsoft's official toolkit guide for downloading and applying Windows baselines. Lists Windows 11 versions 26H2, 25H2, 24H2 and 23H2 as available baselines."
   },
   {
     "id": "microsoft-security-baselines-support-matrix",
@@ -30,10 +30,10 @@
     ],
     "title": "Get support for security baselines",
     "document_date": "2025-08-18",
-    "verified_as_of": "2026-04-23",
+    "verified_as_of": "2026-11-16",
     "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/get-support-for-security-baselines",
     "type": "support-matrix",
-    "note": "Includes Microsoft baseline release matrix. Still lists Windows 11 24H2 and Windows 10 22H2 in the Learn matrix."
+    "note": "Includes Microsoft baseline release matrix. As verified on 2026-11-16 it lists Windows 11 26H2 (baseline release September 2026), 25H2 (September 2025), 24H2 (October 2024) and 23H2 (October 2023)."
   },
   {
     "id": "microsoft-windows-11-release-information",
@@ -41,11 +41,11 @@
       "windows"
     ],
     "title": "Windows 11 - release information",
-    "document_date": null,
-    "verified_as_of": "2026-04-23",
+    "document_date": "2026-11-13",
+    "verified_as_of": "2026-11-16",
     "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
     "type": "release-tracking",
-    "note": "Current Windows release tracking page. As verified on 2026-04-23 it lists Windows 11 26H1 as available from 2026-02-10 and Windows 11 25H2 from 2025-09-30."
+    "note": "Current Windows release tracking page. As verified on 2026-11-16 it lists Windows 11 26H2 as generally available from 2026-09-29, 26H1 from 2026-02-10 and 25H2 from 2025-09-30."
   },
   {
     "id": "microsoft-windows-11-25h2-security-baseline",
@@ -54,10 +54,10 @@
     ],
     "title": "Windows 11, version 25H2 security baseline",
     "document_date": "2025-09-30",
-    "verified_as_of": "2026-04-23",
+    "verified_as_of": "2026-11-16",
     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-25h2-security-baseline/4456231",
     "type": "baseline-package-post",
-    "note": "Latest named Windows client security baseline package I verified. Official Microsoft Security Baselines blog post."
+    "note": "Official Microsoft Security Baselines blog post for the Windows 11 version 25H2 baseline (published 2025-09-30). Superseded as newest baseline by the Windows 11 version 26H2 post."
   },
   {
     "id": "microsoft-intune-windows-mdm-baseline-settings",
@@ -65,11 +65,11 @@
       "windows"
     ],
     "title": "Windows MDM security baseline settings reference for Microsoft Intune",
-    "document_date": "2026-04-16",
-    "verified_as_of": "2026-04-23",
-    "url": "https://learn.microsoft.com/en-us/intune/intune-service/protect/security-baseline-settings-mdm-all",
+    "document_date": "2026-09-30",
+    "verified_as_of": "2026-11-16",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/ref-windows-mdm-settings",
     "type": "baseline-settings-reference",
-    "note": "Current Microsoft Learn reference that exposes the default settings for the Intune Windows 11 version 25H2 security baseline, including only MDM-applicable settings."
+    "note": "Current Microsoft Learn reference (moved from intune/intune-service/protect/security-baseline-settings-mdm-all, which redirects here) that exposes the default settings of the Intune Windows security baselines for versions 26H2, 25H2, 24H2 and 23H2, including only MDM-applicable settings. The harvested derived data is the version 26H2 section."
   },
   {
     "id": "microsoft-windows-11-24h2-security-baseline-zip",
@@ -78,10 +78,46 @@
     ],
     "title": "Windows 11 v24H2 Security Baseline.zip",
     "document_date": "2025-02-14",
-    "verified_as_of": "2026-04-23",
+    "verified_as_of": "2026-11-16",
     "url": "https://download.microsoft.com/download/8/5/C/85C25433-A1B0-4FFA-9429-7E023E7DA8D8/Windows%2011%20v24H2%20Security%20Baseline.zip",
     "type": "baseline-package-archive",
-    "note": "Microsoft baseline package archive containing the security baseline workbook, PolicyRules, Group Policy reports, and release notes for Windows 11 v24H2."
+    "note": "Microsoft baseline package archive containing the security baseline workbook, PolicyRules, Group Policy reports, and release notes for Windows 11 v24H2. Still offered on the Security Compliance Toolkit download page on 2026-11-16."
+  },
+  {
+    "id": "microsoft-windows-11-26h2-security-baseline",
+    "scope": [
+      "windows"
+    ],
+    "title": "Windows 11, version 26H2 security baseline",
+    "document_date": "2026-09-29",
+    "verified_as_of": "2026-11-16",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-26h2-security-baseline/4560382",
+    "type": "baseline-package-post",
+    "note": "Newest named Windows client security baseline package verified on 2026-11-16. Official Microsoft Security Baselines blog post, published 2026-09-29 and updated afterwards with a v2 package for Administrator protection."
+  },
+  {
+    "id": "microsoft-windows-11-26h2-security-baseline-zip",
+    "scope": [
+      "windows"
+    ],
+    "title": "Windows 11 v26H2 Security Baseline v2.zip",
+    "document_date": null,
+    "verified_as_of": "2026-11-16",
+    "url": "https://download.microsoft.com/download/e99be2d2-e077-4986-a06b-6078051999dd/Windows%2011%20v26H2%20Security%20Baseline%20v2.zip",
+    "type": "baseline-package-archive",
+    "note": "Microsoft baseline package archive for Windows 11 v26H2 (v2), listed on the Security Compliance Toolkit download page, which shows a Date Published of 2026-11-12 for the whole file set."
+  },
+  {
+    "id": "microsoft-windows-11-25h2-security-baseline-zip",
+    "scope": [
+      "windows"
+    ],
+    "title": "Windows 11 v25H2 Security Baseline.zip",
+    "document_date": null,
+    "verified_as_of": "2026-11-16",
+    "url": "https://download.microsoft.com/download/e99be2d2-e077-4986-a06b-6078051999dd/Windows%2011%20v25H2%20Security%20Baseline.zip",
+    "type": "baseline-package-archive",
+    "note": "Microsoft baseline package archive for Windows 11 v25H2, listed on the Security Compliance Toolkit download page, which shows a Date Published of 2026-11-12 for the whole file set."
   },
   {
     "id": "google-android-enterprise-feature-list",
@@ -161,8 +197,8 @@
       "macos"
     ],
     "title": "Apple Platform Deployment",
-    "document_date": "2026-02",
-    "verified_as_of": "2026-04-23",
+    "document_date": "2026-11",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/deployment/welcome/web",
     "type": "deployment-guide",
     "note": "Current Apple deployment and device-management guide edition. Broad Apple-platform scope, used here as the primary macOS deployment reference."
@@ -173,11 +209,11 @@
       "macos"
     ],
     "title": "What's new in Apple platform deployment",
-    "document_date": "2026-04-14",
-    "verified_as_of": "2026-04-23",
+    "document_date": "2026-11-03",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/deployment/whats-new-dep950aed53e/web",
     "type": "update-post",
-    "note": "Current Apple deployment change log page. References current macOS 26.4.1 and iOS 26.4.1 management updates."
+    "note": "Current Apple deployment change log page, published 2026-11-03. Lists the iOS, iPadOS, macOS, tvOS, visionOS and watchOS 27.2 management updates."
   },
   {
     "id": "apple-install-enforce-software-updates",
@@ -185,8 +221,8 @@
       "macos"
     ],
     "title": "Install and enforce software updates",
-    "document_date": null,
-    "verified_as_of": "2026-04-23",
+    "document_date": "2025-09-24",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/deployment/install-and-enforce-software-updates-depd30715cbb/web",
     "type": "macos-deployment-section",
     "note": "Apple deployment guidance for software update enforcement behavior and rollout posture."
@@ -194,23 +230,25 @@
   {
     "id": "apple-device-management-deploy-software-updates",
     "scope": [
+      "ios",
       "macos"
     ],
-    "title": "Use device management to deploy software updates",
-    "document_date": null,
-    "verified_as_of": "2026-04-23",
-    "url": "https://support.apple.com/guide/deployment/device-management-deploy-software-updates-depafd2fad80/web",
+    "title": "Software Update declarative configuration",
+    "document_date": "2024-09-25",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/deployment/software-update-declarative-configuration-depca14ecd4d/web",
     "type": "macos-deployment-section",
-    "note": "Apple deployment guidance for using device management to enforce and defer software updates."
+    "note": "Apple deployment guidance for deploying and enforcing software updates with declarative device management. The previously listed page (device-management-deploy-software-updates-depafd2fad80) no longer resolves and redirects to the guide welcome page."
   },
   {
     "id": "apple-activation-lock",
     "scope": [
+      "ios",
       "macos"
     ],
     "title": "Activation Lock",
-    "document_date": null,
-    "verified_as_of": "2026-04-23",
+    "document_date": "2024-07-29",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/deployment/activation-lock-depf4ab94ef1/web",
     "type": "macos-deployment-section",
     "note": "Apple deployment guidance for Activation Lock and organizational recovery handling."
@@ -218,11 +256,12 @@
   {
     "id": "apple-enforce-password-policies",
     "scope": [
+      "ios",
       "macos"
     ],
     "title": "Enforce password policies",
-    "document_date": null,
-    "verified_as_of": "2026-04-23",
+    "document_date": "2021-10-27",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/deployment/enforce-password-policies-depeadc2af0b/web",
     "type": "macos-deployment-section",
     "note": "Apple deployment guidance for passcode and password policy enforcement through device management."
@@ -230,11 +269,12 @@
   {
     "id": "apple-managed-device-attestation",
     "scope": [
+      "ios",
       "macos"
     ],
     "title": "Managed Device Attestation",
-    "document_date": null,
-    "verified_as_of": "2026-04-23",
+    "document_date": "2024-07-29",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/deployment/managed-device-attestation-dep28afbde6a/web",
     "type": "macos-deployment-section",
     "note": "Apple deployment guidance for managed device attestation and hardware-backed management trust."
@@ -245,8 +285,8 @@
       "macos"
     ],
     "title": "Manage FileVault with device management",
-    "document_date": null,
-    "verified_as_of": "2026-04-23",
+    "document_date": "2026-09-17",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/deployment/manage-filevault-with-device-management-dep0a2cb7686/web",
     "type": "macos-deployment-section",
     "note": "Apple deployment guidance for configuring FileVault through device management payloads."
@@ -257,8 +297,8 @@
       "macos"
     ],
     "title": "Apple Platform Security",
-    "document_date": "2026-03",
-    "verified_as_of": "2026-04-23",
+    "document_date": "2026-08",
+    "verified_as_of": "2026-11-16",
     "url": "https://support.apple.com/guide/security/welcome/web",
     "type": "security-guide",
     "note": "Current Apple platform security guide edition. Broad Apple-platform scope, used here as the primary macOS security reference."
@@ -269,9 +309,9 @@
       "macos"
     ],
     "title": "Startup security in macOS",
-    "document_date": "2021-10-27",
-    "verified_as_of": "2026-04-23",
-    "url": "https://support.apple.com/guide/deployment/dep5810e849c/web",
+    "document_date": "2026-09-17",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/deployment/startup-security-dep5810e849c/web",
     "type": "macos-security-section",
     "note": "Apple's startup security and recovery-protected policy guidance for macOS."
   },
@@ -282,8 +322,8 @@
     ],
     "title": "Managing FileVault in macOS",
     "document_date": "2026-01-28",
-    "verified_as_of": "2026-04-23",
-    "url": "https://support.apple.com/guide/security/sec8447f5049/web",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/security/managing-filevault-sec8447f5049/web",
     "type": "macos-security-section",
     "note": "Apple's current FileVault management guidance referencing SecureToken and Bootstrap Token."
   },
@@ -294,9 +334,61 @@
     ],
     "title": "Gatekeeper and runtime protection in macOS",
     "document_date": "2024-12-19",
-    "verified_as_of": "2026-04-23",
-    "url": "https://support.apple.com/guide/security/sec5599b66df/web",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web",
     "type": "macos-security-section",
     "note": "Apple's current Gatekeeper, notarization, and runtime protection guidance for macOS."
+  },
+  {
+    "id": "apple-passcode-declarative-configuration",
+    "scope": [
+      "ios",
+      "macos"
+    ],
+    "title": "Passcode declarative configuration",
+    "document_date": "2024-09-25",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/deployment/passcode-declarative-configuration-depf72b010a8/web",
+    "type": "deployment-section",
+    "note": "Apple deployment guidance for the passcode and password declarative configuration on iPhone, iPad and Mac."
+  },
+  {
+    "id": "apple-background-security-improvements",
+    "scope": [
+      "ios",
+      "macos"
+    ],
+    "title": "Background Security Improvements",
+    "document_date": "2025-12-17",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/deployment/background-security-improvements-dep93ff7ea78/web",
+    "type": "deployment-section",
+    "note": "Apple deployment guidance for managing Background Security Improvements on supervised iPhone, iPad and Mac."
+  },
+  {
+    "id": "apple-intelligence-declarative-configuration",
+    "scope": [
+      "ios",
+      "macos"
+    ],
+    "title": "Apple Intelligence declarative configuration",
+    "document_date": "2026-09-17",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/deployment/apple-intelligence-declarative-configuration-dep9520d6032/web",
+    "type": "deployment-section",
+    "note": "Apple deployment guidance for controlling Apple Intelligence features on supervised devices."
+  },
+  {
+    "id": "apple-siri-declarative-configuration",
+    "scope": [
+      "ios",
+      "macos"
+    ],
+    "title": "Siri declarative configuration",
+    "document_date": "2026-09-17",
+    "verified_as_of": "2026-11-16",
+    "url": "https://support.apple.com/guide/deployment/siri-declarative-configuration-depd52711294/web",
+    "type": "deployment-section",
+    "note": "Apple deployment guidance for controlling Siri on supervised devices."
   }
 ]

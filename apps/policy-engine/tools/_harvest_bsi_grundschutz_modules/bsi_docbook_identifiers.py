@@ -44,14 +44,11 @@ def is_bsi_requirement_id(value: str) -> bool:
 def parse_generic_threat_title(title: str) -> dict[str, str] | None:
     """Parse a generic BSI threat heading into id and title."""
 
-    prefix, separator, threat_title = normalize_space(title).partition(" ")
-    if separator == "" or not prefix.startswith("G"):
+    # Headings read "G 0.1 Feuer": the letter and the number are separate words.
+    letter, _, rest = normalize_space(title).partition(" ")
+    number, separator, threat_title = rest.partition(" ")
+    if letter != "G" or separator == "":
         return None
-    number = prefix[1:]
-    if (
-        not number
-        or "." not in number
-        or not all(part.isdigit() for part in number.split("."))
-    ):
+    if "." not in number or not all(part.isdigit() for part in number.split(".")):
         return None
     return {"id": f"G {number}", "title": normalize_space(threat_title)}

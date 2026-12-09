@@ -1,0 +1,1488 @@
+{
+ "schemaVersion": 1,
+ "items": {
+  "cis:cis-apple-ipados-26-1-0-0-2-2-1-12": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowDiagnosticSubmission": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "687eaab2dc7b7e209f90287a2fbc841ec07df6c8f812808b909e3af8c8005808"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-10-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowExternalIntelligenceIntegrations": false,
+      "allowExternalIntelligenceIntegrationsSignIn": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "600f270b8716a219ce83abec912aae5d0ac69184af66fe8a667039a4e5a53115"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-10-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowNotesTranscription": false,
+      "allowNotesTranscriptionSummary": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "130ed59714ca579a2f31639f563d8d67354c700e3e346a3bd70bf31efb789057"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-10-3": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowMailSummary": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "fb30dfb6dd6d1f5c232d5621c930f3c64d7c2a83e35dc33e7077b3f6780c6ced"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-10-4": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowWritingTools": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "3633e966fc536870146d73d4db250ffac67eec9a633e7ac04b9ce5fa80e64f9b"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-1": {
+   "question": "Block screenshots and screen recording?",
+   "asks": "Screenshots and screen recording are blocked",
+   "why": "Screenshots can carry confidential content out of managed apps unnoticed.",
+   "effect": {
+    "comply": "The screenshot buttons do nothing, and screen recording is unavailable.",
+    "deviate": "People can capture what is on the screen."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "98600d67afc0f208ca15cbf4e247c353030fcb0a816e86628adc5ede000db3fb",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowScreenShot": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-10": {
+   "question": "Require encrypted backups?",
+   "asks": "Backups made from a computer must be encrypted",
+   "why": "An unencrypted backup exposes data that is otherwise protected on the iPad.",
+   "effect": {
+    "comply": "Anyone who backs up the iPad to a computer must set a backup password.",
+    "deviate": "Backups to a computer may be unencrypted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, encrypt them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it open"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "9a9929c4503606416bda34680d53d4c25fd613721b2d426384a1cae524dfabb8",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceEncryptedBackup": true
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-11": {
+   "question": "Switch off personalized ads from Apple?",
+   "asks": "Personalized advertising is turned off",
+   "why": "Ad personalization builds a profile of how the device is used.",
+   "effect": {
+    "comply": "People see ads that are not tailored to them in Apple apps.",
+    "deviate": "Apple apps may show ads based on a usage profile."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, switch them off"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave them on"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "30b81596ba794ee60e47d72a46c370fcd4065447f225267d91354444487e7341",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowApplePersonalizedAdvertising": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-12": {
+   "question": "Stop people from erasing the iPad themselves?",
+   "asks": "Erase All Content and Settings is blocked",
+   "why": "A device that its holder can erase can lose evidence and managed data.",
+   "effect": {
+    "comply": "The erase option is gone from Settings; only the management server can erase the iPad.",
+    "deviate": "People can erase the iPad from Settings."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "d25849ef0389b863f2c3e69d258d7a45bf0b059866561ebed86962e2453f6914",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowEraseContentAndSettings": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-13": {
+   "question": "Stop people from accepting untrusted certificates?",
+   "asks": "The prompt to trust unknown certificates is blocked",
+   "why": "A person who clicks past a certificate warning can expose passwords to an impostor site.",
+   "effect": {
+    "comply": "A site with a certificate problem simply fails to load.",
+    "deviate": "People can choose to continue to sites with certificate problems."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "3fc77417ce898f78a34e2633582a424da6ae08320780e408e45e147ae29e5c8a",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowUntrustedTLSPrompt": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-14": {
+   "question": "Block trusting new enterprise app developers?",
+   "asks": "New enterprise developers cannot be trusted by hand",
+   "why": "Enterprise apps from unknown developers bypass the App Store review.",
+   "effect": {
+    "comply": "Apps from outside the store only run when the institution has trusted the developer.",
+    "deviate": "People can trust a new enterprise developer on their own."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "fa5d5891062e36dcbdad98fe925b77363fff7caf5c2e2fae4a0f612ab17a1c04",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowEnterpriseAppTrust": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-15": {
+   "question": "Block installing configuration profiles by hand?",
+   "asks": "Configuration profiles cannot be installed from the device",
+   "why": "A profile installed by hand can change network, certificate or proxy settings.",
+   "effect": {
+    "comply": "Profiles arrive only from the management server.",
+    "deviate": "People can install profiles they received by mail or web."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "9479f853b48068bd98af4d857ce041d27e76400971d2728917600acdf8b99b34",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowUIConfigurationProfileInstallation": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-16": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowVPNCreation": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "836742cdfa11469f6b78ba8ca712127e9475bc89723d21b8f9fa2e476c9dd0f0"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-17": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceAutomaticDateAndTime": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "77031738927bc57874e0a3f6a85d2162f039703042ee11f8ca34af09240333c0"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-18": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowAppCellularDataModification": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "6406521fc7d96e74de0dfc0fb45f44010dd715f2319eea757688bbcbbd2d890a"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-19": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowUSBRestrictedMode": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "defaultMeets": true,
+   "pin": "98543f7621ab40724e99a30d11ef43e6d71c416260264a22123598f22e158a4a"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-2": {
+   "question": "Block voice dialing while the iPad is locked?",
+   "asks": "Voice dialing is blocked on the lock screen",
+   "why": "A locked device that answers voice commands can be used by someone who does not know the passcode.",
+   "effect": {
+    "comply": "People must unlock the iPad before they can start a call by voice.",
+    "deviate": "A call can be started by voice without unlocking."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "66c9124a5c78644be794f9f6b4684079e0795ad03757f6512aa197ef371dc7b1",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowVoiceDialing": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-20": {
+   "question": "Block pairing with other computers?",
+   "asks": "Pairing with computers other than the management host is blocked",
+   "why": "A paired computer can read and copy device data over a cable.",
+   "effect": {
+    "comply": "People cannot sync or copy media with a private computer.",
+    "deviate": "People can pair the iPad with any computer."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "b9027e98805012d600cfa547ceb3aaf9ba82cb02455cf42a7109901743226531",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowHostPairing": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-21": {
+   "question": "Keep managed documents from opening in private apps?",
+   "asks": "Documents cannot move from managed to unmanaged apps",
+   "why": "Documents opened in a private app are no longer under the institution's control.",
+   "effect": {
+    "comply": "The share sheet offers only managed apps for work documents.",
+    "deviate": "Work documents can be opened in any app."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, keep them in"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "588fbe78278c69a3fb99e8d3f05204ae06a0702cf5ccb85551c76637e7d3ee5e",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowOpenFromManagedToUnmanaged": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-22": {
+   "question": "Keep private documents from opening in managed apps?",
+   "asks": "Documents cannot move from unmanaged to managed apps",
+   "why": "Unchecked private files can carry malware or leak into work storage.",
+   "effect": {
+    "comply": "Work apps cannot open files that come from private apps.",
+    "deviate": "Work apps can open files from any app."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, keep them out"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "321fe95ae6d5483c6adcedcdbf9a08c95d1b7612b2ed201e8fa25a4c89e97e44",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowOpenFromUnmanagedToManaged": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-23": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceAirDropUnmanaged": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "20b1db1968f6a88226c399ca409b279e38a436a84c6445ec91485bcdc520ee55"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-24": {
+   "question": "Block Handoff to other devices?",
+   "asks": "Handoff between devices is off",
+   "why": "Handoff passes the open document or web page to a device the institution may not manage.",
+   "effect": {
+    "comply": "An activity started on the iPad cannot be continued on a Mac or iPhone.",
+    "deviate": "People can continue their work on their other Apple devices."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "231be5402018fba771bcbcaf8383ae8d44e616f0928f3126f440b70e314d90d3",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowActivityContinuation": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-25": {
+   "question": "Stop sending diagnostic data to Apple?",
+   "asks": "Diagnostic and usage data is not sent",
+   "why": "Diagnostics can include details about apps and how the device is used.",
+   "effect": {
+    "comply": "People are not asked to share diagnostics and nothing is sent.",
+    "deviate": "The iPad may send diagnostic and usage data to Apple."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, stop it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "687eaab2dc7b7e209f90287a2fbc841ec07df6c8f812808b909e3af8c8005808",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowDiagnosticSubmission": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-26": {
+   "question": "Require Face ID or Touch ID before AutoFill?",
+   "asks": "AutoFill of passwords needs biometrics",
+   "why": "A person holding an unlocked iPad could otherwise fill in saved passwords.",
+   "effect": {
+    "comply": "People must confirm with Face ID or Touch ID before a saved password is filled in.",
+    "deviate": "Saved passwords fill in without another check."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, require it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it open"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "ad999f4f942a2a3356e012152893787db9c04768603b49164894339a0e96ae20",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceAuthenticationBeforeAutoFill": true
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-27": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "forceWatchWristDetection": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "2adbf109b94690dfeea5e23fb00ebc6d5c273f0d0e2f3d4874e3a367bb6bec0b"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-28": {
+   "question": "Block setting up new devices from a nearby iPad?",
+   "asks": "Nearby setup of new devices is blocked",
+   "why": "Quick setup copies account details and settings to another device without any management.",
+   "effect": {
+    "comply": "The Quick Start screen to set up a new device from this iPad does not appear.",
+    "deviate": "People can set up a new device by holding it near the iPad."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "67cce65ffdd9ee73812fd25b3ee61252234c7a6e4042100eeeca9e7911203f39",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowProximitySetupToNewDevice": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-29": {
+   "question": "Block password requests from nearby devices?",
+   "asks": "Nearby password sharing requests are blocked",
+   "why": "A nearby request can trick a person into handing over a saved password.",
+   "effect": {
+    "comply": "Nearby devices cannot ask this iPad for a password.",
+    "deviate": "Nearby devices can ask this iPad for a saved password."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "6dcd0c1614b227bbac475d60e5c9a8ccf8ae10ca028260443b9958fe1ab93e03",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowPasswordProximityRequests": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-3": {
+   "question": "Block Siri while the iPad is locked?",
+   "asks": "Siri does not answer on the lock screen",
+   "why": "Siri on a locked screen can read out or act on information without a passcode.",
+   "effect": {
+    "comply": "People must unlock the iPad before they can use Siri.",
+    "deviate": "Siri can be used from the lock screen."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "7a292a00a18033aeec8b3ccbedc71c580a26952e831657548ffa52abe9a487fb",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowAssistantWhileLocked": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-30": {
+   "question": "Block sharing passwords with other devices?",
+   "asks": "Password sharing with other devices is blocked",
+   "why": "Shared passwords reach devices that are not managed.",
+   "effect": {
+    "comply": "The option to send a saved password to another device is gone.",
+    "deviate": "People can send saved passwords to other Apple devices."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "727bc2376042b181781f7f9c8e9c925fe07fa8a40f71e0befc32019aabab8748",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowPasswordSharing": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-31": {
+   "question": "Hide Control Center on the lock screen?",
+   "asks": "Control Center cannot be opened while the iPad is locked",
+   "why": "Control Center on a locked screen lets anyone switch connections or open tools.",
+   "effect": {
+    "comply": "Swiping down on the lock screen shows no Control Center.",
+    "deviate": "Control Center opens even when the iPad is locked."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, hide it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, show it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "2d8ad259a52991305691c8737606926d38a89f534aa95bce054e36ccb4366f02",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowLockScreenControlCenter": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-32": {
+   "question": "Hide notifications on the lock screen?",
+   "asks": "The notification list is not shown on the lock screen",
+   "why": "Notifications on a locked screen can show messages and codes to anyone nearby.",
+   "effect": {
+    "comply": "People see notifications only after unlocking the iPad.",
+    "deviate": "Notifications show on the lock screen."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, hide them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, show them"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "d3a1a34d622995f79d31a38677f168ec7f2c179b9a63f03f086372ee01e75df0",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowLockScreenNotificationsView": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-4": {
+   "question": "Block iCloud backup of these iPads?",
+   "asks": "iCloud backup is switched off",
+   "why": "Backups in iCloud copy device data to an account the institution does not control.",
+   "effect": {
+    "comply": "People cannot back the iPad up to iCloud and need another way to keep data.",
+    "deviate": "Data can be backed up to iCloud, including work data."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "be1dd2b2fa57c5776d86a26ec31cf5705618dc20021317e7c277c96238d6e21f",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowCloudBackup": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-5": {
+   "question": "Block iCloud Drive and document sync?",
+   "asks": "iCloud documents and data sync is switched off",
+   "why": "Synced documents leave the managed apps and live in a private cloud account.",
+   "effect": {
+    "comply": "Documents stay on the iPad and do not appear on a person's other devices.",
+    "deviate": "Documents can sync through iCloud to other devices."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "a194ea3543a9f032a8f83eaf41febee6b829aab78ed8c87dbb4b0677a4e9a8d4",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowCloudDocumentSync": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-6": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowCloudKeychainSync": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "616d2bf23327e12d91644e2c3c9c58b5a8ddeec521a82901a1bcaf8560968e96"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-7": {
+   "question": "Keep data of managed apps out of iCloud?",
+   "asks": "Managed apps cannot store data in iCloud",
+   "why": "Work apps that sync to a private iCloud account move institutional data out of control.",
+   "effect": {
+    "comply": "Work apps keep their data on the iPad only.",
+    "deviate": "Work apps may sync their data to iCloud."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, keep it out"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow sync"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "a652cbe9e13321fb8060e55f91d23639e3c6501e3f9a4d4ab6e3b272f355deaf",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowManagedAppsCloudSync": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-8": {
+   "question": "Block USB drives in the Files app?",
+   "asks": "USB drives cannot be opened in Files",
+   "why": "A USB drive is an easy way to copy data off the iPad or bring unchecked files in.",
+   "effect": {
+    "comply": "A USB drive plugged into the iPad does not show up in Files.",
+    "deviate": "People can open USB drives and copy files in both directions."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "fda2ddb52cb8248911c2eaf7719a972782ec6383f19658ed421928aa4440b4b9",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowFilesUSBDriveAccess": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-1-9": {
+   "question": "Block network drives in the Files app?",
+   "asks": "Network drives cannot be connected in Files",
+   "why": "Network shares let people copy data to servers the institution does not manage.",
+   "effect": {
+    "comply": "Files cannot connect to file servers.",
+    "deviate": "People can connect to file servers from Files."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "66e1a831c2215bf8c0d365230aa79011591cff50f5dafe80e998e4f5104bdd54",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowFilesNetworkDriveAccess": false
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-2-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "safariForceFraudWarning": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "4df73b9404c9b14f4f38175379cbe402cbd622d83c72773524c64cebba6ee042"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-2-2-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "APPLE_SAFARI_SETTINGS",
+     "values": {
+      "acceptCookies": "VISITED_WEBSITES"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "b0a78df027203bbde15a4038bd131e6bf9fd637ec41430ac34236c88bdb969f4"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-4-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "allowSimple": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "e99d08fc8ae5a5061eb857d56c6c5225ed0d08bd937182aa2f2a0edfed2bdb53"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-4-2": {
+   "question": "Require passcodes with letters and numbers?",
+   "asks": "Passcodes must contain both letters and numbers",
+   "why": "A numbers-only passcode is quicker to guess than one that mixes letters and numbers.",
+   "effect": {
+    "comply": "People must pick a passcode with letters and numbers and cannot use a plain PIN.",
+    "deviate": "A plain numeric PIN is accepted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, require both"
+    },
+    {
+     "id": "deviate",
+     "label": "No, a PIN is fine"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "31d78a18646877924c8fdece9557136a95e9e707a7228d2c060005f41cceb1e2",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "requireAlphanumeric": true
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-4-3": {
+   "question": "Require a passcode of at least 6 characters?",
+   "asks": "Passcode length of at least 6",
+   "why": "Short passcodes can be guessed in a few tries.",
+   "effect": {
+    "comply": "People must choose a passcode of six characters or more.",
+    "deviate": "Shorter passcodes are accepted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, at least 6"
+    },
+    {
+     "id": "deviate",
+     "label": "No, shorter is fine"
+    }
+   ],
+   "pin": "b1a1fc6ab9946021b480119ee991162227568678997d850d27d196adfbfa7fce",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "minLength": 6
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/minLength",
+     "operator": "atLeast",
+     "value": 6,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    }
+   ]
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-4-4": {
+   "question": "Lock the screen after at most 2 minutes of inactivity?",
+   "asks": "Auto-lock after at most 2 minutes",
+   "why": "A device left open on a desk is open to anyone who walks by.",
+   "effect": {
+    "comply": "The iPad locks itself after two minutes without touch, so people unlock it more often.",
+    "deviate": "People can set a longer time before the screen locks."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, 2 minutes or less"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow longer"
+    }
+   ],
+   "pin": "caa98e2dee4031d4f39902bc7657f129e5e6e65407500bd414fdf090bc954423",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxInactivityMinutes": 2
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/maxInactivityMinutes",
+     "operator": "atMost",
+     "value": 2,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ]
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-4-5": {
+   "question": "Ask for the passcode immediately after the screen locks?",
+   "asks": "No grace period after locking",
+   "why": "A grace period lets a stranger use the iPad for a while after it locks.",
+   "effect": {
+    "comply": "People enter the passcode every time they wake the iPad.",
+    "deviate": "The iPad can stay unlocked for a short time after the screen goes dark."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, immediately"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow a grace period"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "eeb43d64d90cbea35880564e9b6f4ff8fa662e2d61df6f718dd6ff7bc455e78c",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxGracePeriodMinutes": 0
+     }
+    }
+   ],
+   "mapping": "verified"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-3-4-6": {
+   "question": "Erase the iPad after 6 wrong passcodes?",
+   "asks": "Device erases after 6 failed passcode attempts",
+   "why": "Unlimited tries make a stolen iPad open to guessing.",
+   "effect": {
+    "comply": "After six wrong passcodes the iPad erases itself, so a forgotten passcode costs the local data.",
+    "deviate": "Passcode guessing is slowed down but never ends in an erase."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, after 6 tries"
+    },
+    {
+     "id": "deviate",
+     "label": "No, never erase"
+    }
+   ],
+   "pin": "b71e3aa5075026bd7d48866c25fefc46c0a5bb294562e20156a99b66e27ff5ab",
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxFailedAttempts": 6
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/maxFailedAttempts",
+     "operator": "atMost",
+     "value": 6,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ]
+  },
+  "cis:cis-apple-ipados-26-1-0-0-4-1-5": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_RESTRICTION",
+     "values": {
+      "allowAirPrint": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "pin": "006ff10a09030a53e55dd96c2f29fc99aebfcf533bce21d9be6597a029b80420"
+  },
+  "cis:cis-apple-ipados-26-1-0-0-4-3": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "download": "ALWAYS_ON",
+       "installOSUpdates": "ALWAYS_ON"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticActions/download",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/automaticActions/installOSUpdates",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "89c9da6dedce7e092ffe51a3ab8122824ddf50234d4b571ce1d7c448548bd9c5"
+  }
+ },
+ "bundles": [
+  {
+   "id": "ipados-cloud-services",
+   "askIn": "quick",
+   "question": "May work data on these iPads reach iCloud?",
+   "why": "Data in a private iCloud account is outside the institution's control.",
+   "answers": [
+    {
+     "id": "block",
+     "label": "No, keep it off iCloud",
+     "effect": "No backup, document sync or app sync to iCloud.",
+     "apply": "comply"
+    },
+    {
+     "id": "backup-only",
+     "label": "Backups only",
+     "effect": "iCloud backup stays on; documents and app data stay off iCloud.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-ipados-26-1-0-0-3-2-1-4": "deviate"
+     }
+    },
+    {
+     "id": "allow",
+     "label": "Yes, allow iCloud",
+     "effect": "All iCloud services stay available.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "backup-only",
+    "managed": "block",
+    "high": "block"
+   },
+   "items": [
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-4",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-5",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-7"
+   ]
+  },
+  {
+   "id": "ipados-lock-screen",
+   "askIn": "quick",
+   "question": "Should the lock screen show anything before unlock?",
+   "why": "Whatever the lock screen shows is visible to anyone who holds the iPad.",
+   "answers": [
+    {
+     "id": "hide-both",
+     "label": "Show nothing",
+     "effect": "No notifications and no Control Center on the lock screen.",
+     "apply": "comply"
+    },
+    {
+     "id": "notifications-only",
+     "label": "Notifications only",
+     "effect": "Notifications show, Control Center stays hidden.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-ipados-26-1-0-0-3-2-1-32": "deviate"
+     }
+    },
+    {
+     "id": "show-both",
+     "label": "Show both",
+     "effect": "Notifications and Control Center are available when locked.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "notifications-only",
+    "managed": "hide-both",
+    "high": "hide-both"
+   },
+   "items": [
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-31",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-32"
+   ]
+  },
+  {
+   "id": "ipados-siri-locked",
+   "askIn": "quick",
+   "question": "May the locked iPad listen to voice commands?",
+   "why": "Voice commands on a locked screen skip the passcode.",
+   "answers": [
+    {
+     "id": "block-both",
+     "label": "No voice commands when locked",
+     "effect": "Siri and voice dialing wait until the iPad is unlocked.",
+     "apply": "comply"
+    },
+    {
+     "id": "siri-only",
+     "label": "Siri only",
+     "effect": "Siri works when locked; voice dialing does not.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-ipados-26-1-0-0-3-2-1-3": "deviate"
+     }
+    },
+    {
+     "id": "allow-both",
+     "label": "Yes, allow both",
+     "effect": "Siri and voice dialing work from the lock screen.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "siri-only",
+    "managed": "block-both",
+    "high": "block-both"
+   },
+   "items": [
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-2",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-3"
+   ]
+  },
+  {
+   "id": "ipados-app-sources",
+   "askIn": "quick",
+   "question": "May people add apps and profiles on their own?",
+   "why": "Software and profiles from unknown sources can change how the iPad behaves.",
+   "answers": [
+    {
+     "id": "lock-down",
+     "label": "No, management decides",
+     "effect": "No new developer trust, no manual profiles, no certificate overrides.",
+     "apply": "comply"
+    },
+    {
+     "id": "profiles-allowed",
+     "label": "Allow profiles only",
+     "effect": "People can install profiles; developer trust and certificate overrides stay blocked.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-ipados-26-1-0-0-3-2-1-15": "deviate"
+     }
+    },
+    {
+     "id": "open",
+     "label": "Yes, allow it",
+     "effect": "People can trust developers, install profiles and accept certificates.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "profiles-allowed",
+    "managed": "lock-down",
+    "high": "lock-down"
+   },
+   "items": [
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-13",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-14",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-15"
+   ]
+  },
+  {
+   "id": "ipados-sharing-pairing",
+   "askIn": "quick",
+   "question": "May the iPad share data with other devices nearby or by cable?",
+   "why": "Pairing and sharing move data to devices the institution does not manage.",
+   "answers": [
+    {
+     "id": "block-all",
+     "label": "No sharing or pairing",
+     "effect": "No computer pairing, Handoff, nearby setup or password sharing.",
+     "apply": "comply"
+    },
+    {
+     "id": "keep-handoff",
+     "label": "Keep Handoff",
+     "effect": "Handoff stays on; pairing, nearby setup and password sharing are blocked.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-ipados-26-1-0-0-3-2-1-24": "deviate"
+     }
+    },
+    {
+     "id": "allow-all",
+     "label": "Yes, allow it",
+     "effect": "All sharing and pairing options stay available.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "keep-handoff",
+    "managed": "block-all",
+    "high": "block-all"
+   },
+   "items": [
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-20",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-24",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-28",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-29",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-30"
+   ]
+  },
+  {
+   "id": "ipados-passcode-strength",
+   "askIn": "quick",
+   "question": "How strict should the iPad passcode be?",
+   "why": "A weak or endlessly guessable passcode makes every other protection easy to skip.",
+   "answers": [
+    {
+     "id": "strict",
+     "label": "Strict",
+     "effect": "Letters and numbers, at least 6 characters, fast lock, erase after 6 failures.",
+     "apply": "comply"
+    },
+    {
+     "id": "standard",
+     "label": "Standard",
+     "effect": "A numeric PIN of 6 or more, fast lock, erase after 6 failures.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-ipados-26-1-0-0-3-4-2": "deviate"
+     }
+    },
+    {
+     "id": "relaxed",
+     "label": "Relaxed",
+     "effect": "No extra passcode rules from the benchmark.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "standard",
+    "managed": "strict",
+    "high": "strict"
+   },
+   "items": [
+    "cis:cis-apple-ipados-26-1-0-0-3-4-2",
+    "cis:cis-apple-ipados-26-1-0-0-3-4-3",
+    "cis:cis-apple-ipados-26-1-0-0-3-4-4",
+    "cis:cis-apple-ipados-26-1-0-0-3-4-5",
+    "cis:cis-apple-ipados-26-1-0-0-3-4-6"
+   ]
+  },
+  {
+   "id": "ipados-document-flow",
+   "askIn": "quick",
+   "question": "May documents move between work apps and private apps?",
+   "why": "Documents that cross into private apps leave the institution's control.",
+   "answers": [
+    {
+     "id": "separate",
+     "label": "Keep them apart",
+     "effect": "Work and private apps cannot exchange documents.",
+     "apply": "comply"
+    },
+    {
+     "id": "inbound-only",
+     "label": "Allow files in only",
+     "effect": "Private files may open in work apps; work files stay in work apps.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-ipados-26-1-0-0-3-2-1-22": "deviate"
+     }
+    },
+    {
+     "id": "open",
+     "label": "Allow both ways",
+     "effect": "Documents can move freely between apps.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "inbound-only",
+    "managed": "separate",
+    "high": "separate"
+   },
+   "items": [
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-21",
+    "cis:cis-apple-ipados-26-1-0-0-3-2-1-22"
+   ]
+  }
+ ]
+}

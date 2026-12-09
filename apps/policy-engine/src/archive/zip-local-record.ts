@@ -29,6 +29,7 @@ export function readLocalRecord(
   centralDirectoryOffset: number,
   expectedLocalOffset: number,
   strictLayout: boolean,
+  maxEntryUncompressedBytes?: number,
 ): LocalRecord {
   assertLocalRecordPlacement(entry, centralDirectoryOffset, expectedLocalOffset, strictLayout);
   const header = readLocalHeader(buffer, entry, centralDirectoryOffset, strictLayout);
@@ -36,7 +37,7 @@ export function readLocalRecord(
   const dataEnd = dataStart + entry.compressedSize;
   if (dataEnd > centralDirectoryOffset) throw new Error(`Truncated ZIP entry data for ${entry.name}`);
   assertMatchingLocalName(buffer.subarray(header.nameStart, header.nameEnd), entry);
-  const data = decompressEntry(entry.name, entry.compressionMethod, buffer.subarray(dataStart, dataEnd), entry.uncompressedSize);
+  const data = decompressEntry(entry.name, entry.compressionMethod, buffer.subarray(dataStart, dataEnd), entry.uncompressedSize, maxEntryUncompressedBytes);
   if (crc32(data) !== entry.crc) throw new Error(`ZIP entry ${entry.name} failed CRC verification`);
   return { entry: { name: entry.name, data, compressionMethod: entry.compressionMethod }, nextLocalOffset: nextRecordOffset(buffer, entry, dataEnd, centralDirectoryOffset) };
 }

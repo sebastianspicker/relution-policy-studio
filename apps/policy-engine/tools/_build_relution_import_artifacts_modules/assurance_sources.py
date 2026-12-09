@@ -48,8 +48,8 @@ FRESHNESS_OVERRIDES = {
     },
     "vendor:microsoft-intune-windows-mdm-baseline-settings": {
         "freshnessState": "unknown",
-        "outcome": "version-25H2-observed-but-currentness-not-claimed",
-        "observedEditions": ["Security Baseline for Windows, version 25H2"],
+        "outcome": "version-26H2-observed-but-currentness-not-claimed",
+        "observedEditions": ["Security Baseline for Windows, version 26H2"],
         "evidenceUrl": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/ref-windows-mdm-settings",
     },
 }

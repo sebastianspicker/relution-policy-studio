@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "BSI Mandatory Basis Relution Mapping Ledger",
-  "generatedAt": "2026-09-07T10:51:23Z",
+  "generatedAt": "2026-11-16T16:36:05Z",
   "scope": {
     "source": "BSI IT-Grundschutz Kompendium Edition 2023",
     "requirements": "Active Basis requirements containing mandatory modal verbs.",
@@ -425,11 +425,7 @@
       "candidateTargets": [
         "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
         "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
-        "ANDROID_ENTERPRISE_APP_POLICY",
-        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
-        "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
-        "ANDROID_ENTERPRISE_STRONG_SWAN_PROFILE",
-        "ANDROID_ENTERPRISE_WIFI_MANAGEMENT"
+        "ANDROID_ENTERPRISE_APP_POLICY"
       ],
       "parameterRequirements": [],
       "processSupport": [],
@@ -704,11 +700,9 @@
         "ANDROID_ENTERPRISE_COMPLIANCE_ENFORCEMENT",
         "ANDROID_ENTERPRISE_APP_POLICY",
         "ANDROID_ENTERPRISE_SYSTEM_UPDATE",
-        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
-        "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
-        "ANDROID_ENTERPRISE_STRONG_SWAN_PROFILE",
-        "ANDROID_ENTERPRISE_WIFI_MANAGEMENT",
-        "ANDROID_ENTERPRISE_RESTRICTION"
+        "ANDROID_ENTERPRISE_LOCK_SCREEN_MESSAGES",
+        "ANDROID_ENTERPRISE_RESTRICTION",
+        "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES"
       ],
       "parameterRequirements": [
         {
@@ -1106,11 +1100,7 @@
         "IOS_RESTRICTION",
         "IOS_APP_LOCK",
         "IOS_APP_COMPLIANCE",
-        "IOS_MANAGED_APP",
-        "APPLE_DNS_SETTINGS",
-        "IOS_CELLULAR",
-        "IOS_DNS_PROXY",
-        "IOS_GLOBAL_HTTP_PROXY"
+        "IOS_MANAGED_APP"
       ],
       "parameterRequirements": [],
       "processSupport": [],
@@ -1382,12 +1372,10 @@
       "candidateTargets": [
         "IOS_APP_COMPLIANCE",
         "IOS_RESTRICTION",
-        "APPLE_DNS_SETTINGS",
-        "IOS_CELLULAR",
-        "IOS_DNS_PROXY",
-        "IOS_GLOBAL_HTTP_PROXY",
-        "IOS_VPN",
-        "IOS_WIFI"
+        "com.apple.shareddeviceconfiguration",
+        "profile:com.apple.applicationaccess",
+        "IOS_SHARED_DEVICE",
+        "IOS_SECURED_SHARED_DEVICE"
       ],
       "parameterRequirements": [
         {
@@ -1528,13 +1516,7 @@
       "exactTargetValues": [],
       "candidateTargets": [
         "IOS_APP_COMPLIANCE",
-        "IOS_RESTRICTION",
-        "APPLE_DNS_SETTINGS",
-        "IOS_CELLULAR",
-        "IOS_DNS_PROXY",
-        "IOS_GLOBAL_HTTP_PROXY",
-        "IOS_VPN",
-        "IOS_WIFI"
+        "IOS_RESTRICTION"
       ],
       "parameterRequirements": [
         {

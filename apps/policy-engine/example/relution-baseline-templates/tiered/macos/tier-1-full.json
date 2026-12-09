@@ -15,7 +15,7 @@
     "securityLevel": "grundschutz",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-11-16T15:29:40Z"
+    "generatedAt": "2026-11-16T16:36:16Z"
   },
   "consolidation": {
     "platform": "MACOS",
@@ -105,7 +105,8 @@
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -133,7 +134,8 @@
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -198,7 +200,8 @@
             "umsetzungshinweis-sys-2-4-macos",
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -235,7 +238,8 @@
             "it-grundschutz-checklists-2023",
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -333,6 +337,7 @@
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
             "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0",
             "apple-managing-filevault-macos",
             "apple-manage-filevault-device-management"
           ],
@@ -480,11 +485,12 @@
           "id": "suppressed-import-conflict-cis-apple-schema-profile-profile-com-apple-applicationaccess-aggregate-policy-fab62df8a4b9",
           "title": "Suppressed import conflict: Relution aggregate: profile:com.apple.applicationaccess",
           "informational": true,
-          "reason": "Aggregates exact apple-schema-profile mappings from cis-apple-macos-15-sequoia-2-0-0-2-1-1-3, cis-apple-macos-15-sequoia-2-0-0-2-3-1-1, cis-apple-macos-15-sequoia-2-0-0-2-3-1-2, cis-apple-macos-15-sequoia-2-0-0-2-3-2-1, cis-apple-macos-15-sequoia-2-0-0-2-5-1-1, cis-apple-macos-15-sequoia-2-0-0-2-5-1-2, cis-apple-macos-15-sequoia-2-0-0-2-5-1-3, cis-apple-macos-15-sequoia-2-0-0-2-5-1-4, cis-apple-macos-15-sequoia-2-0-0-2-5-2-1, cis-apple-macos-15-sequoia-2-0-0-2-5-2-2, cis-apple-macos-15-sequoia-2-0-0-2-6-3-1, cis-apple-macos-15-sequoia-2-0-0-2-6-4, cis-apple-macos-15-sequoia-2-0-0-2-18-1, cis-apple-macos-15-sequoia-2-0-0-6-3-3, cis-apple-macos-26-tahoe-1-0-0-2-1-1-3, cis-apple-macos-26-tahoe-1-0-0-2-3-1-1, cis-apple-macos-26-tahoe-1-0-0-2-3-1-2, cis-apple-macos-26-tahoe-1-0-0-2-3-2-1, cis-apple-macos-26-tahoe-1-0-0-2-5-1-1, cis-apple-macos-26-tahoe-1-0-0-2-5-1-2, cis-apple-macos-26-tahoe-1-0-0-2-5-1-3, cis-apple-macos-26-tahoe-1-0-0-2-5-1-4, cis-apple-macos-26-tahoe-1-0-0-2-5-2-1, cis-apple-macos-26-tahoe-1-0-0-2-5-2-2, cis-apple-macos-26-tahoe-1-0-0-2-6-3-1, cis-apple-macos-26-tahoe-1-0-0-2-6-4, cis-apple-macos-26-tahoe-1-0-0-2-18-1, cis-apple-macos-26-tahoe-1-0-0-6-3-3.",
+          "reason": "Aggregates exact apple-schema-profile mappings from cis-apple-macos-15-sequoia-2-0-0-2-1-1-3, cis-apple-macos-15-sequoia-2-0-0-2-3-1-1, cis-apple-macos-15-sequoia-2-0-0-2-3-1-2, cis-apple-macos-15-sequoia-2-0-0-2-3-2-1, cis-apple-macos-15-sequoia-2-0-0-2-5-1-1, cis-apple-macos-15-sequoia-2-0-0-2-5-1-2, cis-apple-macos-15-sequoia-2-0-0-2-5-1-3, cis-apple-macos-15-sequoia-2-0-0-2-5-1-4, cis-apple-macos-15-sequoia-2-0-0-2-5-2-1, cis-apple-macos-15-sequoia-2-0-0-2-5-2-2, cis-apple-macos-15-sequoia-2-0-0-2-6-3-1, cis-apple-macos-15-sequoia-2-0-0-2-6-4, cis-apple-macos-15-sequoia-2-0-0-2-18-1, cis-apple-macos-15-sequoia-2-0-0-6-3-3, cis-apple-macos-26-tahoe-1-0-0-2-1-1-3, cis-apple-macos-26-tahoe-1-0-0-2-3-1-1, cis-apple-macos-26-tahoe-1-0-0-2-3-1-2, cis-apple-macos-26-tahoe-1-0-0-2-3-2-1, cis-apple-macos-26-tahoe-1-0-0-2-5-1-1, cis-apple-macos-26-tahoe-1-0-0-2-5-1-2, cis-apple-macos-26-tahoe-1-0-0-2-5-1-3, cis-apple-macos-26-tahoe-1-0-0-2-5-1-4, cis-apple-macos-26-tahoe-1-0-0-2-5-2-1, cis-apple-macos-26-tahoe-1-0-0-2-5-2-2, cis-apple-macos-26-tahoe-1-0-0-2-6-3-1, cis-apple-macos-26-tahoe-1-0-0-2-6-4, cis-apple-macos-26-tahoe-1-0-0-2-18-1, cis-apple-macos-26-tahoe-1-0-0-6-3-3, cis-apple-macos-27-golden-gate-1-0-0-2-1-1-3, cis-apple-macos-27-golden-gate-1-0-0-2-3-1-1, cis-apple-macos-27-golden-gate-1-0-0-2-3-1-2, cis-apple-macos-27-golden-gate-1-0-0-2-3-2-1, cis-apple-macos-27-golden-gate-1-0-0-2-5-1-2, cis-apple-macos-27-golden-gate-1-0-0-2-5-1-3, cis-apple-macos-27-golden-gate-1-0-0-2-5-1-4, cis-apple-macos-27-golden-gate-1-0-0-2-5-1-5, cis-apple-macos-27-golden-gate-1-0-0-2-5-2-1, cis-apple-macos-27-golden-gate-1-0-0-2-5-2-2, cis-apple-macos-27-golden-gate-1-0-0-2-6-3-1, cis-apple-macos-27-golden-gate-1-0-0-2-6-4, cis-apple-macos-27-golden-gate-1-0-0-2-18-1, cis-apple-macos-27-golden-gate-1-0-0-6-3-3.",
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "mappings": [],
           "generatedIdentity": {
@@ -505,11 +511,12 @@
           "id": "suppressed-import-conflict-cis-apple-schema-profile-profile-com-apple-screensaver-aggregate",
           "title": "Suppressed import conflict: Relution aggregate: profile:com.apple.screensaver",
           "informational": true,
-          "reason": "Aggregates exact apple-schema-profile mappings from cis-apple-macos-15-sequoia-2-0-0-2-11-1, cis-apple-macos-15-sequoia-2-0-0-2-11-2, cis-apple-macos-26-tahoe-1-0-0-2-11-1, cis-apple-macos-26-tahoe-1-0-0-2-11-2.",
+          "reason": "Aggregates exact apple-schema-profile mappings from cis-apple-macos-15-sequoia-2-0-0-2-11-1, cis-apple-macos-15-sequoia-2-0-0-2-11-2, cis-apple-macos-26-tahoe-1-0-0-2-11-1, cis-apple-macos-26-tahoe-1-0-0-2-11-2, cis-apple-macos-27-golden-gate-1-0-0-2-11-1, cis-apple-macos-27-golden-gate-1-0-0-2-11-2.",
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "mappings": [],
           "source": "cis",
@@ -526,11 +533,12 @@
           "id": "suppressed-import-conflict-cis-cis-macos-ios-passcode-aggregate",
           "title": "Suppressed import conflict: Relution aggregate: IOS_PASSCODE",
           "informational": true,
-          "reason": "Aggregates exact Relution mappings from cis-apple-macos-15-sequoia-2-0-0-5-2-8, cis-apple-macos-26-tahoe-1-0-0-5-2-8.",
+          "reason": "Aggregates exact Relution mappings from cis-apple-macos-15-sequoia-2-0-0-5-2-8, cis-apple-macos-26-tahoe-1-0-0-5-2-8, cis-apple-macos-27-golden-gate-1-0-0-5-2-8.",
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "mappings": [],
           "source": "cis",
@@ -547,11 +555,12 @@
           "id": "suppressed-import-conflict-cis-cis-macos-macos-firewall-aggregate",
           "title": "Suppressed import conflict: Relution aggregate: MACOS_FIREWALL",
           "informational": true,
-          "reason": "Aggregates exact Relution mappings from cis-apple-macos-15-sequoia-2-0-0-2-2-1, cis-apple-macos-26-tahoe-1-0-0-2-2-1.",
+          "reason": "Aggregates exact Relution mappings from cis-apple-macos-15-sequoia-2-0-0-2-2-1, cis-apple-macos-26-tahoe-1-0-0-2-2-1, cis-apple-macos-27-golden-gate-1-0-0-2-2-1.",
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "mappings": [],
           "source": "cis",

@@ -17,7 +17,7 @@ const BODYLESS_WORKSPACE_POST_ROUTES = new Set(["/api/build"]);
 const BODYLESS_RELUTION_POST_ROUTES = new Set(["/api/relution/test"]);
 const BODYLESS_ZAMMAD_POST_ROUTES = new Set(["/api/zammad/test"]);
 const CAMPUSWEAVE_PROJECT_POST_ROUTES = new Set(["/api/campusweave/projects", "/api/campusweave/project"]);
-const CAMPUSWEAVE_POST_ROUTES = new Set(["/api/campusweave/planner", "/api/campusweave/review"]);
+const CAMPUSWEAVE_POST_ROUTES = new Set(["/api/campusweave/planner", "/api/campusweave/review", "/api/wizard/build"]);
 
 const LARGE_WORKSPACE_POST_ROUTES = new Set([
   "/api/assurance/preview",

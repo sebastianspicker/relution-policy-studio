@@ -70,7 +70,7 @@
           "id": "windows-0005-configuremrxsmb10driver",
           "title": "Configure MrxSmb10 driver",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable driver (recommended)",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -111,7 +111,7 @@
           "id": "windows-0008-mssdisableipsourceroutingipv6ipsourceroutingprot",
           "title": "MSS: (DisableIPSourceRouting IPv6) IP source routing protection level (protects against packet spoofing)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -124,7 +124,7 @@
           "id": "windows-0009-disableipsourceroutingipv6device",
           "title": "DisableIPSourceRouting IPv6 (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Highest protection, source routing is completely disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -137,7 +137,7 @@
           "id": "windows-0010-mssdisableipsourceroutingipsourceroutingprotecti",
           "title": "MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -150,7 +150,7 @@
           "id": "windows-0011-disableipsourceroutingdevice",
           "title": "DisableIPSourceRouting (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Highest protection, source routing is completely disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -169,7 +169,7 @@
             "microsoft-intune-windows-mdm-baseline-settings",
             "microsoft-windows-11-24h2-security-baseline-zip"
           ],
-          "mappingStatus": "partial",
+          "mappingStatus": "none",
           "mappings": [],
           "section": "Control Panel > Personalization"
         },
@@ -233,7 +233,7 @@
           "id": "windows-0017-hardeneduncpathsdevice",
           "title": "Hardened UNC Paths: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": [
             "Name Value",
             "\\\\*\\SYSVOL RequireMutualAuthentication=1,RequireIntegrity=1",
@@ -278,7 +278,7 @@
           "id": "windows-0020-redirectionguardoptionsdevice",
           "title": "Redirection Guard Options (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Redirection Guard Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -305,7 +305,7 @@
           "id": "windows-0022-useauthenticationforoutgoingrpcconnectionsdevice",
           "title": "Use authentication for outgoing RPC connections: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Default",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -318,7 +318,7 @@
           "id": "windows-0023-protocoltouseforoutgoingrpcconnectionsdevice",
           "title": "Protocol to use for outgoing RPC connections: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "RPC over TCP",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -345,7 +345,7 @@
           "id": "windows-0025-protocolstoallowforincomingrpcconnectionsdevice",
           "title": "Protocols to allow for incoming RPC connections: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "RPC over TCP",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -358,7 +358,7 @@
           "id": "windows-0026-authenticationprotocoltouseforincomingrpcconnect",
           "title": "Authentication protocol to use for incoming RPC connections: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Negotiate",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -385,7 +385,7 @@
           "id": "windows-0028-rpcovertcpportdevice",
           "title": "RPC over TCP port (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "0",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -426,7 +426,7 @@
           "id": "windows-0031-manageprocessingofqueuespecificfilesdevice",
           "title": "Manage processing of Queue-Specific files: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Limit Queue-specific files to Color profiles",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -439,7 +439,7 @@
           "id": "windows-0032-turnofftoastnotificationsonthelockscreenuser",
           "title": "Turn off toast notifications on the lock screen (User)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -480,7 +480,7 @@
           "id": "windows-0035-protectionleveldevice",
           "title": "Protection Level: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Force Updated Clients",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -521,7 +521,7 @@
           "id": "windows-0038-alsoapplytomatchingdevicesthatarealreadyinstalle",
           "title": "Also apply to matching devices that are already installed",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -534,7 +534,7 @@
           "id": "windows-0039-preventedclasses",
           "title": "Prevented Classes",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "{d48179be-ec20-11d1-b6b8-00c04fa372a7}",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -561,7 +561,7 @@
           "id": "windows-0041-choosethebootstartdriversthatcanbeinitialized",
           "title": "Choose the boot-start drivers that can be initialized:",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Good, unknown and bad but critical",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -588,7 +588,7 @@
           "id": "windows-0043-donotapplyduringperiodicbackgroundprocessingdevi",
           "title": "Do not apply during periodic background processing (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "False",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -601,7 +601,7 @@
           "id": "windows-0044-processevenifthegrouppolicyobjectshavenotchanged",
           "title": "Process even if the Group Policy objects have not changed (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -740,12 +740,12 @@
           "id": "windows-0054-rpcruntimeunauthenticatedclientrestrictiontoappl",
           "title": "RPC Runtime Unauthenticated Client Restriction to Apply:",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Authenticated",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "System > Remote Procedure Call"
         },
@@ -795,12 +795,12 @@
           "id": "windows-0058-defaultautorunbehavior",
           "title": "Default AutoRun Behavior",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Do not execute any autorun commands",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Windows Components > AutoPlay Policies"
         },
@@ -822,7 +822,7 @@
           "id": "windows-0060-turnoffautoplayon",
           "title": "Turn off Autoplay on:",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "All drives",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -863,7 +863,7 @@
           "id": "windows-0063-donotallowwriteaccesstodevicesconfiguredinanothe",
           "title": "Do not allow write access to devices configured in another organization",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "False",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -904,7 +904,7 @@
           "id": "windows-0066-maximumlogsizekb",
           "title": "Maximum Log Size (KB)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "32768",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -931,7 +931,7 @@
           "id": "windows-0068-maximumlogsizekb",
           "title": "Maximum Log Size (KB)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "196608",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -958,7 +958,7 @@
           "id": "windows-0070-maximumlogsizekb",
           "title": "Maximum Log Size (KB)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "32768",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -985,7 +985,7 @@
           "id": "windows-0072-pickoneofthefollowingsettingsdevice",
           "title": "Pick one of the following settings: (Device)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Warn and prevent bypass",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1068,12 +1068,12 @@
           "id": "windows-0078-selectsmartscreenfiltermode",
           "title": "Select SmartScreen Filter mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "On",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Windows Components > Internet Explorer"
         },
@@ -1123,7 +1123,7 @@
           "id": "windows-0082-securityzonesuseonlymachinesettings",
           "title": "Security Zones: Use only machine settings",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1178,7 +1178,7 @@
           "id": "windows-0086-turnontheautocompletefeatureforusernamesandpassw",
           "title": "Turn on the auto-complete feature for user names and passwords on forms (User)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1275,8 +1275,8 @@
           "id": "windows-0093-secureprotocolcombinations",
           "title": "Secure Protocol combinations",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
-          "recommendedValue": "Use TLS 1.1 and TLS 1.2",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
+          "recommendedValue": "Use TLS 1.2 and TLS 1.3",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
@@ -1372,7 +1372,7 @@
           "id": "windows-0100-allowcutcopyorpasteoperationsfromtheclipboardvia",
           "title": "Allow cut, copy or paste operations from the clipboard via script",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1385,7 +1385,7 @@
           "id": "windows-0101-allowpasteoperationsviascript",
           "title": "Allow paste operations via script",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1440,7 +1440,7 @@
           "id": "windows-0105-xamlfiles",
           "title": "XAML Files",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1467,7 +1467,7 @@
           "id": "windows-0107-onlyallowapproveddomainstouseactivexcontrolswith",
           "title": "Only allow approved domains to use ActiveX controls without prompt",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1494,7 +1494,7 @@
           "id": "windows-0109-onlyallowapproveddomainstousethetdcactivexcontro",
           "title": "Only allow approved domains to use the TDC ActiveX control",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1549,7 +1549,7 @@
           "id": "windows-0113-internetexplorerwebbrowsercontrol",
           "title": "Internet Explorer web browser control",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1576,7 +1576,7 @@
           "id": "windows-0115-scriptlets",
           "title": "Scriptlets",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1603,7 +1603,7 @@
           "id": "windows-0117-statusbarupdatesviascript",
           "title": "Status bar updates via script",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -1826,7 +1826,7 @@
           "id": "windows-0133-includelocaldirectorypathwhenuploadingfilestoase",
           "title": "Include local directory path when uploading files to a server",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2049,7 +2049,7 @@
           "id": "windows-0149-launchingprogramsandunsafefiles",
           "title": "Launching programs and unsafe files",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Prompt",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2076,7 +2076,7 @@
           "id": "windows-0151-turnoncrosssitescriptingxssfilter",
           "title": "Turn on Cross-Site Scripting (XSS) Filter",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2103,7 +2103,7 @@
           "id": "windows-0153-protectedmode",
           "title": "Protected Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2130,7 +2130,7 @@
           "id": "windows-0155-usesmartscreenfilter",
           "title": "Use SmartScreen Filter",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2381,7 +2381,7 @@
           "id": "windows-0173-usesmartscreenfilter",
           "title": "Use SmartScreen Filter",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2492,7 +2492,7 @@
           "id": "windows-0181-usesmartscreenfilter",
           "title": "Use SmartScreen Filter",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2603,7 +2603,7 @@
           "id": "windows-0189-allowbinaryandscriptbehaviors",
           "title": "Allow binary and script Behaviors",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2616,7 +2616,7 @@
           "id": "windows-0190-allowcutcopyorpasteoperationsfromtheclipboardvia",
           "title": "Allow cut, copy or paste operations from the clipboard via script",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2629,7 +2629,7 @@
           "id": "windows-0191-allowpasteoperationsviascript",
           "title": "Allow paste operations via script",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2712,7 +2712,7 @@
           "id": "windows-0197-xamlfiles",
           "title": "XAML Files",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2767,7 +2767,7 @@
           "id": "windows-0201-onlyallowapproveddomainstouseactivexcontrolswith",
           "title": "Only allow approved domains to use ActiveX controls without prompt",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2794,7 +2794,7 @@
           "id": "windows-0203-onlyallowapproveddomainstousethetdcactivexcontro",
           "title": "Only allow approved domains to use the TDC ActiveX control",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2849,7 +2849,7 @@
           "id": "windows-0207-internetexplorerwebbrowsercontrol",
           "title": "Internet Explorer web browser control",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2876,7 +2876,7 @@
           "id": "windows-0209-scriptlets",
           "title": "Scriptlets",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -2903,7 +2903,7 @@
           "id": "windows-0211-statusbarupdatesviascript",
           "title": "Status bar updates via script",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3126,7 +3126,7 @@
           "id": "windows-0227-includelocaldirectorypathwhenuploadingfilestoase",
           "title": "Include local directory path when uploading files to a server",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3433,7 +3433,7 @@
           "id": "windows-0249-launchingprogramsandunsafefiles",
           "title": "Launching programs and unsafe files",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3460,7 +3460,7 @@
           "id": "windows-0251-turnoncrosssitescriptingxssfilter",
           "title": "Turn on Cross-Site Scripting (XSS) Filter",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3487,7 +3487,7 @@
           "id": "windows-0253-protectedmode",
           "title": "Protected Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3514,7 +3514,7 @@
           "id": "windows-0255-usesmartscreenfilter",
           "title": "Use SmartScreen Filter",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3709,7 +3709,7 @@
           "id": "windows-0269-allowinsecurefallbackfor",
           "title": "Allow insecure fallback for:",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "No Sites",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3722,7 +3722,7 @@
           "id": "windows-0270-removerunthistimebuttonforoutdatedactivexcontrol",
           "title": "Remove \"Run this time\" button for outdated ActiveX controls in Internet Explorer",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -3973,7 +3973,7 @@
           "id": "windows-0288-encryptionlevel",
           "title": "Encryption Level",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "High Level",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4000,7 +4000,7 @@
           "id": "windows-0290-configurethetransmissionoftheuserspasswordinthec",
           "title": "Configure the transmission of the user's password in the content of MPR notifications sent by winlogon",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4041,12 +4041,12 @@
           "id": "windows-0293-logscriptblockinvocationstartstopevents",
           "title": "Log script block invocation start / stop events:",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "False",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Windows Components > Windows PowerShell"
         },
@@ -4138,306 +4138,306 @@
           "id": "windows-0300-accountlogonauditcredentialvalidation",
           "title": "Account Logon Audit Credential Validation",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0301-accountlogonlogoffauditaccountlockout",
           "title": "Account Logon Logoff Audit Account Lockout",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0302-accountlogonlogoffauditgroupmembership",
           "title": "Account Logon Logoff Audit Group Membership",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0303-accountlogonlogoffauditlogon",
           "title": "Account Logon Logoff Audit Logon",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0304-auditauthenticationpolicychange",
           "title": "Audit Authentication Policy Change",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0305-auditchangestoauditpolicy",
           "title": "Audit Changes to Audit Policy",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0306-auditfileshareaccess",
           "title": "Audit File Share Access",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0307-auditotherlogonlogoffevents",
           "title": "Audit Other Logon Logoff Events",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0308-auditsecuritygroupmanagement",
           "title": "Audit Security Group Management",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0309-auditsecuritysystemextension",
           "title": "Audit Security System Extension",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0310-auditspeciallogon",
           "title": "Audit Special Logon",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0311-audituseraccountmanagement",
           "title": "Audit User Account Management",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0312-detailedtrackingauditpnpactivity",
           "title": "Detailed Tracking Audit PNP Activity",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0313-detailedtrackingauditprocesscreation",
           "title": "Detailed Tracking Audit Process Creation",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0314-objectaccessauditdetailedfileshare",
           "title": "Object Access Audit Detailed File Share",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0315-objectaccessauditotherobjectaccessevents",
           "title": "Object Access Audit Other Object Access Events",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0316-objectaccessauditremovablestorage",
           "title": "Object Access Audit Removable Storage",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0317-policychangeauditmpssvcrulelevelpolicychange",
           "title": "Policy Change Audit MPSSVC Rule Level Policy Change",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0318-policychangeauditotherpolicychangeevents",
           "title": "Policy Change Audit Other Policy Change Events",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0319-privilegeuseauditsensitiveprivilegeuse",
           "title": "Privilege Use Audit Sensitive Privilege Use",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0320-systemauditothersystemevents",
           "title": "System Audit Other System Events",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0321-systemauditsecuritystatechange",
           "title": "System Audit Security State Change",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0322-systemauditsystemintegrity",
           "title": "System Audit System Integrity",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Success+ Failure",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Windows Components > Windows Remote Management (WinRM) > WinRM Service"
+          "section": "Auditing"
         },
         {
           "id": "windows-0323-allowpasswordmanager",
           "title": "Allow Password Manager",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4450,7 +4450,7 @@
           "id": "windows-0324-allowsmartscreen",
           "title": "Allow Smart Screen",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allow",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4463,7 +4463,7 @@
           "id": "windows-0325-preventcerterroroverrides",
           "title": "Prevent Cert Error Overrides",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4476,7 +4476,7 @@
           "id": "windows-0326-preventsmartscreenpromptoverride",
           "title": "Prevent Smart Screen Prompt Override",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4489,7 +4489,7 @@
           "id": "windows-0327-preventsmartscreenpromptoverrideforfiles",
           "title": "Prevent Smart Screen Prompt Override For Files",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4502,7 +4502,7 @@
           "id": "windows-0328-allowdirectmemoryaccess",
           "title": "Allow Direct Memory Access",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4515,7 +4515,7 @@
           "id": "windows-0329-allowarchivescanning",
           "title": "Allow Archive Scanning",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed. Scans the archive files.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4528,7 +4528,7 @@
           "id": "windows-0330-allowbehaviormonitoring",
           "title": "Allow Behavior Monitoring",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed. Turns on real-time behavior monitoring.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4541,7 +4541,7 @@
           "id": "windows-0331-allowcloudprotection",
           "title": "Allow Cloud Protection",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed. Turns on Cloud Protection.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4554,7 +4554,7 @@
           "id": "windows-0332-allowfullscanremovabledrivescanning",
           "title": "Allow Full Scan Removable Drive Scanning",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed. Scans removable drives.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4567,7 +4567,7 @@
           "id": "windows-0333-allowonaccessprotection",
           "title": "Allow On Access Protection",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4580,7 +4580,7 @@
           "id": "windows-0334-allowrealtimemonitoring",
           "title": "Allow Realtime Monitoring",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed. Turns on and runs the real-time monitoring service.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4593,7 +4593,7 @@
           "id": "windows-0335-allowscanningofalldownloadedfilesandattachments",
           "title": "Allow scanning of all downloaded files and attachments",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4606,7 +4606,7 @@
           "id": "windows-0336-allowscriptscanning",
           "title": "Allow Script Scanning",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allowed.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4619,12 +4619,12 @@
           "id": "windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
           "title": "Block execution of potentially obfuscated scripts",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4632,12 +4632,12 @@
           "id": "windows-0338-blockwin32apicallsfromofficemacros",
           "title": "Block Win32 API calls from Office macros",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4645,12 +4645,12 @@
           "id": "windows-0339-blockofficecommunicationapplicationfromcreatingc",
           "title": "Block Office communication application from creating child processes",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4658,12 +4658,12 @@
           "id": "windows-0340-blockallofficeapplicationsfromcreatingchildproce",
           "title": "Block all Office applications from creating child processes",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4671,12 +4671,12 @@
           "id": "windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
           "title": "Block JavaScript or VBScript from launching downloaded executable content",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4684,12 +4684,12 @@
           "id": "windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
           "title": "Block untrusted and unsigned processes that run from USB",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4697,12 +4697,12 @@
           "id": "windows-0343-blockadobereaderfromcreatingchildprocesses",
           "title": "Block Adobe Reader from creating child processes",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4710,12 +4710,12 @@
           "id": "windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
           "title": "Block credential stealing from the Windows local security authority subsystem",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4723,12 +4723,12 @@
           "id": "windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
           "title": "Block Office applications from creating executable content",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4736,12 +4736,12 @@
           "id": "windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
           "title": "Block Office applications from injecting code into other processes",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4749,12 +4749,12 @@
           "id": "windows-0347-blockexecutablecontentfromemailclientandwebmail",
           "title": "Block executable content from email client and webmail",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
-          "mappingStatus": "suggested",
+          "mappingStatus": "exact",
           "mappings": [],
           "section": "Defender"
         },
@@ -4762,7 +4762,7 @@
           "id": "windows-0348-cloudblocklevel",
           "title": "Cloud Block Level",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "High",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4775,7 +4775,7 @@
           "id": "windows-0349-cloudextendedtimeout",
           "title": "Cloud Extended Timeout",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4788,7 +4788,7 @@
           "id": "windows-0350-disablelocaladminmerge",
           "title": "Disable Local Admin Merge",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable Local Admin Merge",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4801,7 +4801,7 @@
           "id": "windows-0351-enableconvertwarntoblock",
           "title": "Enable Convert Warn To Block",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Warn verdicts are converted to block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4814,7 +4814,7 @@
           "id": "windows-0352-enablefilehashcomputation",
           "title": "Enable File Hash Computation",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4827,7 +4827,7 @@
           "id": "windows-0353-enablenetworkprotection",
           "title": "Enable Network Protection",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled (block mode)",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4840,7 +4840,7 @@
           "id": "windows-0354-hideexclusionsfromlocaladmins",
           "title": "Hide Exclusions From Local Admins",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "If you enable this setting, local admins will no longer be able to see the exclusion list in Windows Security App or via PowerShell.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4853,7 +4853,7 @@
           "id": "windows-0355-oobeenablertpandsigupdate",
           "title": "Oobe Enable Rtp And Sig Update",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "If you enable this setting, real-time protection and Security Intelligence Updates are enabled during OOBE.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4866,7 +4866,7 @@
           "id": "windows-0356-passiveremediation",
           "title": "Passive Remediation",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4879,7 +4879,7 @@
           "id": "windows-0357-puaprotection",
           "title": "PUA Protection",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "PUA Protection on. Detected items are blocked. They will show in history along with other threats.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4892,7 +4892,7 @@
           "id": "windows-0358-quickscanincludeexclusions",
           "title": "Quick Scan Include Exclusions",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "If you set this setting to 1, all files and directories that are excluded from real-time protection using contextual exclusions are scanned during a quick scan.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4905,7 +4905,7 @@
           "id": "windows-0359-realtimescandirection",
           "title": "Real Time Scan Direction",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Monitor all files (bi-directional).",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4918,7 +4918,7 @@
           "id": "windows-0360-submitsamplesconsent",
           "title": "Submit Samples Consent",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Send all samples automatically.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -4931,124 +4931,124 @@
           "id": "windows-0361-configuresystemguardlaunch",
           "title": "Configure System Guard Launch",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Unmanaged Enables Secure Launch if supported by hardware",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Guard"
         },
         {
           "id": "windows-0362-credentialguard",
           "title": "Credential Guard",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "(Enabled with UEFI lock) Turns on Credential Guard with UEFI lock.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Guard"
         },
         {
           "id": "windows-0363-enablevirtualizationbasedsecurity",
           "title": "Enable Virtualization Based Security",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable virtualization based security.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Guard"
         },
         {
           "id": "windows-0364-machineidentityisolation",
           "title": "Machine Identity Isolation",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "(Disabled) Machine password is only LSASS-bound and stored in $MACHINE.ACC registry key.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Guard"
         },
         {
           "id": "windows-0365-requireplatformsecurityfeatures",
           "title": "Require Platform Security Features",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Turns on VBS with Secure Boot.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Guard"
         },
         {
           "id": "windows-0366-devicepasswordenabled",
           "title": "Device Password Enabled",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Lock"
         },
         {
           "id": "windows-0367-devicepasswordhistory",
           "title": "Device Password History",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Lock"
         },
         {
           "id": "windows-0368-mindevicepasswordlength",
           "title": "Min Device Password Length",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Device Lock"
         },
         {
           "id": "windows-0369-deviceenumerationpolicy",
           "title": "Device Enumeration Policy",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block all (Most restrictive)",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Defender"
+          "section": "Dma Guard"
         },
         {
           "id": "windows-0370-allowwindowsspotlightuser",
           "title": "Allow Windows Spotlight (User)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allow",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5061,7 +5061,7 @@
           "id": "windows-0371-allowwindowsconsumerfeatures",
           "title": "Allow Windows Consumer Features",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5074,7 +5074,7 @@
           "id": "windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
           "title": "Allow Third Party Suggestions In Windows Spotlight (User)",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5087,7 +5087,7 @@
           "id": "windows-0373-enabledomainnetworkfirewall",
           "title": "Enable Domain Network Firewall",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5100,7 +5100,7 @@
           "id": "windows-0374-enablelogsuccessconnections",
           "title": "Enable Log Success Connections",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable Logging Of Successful Connections",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5113,7 +5113,7 @@
           "id": "windows-0375-defaultoutboundaction",
           "title": "Default Outbound Action",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allow",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5126,7 +5126,7 @@
           "id": "windows-0376-enablelogdroppedpackets",
           "title": "Enable Log Dropped Packets",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable Logging Of Dropped Packets",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5139,7 +5139,7 @@
           "id": "windows-0377-disableinboundnotifications",
           "title": "Disable Inbound Notifications",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5152,7 +5152,7 @@
           "id": "windows-0378-logmaxfilesize",
           "title": "Log Max File Size",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5165,7 +5165,7 @@
           "id": "windows-0379-defaultinboundactionfordomainprofile",
           "title": "Default Inbound Action for Domain Profile",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5178,7 +5178,7 @@
           "id": "windows-0380-enableprivatenetworkfirewall",
           "title": "Enable Private Network Firewall",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5191,7 +5191,7 @@
           "id": "windows-0381-logmaxfilesize",
           "title": "Log Max File Size",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5204,7 +5204,7 @@
           "id": "windows-0382-defaultinboundactionforprivateprofile",
           "title": "Default Inbound Action for Private Profile",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5217,7 +5217,7 @@
           "id": "windows-0383-enablelogsuccessconnections",
           "title": "Enable Log Success Connections",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable Logging Of Successful Connections",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5230,7 +5230,7 @@
           "id": "windows-0384-enablelogdroppedpackets",
           "title": "Enable Log Dropped Packets",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable Logging Of Dropped Packets",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5243,7 +5243,7 @@
           "id": "windows-0385-defaultoutboundaction",
           "title": "Default Outbound Action",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allow",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5256,7 +5256,7 @@
           "id": "windows-0386-disableinboundnotifications",
           "title": "Disable Inbound Notifications",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5269,7 +5269,7 @@
           "id": "windows-0387-enablepublicnetworkfirewall",
           "title": "Enable Public Network Firewall",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5282,7 +5282,7 @@
           "id": "windows-0388-enablelogdroppedpackets",
           "title": "Enable Log Dropped Packets",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable Logging Of Dropped Packets",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5295,7 +5295,7 @@
           "id": "windows-0389-logmaxfilesize",
           "title": "Log Max File Size",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5308,7 +5308,7 @@
           "id": "windows-0390-defaultoutboundaction",
           "title": "Default Outbound Action",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Allow",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5321,7 +5321,7 @@
           "id": "windows-0391-disableinboundnotifications",
           "title": "Disable Inbound Notifications",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "True",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5334,7 +5334,7 @@
           "id": "windows-0392-defaultinboundactionforpublicprofile",
           "title": "Default Inbound Action for Public Profile",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5347,7 +5347,7 @@
           "id": "windows-0393-allowlocalpolicymerge",
           "title": "Allow Local Policy Merge",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "False",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5360,7 +5360,7 @@
           "id": "windows-0394-enablelogsuccessconnections",
           "title": "Enable Log Success Connections",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable Logging Of Successful Connections",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5373,7 +5373,7 @@
           "id": "windows-0395-allowlocalipsecpolicymerge",
           "title": "Allow Local Ipsec Policy Merge",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "False",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5386,261 +5386,261 @@
           "id": "windows-0396-pkinithashalgorithmconfiguration",
           "title": "PK Init Hash Algorithm Configuration",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Kerberos"
         },
         {
           "id": "windows-0397-pkinithashalgorithmsha256",
           "title": "PK Init Hash Algorithm SHA256",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Supported",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Kerberos"
         },
         {
           "id": "windows-0398-pkinithashalgorithmsha384",
           "title": "PK Init Hash Algorithm SHA384",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Supported",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Kerberos"
         },
         {
           "id": "windows-0399-pkinithashalgorithmsha512",
           "title": "PK Init Hash Algorithm SHA512",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Supported",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Kerberos"
         },
         {
           "id": "windows-0400-pkinithashalgorithmsha1pkinithashalgorithmsha1",
           "title": "PK Init Hash Algorithm SHA1 PK Init Hash Algorithm SHA1",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Not Supported",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Kerberos"
         },
         {
           "id": "windows-0401-auditclientdoesnotsupportencryption",
           "title": "Audit Client Does Not Support Encryption",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0402-auditclientdoesnotsupportsigning",
           "title": "Audit Client Does Not Support Signing",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0403-auditinsecureguestlogon",
           "title": "Audit Insecure Guest Logon",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0404-authratelimiterdelayinms",
           "title": "Auth Rate Limiter Delay In Ms",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0405-enableauthratelimiter",
           "title": "Enable Auth Rate Limiter",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0406-enablemailslots",
           "title": "Enable Mailslots",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0407-maxsmb2dialect",
           "title": "Max Smb2 Dialect",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "SMB 3.1.1",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0408-minsmb2dialect",
           "title": "Min Smb2 Dialect",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "SMB 3.0.0",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Server"
         },
         {
           "id": "windows-0409-auditinsecureguestlogon",
           "title": "Audit Insecure Guest Logon",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0410-auditserverdoesnotsupportencryption",
           "title": "Audit Server Does Not Support Encryption",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0411-auditserverdoesnotsupportsigning",
           "title": "Audit Server Does Not Support Signing",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0412-enableinsecureguestlogons",
           "title": "Enable Insecure Guest Logons",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0413-enablemailslots",
           "title": "Enable Mailslots",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0414-maxsmb2dialect",
           "title": "Max SMB 2 Dialect",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "SMB 3.1.1",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0415-minsmb2dialect",
           "title": "Min SMB 2 Dialect",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "SMB 3.0.0",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "suggested",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0416-requireencryption",
@@ -5654,26 +5654,26 @@
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "Lanman Workstation"
         },
         {
           "id": "windows-0417-backupdirectory",
           "title": "Backup Directory",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Backup the password to Microsoft Entra ID only",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Firewall"
+          "section": "LAPS"
         },
         {
           "id": "windows-0418-accountslimitlocalaccountuseofblankpasswordstoco",
           "title": "Accounts Limit Local Account Use Of Blank Passwords To Console Logon Only",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5686,7 +5686,7 @@
           "id": "windows-0419-interactivelogonmachineinactivitylimit",
           "title": "Interactive Logon Machine Inactivity Limit",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5699,7 +5699,7 @@
           "id": "windows-0420-interactivelogonsmartcardremovalbehavior",
           "title": "Interactive Logon Smart Card Removal Behavior",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Lock Workstation",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5712,7 +5712,7 @@
           "id": "windows-0421-microsoftnetworkclientdigitallysigncommunication",
           "title": "Microsoft Network Client Digitally Sign Communications Always",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5725,7 +5725,7 @@
           "id": "windows-0422-microsoftnetworkclientsendunencryptedpasswordtot",
           "title": "Microsoft Network Client Send Unencrypted Password To Third Party SMB Servers",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5738,7 +5738,7 @@
           "id": "windows-0423-microsoftnetworkserverdigitallysigncommunication",
           "title": "Microsoft Network Server Digitally Sign Communications Always",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5751,7 +5751,7 @@
           "id": "windows-0424-networkaccessdonotallowanonymousenumerationofsam",
           "title": "Network Access Do Not Allow Anonymous Enumeration Of SAM Accounts",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5764,7 +5764,7 @@
           "id": "windows-0425-networkaccessdonotallowanonymousenumerationofsam",
           "title": "Network Access Do Not Allow Anonymous Enumeration Of Sam Accounts And Shares",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5777,7 +5777,7 @@
           "id": "windows-0426-networkaccessrestrictanonymousaccesstonamedpipes",
           "title": "Network Access Restrict Anonymous Access To Named Pipes And Shares",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5790,7 +5790,7 @@
           "id": "windows-0427-networkaccessrestrictclientsallowedtomakeremotec",
           "title": "Network Access Restrict Clients Allowed To Make Remote Calls To SAM",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5803,7 +5803,7 @@
           "id": "windows-0428-networksecuritydonotstorelanmanagerhashvalueonne",
           "title": "Network Security Do Not Store LAN Manager Hash Value On Next Password Change",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5816,7 +5816,7 @@
           "id": "windows-0429-networksecuritylanmanagerauthenticationlevel",
           "title": "Network Security LAN Manager Authentication Level",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Send NTLMv2 responses only. Refuse LM and NTLM",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5829,7 +5829,7 @@
           "id": "windows-0430-networksecurityminimumsessionsecurityforntlmsspb",
           "title": "Network Security Minimum Session Security For NTLMSSP Based Clients",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Require NTLM and 128-bit encryption",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5842,7 +5842,7 @@
           "id": "windows-0431-networksecurityminimumsessionsecurityforntlmsspb",
           "title": "Network Security Minimum Session Security For NTLMSSP Based Servers",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Require NTLM and 128-bit encryption",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5855,7 +5855,7 @@
           "id": "windows-0432-useraccountcontrolbehavioroftheelevationpromptfo",
           "title": "User Account Control Behavior Of The Elevation Prompt For Administrators",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Prompt for consent on the secure desktop",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5868,7 +5868,7 @@
           "id": "windows-0433-useraccountcontrolbehavioroftheelevationpromptfo",
           "title": "User Account Control Behavior Of The Elevation Prompt For Standard Users",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Automatically deny elevation requests",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5881,7 +5881,7 @@
           "id": "windows-0434-useraccountcontroldetectapplicationinstallations",
           "title": "User Account Control Detect Application Installations And Prompt For Elevation",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5894,7 +5894,7 @@
           "id": "windows-0435-useraccountcontrolonlyelevateuiaccessapplication",
           "title": "User Account Control Only Elevate UI Access Applications That Are Installed In Secure Locations",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled: Application runs with UIAccess integrity only if it resides in secure location.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5907,7 +5907,7 @@
           "id": "windows-0436-useraccountcontrolrunalladministratorsinadminapp",
           "title": "User Account Control Run All Administrators In Admin Approval Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5920,7 +5920,7 @@
           "id": "windows-0437-useraccountcontroluseadminapprovalmode",
           "title": "User Account Control Use Admin Approval Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enable",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5933,7 +5933,7 @@
           "id": "windows-0438-useraccountcontrolvirtualizefileandregistrywrite",
           "title": "User Account Control Virtualize File And Registry Write Failures To Per User Locations",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5946,7 +5946,7 @@
           "id": "windows-0439-configurelsaprotectedprocess",
           "title": "Configure Lsa Protected Process",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled with UEFI lock. LSA will run as protected process and this configuration is UEFI locked.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5959,7 +5959,7 @@
           "id": "windows-0440-allowgamedvr",
           "title": "Allow Game DVR",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5972,7 +5972,7 @@
           "id": "windows-0441-msiallowusercontroloverinstall",
           "title": "MSI Allow User Control Over Install",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5985,7 +5985,7 @@
           "id": "windows-0442-msialwaysinstallwithelevatedprivileges",
           "title": "MSI Always Install With Elevated Privileges",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -5998,7 +5998,7 @@
           "id": "windows-0443-configuremicrosoftdefendersmartscreen",
           "title": "Configure Microsoft Defender SmartScreen",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -6011,7 +6011,7 @@
           "id": "windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
           "title": "Prevent bypassing Microsoft Defender SmartScreen prompts for sites",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -6024,7 +6024,7 @@
           "id": "windows-0445-letappsactivatewithvoiceabovelock",
           "title": "Let Apps Activate With Voice Above Lock",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Force deny. Windows apps cannot be activated by voice while the screen is locked, and users cannot change it.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -6037,7 +6037,7 @@
           "id": "windows-0446-allowindexingencryptedstoresoritems",
           "title": "Allow Indexing Encrypted Stores Or Items",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -6050,7 +6050,7 @@
           "id": "windows-0447-enablesmartscreeninshell",
           "title": "Enable Smart Screen In Shell",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -6063,7 +6063,7 @@
           "id": "windows-0448-preventoverrideforfilesinshell",
           "title": "Prevent Override For Files In Shell",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Enabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
@@ -6132,352 +6132,352 @@
           "id": "windows-0453-enablesudo",
           "title": "Enable Sudo",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Sudo is disabled.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "Sudo"
         },
         {
           "id": "windows-0454-configurexboxaccessorymanagementservicestartupmo",
           "title": "Configure Xbox Accessory Management Service Startup Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "System Services"
         },
         {
           "id": "windows-0455-configurexboxliveauthmanagerservicestartupmode",
           "title": "Configure Xbox Live Auth Manager Service Startup Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "System Services"
         },
         {
           "id": "windows-0456-configurexboxlivegamesaveservicestartupmode",
           "title": "Configure Xbox Live Game Save Service Startup Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "System Services"
         },
         {
           "id": "windows-0457-configurexboxlivenetworkingservicestartupmode",
           "title": "Configure Xbox Live Networking Service Startup Mode",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "System Services"
         },
         {
           "id": "windows-0458-enablexboxgamesavetask",
           "title": "Enable Xbox Game Save Task",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Disabled",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "Task Scheduler"
         },
         {
           "id": "windows-0459-accessfromnetwork",
           "title": "Access From Network",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0460-allowlocallogon",
           "title": "Allow Local Log On",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0461-backupfilesanddirectories",
           "title": "Backup Files And Directories",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0462-createglobalobjects",
           "title": "Create Global Objects",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0463-createpagefile",
           "title": "Create Page File",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0464-debugprograms",
           "title": "Debug Programs",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0465-denyaccessfromnetwork",
           "title": "Deny Access From Network",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0466-denyremotedesktopserviceslogon",
           "title": "Deny Remote Desktop Services Log On",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0467-impersonateclient",
           "title": "Impersonate Client",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0468-loadunloaddevicedrivers",
           "title": "Load Unload Device Drivers",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0469-manageauditingandsecuritylog",
           "title": "Manage Auditing And Security Log",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0470-managevolume",
           "title": "Manage Volume",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0471-modifyfirmwareenvironment",
           "title": "Modify Firmware Environment",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0472-profilesingleprocess",
           "title": "Profile Single Process",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0473-remoteshutdown",
           "title": "Remote Shutdown",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0474-restorefilesanddirectories",
           "title": "Restore Files And Directories",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0475-takeownership",
           "title": "Take Ownership",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Configured",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "User Rights"
         },
         {
           "id": "windows-0476-hypervisorenforcedcodeintegrity",
           "title": "Hypervisor Enforced Code Integrity",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "(Enabled with UEFI lock) Turns on Hypervisor-Protected Code Integrity with UEFI lock.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "Virtualization Based Technology"
         },
         {
           "id": "windows-0477-allowautoconnecttowifisensehotspots",
           "title": "Allow Auto Connect To Wi Fi Sense Hotspots",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "Wi-Fi Settings"
         },
         {
           "id": "windows-0478-allowinternetsharing",
           "title": "Allow Internet Sharing",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "Block",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "Wi-Fi Settings"
         },
         {
           "id": "windows-0479-facialfeaturesuseenhancedantispoofing",
           "title": "Facial Features Use Enhanced Anti Spoofing",
           "informational": true,
-          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 25H2 Intune MDM baseline for managed Windows devices.",
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
           "recommendedValue": "true",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings"
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "Windows Hello For Business"
         },
         {
           "id": "windows-0480-allowwindowsinkworkspace",
@@ -6491,7 +6491,46 @@
           ],
           "mappingStatus": "exact",
           "mappings": [],
-          "section": "Smart Screen"
+          "section": "Windows Ink Workspace"
+        },
+        {
+          "id": "windows-0481-configurewindowsreadyprintdriverranking",
+          "title": "Configure Windows Ready Print driver ranking",
+          "informational": true,
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
+          "recommendedValue": "Enabled",
+          "sourceIds": [
+            "microsoft-intune-windows-mdm-baseline-settings"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Network > Windows Connection Manager"
+        },
+        {
+          "id": "windows-0482-disableinternetexplorer11launchviacomautomation",
+          "title": "Disable Internet Explorer 11 Launch Via COM Automation",
+          "informational": true,
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
+          "recommendedValue": "Enabled",
+          "sourceIds": [
+            "microsoft-intune-windows-mdm-baseline-settings"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Windows Components > Internet Explorer"
+        },
+        {
+          "id": "windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi",
+          "title": "Block process creations originating from PSExec and WMI commands",
+          "informational": true,
+          "reason": "Microsoft lists this as a default setting in the current Windows 11 version 26H2 Intune MDM baseline for managed Windows devices.",
+          "recommendedValue": "Audit",
+          "sourceIds": [
+            "microsoft-intune-windows-mdm-baseline-settings"
+          ],
+          "mappingStatus": "exact",
+          "mappings": [],
+          "section": "Defender"
         },
         {
           "id": "vendor-windows-windows-antivirus-aggregate",
@@ -6890,6 +6929,28 @@
                 "enabled": true,
                 "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Browser/AllowPasswordManager</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
                 "name": "AllowPasswordManager",
+                "wrapInAtomic": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b-aggregate",
+          "title": "Relution aggregate: WINDOWS_CUSTOM_CSP",
+          "informational": false,
+          "reason": "Aggregates exact Relution mappings from windows-0337-blockexecutionofpotentiallyobfuscatedscripts, windows-0338-blockwin32apicallsfromofficemacros, windows-0339-blockofficecommunicationapplicationfromcreatingc, windows-0340-blockallofficeapplicationsfromcreatingchildproce, windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded, windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb, windows-0343-blockadobereaderfromcreatingchildprocesses, windows-0344-blockcredentialstealingfromthewindowslocalsecuri, windows-0345-blockofficeapplicationsfromcreatingexecutablecon, windows-0346-blockofficeapplicationsfrominjectingcodeintoothe, windows-0347-blockexecutablecontentfromemailclientandwebmail, windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi.",
+          "sourceIds": [
+            "microsoft-intune-windows-mdm-baseline-settings"
+          ],
+          "mappings": [
+            {
+              "kind": "relution-native",
+              "type": "WINDOWS_CUSTOM_CSP",
+              "values": {
+                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+                "enabled": true,
+                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+                "name": "AllowScriptScanning",
                 "wrapInAtomic": true
               }
             }
@@ -8917,7 +8978,7 @@
           "id": "vendor-windows-windows-custom-csp-preventmanagingsmartscreenfilter-f5d31204d823-aggregate",
           "title": "Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
-          "reason": "Aggregates exact Relution mappings from windows-0077-preventmanagingsmartscreenfilter.",
+          "reason": "Aggregates exact Relution mappings from windows-0077-preventmanagingsmartscreenfilter, windows-0078-selectsmartscreenfiltermode.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings",
             "microsoft-windows-11-24h2-security-baseline-zip"
@@ -9232,7 +9293,7 @@
           "id": "vendor-windows-windows-custom-csp-restrictunauthenticatedrpcclients-4e15e16204fb-aggregate",
           "title": "Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
-          "reason": "Aggregates exact Relution mappings from windows-0053-restrictunauthenticatedrpcclients.",
+          "reason": "Aggregates exact Relution mappings from windows-0053-restrictunauthenticatedrpcclients, windows-0054-rpcruntimeunauthenticatedclientrestrictiontoappl.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings",
             "microsoft-windows-11-24h2-security-baseline-zip"
@@ -9300,7 +9361,7 @@
           "id": "vendor-windows-windows-custom-csp-setdefaultautorunbehavior-5f11e057c35c-aggregate",
           "title": "Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
-          "reason": "Aggregates exact Relution mappings from windows-0057-setthedefaultbehaviorforautorun.",
+          "reason": "Aggregates exact Relution mappings from windows-0057-setthedefaultbehaviorforautorun, windows-0058-defaultautorunbehavior.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings",
             "microsoft-windows-11-24h2-security-baseline-zip"
@@ -9479,7 +9540,7 @@
           "id": "vendor-windows-windows-custom-csp-turnonpowershellscriptblocklogging-124d0deadc77-aggregate",
           "title": "Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
-          "reason": "Aggregates exact Relution mappings from windows-0292-turnonpowershellscriptblocklogging.",
+          "reason": "Aggregates exact Relution mappings from windows-0292-turnonpowershellscriptblocklogging, windows-0293-logscriptblockinvocationstartstopevents.",
           "sourceIds": [
             "microsoft-intune-windows-mdm-baseline-settings",
             "microsoft-windows-11-24h2-security-baseline-zip"
@@ -9790,7 +9851,7 @@
           "id": "macos-011-usesoftwareupdatedeclarationswheneverpossible",
           "title": "Use software update declarations whenever possible",
           "informational": true,
-          "reason": "Apple documents software-update declarations as the preferred resilient update-management model.",
+          "reason": "Apple documents the Software Update declarative configuration for enforcing software updates at a certain time.",
           "recommendedValue": "DECLARATIVE_DEVICE_MANAGEMENT",
           "sourceIds": [
             "apple-device-management-deploy-software-updates"
@@ -9904,6 +9965,58 @@
           "section": "Managed Device Attestation"
         },
         {
+          "id": "macos-020-requireacomplexpasswordonmanagedmacs",
+          "title": "Require a complex password on managed Macs",
+          "informational": true,
+          "reason": "Apple documents a complex passcode requirement that excludes repeated and sequential characters, supported on macOS 13 and later.",
+          "recommendedValue": "REQUIRE_COMPLEX_PASSCODE",
+          "sourceIds": [
+            "apple-passcode-declarative-configuration"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Password policies"
+        },
+        {
+          "id": "macos-021-keepautomaticbackgroundsecurityimprovementsinsta",
+          "title": "Keep automatic Background Security Improvements installation turned on for Macs",
+          "informational": true,
+          "reason": "Apple documents preventing users from turning off automatic installation of Background Security Improvements on supervised devices.",
+          "recommendedValue": "ALWAYS_ON",
+          "sourceIds": [
+            "apple-background-security-improvements"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Software updates"
+        },
+        {
+          "id": "macos-022-manageappleintelligencefeaturesonsupervisedmacs",
+          "title": "Manage Apple Intelligence features on supervised Macs",
+          "informational": true,
+          "reason": "Apple documents the Apple Intelligence configuration for controlling which features are available; which features to allow is chosen by the organization.",
+          "recommendedValue": "APPLE_INTELLIGENCE_CONFIGURATION",
+          "sourceIds": [
+            "apple-intelligence-declarative-configuration"
+          ],
+          "mappingStatus": "none",
+          "mappings": [],
+          "section": "Apple Intelligence"
+        },
+        {
+          "id": "macos-023-managesiriavailabilityandusewhilelockedonsupervi",
+          "title": "Manage Siri availability and use while locked on supervised Macs",
+          "informational": true,
+          "reason": "Apple documents the Siri configuration for controlling Siri availability and use while the device is locked; the settings are chosen by the organization.",
+          "recommendedValue": "SIRI_CONFIGURATION",
+          "sourceIds": [
+            "apple-siri-declarative-configuration"
+          ],
+          "mappingStatus": "partial",
+          "mappings": [],
+          "section": "Siri"
+        },
+        {
           "id": "vendor-macos-apple-device-settings-aggregate",
           "title": "Relution aggregate: APPLE_DEVICE_SETTINGS",
           "informational": false,
@@ -9984,6 +10097,130 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "platform": "IOS",
+      "name": "iOS Vendor Guidance",
+      "description": "Generated from the harvested vendor recommendation catalog with exact Relution aggregates and preserved informational metadata.",
+      "rules": [
+        {
+          "id": "ios-001-enforcepasscodepoliciesoniphoneandipadthroughdev",
+          "title": "Enforce passcode policies on iPhone and iPad through device management",
+          "informational": true,
+          "reason": "Apple documents passcode policies for iOS and iPadOS that are enforced remotely through device management.",
+          "recommendedValue": "MANAGED_PASSWORD_POLICIES",
+          "sourceIds": [
+            "apple-enforce-password-policies"
+          ],
+          "mappingStatus": "partial",
+          "mappings": [],
+          "section": "Password policies"
+        },
+        {
+          "id": "ios-002-requireacomplexpasscodeoniphoneandipad",
+          "title": "Require a complex passcode on iPhone and iPad",
+          "informational": true,
+          "reason": "Apple documents a complex passcode requirement that excludes repeated and sequential characters.",
+          "recommendedValue": "REQUIRE_COMPLEX_PASSCODE",
+          "sourceIds": [
+            "apple-passcode-declarative-configuration"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Password policies"
+        },
+        {
+          "id": "ios-003-eraseiphoneandipadafteradefinednumberoffailedpas",
+          "title": "Erase iPhone and iPad after a defined number of failed passcode attempts",
+          "informational": true,
+          "reason": "Apple documents erasing the device after a specified number of incorrect attempts; the number is chosen by the organization.",
+          "recommendedValue": "MAX_FAILED_ATTEMPTS",
+          "sourceIds": [
+            "apple-passcode-declarative-configuration"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Password policies"
+        },
+        {
+          "id": "ios-004-enforceiphoneandipadsoftwareupdatesthroughdeclar",
+          "title": "Enforce iPhone and iPad software updates through declarative management",
+          "informational": true,
+          "reason": "Apple documents the Software Update declarative configuration for enforcing software updates at a certain time; the target version and time are chosen by the organization.",
+          "recommendedValue": "TARGET_VERSION_ENFORCEMENT",
+          "sourceIds": [
+            "apple-device-management-deploy-software-updates"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Software updates"
+        },
+        {
+          "id": "ios-005-keepautomaticbackgroundsecurityimprovementsinsta",
+          "title": "Keep automatic Background Security Improvements installation turned on",
+          "informational": true,
+          "reason": "Apple documents preventing users from turning off automatic installation of Background Security Improvements on supervised devices.",
+          "recommendedValue": "ALWAYS_ON",
+          "sourceIds": [
+            "apple-background-security-improvements"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Software updates"
+        },
+        {
+          "id": "ios-006-useorganizationlinkedactivationlockonorganizatio",
+          "title": "Use organization-linked Activation Lock on organization-owned iPhone and iPad",
+          "informational": true,
+          "reason": "Apple documents organization-linked Activation Lock, controlled by the device management service, for devices an organization owns.",
+          "recommendedValue": "ORGANIZATION_LINKED",
+          "sourceIds": [
+            "apple-activation-lock"
+          ],
+          "mappingStatus": "suggested",
+          "mappings": [],
+          "section": "Activation Lock"
+        },
+        {
+          "id": "ios-007-usemanageddeviceattestationfortrustevaluationoni",
+          "title": "Use Managed Device Attestation for trust evaluation on iPhone and iPad",
+          "informational": true,
+          "reason": "Apple documents Managed Device Attestation as verified device properties for access decisions.",
+          "recommendedValue": "MANAGED_DEVICE_ATTESTATION",
+          "sourceIds": [
+            "apple-managed-device-attestation"
+          ],
+          "mappingStatus": "partial",
+          "mappings": [],
+          "section": "Managed Device Attestation"
+        },
+        {
+          "id": "ios-008-manageappleintelligencefeaturesonsupervisediphon",
+          "title": "Manage Apple Intelligence features on supervised iPhone and iPad",
+          "informational": true,
+          "reason": "Apple documents the Apple Intelligence configuration for controlling which features are available; which features to allow is chosen by the organization.",
+          "recommendedValue": "APPLE_INTELLIGENCE_CONFIGURATION",
+          "sourceIds": [
+            "apple-intelligence-declarative-configuration"
+          ],
+          "mappingStatus": "partial",
+          "mappings": [],
+          "section": "Apple Intelligence"
+        },
+        {
+          "id": "ios-009-managesiriavailabilityandusewhilelockedonsupervi",
+          "title": "Manage Siri availability and use while locked on supervised iPhone and iPad",
+          "informational": true,
+          "reason": "Apple documents the Siri configuration for controlling Siri availability and use while the device is locked; the settings are chosen by the organization.",
+          "recommendedValue": "SIRI_CONFIGURATION",
+          "sourceIds": [
+            "apple-siri-declarative-configuration"
+          ],
+          "mappingStatus": "partial",
+          "mappings": [],
+          "section": "Siri"
         }
       ]
     },

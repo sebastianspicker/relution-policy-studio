@@ -5,9 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from _harvest_vendor_guidance_modules.common import VENDOR_DIR
+from _harvest_vendor_guidance_modules.vendor_source_catalog_apple import (
+    APPLE_IOS_AND_MACOS_GUIDANCE,
+)
 
 WINDOWS_BASELINE_PATH = (
-    VENDOR_DIR / "downloads" / "derived" / "windows-25h2-intune-baseline.json"
+    VENDOR_DIR / "downloads" / "derived" / "windows-26h2-intune-baseline.json"
 )
 WINDOWS_POLICY_RULES_PATH = (
     VENDOR_DIR / "downloads" / "derived" / "windows-24h2-policy-rules.json"
@@ -427,8 +430,8 @@ CURATED_PLATFORM_GUIDANCE: list[dict[str, Any]] = [
         "section": "Software updates",
         "recommendedValue": "DECLARATIVE_DEVICE_MANAGEMENT",
         "reason": (
-            "Apple documents software-update declarations as the preferred resilient "
-            "update-management model."
+            "Apple documents the Software Update declarative configuration for enforcing "
+            "software updates at a certain time."
         ),
         "reasonSource": "apple-device-management-deploy-software-updates",
     },
@@ -527,3 +530,5 @@ CURATED_PLATFORM_GUIDANCE: list[dict[str, Any]] = [
         "reasonSource": "apple-managed-device-attestation",
     },
 ]
+
+CURATED_PLATFORM_GUIDANCE.extend(APPLE_IOS_AND_MACOS_GUIDANCE)

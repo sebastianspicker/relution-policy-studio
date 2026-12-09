@@ -206,11 +206,11 @@
     {
       "sourceId": "vendor:microsoft-intune-windows-mdm-baseline-settings",
       "checkedAt": "2026-09-07",
-      "outcome": "version-25H2-observed-but-currentness-not-claimed",
+      "outcome": "version-26H2-observed-but-currentness-not-claimed",
       "freshnessState": "unknown",
-      "trackedEdition": "2026-04-16",
+      "trackedEdition": "2026-09-30",
       "observedEditions": [
-        "Security Baseline for Windows, version 25H2"
+        "Security Baseline for Windows, version 26H2"
       ],
       "evidenceUrl": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/ref-windows-mdm-settings",
       "imported": false
@@ -450,6 +450,14 @@
       "retained": true
     },
     {
+      "sourceId": "vendor:apple-background-security-improvements",
+      "digest": "85df4ffb2c2d365ce4b450cf489b744b3574ee4c743459d0d9b484c907c9edc6",
+      "digestKind": "sha256-source-metadata",
+      "localPath": null,
+      "retrievedAt": null,
+      "retained": true
+    },
+    {
       "sourceId": "vendor:apple-device-management-deploy-software-updates",
       "digest": "73aa431beef27545e62591ec9b4789afced476fb4cc8c22ede43cd335dc1d88b",
       "digestKind": "sha256-body",
@@ -482,6 +490,14 @@
       "retained": true
     },
     {
+      "sourceId": "vendor:apple-intelligence-declarative-configuration",
+      "digest": "d0033de6f6fb604c0ff6a94dcdb1a3d3b5a036eca38c901fada2a2c832034994",
+      "digestKind": "sha256-source-metadata",
+      "localPath": null,
+      "retrievedAt": null,
+      "retained": true
+    },
+    {
       "sourceId": "vendor:apple-manage-filevault-device-management",
       "digest": "0c529429c34b72a4a8b829766c7c132a3ae55b6bb55daf511e75d48468dc4e6b",
       "digestKind": "sha256-body",
@@ -506,6 +522,14 @@
       "retained": true
     },
     {
+      "sourceId": "vendor:apple-passcode-declarative-configuration",
+      "digest": "f8d2d8c2e7c5706b440a412dbb916ce32e21438e928a775c1fb218f15a0b823c",
+      "digestKind": "sha256-source-metadata",
+      "localPath": null,
+      "retrievedAt": null,
+      "retained": true
+    },
+    {
       "sourceId": "vendor:apple-platform-deployment",
       "digest": "73aa431beef27545e62591ec9b4789afced476fb4cc8c22ede43cd335dc1d88b",
       "digestKind": "sha256-body",
@@ -526,6 +550,14 @@
       "digest": "43d1113b3b4a83cb6148a19a1f03b1fee8e169bea8abac5e979414d7c24a314c",
       "digestKind": "sha256-body",
       "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-platform-security.html",
+      "retrievedAt": null,
+      "retained": true
+    },
+    {
+      "sourceId": "vendor:apple-siri-declarative-configuration",
+      "digest": "73680ddb9600013ff025d3029f1c82ec52cc5b7395d82c2a917ab6dc966a95fd",
+      "digestKind": "sha256-source-metadata",
+      "localPath": null,
       "retrievedAt": null,
       "retained": true
     },
@@ -622,6 +654,30 @@
       "digest": "7b19d3be96a14751f4cae24e0700773ba37736ee9129d7247ce2491ec4ba6b5e",
       "digestKind": "sha256-body",
       "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-windows-11-25h2-security-baseline.html",
+      "retrievedAt": null,
+      "retained": true
+    },
+    {
+      "sourceId": "vendor:microsoft-windows-11-25h2-security-baseline-zip",
+      "digest": "75949bf9037ae347f821551ba7f672d89c5deaa6c25365ad2c9035d306fbe114",
+      "digestKind": "sha256-source-metadata",
+      "localPath": null,
+      "retrievedAt": null,
+      "retained": true
+    },
+    {
+      "sourceId": "vendor:microsoft-windows-11-26h2-security-baseline",
+      "digest": "054c98c772256efd641d2b14421b175d4fef016a8808a4ba64dc8496944b58ea",
+      "digestKind": "sha256-source-metadata",
+      "localPath": null,
+      "retrievedAt": null,
+      "retained": true
+    },
+    {
+      "sourceId": "vendor:microsoft-windows-11-26h2-security-baseline-zip",
+      "digest": "b664f3f777f438fe4374a5903d911e8875a72543eeb6c4ed7844ec9e3e1d7872",
+      "digestKind": "sha256-source-metadata",
+      "localPath": null,
       "retrievedAt": null,
       "retained": true
     },

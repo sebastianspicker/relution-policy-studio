@@ -248,13 +248,13 @@
   "grundschutzPlusPlus": {
     "systematicsPath": "example/bsi-references/bsi-grundschutz-plusplus-systematics.json",
     "catalogTitle": "Anwenderkatalog Grundschutz++",
-    "catalogVersion": "2026-04-20T11:58:28.849874+00:00",
-    "catalogLastModified": "2026-04-20T11:58:38.048452946Z",
+    "catalogVersion": "2026-10-29T08:03:12.736989+00:00",
+    "catalogLastModified": "2026-10-29T08:03:17.266980922Z",
     "methodDocument": "Leitfaden zur Methodik Grundschutz++",
     "methodVersion": "März 2026",
     "methodDate": "2026-03-16",
     "status": "Einführungs- und Erprobungsphase",
-    "controlCount": 647,
+    "controlCount": 1000,
     "practiceGroupCount": 20,
     "policyRelevantControlCount": 42,
     "modalVerbDefinitions": {

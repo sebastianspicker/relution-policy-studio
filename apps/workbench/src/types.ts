@@ -1,4 +1,4 @@
-import type {CampusWeaveProfile, CampusWeaveProject} from 'rexp-studio/browser';
+import type {CampusWeaveProfile, CampusWeaveProject, WizardAnswersFile} from 'rexp-studio/browser';
 export type Row = Record<string, unknown> & {id: string; name?: string};
 export interface Intent extends Row {
   name: string;
@@ -26,7 +26,7 @@ export type Profile = Refine<
     rollout_stages: Row[];
   }
 >;
-export type Project = Refine<CampusWeaveProject, {profile: Profile}>;
+export type Project = Refine<CampusWeaveProject, {profile: Profile; wizard?: WizardAnswersFile}>;
 /** Store listing row; revision and workspace count are optional for older hosts. */
 export interface ProjectSummary {
   id: string;
@@ -36,6 +36,7 @@ export interface ProjectSummary {
 }
 export type Section =
   | 'Overview'
+  | 'Wizard'
   | 'Institution'
   | 'Intent'
   | 'Policies'
@@ -51,6 +52,7 @@ export type Section =
 export type {EditorController} from 'rexp-studio/ui';
 export const sections: Section[] = [
   'Overview',
+  'Wizard',
   'Institution',
   'Intent',
   'Policies',

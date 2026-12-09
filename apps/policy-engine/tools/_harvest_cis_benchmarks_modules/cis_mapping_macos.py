@@ -26,6 +26,13 @@ def add_macos_curated_mapping(
             ["enabled"],
             {"enabled": True},
         ),
+        # macOS 27 also requires com.apple.MCX dontAllowFDEDisable.
+        "Ensure FileVault Is Enabled and Cannot be Disabled": (
+            "relution-native",
+            "MACOS_FILE_VAULT",
+            ["enabled", "fdeFileVaultOptions.dontAllowFDEDisable"],
+            {"enabled": True, "fdeFileVaultOptions": {"dontAllowFDEDisable": True}},
+        ),
         "Ensure Download New Updates When Available Is Enabled": (
             "apple-schema-profile",
             "profile:com.apple.SoftwareUpdate",

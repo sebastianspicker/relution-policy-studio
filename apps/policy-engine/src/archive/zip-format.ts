@@ -13,6 +13,8 @@ export interface ZipEntryInput {
 
 export interface ReadZipOptions {
   maxEntries?: number;
+  /** Per-entry uncompressed size limit; defaults to MAX_ZIP_ENTRY_UNCOMPRESSED_BYTES. */
+  maxEntryUncompressedBytes?: number;
   maxTotalCompressedBytes?: number;
   maxTotalUncompressedBytes?: number;
   /** Require a contiguous local-record region and no ZIP comments or extra fields. */

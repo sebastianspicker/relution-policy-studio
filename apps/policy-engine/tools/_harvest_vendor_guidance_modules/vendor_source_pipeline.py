@@ -138,7 +138,7 @@ def harvest_vendor_guidance(
             output_vendor_dir
             / "downloads"
             / "derived"
-            / "windows-25h2-intune-baseline.json",
+            / "windows-26h2-intune-baseline.json",
             read_json(WINDOWS_BASELINE_PATH),
         )
         write_json(

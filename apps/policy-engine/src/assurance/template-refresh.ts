@@ -5,7 +5,7 @@ import { createTemplateBundle } from "./template-create.js";
 import type { RelutionTemplateBundle } from "../contracts/template.js";
 import { readJsonEntry, readOptionalJsonEntry, readYamlEntry } from "./template-refresh-entries.js";
 import { reflectRuntimeMetadata } from "./template-refresh-runtime.js";
-import { readTemplateRefreshSource } from "./template-refresh-source.js";
+import { readTemplateRefreshSource, TEMPLATE_REFRESH_ZIP_LIMITS } from "./template-refresh-source.js";
 import { readZip } from "../archive/zip.js";
 
 export interface RefreshTemplatesOptions {
@@ -18,7 +18,7 @@ export interface RefreshTemplatesOptions {
 
 export function refreshTemplates(options: RefreshTemplatesOptions): RelutionTemplateBundle {
   const source = readTemplateRefreshSource(options);
-  const zipEntries = readZip(source.jar);
+  const zipEntries = readZip(source.jar, TEMPLATE_REFRESH_ZIP_LIMITS);
   const iosSystemAppsName = "BOOT-INF/classes/config/ios-system-apps.yml";
   const springMetadataName = "META-INF/spring-configuration-metadata.json";
   const openApi = readJsonEntry(zipEntries, "BOOT-INF/classes/openapi.json");

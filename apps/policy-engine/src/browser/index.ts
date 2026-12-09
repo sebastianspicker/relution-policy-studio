@@ -20,3 +20,46 @@ export type {
   RecommendationSource,
 } from "./assurance.js";
 export { canonicalJson } from "../platform/serialization/canonical-json-text.js";
+export {
+  ATTESTED_ELSEWHERE,
+  DEFAULT_CATALOGUE_WEIGHTS,
+  DEPARTMENT_ID_PATTERN,
+  INSTITUTION_KIND,
+  MANDATORY_UNMET_CAP,
+  scoreGap,
+  scoreRowKey,
+  WIZARD_MODES,
+} from "../assurance/question-contracts.js";
+export type {
+  ProtectionLevel,
+  ProtectionNeed,
+  QuestionBundle,
+  QuestionCatalog,
+  QuestionParameter,
+  QuestionRecord,
+  QuestionSet,
+  QuestionUnit,
+  ScoreCell,
+  ScoreGap,
+  WizardAnswer,
+  WizardAnswersFile,
+  WizardCatalogueId,
+  WizardDepartment,
+  WizardDeviceChoice,
+  WizardDeviceKind,
+  WizardMode,
+  WizardScore,
+  WizardVerifiedMark,
+} from "../assurance/question-contracts.js";
+export type { UnitResponse } from "../assurance/question-session.js";
+export {
+  answerForDepartment,
+  answerUnit,
+  applyDefaults,
+  chosenBenchmark,
+  createEmptyAnswersFile,
+  pickChoices,
+  questionUnits,
+  splitOpenItems,
+  validateAnswersFile,
+} from "../assurance/question-session.js";

@@ -18,7 +18,7 @@ WINDOWS_WORKBOOK_PATH = (
 )
 
 VENDOR_VERIFIED_AS_OF = "2026-04-23"
-WINDOWS_BASELINE_NAME = "Windows 11 version 25H2 Intune MDM security baseline"
+WINDOWS_BASELINE_NAME = "Windows 11 version 26H2 Intune MDM security baseline"
 SAFE_SOURCE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
 WINDOWS_EXACT_BY_ID: dict[str, dict[str, Any]] = {

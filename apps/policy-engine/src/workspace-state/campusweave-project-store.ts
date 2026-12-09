@@ -54,6 +54,8 @@ export interface CampusWeaveProjectStore {
   /** Marks a pending workspace operation as given up; the unattached workspace directory, if any, is left untouched. */
   abandonWorkspace(projectId: string, operationId: string, expectedRevision: number): CampusWeaveProject;
   workspacePath(workspaceId: string): string;
+  /** Private directory of the policy wizard's built files for one project. */
+  wizardPath(projectId: string): string;
   /** Persists which project workspace the editor targets, so a restart does not fall back to the scratch workspace. */
   rememberActiveWorkspace(projectId: string, workspaceId: string): void;
   /** The remembered workspace if its project still attaches it and its state loads; otherwise undefined. */
@@ -69,6 +71,7 @@ export function openCampusWeaveProjectStore(projectRoot: string): CampusWeavePro
   const projects = privateSubdirectory(root, "projects");
   const workspaces = privateSubdirectory(root, "workspaces");
   const artifacts = privateSubdirectory(root, "artifacts");
+  const wizards = privateSubdirectory(root, "wizards");
   const releaseLock = acquireWriterLock(root);
   let closed = false;
   return {
@@ -81,6 +84,7 @@ export function openCampusWeaveProjectStore(projectRoot: string): CampusWeavePro
     completeWorkspace: (projectId, operationId, expectedRevision) => completeWorkspace(projects, workspaces, projectId, operationId, expectedRevision),
     abandonWorkspace: (projectId, operationId, expectedRevision) => abandonWorkspace(projects, projectId, operationId, expectedRevision),
     workspacePath: (workspaceId) => join(workspaces, assertIdentifier(workspaceId, "workspace id")),
+    wizardPath: (projectId) => join(wizards, assertIdentifier(projectId, "project id")),
     rememberActiveWorkspace: (projectId, workspaceId) => rememberActiveWorkspace(root, projectId, workspaceId),
     rememberedActiveWorkspace: () => rememberedActiveWorkspace(root, projects, workspaces),
     recordArtifact: (record) => publishArtifact(artifacts, record),

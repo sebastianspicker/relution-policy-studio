@@ -44,7 +44,7 @@ def build_recommendations(
     """Build curated Android/macOS and Windows vendor recommendations."""
 
     recommendations: list[dict[str, Any]] = []
-    platform_counters = {"ANDROID": 0, "MACOS": 0}
+    platform_counters = {"ANDROID": 0, "IOS": 0, "MACOS": 0}
     for guidance in curated_platform_guidance:
         platform = str(guidance["platform"])
         platform_counters[platform] += 1

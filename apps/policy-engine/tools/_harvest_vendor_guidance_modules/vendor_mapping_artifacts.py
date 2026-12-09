@@ -26,19 +26,19 @@ def build_baseline_summary(
         "guidanceModel": {
             "windows": {
                 "model": "named-security-baseline",
-                "currentPrimarySourceId": "microsoft-windows-11-25h2-security-baseline",
-                "currentPrimaryVersion": "Windows 11 version 25H2",
-                "currentPrimaryPublishedDate": "2025-09-30",
+                "currentPrimarySourceId": "microsoft-windows-11-26h2-security-baseline",
+                "currentPrimaryVersion": "Windows 11 version 26H2",
+                "currentPrimaryPublishedDate": "2026-09-29",
                 "toolkitSourceId": "microsoft-security-compliance-toolkit-guide",
                 "baselineLagContext": {
                     "currentWindowsReleaseSourceId": "microsoft-windows-11-release-information",
-                    "currentWindowsRelease": "Windows 11 26H1",
-                    "currentWindowsReleaseAvailableDate": "2026-02-10",
+                    "currentWindowsRelease": "Windows 11 26H2",
+                    "currentWindowsReleaseAvailableDate": "2026-09-29",
                     "note": (
-                        "As verified on 2026-04-23, Microsoft's current Windows release "
-                        "tracking page lists 26H1 as available, but the latest named "
-                        "Windows client security baseline I verified remains the 25H2 "
-                        "baseline package."
+                        "As verified on 2026-11-16, Microsoft's current Windows release "
+                        "tracking page lists 26H2 as generally available from "
+                        "2026-09-29, and the latest named Windows client security "
+                        "baseline I verified is the 26H2 baseline package."
                     ),
                 },
             },
@@ -89,6 +89,11 @@ def build_baseline_summary(
                 "relutionPlatforms": ["ANDROID_ENTERPRISE"],
                 "recommendationCount": counts.get("ANDROID", 0),
                 "vendorGuidance": source_roles(sources, "android"),
+            },
+            "ios": {
+                "relutionPlatforms": ["IOS"],
+                "recommendationCount": counts.get("IOS", 0),
+                "vendorGuidance": source_roles(sources, "ios"),
             },
             "macos": {
                 "relutionPlatforms": ["MACOS"],
@@ -149,7 +154,7 @@ def update_readme(
         f"Recommendations extracted: `{len(recommendations)}`",
         readme,
     )
-    for platform in ("WINDOWS", "ANDROID", "MACOS"):
+    for platform in ("WINDOWS", "ANDROID", "IOS", "MACOS"):
         readme = re.sub(
             rf"`{platform}`: `\d+`",
             f"`{platform}`: `{counts.get(platform, 0)}`",

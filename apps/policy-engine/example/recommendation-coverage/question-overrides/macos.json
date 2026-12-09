@@ -1,0 +1,2323 @@
+{
+ "schemaVersion": 1,
+ "items": {
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-1-1": {
+   "attest": true,
+   "pin": "739bbd145ec40dde382f0423b93c5297e8bd822d631cf80717f105e6f10357f2"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-1-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_UPDATE",
+     "values": {
+      "automaticDownload": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticDownload",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Download new macOS updates automatically?",
+   "asks": "Updates download as soon as they are available",
+   "why": "A Mac that already holds an update can install it quickly once it is approved.",
+   "effect": {
+    "comply": "Updates download in the background as soon as Apple releases them.",
+    "deviate": "Each download has to be started by hand."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, download them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, download by hand"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "b65df26dfda1611cabddd157d70d4eb4a695a4c763d31242b857090666a9c30b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-1-3": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_UPDATE",
+     "values": {
+      "automaticallyInstallMacOSUpdates": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticallyInstallMacOSUpdates",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Install macOS updates automatically?",
+   "asks": "macOS updates install on their own",
+   "why": "Unpatched systems are the easiest way in for an attacker.",
+   "effect": {
+    "comply": "The Mac installs macOS updates without being asked and tells people before it restarts.",
+    "deviate": "Updates wait until someone installs them or a managed schedule applies."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, install them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, use another schedule"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "83115ca76d83d5dcb4c9a6d96f4d40374e4b07b8950760388bf8e2fd07054a32"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-1-4": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_UPDATE",
+     "values": {
+      "automaticallyInstallAppUpdates": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticallyInstallAppUpdates",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "c2128f913e3fe121a52a3b6bcaac192a04a64f33d0a26212414e905a00c75f8c"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-1-5": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_UPDATE",
+     "values": {
+      "configDataInstall": true,
+      "criticalUpdateInstall": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/configDataInstall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/criticalUpdateInstall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Install security responses and system files automatically?",
+   "asks": "Security responses and system files install in the background",
+   "why": "Apple ships urgent fixes and malware definitions this way, outside full macOS updates.",
+   "effect": {
+    "comply": "Urgent security fixes arrive within hours and need no full update.",
+    "deviate": "Urgent fixes wait for the next full update."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, install them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, wait for full updates"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "08cc0c6b16818cfacd70104a155d3dca38f17d69dfa63c644b5cfcd6a98b9eb2"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-1-1-3": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowCloudDesktopAndDocuments": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowCloudDesktopAndDocuments",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Keep Desktop and Documents out of iCloud?",
+   "asks": "Desktop and Documents do not sync to iCloud Drive",
+   "why": "Files synced to a private iCloud account leave the institution's control.",
+   "effect": {
+    "comply": "The Desktop and Documents folders stay on the Mac.",
+    "deviate": "People can sync their Desktop and Documents to iCloud Drive."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, keep them local"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow sync"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "73ab1110dd68d21d720640c942a906173ce948b70b9239a8b8e1d5a70b7898ae"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-1-1-4": {
+   "attest": true,
+   "pin": "01c570feacc7f0327e941420c86b1b7957120be69c0044a029236697789a6f58"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-11-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxInactivityMinutes": 15
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/maxInactivityMinutes",
+     "operator": "atMost",
+     "value": 15,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "question": "Lock the screen after at most 15 minutes of inactivity?",
+   "asks": "Idle lock after at most 15 minutes",
+   "why": "A Mac left open on a desk is open to anyone who walks by.",
+   "effect": {
+    "comply": "The Mac locks itself after 15 minutes without use, or sooner.",
+    "deviate": "People can pick a longer time before the Mac locks."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, 15 minutes or less"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow longer"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "2da8cd1a4102ed26c0d4e52181ba35c5af46fb197298dcd875da6e55d6d4d566"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-11-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_SCREENSAVER",
+     "values": {
+      "askForPassword": true,
+      "askForPasswordDelay": 5
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/askForPassword",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/askForPasswordDelay",
+     "operator": "atMost",
+     "value": 5,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "question": "Ask for the password at once after the screen saver starts?",
+   "asks": "Password needed within 5 seconds of screen saver or display sleep",
+   "why": "A Mac that wakes without a password is open to anyone nearby.",
+   "effect": {
+    "comply": "People must enter the password when they return to the Mac, within 5 seconds of the screen going dark.",
+    "deviate": "The Mac can stay unlocked for a while after the screen saver starts."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, within 5 seconds"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow a delay"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "5526dc8e82f13293a9f4787fb80eda0fabef77a7dca70304cd2746a4c61d563b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-11-4": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_LOGIN_WINDOW",
+     "values": {
+      "loginWindow": {
+       "showFullname": true
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/loginWindow/showFullname",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "660b8f67fdcb9dc515b28fc8a1d8341e5c7858eb00086f7a2c0d97de3caf2722"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-12-1": {
+   "attest": true,
+   "pin": "9c85476557951cd5e5c65dd86ca52e96f7a33eb279c594d64cc80ef6ea69b987"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-12-2": {
+   "defaultMeets": true,
+   "pin": "3a30f9c8781c7b5bd6c35642d9c29bed58dde28c40bba4a82c1a509bc3dbf08b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-13-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_ACCOUNTS",
+     "values": {
+      "disableGuestAccount": true,
+      "enableGuestAccount": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/disableGuestAccount",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableGuestAccount",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Switch off the guest account?",
+   "asks": "The guest account is off",
+   "why": "A guest session gives anyone with physical access a way to use the Mac without being identified.",
+   "effect": {
+    "comply": "The Mac offers no guest login.",
+    "deviate": "Anyone can start a guest session."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, switch it off"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "af51f81ac682559f0ddc79f0b65778884dacef35128ac9a20d38c5c2e59ff576"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-13-2": {
+   "attest": true,
+   "pin": "5c37260ee0d7464a618691cdd5da1b9ee5bf06e955a7ddabb525a6a4b6c900bd"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-15-1": {
+   "attest": true,
+   "pin": "c22e3f61ad845ff77f47b350a7bef2f6671d6724cb1e7e8c58788d91a5882dac"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-16-1": {
+   "attest": true,
+   "pin": "4969f60388082d758f8a096847aa3c6a5a48a2a84260ce55a80ae7c1e29918c4"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-17-1": {
+   "attest": true,
+   "pin": "d10fbe74e612f11f851a453e5712172319798da7ab20478b00030f7c89c85707"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-18-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "forceOnDeviceOnlyDictation": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/forceOnDeviceOnlyDictation",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Keep dictation on the Mac itself?",
+   "asks": "Dictation runs on the device only",
+   "why": "Dictation processed on Apple's servers sends what people say outside the institution.",
+   "effect": {
+    "comply": "Speech is converted to text on the Mac and not sent away.",
+    "deviate": "Dictation may use Apple's servers."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, on the device only"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow servers"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "603af180c4c0c5572a620c628bc2fa0a4d499d9e7eb7184f61e631c02d22ba06"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-2-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_FIREWALL",
+     "values": {
+      "enableFirewall": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enableFirewall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Turn the firewall on?",
+   "asks": "The built-in firewall is on",
+   "why": "The firewall refuses unrequested connections from the network.",
+   "effect": {
+    "comply": "Incoming connections to apps are checked and unwanted ones are refused.",
+    "deviate": "Any listening app is reachable from the network."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, turn it on"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it off"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "cc286878f7a310042710f2d2c74170024ab37e8b0abbccb55c2a470846c8a524"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-2-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_FIREWALL",
+     "values": {
+      "enableFirewall": true,
+      "enableStealthMode": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enableFirewall",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableStealthMode",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Hide the Mac from network probes?",
+   "asks": "Stealth mode is on",
+   "why": "A Mac that stays silent is harder to find and to scan for weak spots.",
+   "effect": {
+    "comply": "The Mac does not answer ping or port scans.",
+    "deviate": "The Mac answers probes and shows up in scans."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, hide it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, let it answer"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "ba0a68dccceab1f5a85d370935cfa193d9e85bb61043785f48fdf055364fd8b5"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-1-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowAirDrop": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowAirDrop",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Block AirDrop?",
+   "asks": "AirDrop is switched off",
+   "why": "AirDrop moves files to nearby devices without any control by the institution.",
+   "effect": {
+    "comply": "People cannot send or receive files by AirDrop.",
+    "deviate": "People can swap files with nearby devices by AirDrop."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "24704b9c9b64d6a18ff8249e90cd61566f7e5351def70a302def6aa1b9330409"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-1-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowAirPlayIncomingRequests": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowAirPlayIncomingRequests",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Stop the Mac from receiving AirPlay streams?",
+   "asks": "The AirPlay receiver is off",
+   "why": "An open AirPlay receiver lets others on the network put content on the screen.",
+   "effect": {
+    "comply": "Other devices cannot stream to this Mac.",
+    "deviate": "Other devices can send audio and video to the Mac."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, switch it off"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it on"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "eff3e3c3f0a90be8d36dddccdf300bbcf1354a5471eb8c5627771fe0d3757903"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-2-2": {
+   "attest": true,
+   "pin": "7c18bd17cbca222d07e9d3723198c135e393991f1c2b7e290ab89b356408230b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-1": {
+   "attest": true,
+   "pin": "10709bd19833b59599b05de8fde2eec297e748e2e2473ea95cd0f0432e1984a6"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-10": {
+   "attest": true,
+   "pin": "81795777116376d9244309d52a9fb678785d89dbfadfa5e1a3828eaf65848b91"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-11": {
+   "attest": true,
+   "pin": "1d3b5ae096c1901af6bbed0126698929c9bca6ee3d7aadb0b1eca8d1e49e03a1"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-2": {
+   "attest": true,
+   "pin": "55272368ae15b5d45cb551a0d2456679b0ea2b423b87a49621b37db69d0b0891"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-3": {
+   "attest": true,
+   "pin": "b87ea51e247c98d6207392f3c7afa3d9e8f581428c867310bd46af0200b658b8"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-4": {
+   "attest": true,
+   "pin": "0000bf7034a6563b244dcaa808c5660d9e6c97b57ac0c121fdccce20ff770762"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-5": {
+   "attest": true,
+   "pin": "153b4b22dd6b0a71fdd0fcb1f50065b781d1f965e9045f572e1f0bdb289fdc34"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-6": {
+   "attest": true,
+   "pin": "fc022ff677fd87d2a719be019098b6c3c69c2203a123aedb5c9f86ff5cad7da6"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-8": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowContentCaching": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowContentCaching",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Block content caching on the Mac?",
+   "asks": "Content caching is off",
+   "why": "A caching Mac stores Apple downloads and serves them to other devices on the network.",
+   "effect": {
+    "comply": "The Mac does not keep or share Apple downloads for others.",
+    "deviate": "The Mac can act as a cache for devices on the network."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "7a1aab9903880fae94a0b31411ef4e810e969ea0e4a1ed121bdaacffd8be9989"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-4-2": {
+   "attest": true,
+   "pin": "d9937253ed1bb5076d2d5ad1e825cf23a252e1dc4c6ca13f790675cf19da0910"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-5-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowUIConfigurationProfileInstallation": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowUIConfigurationProfileInstallation",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Block installing configuration profiles by hand?",
+   "asks": "Profiles cannot be installed from System Settings",
+   "why": "A profile installed by hand can change network, certificate or proxy settings.",
+   "effect": {
+    "comply": "Profiles arrive only from the management server.",
+    "deviate": "People can install profiles they received by mail or web."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "abb24136b769b316071ac4d519503c8c35d3fd345584d730939dc1d8375fff52"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-4-1": {
+   "attest": true,
+   "pin": "c637c2ae5663a8e3bba38797a1120e3a6496b90a979e17dcc56464faa8c93375"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-1": {
+   "attest": true,
+   "pin": "32c15fac406cc719b1aa74ace0e387069c5806fab0475ff309d2c6d2030fcc96"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowExternalIntelligenceIntegrations": false,
+      "allowExternalIntelligenceIntegrationsSignIn": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowExternalIntelligenceIntegrations",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowExternalIntelligenceIntegrationsSignIn",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Block outside AI services in Apple Intelligence?",
+   "asks": "External intelligence integrations and their sign-in are blocked",
+   "why": "Text and files sent to an outside AI service leave the institution's control.",
+   "effect": {
+    "comply": "Apple Intelligence cannot hand requests to services of other companies.",
+    "deviate": "People can connect an outside AI service and sign in to it."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, block them"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow them"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "ba1a300b40aa09f258592064ae524f5de9ebbda3256c0b380f8d6c9dc07f4cc3"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-3": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowWritingTools": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowWritingTools",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Switch off Writing Tools?",
+   "asks": "Writing Tools are off",
+   "why": "Text handed to a writing assistant may be processed outside the Mac.",
+   "effect": {
+    "comply": "The rewrite and proofread options do not appear in apps.",
+    "deviate": "People can have text rewritten or summarized by Apple Intelligence."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, switch them off"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave them on"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "3633e966fc536870146d73d4db250ffac67eec9a633e7ac04b9ce5fa80e64f9b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-4": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowMailSummary": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowMailSummary",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "fb30dfb6dd6d1f5c232d5621c930f3c64d7c2a83e35dc33e7077b3f6780c6ced"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-5": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowNotesTranscription": false,
+      "allowNotesTranscriptionSummary": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowNotesTranscription",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/allowNotesTranscriptionSummary",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "130ed59714ca579a2f31639f563d8d67354c700e3e346a3bd70bf31efb789057"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-6": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowSafariSummary": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowSafariSummary",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "c563572f8d4c4bdd16519b2f7eddbd0ddb5d337fdebe2d2daaffc3a779723645"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-7": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowMailSmartReplies": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowMailSmartReplies",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "8f6fbec6e1d4863cc05daab15881ff81379fe27ca11bd02dcc55b85bc6b7df18"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-2-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowAssistant": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowAssistant",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Switch off Siri?",
+   "asks": "Siri is turned off",
+   "why": "Voice requests and what Siri sees on the screen can reach Apple's servers.",
+   "effect": {
+    "comply": "Siri cannot be started on the Mac.",
+    "deviate": "People can use Siri."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, switch it off"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it on"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "90959c12970058718035914aa7719bbfb2349f766c296e69426da11295ac4103"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-2-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowAssistant": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowAssistant",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "f3e3be4701c97d78ce7fa37d41e952b46e6ef98367cc9b160ea905f3cebe010c"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-1-1": {
+   "attest": true,
+   "pin": "c7d92208c9c4a8378dd529976298b60c9cf8965258688d0f5920aa33494cce3c"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-1-2": {
+   "attest": true,
+   "pin": "2ed76a73d2f4febcbce18957aa225dcf217ed8c5eec3cf0b7621c1102cb854fb"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-1-3": {
+   "attest": true,
+   "pin": "da71ad44357f8727e2b5fd1e2ed91fde0e48828d73b035c7cd908fd84cf67865"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-2-1": {
+   "attest": true,
+   "pin": "78dbbbd13165108ed0d005e8068033b0db88cd18b035d81a6c7eefb20153ba74"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-3-4": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowDiagnosticSubmission": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowDiagnosticSubmission",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Stop sharing analytics with app developers?",
+   "asks": "Analytics are not shared with app developers",
+   "why": "Crash and usage reports can reveal how the Mac and its apps are used.",
+   "effect": {
+    "comply": "No analytics go from the Mac to app developers.",
+    "deviate": "Crash and usage data may reach app developers."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, stop it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "347bc73163e24f9614288d18d00448c0a3905f50f31fbe10ff3774ad345224c2"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-3-5": {
+   "attest": true,
+   "pin": "475a843f825abf2ea6dcbffad826c3449158d6c6b4eaf837170dfce9b4356349"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-4": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_RESTRICTION",
+     "values": {
+      "allowApplePersonalizedAdvertising": false
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowApplePersonalizedAdvertising",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Switch off personalized ads from Apple?",
+   "asks": "Personalized advertising is turned off",
+   "why": "Ad personalization builds a profile of how the Mac is used.",
+   "effect": {
+    "comply": "People see ads that are not tailored to them in Apple apps.",
+    "deviate": "Apple apps may show ads based on a usage profile."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, switch them off"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave them on"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "7d6b275b5cd85a067c6f203fae576fd71392aed93804f79aec95011a2da401c1"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-5": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_SYSTEM_POLICY_CONTROL",
+     "values": {
+      "allowIdentifiedDevelopers": true,
+      "enableAssessment": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowIdentifiedDevelopers",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/enableAssessment",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Let the Mac open only apps from identified developers?",
+   "asks": "Gatekeeper is on and only identified developers' apps open",
+   "why": "Gatekeeper checks an app before its first start and keeps unsigned or tampered software from running.",
+   "effect": {
+    "comply": "Apps that Apple has not checked or that carry no developer signature will not open.",
+    "deviate": "People can open apps from any source."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, only identified developers"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow any app"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "8c7350212829ded645bc98308bde09b5d177ba386efe05af761d50b7161469d8"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-6": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_FILE_VAULT",
+     "values": {
+      "fdeFileVault": {
+       "enable": "ON"
+      },
+      "fdeFileVaultOptions": {
+       "dontAllowFDEDisable": true
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/fdeFileVault/enable",
+     "operator": "equals",
+     "value": "ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/fdeFileVaultOptions/dontAllowFDEDisable",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Require FileVault and stop people from turning it off?",
+   "asks": "FileVault is on and cannot be switched off",
+   "why": "An unencrypted disk gives up its data to anyone who removes it from a lost or stolen Mac.",
+   "effect": {
+    "comply": "The disk is encrypted and the option to turn encryption off is gone.",
+    "deviate": "People can leave the disk unencrypted or turn encryption off."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, require it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, leave it open"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "8036ca38ab4f2dce50e90de916a5cebd5165b0c9e2729157fc4c16308317b382"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-7": {
+   "attest": true,
+   "pin": "8c95bd3cbb9c6cb998128d70e9aeca0b8ccb650a037fba1343416d9959a13ed6"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-8": {
+   "attest": true,
+   "pin": "3ccd3a6c165d0b4ac764862c518151f8ef87a2df50aa936e7a50f0caa899b367"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-7-1": {
+   "attest": true,
+   "pin": "a796cc59231968dfe9488e4376ccdaf8dc17678299ffc0ba710601388f0aa74e"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-2-8-1": {
+   "defaultMeets": true,
+   "pin": "64899b699796476284c63f9ed4fd07ffa7c84c5b88f945000287aeeb4e260100"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-3-1": {
+   "attest": true,
+   "pin": "328d6d08e6c75518fdbf58c50781d3c0c809715328db004d6e7d4ab7da2eb0e0"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-3-2": {
+   "attest": true,
+   "pin": "a7e12a0d5a76f1e18f2876db840e76bea5d9862fde8249afc42bd0406575fb10"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-3-3": {
+   "attest": true,
+   "pin": "dcbb294b4d377edb5d8063c9ac7e28a015ca975a996891d9fae89719f9e96ebf"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-3-5": {
+   "attest": true,
+   "pin": "4af6159e8635ce035fdaa03a98b5e5f2842df33cd591c40074854f31179ed71b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-3-6": {
+   "attest": true,
+   "pin": "7fb8d5651d6656496edc283883c99ee3b6efd001d1462a9fde381e1b6a87a5b4"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-4-2": {
+   "attest": true,
+   "pin": "4a00315f2c090c606ff879f34930b395f80ab33dd09b663b501686cbf126a370"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-4-3": {
+   "attest": true,
+   "pin": "b74bce9cfbc478ae676140e2adc1a7b53c547ab00344997782476fae31ccbc9e"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-1-1": {
+   "attest": true,
+   "pin": "5846d91e97451f06a08a8298e36f9e540e44b0c088a75cf532be18e383887445"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-1-2": {
+   "attest": true,
+   "pin": "460266a86b4cd28cde25e846f305053fe3a7f9ee4e94adfed1e94f8650659420"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-1-3": {
+   "attest": true,
+   "pin": "9e1051668c2fe60c7667d5133052d2113501df25b2997e9eb54aa7c4e0c6edc8"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-1-4": {
+   "attest": true,
+   "pin": "1df2021905c88e01c84a18ea4e0681c926c92a26d950eb941cdc87f86fff6dfe"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-1-5": {
+   "attest": true,
+   "pin": "7b184294d074e17a9d4dfdbbaeea64ae54eb1093415b4d940b0bc4fbaa684232"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-1-6": {
+   "attest": true,
+   "pin": "25e1365c42938e3d549b42dd0b52b0c4ab4da2328080f7bb0d8d08417b08dcfe"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-1-7": {
+   "attest": true,
+   "pin": "fd45811f66b274b341972c4009eaf7b54b9d3f0cf94db0ae8ee7232d2f373641"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-10": {
+   "attest": true,
+   "pin": "dc455b3b4afec79fa357a85c1f3a515aae275f4d017777bce6b8495e792c690e"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-11": {
+   "attest": true,
+   "pin": "96f55d88a0b073235c738a0ef2b0800332d260ea2230a5ec1b866c9fc0312e9c"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-1": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxFailedAttempts": 5
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/maxFailedAttempts",
+     "operator": "atMost",
+     "value": 5,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "question": "Lock the account after 5 wrong passwords?",
+   "asks": "Lockout after at most 5 failed attempts",
+   "why": "Unlimited tries make a stolen account open to guessing.",
+   "effect": {
+    "comply": "After five wrong passwords the account is locked for a while.",
+    "deviate": "Passwords can be guessed without a limit."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, after 5 tries"
+    },
+    {
+     "id": "deviate",
+     "label": "No, no lockout"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "0537903cc34f7993c5c147f59f389a1283455f5cfb26ea80fdf21d4749f7e818"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-2": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "minLength": 15
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/minLength",
+     "operator": "atLeast",
+     "value": 15,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    }
+   ],
+   "question": "Require a password of at least 15 characters?",
+   "asks": "Password length of at least 15",
+   "why": "Short passwords can be guessed or cracked quickly.",
+   "effect": {
+    "comply": "People must choose a password of 15 characters or more.",
+    "deviate": "Shorter passwords are accepted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, at least 15"
+    },
+    {
+     "id": "deviate",
+     "label": "No, shorter is fine"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "965595a19d71f2477824eab42b85aff93d061e2ff63528e6957ddfb9f329bf76"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-3": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "requireAlphanumeric": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/requireAlphanumeric",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Require passwords with letters and numbers?",
+   "asks": "Passwords must contain letters and numbers",
+   "why": "A password of digits only is quicker to guess than one that mixes letters and numbers.",
+   "effect": {
+    "comply": "People must pick a password with letters and numbers.",
+    "deviate": "A plain numeric password is accepted."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, require both"
+    },
+    {
+     "id": "deviate",
+     "label": "No, a plain password is fine"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "fd156ed76f4c8b42f19cd1f327e625600deea24fb800641c36b2a50dc67f50ce"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-4": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "requireAlphanumeric": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/requireAlphanumeric",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "090f167994f8f456d20c8f00c0c981f073a1284ffeb3e28e04c4dcc818f6fe9e"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-5": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "minComplexChars": 1
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/minComplexChars",
+     "operator": "atLeast",
+     "value": 1,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    }
+   ],
+   "pin": "0ae2ce3399bb5650499fdd0e671dcb5a94726f26ff7cd4f6bb57f601b97310f8"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-6": {
+   "attest": true,
+   "pin": "15b4fffa56458432a09a1661680fd9922156bad9d638d75723649789b8728df9"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-7": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "maxPINAgeInDays": 365
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/maxPINAgeInDays",
+     "operator": "atMost",
+     "value": 365,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "question": "Make passwords expire after at most 365 days?",
+   "asks": "Password age of at most 365 days",
+   "why": "A password that never changes stays useful to anyone who once learned it.",
+   "effect": {
+    "comply": "People must set a new password at least once a year.",
+    "deviate": "A password can stay the same for years."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, once a year at most"
+    },
+    {
+     "id": "deviate",
+     "label": "No, never expire"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "d9930741042b9287257fbb3dbcbc855e9c45c01ceb8c81c0b5aed793cdd223a3"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-8": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "pinHistory": 24
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/pinHistory",
+     "operator": "atLeast",
+     "value": 24,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    }
+   ],
+   "question": "Remember the last 24 passwords?",
+   "asks": "The last 24 passwords cannot be reused",
+   "why": "People who may reuse an old password often cycle back to the one that leaked.",
+   "effect": {
+    "comply": "A new password must differ from the last 24.",
+    "deviate": "Old passwords can be used again."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, remember 24"
+    },
+    {
+     "id": "deviate",
+     "label": "No, allow reuse"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "67ce98a351cbc58be23014a5ccc5942be138922786307d2cf63bc23086afdc3f"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-3-1": {
+   "attest": true,
+   "pin": "17ad7bcdd3cf51cf58fbe4cb63b88d672e0726fe5f130b55733adeb5489400bd"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-3-2": {
+   "attest": true,
+   "pin": "9f6825a0cb03743ff04fdc00837de0f20150de3a03da9c04cdeee9382480acf7"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-3-3": {
+   "attest": true,
+   "pin": "48ddeadf717f8bdb1eda93a0e3c27921577503ccaaadc43864931f773f9ce352"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-4": {
+   "attest": true,
+   "pin": "a864bf6f017e6e90fcd26a87190a4a1778a29563ce07d05d27e72edbfeffbb71"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-5": {
+   "attest": true,
+   "pin": "a6b9f792d2748857b6a9e67f88f4e674a34cd4f56963ac6355644bc2e4fd835b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-6": {
+   "attest": true,
+   "pin": "eebe784e6091b1b137ce80c93136aebb8657c14299bc517e6047d33eeea44d6e"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-7": {
+   "attest": true,
+   "pin": "75ffd2f2bc28ae3da8786dfdf75ad5d08bfb81c202b10d2d2d6b228e63b28064"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-8": {
+   "attest": true,
+   "pin": "8c667c785379e3a0a7876bd17898641027316b0b6e41660aace24a9808ef5f63"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-5-9": {
+   "attest": true,
+   "pin": "8f21ecf3778e0bfcc2e04ec9bf33e0e14b31821cfc8ab2e9adc10fb05c99af6f"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-6-1-1": {
+   "attest": true,
+   "pin": "db36065f2344c3dc90f020902b8abed1b45af34c5982f765ce9e7c34630f7aee"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-6-2-1": {
+   "attest": true,
+   "pin": "86f0ea2bce0a9befdb705d8a584572d7bebbf1b340198fb27fe4bf6dad4a845b"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-6-3-5": {
+   "attest": true,
+   "pin": "ff292ae4b0a4e3665c5453006ba85397ac7a06a4907f4ddb25410c289a3d9c92"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-6-3-9": {
+   "attest": true,
+   "pin": "99287b943a7ae6b01c9adde8a851f62f9705074c8056bc2378264f776604b62e"
+  },
+  "cis:cis-apple-macos-27-golden-gate-1-0-0-6-5-1": {
+   "attest": true,
+   "pin": "d8166700c7faf103e24175cd3a7be4d1799c952fea2981cfca5a8ff5b79d0162"
+  },
+  "vendor:macos-001-enablefilevaultonmanagedmacs": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_FILE_VAULT",
+     "values": {
+      "fdeFileVault": {
+       "enable": "ON"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/fdeFileVault/enable",
+     "operator": "equals",
+     "value": "ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "0b0ad7275e326721d57e5eefab347aaa22e6de0533ae41c3a018f2a0d9dec042"
+  },
+  "vendor:macos-002-escrowapersonalrecoverykeyforfilevault": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_FILE_VAULT",
+     "values": {
+      "enableRecoveryKeyEscrow": true,
+      "fdeFileVault": {
+       "useRecoveryKey": true
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enableRecoveryKeyEscrow",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/fdeFileVault/useRecoveryKey",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "question": "Keep a personal FileVault recovery key on the management server?",
+   "asks": "A personal recovery key is stored for each Mac",
+   "why": "Without a stored key, a Mac whose user forgot the password loses its data.",
+   "effect": {
+    "comply": "The management server holds each Mac's recovery key and can release it.",
+    "deviate": "A recovery key exists only where the user stored it."
+   },
+   "answers": [
+    {
+     "id": "comply",
+     "label": "Yes, store it"
+    },
+    {
+     "id": "deviate",
+     "label": "No, do not store it"
+    }
+   ],
+   "askIn": "normal",
+   "pin": "ccc007726baec944477380ce666914a402ba4f0fb3011eb4d2b8a4cf98ad14a5"
+  },
+  "vendor:macos-003-preferapersonalrecoverykeyoveraninstitutionalrec": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_FILE_VAULT",
+     "values": {
+      "fdeFileVault": {
+       "useRecoveryKey": true
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/fdeFileVault/useRecoveryKey",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "adf7977136df1996b1214b4b5fbb22d0547167d1f0621934c607f1716457eeb5"
+  },
+  "vendor:macos-004-usebootstraptokensformanagedfilevaultworkflows": {
+   "attest": true,
+   "pin": "a556ee98f606c00a398bb7fbb988959995ec622d70f7a71d9bdcec81aca1f810"
+  },
+  "vendor:macos-005-requirefilevaultduringsetupassistant": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_FILE_VAULT",
+     "values": {
+      "fdeFileVault": {
+       "defer": true,
+       "deferForceAtUserLoginMaxBypassAttempts": 0
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/fdeFileVault/defer",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/fdeFileVault/deferForceAtUserLoginMaxBypassAttempts",
+     "operator": "atMost",
+     "value": 0,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "lower"
+     }
+    }
+   ],
+   "pin": "36cbd4c32dc7d4e3c468f73b3d212576fdd9949d29c8c50694bee34c36920765"
+  },
+  "vendor:macos-006-keepgatekeeperassessmentenabled": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_SYSTEM_POLICY_CONTROL",
+     "values": {
+      "enableAssessment": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enableAssessment",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "66b6d518946f0c04d34d64f44eb69dd682e736230df2c90336c396f10b19fa6f"
+  },
+  "vendor:macos-007-allowonlyidentifieddevelopersandnotarizedapps": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "MACOS_SYSTEM_POLICY_CONTROL",
+     "values": {
+      "allowIdentifiedDevelopers": true
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowIdentifiedDevelopers",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "1a17d824c517d84fcddec8f1a2a607b3762b895ffdb9229af63224675d14d98d"
+  },
+  "vendor:macos-008-preferfullsecurityonapplesiliconmacs": {
+   "attest": true,
+   "pin": "e08cc6c2e99d15ef3c7034bf8eb1a454cb4029070386d92632e861facdc9a375"
+  },
+  "vendor:macos-009-setarecoveryospasswordtorestrictrecoveryaccess": {
+   "attest": true,
+   "pin": "3ddfde09143b406330cec757d6875e992c56944102c01ea98586c8ccfc63113a"
+  },
+  "vendor:macos-010-useafirmwarepasswordonintelmacswithoutapplesilic": {
+   "attest": true,
+   "pin": "5f0f10163fb72796b79ec8f25d73ea28e6a18517605e7746b2891c3867ca5ed0"
+  },
+  "vendor:macos-012-requireaminimummacosversionduringautomateddevice": {
+   "attest": true,
+   "pin": "edad00b55be1a06fb317980555782d97611ec9f19df7aeb18b351bf613c44201"
+  },
+  "vendor:macos-013-usetimebasedsoftwareupdatedeferralstophaserollou": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "APPLE_MANAGED_SOFTWARE_UPDATES",
+     "values": {
+      "enforcementMode": "RELATIVE"
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/enforcementMode",
+     "operator": "equals",
+     "value": "RELATIVE",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "2a4421be0df83d84e35c861df3e661d7ab11de6a9fe3a2fb063519844876e5a2"
+  },
+  "vendor:macos-014-turnonautomaticsoftwareupdatedownloads": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "download": "ALWAYS_ON"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticActions/download",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "a84429052f2f10c22c4f1f2853b79e9615d8b90fcbadcc4ac3c1d789683dd979"
+  },
+  "vendor:macos-015-turnonautomaticmacosupdateinstallation": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installOSUpdates": "ALWAYS_ON"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticActions/installOSUpdates",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "a1b7d71bfe8c2e3c8731c8c32885f7633eaa2a8746f48b547a2c343eee589679"
+  },
+  "vendor:macos-016-turnonautomaticsecurityupdateinstallation": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "automaticActions": {
+       "installSecurityUpdate": "ALWAYS_ON"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/automaticActions/installSecurityUpdate",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "2e8c44da3f5381b863c58b124dd0203a1cb09c058c51076f2be39066eb851634"
+  },
+  "vendor:macos-017-enableactivationlockfororganizationownedmacs": {
+   "attest": true,
+   "pin": "4f57ecc763ff4b5e7e54ff5b3bc6f038a7eca384234064d07b5e4058da501c90"
+  },
+  "vendor:macos-020-requireacomplexpasswordonmanagedmacs": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "IOS_PASSCODE",
+     "values": {
+      "allowSimple": false,
+      "requireAlphanumeric": true,
+      "minComplexChars": 1
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/allowSimple",
+     "operator": "equals",
+     "value": false,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/requireAlphanumeric",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/minComplexChars",
+     "operator": "atLeast",
+     "value": 1,
+     "strength": {
+      "comparison": "ordered",
+      "strongerDirection": "higher"
+     }
+    }
+   ],
+   "pin": "fa1c43314dc509b8461ef5645f95560ec5be849d33b1efca75fcc8254f6175c6"
+  },
+  "vendor:macos-021-keepautomaticbackgroundsecurityimprovementsinsta": {
+   "sets": [
+    {
+     "family": "relution-native",
+     "target": "APPLE_SOFTWARE_UPDATE_SETTINGS",
+     "values": {
+      "rapidSecurityResponse": {
+       "enable": true
+      },
+      "automaticActions": {
+       "installSecurityUpdate": "ALWAYS_ON"
+      }
+     }
+    }
+   ],
+   "mapping": "verified",
+   "constraints": [
+    {
+     "path": "/rapidSecurityResponse/enable",
+     "operator": "equals",
+     "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/automaticActions/installSecurityUpdate",
+     "operator": "equals",
+     "value": "ALWAYS_ON",
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    }
+   ],
+   "pin": "bcf63a57eee4d616bc550d77169946707b55e357adf911812951179b926652f4"
+  }
+ },
+ "bundles": [
+  {
+   "id": "macos-updates",
+   "askIn": "quick",
+   "question": "Should the Macs install updates on their own?",
+   "why": "A Mac that is not patched is the easiest target.",
+   "answers": [
+    {
+     "id": "automatic",
+     "label": "Yes, all updates",
+     "effect": "Updates download and install without being asked, security fixes included.",
+     "apply": "comply"
+    },
+    {
+     "id": "security-only",
+     "label": "Security fixes only",
+     "effect": "Updates download and security fixes install; macOS and app updates wait for approval.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-1-3": "deviate",
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-1-4": "deviate"
+     }
+    },
+    {
+     "id": "manual",
+     "label": "No, by hand",
+     "effect": "Nothing installs unless someone starts it.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "security-only",
+    "managed": "automatic",
+    "high": "automatic"
+   },
+   "items": [
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-1-2",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-1-3",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-1-4",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-1-5"
+   ]
+  },
+  {
+   "id": "macos-password-strength",
+   "askIn": "quick",
+   "question": "How strict should the Mac password be?",
+   "why": "A weak or endlessly guessable password makes every other protection easy to skip.",
+   "answers": [
+    {
+     "id": "strict",
+     "label": "Strict",
+     "effect": "At least 15 characters with letters, numbers and a special character, a new password each year, no reuse of the last 24.",
+     "apply": "comply"
+    },
+    {
+     "id": "standard",
+     "label": "Standard",
+     "effect": "At least 15 characters, a new password each year, no reuse of the last 24; no rule on character types.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-3": "deviate",
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-4": "deviate",
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-5": "deviate"
+     }
+    },
+    {
+     "id": "relaxed",
+     "label": "Relaxed",
+     "effect": "No extra password rules from the benchmark.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "standard",
+    "managed": "strict",
+    "high": "strict"
+   },
+   "items": [
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-2",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-3",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-4",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-5",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-7",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-8"
+   ]
+  },
+  {
+   "id": "macos-lock-and-lockout",
+   "askIn": "quick",
+   "question": "How fast should an unattended Mac lock and stop password guessing?",
+   "why": "An open or guessable Mac gives access to everything on it.",
+   "answers": [
+    {
+     "id": "strict",
+     "label": "Lock fast, limit tries, no guests",
+     "effect": "Idle lock after 15 minutes, password at once, lockout after 5 tries and no guest account.",
+     "apply": "comply"
+    },
+    {
+     "id": "no-lockout",
+     "label": "Lock fast, allow unlimited tries",
+     "effect": "The Mac locks quickly but a password can be tried again and again.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-1": "deviate"
+     }
+    },
+    {
+     "id": "relaxed",
+     "label": "No extra rules",
+     "effect": "No lock, lockout or guest rules from the benchmark.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "no-lockout",
+    "managed": "strict",
+    "high": "strict"
+   },
+   "items": [
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-11-1",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-11-2",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-5-2-1",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-13-1"
+   ]
+  },
+  {
+   "id": "macos-apple-intelligence",
+   "askIn": "quick",
+   "question": "May people use Apple Intelligence on the Macs?",
+   "why": "Text sent to an AI feature may be processed outside the institution.",
+   "answers": [
+    {
+     "id": "block-all",
+     "label": "No, switch it all off",
+     "effect": "No outside AI services, Writing Tools, summaries or smart replies.",
+     "apply": "comply"
+    },
+    {
+     "id": "writing-tools",
+     "label": "Writing Tools only",
+     "effect": "Writing Tools stay on; outside services, summaries and smart replies are off.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-3": "deviate"
+     }
+    },
+    {
+     "id": "allow",
+     "label": "Yes, allow it",
+     "effect": "All Apple Intelligence features stay available.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "writing-tools",
+    "managed": "block-all",
+    "high": "block-all"
+   },
+   "items": [
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-2",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-3",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-4",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-5",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-6",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-1-7"
+   ]
+  },
+  {
+   "id": "macos-apple-data-sharing",
+   "askIn": "quick",
+   "question": "May the Macs send usage data and voice requests to Apple?",
+   "why": "Usage data and voice requests describe how the Mac is used.",
+   "answers": [
+    {
+     "id": "block-all",
+     "label": "No, send nothing",
+     "effect": "No Siri, no analytics for developers, no personalized ads, dictation on the device.",
+     "apply": "comply"
+    },
+    {
+     "id": "keep-siri",
+     "label": "Allow Siri only",
+     "effect": "Siri stays on; analytics, ads and server dictation stay off.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-2-1": "deviate"
+     }
+    },
+    {
+     "id": "allow",
+     "label": "Yes, allow it",
+     "effect": "Siri, analytics and ads stay available.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "keep-siri",
+    "managed": "block-all",
+    "high": "block-all"
+   },
+   "items": [
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-5-2-1",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-3-4",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-4",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-18-1"
+   ]
+  },
+  {
+   "id": "macos-local-sharing",
+   "askIn": "quick",
+   "question": "May the Mac share files and content with devices nearby?",
+   "why": "Sharing moves data to devices the institution does not manage.",
+   "answers": [
+    {
+     "id": "block-all",
+     "label": "No sharing",
+     "effect": "No AirDrop, no AirPlay receiver and no content caching.",
+     "apply": "comply"
+    },
+    {
+     "id": "keep-airdrop",
+     "label": "Keep AirDrop",
+     "effect": "AirDrop stays on; the AirPlay receiver and content caching are off.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-1-1": "deviate"
+     }
+    },
+    {
+     "id": "allow-all",
+     "label": "Yes, allow it",
+     "effect": "AirDrop, AirPlay and caching stay available.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "keep-airdrop",
+    "managed": "block-all",
+    "high": "block-all"
+   },
+   "items": [
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-1-1",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-1-2",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-3-8"
+   ]
+  },
+  {
+   "id": "macos-app-sources",
+   "askIn": "quick",
+   "question": "May people add apps and profiles on their own?",
+   "why": "Software and profiles from unknown sources can change how the Mac behaves.",
+   "answers": [
+    {
+     "id": "lock-down",
+     "label": "No, management decides",
+     "effect": "Only apps from identified developers open and profiles arrive only from the server.",
+     "apply": "comply"
+    },
+    {
+     "id": "profiles-allowed",
+     "label": "Allow profiles only",
+     "effect": "People can install profiles; only apps from identified developers open.",
+     "apply": "comply",
+     "applyPer": {
+      "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-5-1": "deviate"
+     }
+    },
+    {
+     "id": "open",
+     "label": "Yes, allow it",
+     "effect": "Apps from any source and manual profiles are allowed.",
+     "apply": "deviate"
+    }
+   ],
+   "recommended": {
+    "essential": "profiles-allowed",
+    "managed": "lock-down",
+    "high": "lock-down"
+   },
+   "items": [
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-5",
+    "cis:cis-apple-macos-27-golden-gate-1-0-0-2-3-5-1"
+   ]
+  }
+ ]
+}

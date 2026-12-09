@@ -5,7 +5,7 @@ import type { ParsedArgs } from "./contracts.js";
 export type { ParsedArgs } from "./contracts.js";
 
 const BOOLEAN_FLAGS = [
-  "force", "pretty", "json", "once", "sort-ascending", "allow-local-service-hosts", "allow-heuristic-runtime-metadata",
+  "force", "pretty", "json", "once", "sort-ascending", "allow-local-service-hosts", "allow-heuristic-runtime-metadata", "draft", "score-only",
 ] as const;
 
 export function parseArgs(argv: string[]): ParsedArgs {

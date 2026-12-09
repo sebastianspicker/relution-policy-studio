@@ -34,6 +34,7 @@ export function parseCampusWeaveProject(value: unknown): CampusWeaveProject {
       assurance_reviews: array(project.assurance_reviews, "project.assurance_reviews", 1_000)
         .map((entry, index) => record(entry, `project.assurance_reviews[${String(index)}]`)),
     }),
+    ...(project.wizard === undefined ? {} : { wizard: record(project.wizard, "project.wizard") }),
   };
   assertUniqueIds(parsed.workspace_refs, "workspace reference");
   return parsed;

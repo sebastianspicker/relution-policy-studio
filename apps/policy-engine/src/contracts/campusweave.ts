@@ -64,6 +64,8 @@ export interface CampusWeaveProject extends JsonRecord {
   operations: JsonRecord[];
   /** Reviewed selections, decisions, exclusions and external evidence obligations. */
   assurance_reviews?: JsonRecord[];
+  /** The policy wizard's answers file; the wizard routes validate its content. */
+  wizard?: JsonRecord;
 }
 
 export type CampusWeavePlannerCommand = "reference" | "convert-v1" | "validate" | "compile";

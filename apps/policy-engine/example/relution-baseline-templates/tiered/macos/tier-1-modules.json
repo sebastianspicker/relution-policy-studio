@@ -15,7 +15,7 @@
     "securityLevel": "grundschutz",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-11-16T15:29:40Z"
+    "generatedAt": "2026-11-16T16:36:16Z"
   },
   "consolidation": {
     "platform": "MACOS",
@@ -105,7 +105,8 @@
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -142,7 +143,8 @@
             "it-grundschutz-checklists-2023",
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -188,7 +190,8 @@
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -267,7 +270,8 @@
             "umsetzungshinweis-sys-2-4-macos",
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -382,6 +386,7 @@
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
             "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0",
             "apple-managing-filevault-macos",
             "apple-manage-filevault-device-management"
           ],

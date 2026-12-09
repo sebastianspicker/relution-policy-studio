@@ -3,6 +3,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from _recommendation_mapping_modules.semantic_concept_catalog import (
+    SEMANTIC_CONCEPT_RULES,
+)
+
 from .bsi_oscal_properties import first_part, prop_value, prop_values
 from .bsi_plusplus_platform_context import GS_PLUSPLUS_RELATED_CONTROL_RULES
 from .bsi_source_collections import split_values
@@ -10,7 +14,9 @@ from .bsi_source_text import normalize_space
 
 
 def parse_plusplus_control(
-    control: dict[str, Any], group_path: tuple[dict[str, str], ...]
+    control: dict[str, Any],
+    group_path: tuple[dict[str, str], ...],
+    parent_id: str | None = None,
 ) -> dict[str, Any]:
     """Extract policy-relevant GS++ control fields from one OSCAL control node."""
 
@@ -25,6 +31,8 @@ def parse_plusplus_control(
     )
     return {
         "id": str(control.get("id", "")),
+        "uuid": prop_value(control_props, "alt-identifier"),
+        "parentId": parent_id,
         "title": str(control.get("title", "")),
         "class": control.get("class"),
         "practiceId": top_group["id"],
@@ -59,6 +67,17 @@ def parse_plusplus_control(
         "guidance": normalize_space(str(guidance.get("prose", "")))
         if isinstance(guidance, dict)
         else "",
+    }
+
+
+def curated_plusplus_control_ids() -> set[str]:
+    """Return every GS++ control ID hard-coded in curated relation or concept rules."""
+    return {
+        control_id
+        for rule in GS_PLUSPLUS_RELATED_CONTROL_RULES
+        for control_id in rule["controlIds"]
+    } | {
+        control_id for rule in SEMANTIC_CONCEPT_RULES for control_id in rule.gs_controls
     }
 
 

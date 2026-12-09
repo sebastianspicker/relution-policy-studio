@@ -276,7 +276,7 @@ SEMANTIC_CONCEPT_RULES_NETWORK_AND_ENDPOINT_PROTECTION: tuple[SemanticConceptRul
                 "Android Enterprise Wi-Fi policy can configure institution networks.",
             ),
         ),
-        ("ARCH.3.4", "ARCH.4.1", "ARCH.5.1", "ASST.4.1", "KONF.3.7", "KONF.11.8"),
+        ("ARCH.3.4", "ARCH.4.1", "ARCH.5.1", "ASST.4.1", "KONF.3.7", "KONF.11.7"),
     ),
     SemanticConceptRule(
         "dns_resolution",

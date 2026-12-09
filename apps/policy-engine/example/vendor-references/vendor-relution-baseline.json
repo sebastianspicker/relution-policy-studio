@@ -5,15 +5,15 @@
   "guidanceModel": {
     "windows": {
       "model": "named-security-baseline",
-      "currentPrimarySourceId": "microsoft-windows-11-25h2-security-baseline",
-      "currentPrimaryVersion": "Windows 11 version 25H2",
-      "currentPrimaryPublishedDate": "2025-09-30",
+      "currentPrimarySourceId": "microsoft-windows-11-26h2-security-baseline",
+      "currentPrimaryVersion": "Windows 11 version 26H2",
+      "currentPrimaryPublishedDate": "2026-09-29",
       "toolkitSourceId": "microsoft-security-compliance-toolkit-guide",
       "baselineLagContext": {
         "currentWindowsReleaseSourceId": "microsoft-windows-11-release-information",
-        "currentWindowsRelease": "Windows 11 26H1",
-        "currentWindowsReleaseAvailableDate": "2026-02-10",
-        "note": "As verified on 2026-04-23, Microsoft's current Windows release tracking page lists 26H1 as available, but the latest named Windows client security baseline I verified remains the 25H2 baseline package."
+        "currentWindowsRelease": "Windows 11 26H2",
+        "currentWindowsReleaseAvailableDate": "2026-09-29",
+        "note": "As verified on 2026-11-16, Microsoft's current Windows release tracking page lists 26H2 as generally available from 2026-09-29, and the latest named Windows client security baseline I verified is the 26H2 baseline package."
       }
     },
     "android": {
@@ -50,7 +50,7 @@
       "relutionPlatforms": [
         "WINDOWS"
       ],
-      "recommendationCount": 480,
+      "recommendationCount": 483,
       "vendorGuidance": [
         {
           "sourceId": "microsoft-windows-security-baselines-guide",
@@ -78,6 +78,18 @@
         },
         {
           "sourceId": "microsoft-windows-11-24h2-security-baseline-zip",
+          "role": "baseline-package-archive"
+        },
+        {
+          "sourceId": "microsoft-windows-11-26h2-security-baseline",
+          "role": "baseline-package-post"
+        },
+        {
+          "sourceId": "microsoft-windows-11-26h2-security-baseline-zip",
+          "role": "baseline-package-archive"
+        },
+        {
+          "sourceId": "microsoft-windows-11-25h2-security-baseline-zip",
           "role": "baseline-package-archive"
         }
       ]
@@ -114,11 +126,51 @@
         }
       ]
     },
+    "ios": {
+      "relutionPlatforms": [
+        "IOS"
+      ],
+      "recommendationCount": 9,
+      "vendorGuidance": [
+        {
+          "sourceId": "apple-device-management-deploy-software-updates",
+          "role": "macos-deployment-section"
+        },
+        {
+          "sourceId": "apple-activation-lock",
+          "role": "macos-deployment-section"
+        },
+        {
+          "sourceId": "apple-enforce-password-policies",
+          "role": "macos-deployment-section"
+        },
+        {
+          "sourceId": "apple-managed-device-attestation",
+          "role": "macos-deployment-section"
+        },
+        {
+          "sourceId": "apple-passcode-declarative-configuration",
+          "role": "deployment-section"
+        },
+        {
+          "sourceId": "apple-background-security-improvements",
+          "role": "deployment-section"
+        },
+        {
+          "sourceId": "apple-intelligence-declarative-configuration",
+          "role": "deployment-section"
+        },
+        {
+          "sourceId": "apple-siri-declarative-configuration",
+          "role": "deployment-section"
+        }
+      ]
+    },
     "macos": {
       "relutionPlatforms": [
         "MACOS"
       ],
-      "recommendationCount": 19,
+      "recommendationCount": 23,
       "vendorGuidance": [
         {
           "sourceId": "apple-platform-deployment",
@@ -167,6 +219,22 @@
         {
           "sourceId": "apple-gatekeeper-runtime-protection-macos",
           "role": "macos-security-section"
+        },
+        {
+          "sourceId": "apple-passcode-declarative-configuration",
+          "role": "deployment-section"
+        },
+        {
+          "sourceId": "apple-background-security-improvements",
+          "role": "deployment-section"
+        },
+        {
+          "sourceId": "apple-intelligence-declarative-configuration",
+          "role": "deployment-section"
+        },
+        {
+          "sourceId": "apple-siri-declarative-configuration",
+          "role": "deployment-section"
         }
       ]
     }

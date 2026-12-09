@@ -33,7 +33,10 @@ def add_curated_exact_mappings(
         add_ios_curated_mapping(acc, normalized_title, title, recommended_value)
     if benchmark.platform == "MACOS":
         add_macos_curated_mapping(acc, normalized_title, title)
-    if benchmark.benchmark_id == "cis-microsoft-windows-11-standalone-5-0-0":
+    if benchmark.benchmark_id in {
+        "cis-microsoft-windows-11-standalone-5-0-0",
+        "cis-microsoft-windows-11-enterprise-5-1-1",
+    }:
         add_windows_standalone_mapping(acc, normalized_title, recommended_value)
     if benchmark.benchmark_id == "cis-microsoft-defender-antivirus-1-0-0":
         add_windows_defender_mapping(acc, normalized_title, recommended_value)

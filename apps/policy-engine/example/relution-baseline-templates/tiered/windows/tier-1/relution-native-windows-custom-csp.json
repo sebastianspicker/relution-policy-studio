@@ -21,7 +21,7 @@
       "slug": "relution-native-windows-custom-csp",
       "label": "Windows Custom Csp"
     },
-    "generatedAt": "2026-11-16T15:29:40Z"
+    "generatedAt": "2026-11-16T16:36:16Z"
   },
   "consolidation": {
     "platform": "WINDOWS",
@@ -65,8 +65,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -96,8 +97,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -122,13 +124,45 @@
           ]
         },
         {
+          "id": "consolidated-windows-relution-native-cis-cis-windows-windows-custom-csp-applyuacrestrictionstolocalaccountsonnetworklogon-9ef01a59f713-aggregate",
+          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
+          "informational": false,
+          "reason": "Consolidates exact mappings from cis.",
+          "sourceIds": [
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family"
+          ],
+          "sourceRules": [
+            {
+              "source": "cis",
+              "ruleId": "cis-windows-windows-custom-csp-applyuacrestrictionstolocalaccountsonnetworklogon-9ef01a59f713-aggregate",
+              "sourceRecommendationId": "cis-windows-windows-custom-csp-applyuacrestrictionstolocalaccountsonnetworklogon-9ef01a59f713-aggregate",
+              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
+            }
+          ],
+          "mappings": [
+            {
+              "kind": "relution-native",
+              "values": {
+                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MSSecurityGuide/ApplyUACRestrictionsToLocalAccountsOnNetworkLogon</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+                "enabled": true,
+                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MSSecurityGuide/ApplyUACRestrictionsToLocalAccountsOnNetworkLogon</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
+                "name": "ApplyUACRestrictionsToLocalAccountsOnNetworkLogon",
+                "wrapInAtomic": true
+              },
+              "type": "WINDOWS_CUSTOM_CSP"
+            }
+          ]
+        },
+        {
           "id": "consolidated-windows-relution-native-cis-cis-windows-windows-custom-csp-disallowautoplayfornonvolumedevices-aa110b8e7f48-aggregate",
           "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -158,8 +192,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -189,8 +224,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -220,8 +256,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -251,8 +288,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -282,8 +320,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -313,8 +352,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -344,8 +384,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -375,8 +416,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -406,8 +448,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -437,8 +480,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -468,8 +512,9 @@
           "informational": false,
           "reason": "Consolidates exact mappings from cis.",
           "sourceIds": [
-            "cis-microsoft-windows-11-standalone-5-0-0",
-            "cis-windows-desktop-family"
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
@@ -998,6 +1043,36 @@
                 "enabled": true,
                 "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Browser/AllowPasswordManager</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
                 "name": "AllowPasswordManager",
+                "wrapInAtomic": true
+              },
+              "type": "WINDOWS_CUSTOM_CSP"
+            }
+          ]
+        },
+        {
+          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b-aggregate",
+          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
+          "informational": false,
+          "reason": "Consolidates exact mappings from vendor.",
+          "sourceIds": [
+            "microsoft-intune-windows-mdm-baseline-settings"
+          ],
+          "sourceRules": [
+            {
+              "source": "vendor",
+              "ruleId": "vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b-aggregate",
+              "sourceRecommendationId": "vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b-aggregate",
+              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
+            }
+          ],
+          "mappings": [
+            {
+              "kind": "relution-native",
+              "values": {
+                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+                "enabled": true,
+                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+                "name": "AllowScriptScanning",
                 "wrapInAtomic": true
               },
               "type": "WINDOWS_CUSTOM_CSP"

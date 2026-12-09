@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek",
+  "commit": "c3f37859fdf302394de39e89252eb3e72a45953c",
+  "path": "control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS++-mapping_collection.json",
+  "license": "CC-BY-SA-4.0",
+  "retrievedAt": "2026-11-16",
+  "sha256": "df7ea11261ace956a3ebb440f60928851a4815f5545775ac9b24e4d3d22f267f"
+}

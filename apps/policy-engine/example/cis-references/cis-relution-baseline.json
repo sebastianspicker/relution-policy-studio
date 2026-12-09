@@ -67,6 +67,15 @@
       "managementSurface": "APPLE_CONFIGURATION_PROFILE"
     },
     {
+      "benchmarkId": "cis-apple-macos-27-golden-gate-1-0-0",
+      "benchmarkTitle": "CIS Apple macOS 27 Golden Gate Benchmark",
+      "sourcePdfPath": "example/cis-references/downloads/pdf/CIS_Apple_macOS_27_Golden_Gate_Benchmark_v1.0.0.pdf",
+      "version": "1.0.0",
+      "documentDate": "2026-10-30",
+      "platform": "MACOS",
+      "managementSurface": "APPLE_CONFIGURATION_PROFILE"
+    },
+    {
       "benchmarkId": "cis-google-android-1-6-0",
       "benchmarkTitle": "CIS Google Android Benchmark",
       "sourcePdfPath": "example/cis-references/downloads/pdf/CIS_Google_Android_Benchmark_v1.6.0.pdf",
@@ -81,6 +90,15 @@
       "sourcePdfPath": "example/cis-references/downloads/pdf/CIS_Microsoft_Defender_Antivirus_Benchmark_v1.0.0.pdf",
       "version": "1.0.0",
       "documentDate": "2025-11-26",
+      "platform": "WINDOWS",
+      "managementSurface": "WINDOWS_GROUP_POLICY"
+    },
+    {
+      "benchmarkId": "cis-microsoft-windows-11-enterprise-5-1-1",
+      "benchmarkTitle": "CIS Microsoft Windows 11 Enterprise Benchmark",
+      "sourcePdfPath": "example/cis-references/downloads/pdf/CIS_Microsoft_Windows_11_Enterprise_Benchmark_v5.1.1.pdf",
+      "version": "5.1.1",
+      "documentDate": "2026-11-03",
       "platform": "WINDOWS",
       "managementSurface": "WINDOWS_GROUP_POLICY"
     },
@@ -131,27 +149,27 @@
   "recommendationCatalogPath": "example/cis-references/cis-recommendations.json",
   "importableRulesetPath": "example/cis-references/cis-relution-ruleset.json",
   "recommendationCounts": {
-    "total": 1336,
+    "total": 1998,
     "byPlatform": {
       "IOS": 496,
-      "MACOS": 248,
+      "MACOS": 375,
       "ANDROID_ENTERPRISE": 45,
-      "WINDOWS": 547
+      "WINDOWS": 1082
     }
   },
   "helperFallbackCounts": {
-    "total": 1275,
+    "total": 2402,
     "byPlatform": {
-      "MACOS": 246,
-      "WINDOWS": 1029
+      "MACOS": 368,
+      "WINDOWS": 2034
     },
     "byMethod": {
-      "terminal": 122,
-      "profile-method": 124,
-      "group-policy-path": 502,
-      "registry-reference": 456,
-      "powershell": 44,
-      "auditpol": 27
+      "terminal": 179,
+      "profile-method": 189,
+      "group-policy-path": 1036,
+      "registry-reference": 900,
+      "auditpol": 54,
+      "powershell": 44
     }
   },
   "settingBundleCatalogPath": "example/cis-references/cis-relution-settings-catalog.json"

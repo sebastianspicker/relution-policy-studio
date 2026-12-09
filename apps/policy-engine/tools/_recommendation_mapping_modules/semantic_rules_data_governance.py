@@ -49,7 +49,7 @@ SEMANTIC_CONCEPT_RULES_DATA_GOVERNANCE: tuple[SemanticConceptRule, ...] = (
                 ),
             ),
         ),
-        ("KONF.11.8",),
+        ("KONF.11.7",),
     ),
     SemanticConceptRule(
         "policy_governance",

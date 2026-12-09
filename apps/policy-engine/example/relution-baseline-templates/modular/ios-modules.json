@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "modular-platform",
     "platform": "IOS",
-    "generatedAt": "2026-11-16T15:29:40Z"
+    "generatedAt": "2026-11-16T16:36:16Z"
   },
   "consolidation": {
     "platform": "IOS",
@@ -49,7 +49,7 @@
     "informationalRuleCounts": {
       "bsi": 56,
       "cis": 496,
-      "vendor": 0
+      "vendor": 9
     },
     "suppressedConflictRules": [
       {

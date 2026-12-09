@@ -15,6 +15,7 @@ import { validateEditorKeyForOutput } from "./editor-key-validation.js";
 import { handleCampusWeaveApiRequest } from "./campusweave/routes.js";
 import { editorWorkspacePath } from "./editor-server-contract.js";
 import { handleAssuranceApiRequest } from "./editor-server-assurance-routes.js";
+import { handleWizardApiRequest } from "./editor-server-wizard-routes.js";
 
 export async function routeEditorApiRequest(
   url: URL,
@@ -43,6 +44,7 @@ async function handleKeyApiRequest(
 const EDITOR_API_HANDLERS: readonly EditorApiHandler[] = [
   handleCampusWeaveApiRequest,
   handleAssuranceApiRequest,
+  handleWizardApiRequest,
   handleReadOnlyApiRequest,
   handleComplianceApiRequest,
   async (url, request, response, context) => await handleRelutionApiRequest(

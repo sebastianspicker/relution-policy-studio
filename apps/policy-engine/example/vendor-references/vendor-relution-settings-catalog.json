@@ -435,6 +435,40 @@
       "mergeStrategy": "deep-merge"
     },
     {
+      "bundleId": "vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b",
+      "source": "vendor",
+      "sourcePlatform": "WINDOWS",
+      "policyPlatform": "WINDOWS",
+      "targetType": "WINDOWS_CUSTOM_CSP",
+      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--allowscriptscanning-9ef4d428b22b.json",
+      "details": {
+        "type": "WINDOWS_CUSTOM_CSP",
+        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
+        "enabled": true,
+        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
+        "name": "AllowScriptScanning",
+        "wrapInAtomic": true
+      },
+      "derivedFromRecommendationIds": [
+        "windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "windows-0338-blockwin32apicallsfromofficemacros",
+        "windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "windows-0347-blockexecutablecontentfromemailclientandwebmail",
+        "windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
+      ],
+      "sourceIds": [
+        "microsoft-intune-windows-mdm-baseline-settings"
+      ],
+      "mergeStrategy": "deep-merge"
+    },
+    {
       "bundleId": "vendor-windows-windows-custom-csp-allowsmartscreen-925bdb08defa",
       "source": "vendor",
       "sourcePlatform": "WINDOWS",
@@ -2565,7 +2599,8 @@
         "wrapInAtomic": true
       },
       "derivedFromRecommendationIds": [
-        "windows-0077-preventmanagingsmartscreenfilter"
+        "windows-0077-preventmanagingsmartscreenfilter",
+        "windows-0078-selectsmartscreenfiltermode"
       ],
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings",
@@ -2894,7 +2929,8 @@
         "wrapInAtomic": true
       },
       "derivedFromRecommendationIds": [
-        "windows-0053-restrictunauthenticatedrpcclients"
+        "windows-0053-restrictunauthenticatedrpcclients",
+        "windows-0054-rpcruntimeunauthenticatedclientrestrictiontoappl"
       ],
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings",
@@ -2965,7 +3001,8 @@
         "wrapInAtomic": true
       },
       "derivedFromRecommendationIds": [
-        "windows-0057-setthedefaultbehaviorforautorun"
+        "windows-0057-setthedefaultbehaviorforautorun",
+        "windows-0058-defaultautorunbehavior"
       ],
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings",
@@ -3152,7 +3189,8 @@
         "wrapInAtomic": true
       },
       "derivedFromRecommendationIds": [
-        "windows-0292-turnonpowershellscriptblocklogging"
+        "windows-0292-turnonpowershellscriptblocklogging",
+        "windows-0293-logscriptblockinvocationstartstopevents"
       ],
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings",
@@ -3679,6 +3717,92 @@
       "notes": []
     },
     {
+      "recommendationId": "ios-001-enforcepasscodepoliciesoniphoneandipadthroughdev",
+      "mappingStatus": "partial",
+      "candidateTargets": [
+        "profile:com.apple.mobiledevice.passwordpolicy",
+        "IOS_PASSCODE"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-002-requireacomplexpasscodeoniphoneandipad",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "IOS_PASSCODE",
+        "profile:com.apple.mobiledevice.passwordpolicy"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-003-eraseiphoneandipadafteradefinednumberoffailedpas",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "IOS_PASSCODE",
+        "IOS_OFFTIME",
+        "profile:com.apple.mobiledevice.passwordpolicy"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-004-enforceiphoneandipadsoftwareupdatesthroughdeclar",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "IOS_UPDATE",
+        "APPLE_SOFTWARE_UPDATE_SETTINGS"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-005-keepautomaticbackgroundsecurityimprovementsinsta",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "APPLE_SOFTWARE_UPDATE_SETTINGS",
+        "IOS_UPDATE",
+        "IOS_APP_LOCK",
+        "IOS_SECURED_SHARED_DEVICE"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-006-useorganizationlinkedactivationlockonorganizatio",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "APPLE_DEVICE_SETTINGS"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-007-usemanageddeviceattestationfortrustevaluationoni",
+      "mappingStatus": "partial",
+      "candidateTargets": [
+        "IOS_CERTIFICATE",
+        "IOS_SCEP",
+        "IOS_RESTRICTION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-008-manageappleintelligencefeaturesonsupervisediphon",
+      "mappingStatus": "partial",
+      "candidateTargets": [
+        "IOS_APP_LOCK",
+        "IOS_SECURED_SHARED_DEVICE"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "ios-009-managesiriavailabilityandusewhilelockedonsupervi",
+      "mappingStatus": "partial",
+      "candidateTargets": [
+        "profile:com.apple.applicationaccess",
+        "IOS_RESTRICTION",
+        "IOS_APP_LOCK",
+        "IOS_SECURED_SHARED_DEVICE"
+      ],
+      "notes": []
+    },
+    {
       "recommendationId": "macos-004-usebootstraptokensformanagedfilevaultworkflows",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -3741,9 +3865,9 @@
       "recommendationId": "macos-011-usesoftwareupdatedeclarationswheneverpossible",
       "mappingStatus": "suggested",
       "candidateTargets": [
+        "MACOS_UPDATE",
         "APPLE_SOFTWARE_UPDATE_SETTINGS",
-        "profile:com.apple.SoftwareUpdate",
-        "MACOS_UPDATE"
+        "profile:com.apple.SoftwareUpdate"
       ],
       "notes": []
     },
@@ -3787,6 +3911,43 @@
         "profile:com.apple.security.scep",
         "MACOS_LOGIN_WINDOW",
         "MACOS_SYSTEM_POLICY_CONTROL"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "macos-020-requireacomplexpasswordonmanagedmacs",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "IOS_PASSCODE",
+        "MACOS_8021X_GLOBAL_ETHERNET",
+        "profile:com.apple.mobiledevice.passwordpolicy",
+        "MACOS_SCREENSAVER"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "macos-021-keepautomaticbackgroundsecurityimprovementsinsta",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "APPLE_SOFTWARE_UPDATE_SETTINGS",
+        "profile:com.apple.SoftwareUpdate",
+        "MACOS_UPDATE"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "macos-022-manageappleintelligencefeaturesonsupervisedmacs",
+      "mappingStatus": "none",
+      "candidateTargets": [],
+      "notes": []
+    },
+    {
+      "recommendationId": "macos-023-managesiriavailabilityandusewhilelockedonsupervi",
+      "mappingStatus": "partial",
+      "candidateTargets": [
+        "com.apple.TCC.configuration-profile-policy",
+        "profile:com.apple.applicationaccess",
+        "MACOS_RESTRICTION"
       ],
       "notes": []
     },
@@ -3859,7 +4020,7 @@
         "WINDOWS_FIREWALL",
         "WINDOWS_ANTIVIRUS",
         "WINDOWS_COMPANION",
-        "WINDOWS_CUSTOM_CSP"
+        "WINDOWS_APP_COMPLIANCE"
       ],
       "notes": []
     },
@@ -3869,9 +4030,8 @@
       "candidateTargets": [
         "WINDOWS_UPDATE",
         "WINDOWS_COMPANION",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
         "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_CUSTOM_CSP",
         "WINDOWS_RESTRICTION"
       ],
       "notes": []
@@ -3884,7 +4044,7 @@
         "WINDOWS_FIREWALL",
         "WINDOWS_ANTIVIRUS",
         "WINDOWS_COMPANION",
-        "WINDOWS_CUSTOM_CSP"
+        "WINDOWS_APP_COMPLIANCE"
       ],
       "notes": []
     },
@@ -3894,20 +4054,16 @@
       "candidateTargets": [
         "WINDOWS_UPDATE",
         "WINDOWS_COMPANION",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
         "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_CUSTOM_CSP",
         "WINDOWS_RESTRICTION"
       ],
       "notes": []
     },
     {
       "recommendationId": "windows-0012-mssenableicmpredirectallowicmpredirectstooverrid",
-      "mappingStatus": "partial",
-      "candidateTargets": [
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "mappingStatus": "none",
+      "candidateTargets": [],
       "notes": []
     },
     {
@@ -3918,8 +4074,7 @@
         "WINDOWS_VPN",
         "WINDOWS_NETWORK_PROXY",
         "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_WIFI",
-        "WINDOWS_ANTIVIRUS"
+        "WINDOWS_WIFI"
       ],
       "notes": []
     },
@@ -4204,28 +4359,6 @@
       "notes": []
     },
     {
-      "recommendationId": "windows-0054-rpcruntimeunauthenticatedclientrestrictiontoappl",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_RESTRICTION",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0058-defaultautorunbehavior",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
-      ],
-      "notes": []
-    },
-    {
       "recommendationId": "windows-0059-turnoffautoplay",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -4272,7 +4405,6 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_BITLOCKER",
-        "WINDOWS_UPDATE",
         "WINDOWS_CUSTOM_CSP"
       ],
       "notes": []
@@ -4412,21 +4544,6 @@
       "notes": []
     },
     {
-      "recommendationId": "windows-0078-selectsmartscreenfiltermode",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_KIOSK_MODE",
-        "WINDOWS_RESTRICTION",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_NETWORK_PROXY",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
-      ],
-      "notes": []
-    },
-    {
       "recommendationId": "windows-0080-securityzonesdonotallowuserstoadddeletesites",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -4547,8 +4664,9 @@
       "candidateTargets": [
         "WINDOWS_UPDATE",
         "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_BITLOCKER",
         "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_RESTRICTION"
       ],
       "notes": []
@@ -6717,8 +6835,8 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_LOCAL_DEVICE_SECURITY",
-        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
+        "WINDOWS_UPDATE",
         "WINDOWS_BITLOCKER",
         "WINDOWS_CUSTOM_CSP",
         "WINDOWS_NETWORK_PROXY"
@@ -6755,19 +6873,6 @@
         "WINDOWS_ANTIVIRUS",
         "WINDOWS_LOCAL_DEVICE_SECURITY",
         "WINDOWS_UPDATE"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0293-logscriptblockinvocationstartstopevents",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_SCRIPT",
-        "WINDOWS_START",
-        "WINDOWS_APP_COMPLIANCE",
-        "WINDOWS_APP_CONTROL",
-        "WINDOWS_CUSTOM_CSP"
       ],
       "notes": []
     },
@@ -6844,7 +6949,6 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_LOCAL_DEVICE_SECURITY",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
@@ -6869,7 +6973,6 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_LOCAL_DEVICE_SECURITY",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
@@ -6919,139 +7022,13 @@
       "notes": []
     },
     {
-      "recommendationId": "windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_APP_COMPLIANCE",
-        "WINDOWS_APP_CONTROL",
-        "WINDOWS_CUSTOM_CSP"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0338-blockwin32apicallsfromofficemacros",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0339-blockofficecommunicationapplicationfromcreatingc",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0340-blockallofficeapplicationsfromcreatingchildproce",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_SCRIPT",
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_APP_COMPLIANCE",
-        "WINDOWS_APP_CONTROL",
-        "WINDOWS_CUSTOM_CSP"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CERTIFICATE",
-        "WINDOWS_BITLOCKER",
-        "WINDOWS_CUSTOM_CSP"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0343-blockadobereaderfromcreatingchildprocesses",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
-      "recommendationId": "windows-0347-blockexecutablecontentfromemailclientandwebmail",
-      "mappingStatus": "suggested",
-      "candidateTargets": [
-        "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
-      ],
-      "notes": []
-    },
-    {
       "recommendationId": "windows-0362-credentialguard",
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
         "WINDOWS_COMPANION",
         "WINDOWS_BITLOCKER",
+        "WINDOWS_CUSTOM_CSP",
         "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_RESTRICTION"
       ],
@@ -7072,8 +7049,8 @@
       "recommendationId": "windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
       "mappingStatus": "suggested",
       "candidateTargets": [
-        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
+        "WINDOWS_UPDATE",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE"
       ],
@@ -7106,7 +7083,6 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_EMAIL",
         "WINDOWS_FIREWALL",
         "WINDOWS_CUSTOM_CSP",
         "WINDOWS_COMPANION"
@@ -7118,7 +7094,6 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_EMAIL",
         "WINDOWS_FIREWALL",
         "WINDOWS_CUSTOM_CSP",
         "WINDOWS_COMPANION"
@@ -7163,7 +7138,6 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_EMAIL",
         "WINDOWS_FIREWALL",
         "WINDOWS_CUSTOM_CSP",
         "WINDOWS_COMPANION"
@@ -7186,9 +7160,11 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_FIREWALL",
+        "WINDOWS_EMAIL",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
+        "WINDOWS_RESTRICTION"
       ],
       "notes": []
     },
@@ -7197,9 +7173,12 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_FIREWALL",
+        "WINDOWS_EMAIL",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
+        "WINDOWS_RESTRICTION"
       ],
       "notes": []
     },
@@ -7209,10 +7188,12 @@
       "candidateTargets": [
         "WINDOWS_UPDATE",
         "WINDOWS_EMAIL",
-        "WINDOWS_FIREWALL",
         "WINDOWS_NETWORK_PROXY",
         "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_VPN"
+        "WINDOWS_VPN",
+        "WINDOWS_WIFI",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
       ],
       "notes": []
     },
@@ -7221,10 +7202,13 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_FIREWALL",
+        "WINDOWS_EMAIL",
         "WINDOWS_NETWORK_PROXY",
         "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_VPN"
+        "WINDOWS_VPN",
+        "WINDOWS_WIFI",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
       ],
       "notes": []
     },
@@ -7233,9 +7217,10 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_FIREWALL",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
+        "WINDOWS_RESTRICTION"
       ],
       "notes": []
     },
@@ -7244,9 +7229,11 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_FIREWALL",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_COMPANION"
+        "WINDOWS_RESTRICTION"
       ],
       "notes": []
     },
@@ -7255,11 +7242,12 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_EMAIL",
-        "WINDOWS_FIREWALL",
         "WINDOWS_NETWORK_PROXY",
         "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_VPN"
+        "WINDOWS_VPN",
+        "WINDOWS_WIFI",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
       ],
       "notes": []
     },
@@ -7268,10 +7256,12 @@
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
-        "WINDOWS_FIREWALL",
         "WINDOWS_NETWORK_PROXY",
         "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_VPN"
+        "WINDOWS_VPN",
+        "WINDOWS_WIFI",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
       ],
       "notes": []
     },
@@ -7299,6 +7289,32 @@
         "WINDOWS_NETWORK_PROXY",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_RESTRICTION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0481-configurewindowsreadyprintdriverranking",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_NETWORK_PROXY",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_RESTRICTION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0482-disableinternetexplorer11launchviacomautomation",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_EXCHANGE",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_CUSTOM_CSP",
         "WINDOWS_RESTRICTION"
       ],
       "notes": []

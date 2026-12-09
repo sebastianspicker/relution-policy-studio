@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "modular-target",
     "platform": "MACOS",
-    "generatedAt": "2026-11-16T15:29:40Z",
+    "generatedAt": "2026-11-16T16:36:16Z",
     "module": {
       "kind": "apple-schema-profile",
       "target": "profile:com.apple.MCX:mdm-profiles-com-apple-mcx-accounts",
@@ -62,7 +62,8 @@
           "sourceIds": [
             "cis-apple-macos-15-sequoia-2-0-0",
             "cis-apple-macos-family",
-            "cis-apple-macos-26-tahoe-1-0-0"
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {

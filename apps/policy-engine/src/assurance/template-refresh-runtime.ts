@@ -4,13 +4,13 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import type { RuntimeConfigurationTypeMetadata } from "../contracts/template.js";
-import { templateRefreshDockerIsolationArgs } from "./template-refresh-source.js";
+import { TEMPLATE_REFRESH_ZIP_LIMITS, templateRefreshDockerIsolationArgs } from "./template-refresh-source.js";
 import { readZip } from "../archive/zip.js";
 
 export function reflectRuntimeMetadata(jar: Buffer): RuntimeConfigurationTypeMetadata[] {
   const workDir = mkdtempSync(join(tmpdir(), "relution-template-refresh-"));
   try {
-    const entries = readZip(jar);
+    const entries = readZip(jar, TEMPLATE_REFRESH_ZIP_LIMITS);
     if (!entries.some((entry) => entry.name.startsWith("BOOT-INF/classes/") && entry.name.endsWith(".class"))) return [];
     const classesDir = join(workDir, "classes");
     const libDir = join(workDir, "lib");

@@ -1,7 +1,7 @@
 /** Reads single-disk ZIP files while preserving central-directory order. */
 import { readCentralDirectory, type ZipReadLimits } from "./zip-central-directory.js";
 import { readEndOfCentralDirectory } from "./zip-end-record.js";
-import { type CentralDirectoryEntry, type ReadZipOptions, type ZipEntry } from "./zip-format.js";
+import { MAX_ZIP_ENTRY_UNCOMPRESSED_BYTES, type CentralDirectoryEntry, type ReadZipOptions, type ZipEntry } from "./zip-format.js";
 import { readLocalRecord } from "./zip-local-record.js";
 import { maximumExceededError } from "./zip-limit-error.js";
 
@@ -18,18 +18,19 @@ export function readZip(buffer: Buffer, options: ReadZipOptions = {}): ZipEntry[
   const centralEnd = end.centralDirectoryOffset + end.centralDirectorySize;
   assertCentralDirectoryBounds(centralEnd, end.offset);
   const centralEntries = readCentralDirectory(buffer, end.centralDirectoryOffset, centralEnd, end.totalEntries, limits, strictLayout);
-  return decodeEntriesByLocalOffset(buffer, centralEntries, end.centralDirectoryOffset, strictLayout);
+  const maxEntryBytes = normalizeLimit(options.maxEntryUncompressedBytes, MAX_ZIP_ENTRY_UNCOMPRESSED_BYTES, "maxEntryUncompressedBytes");
+  return decodeEntriesByLocalOffset(buffer, centralEntries, end.centralDirectoryOffset, strictLayout, maxEntryBytes);
 }
 
 function assertCentralDirectoryBounds(centralEnd: number, endOffset: number): void {
   if (centralEnd !== endOffset) throw new Error("ZIP central directory must end at the end-of-central-directory record");
 }
 
-function decodeEntriesByLocalOffset(buffer: Buffer, centralEntries: CentralDirectoryEntry[], centralOffset: number, strictLayout: boolean): ZipEntry[] {
+function decodeEntriesByLocalOffset(buffer: Buffer, centralEntries: CentralDirectoryEntry[], centralOffset: number, strictLayout: boolean, maxEntryBytes: number): ZipEntry[] {
   const decoded = new Map<CentralDirectoryEntry, ZipEntry>();
   let expectedOffset = 0;
   for (const entry of [...centralEntries].sort((left, right) => left.localHeaderOffset - right.localHeaderOffset)) {
-    const record = readLocalRecord(buffer, entry, centralOffset, expectedOffset, strictLayout);
+    const record = readLocalRecord(buffer, entry, centralOffset, expectedOffset, strictLayout, maxEntryBytes);
     decoded.set(entry, record.entry);
     expectedOffset = record.nextLocalOffset;
   }

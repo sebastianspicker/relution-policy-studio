@@ -290,7 +290,7 @@ SEMANTIC_CONCEPT_RULES_PRIVACY_AND_ASSESSMENT: tuple[SemanticConceptRule, ...] =
                 "Android Enterprise compliance enforcement can react to policy violations.",
             ),
         ),
-        ("DET.3.4", "DET.4.4", "KONF.2.5"),
+        ("DET.3.5", "DET.4.4", "KONF.2.5"),
     ),
     SemanticConceptRule(
         "inventory",
@@ -466,7 +466,7 @@ SEMANTIC_CONCEPT_RULES_PRIVACY_AND_ASSESSMENT: tuple[SemanticConceptRule, ...] =
                 ),
             ),
         ),
-        ("ASST.4.1", "KONF.3.7", "KONF.11.8"),
+        ("ASST.4.1", "KONF.3.7", "KONF.11.7"),
     ),
     SemanticConceptRule(
         "kiosk",

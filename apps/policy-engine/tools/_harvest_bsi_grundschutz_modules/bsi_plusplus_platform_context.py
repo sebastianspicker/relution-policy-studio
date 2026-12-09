@@ -82,22 +82,20 @@ GS_PLUSPLUS_METHOD_CONTEXT: dict[str, Any] = {
 }
 
 PLATFORM_GS_PLUSPLUS_TARGET_CATEGORIES: dict[str, tuple[str, ...]] = {
-    "WINDOWS": ("IT-Systeme", "Endgeräte", "Anwendungen", "Webbrowser", "Daten"),
-    "MACOS": ("IT-Systeme", "Endgeräte", "Anwendungen", "Webbrowser", "Daten"),
+    "WINDOWS": ("IT-Systeme", "Mobile Endgeräte", "Anwendungen", "Webbrowser", "Daten"),
+    "MACOS": ("IT-Systeme", "Mobile Endgeräte", "Anwendungen", "Webbrowser", "Daten"),
     "IOS": (
         "IT-Systeme",
-        "Endgeräte",
+        "Mobile Endgeräte",
         "Anwendungen",
         "Nutzende",
-        "Mobiltelefone",
         "Daten",
     ),
     "ANDROID_ENTERPRISE": (
         "IT-Systeme",
-        "Endgeräte",
+        "Mobile Endgeräte",
         "Anwendungen",
         "Nutzende",
-        "Mobiltelefone",
         "Daten",
     ),
 }
@@ -149,7 +147,7 @@ GS_PLUSPLUS_RELATED_CONTROL_RULES: tuple[dict[str, Any], ...] = (
             "inaktivitaet",
             "sperrung",
         ),
-        "controlIds": ("BER.6.8", "BER.6.7", "BER.3.9", "BER.3.11"),
+        "controlIds": ("BER.6.4", "BER.6.3", "BER.3.10", "BER.3.12"),
     },
     {
         "reason": "storage and transport encryption",
@@ -179,7 +177,7 @@ GS_PLUSPLUS_RELATED_CONTROL_RULES: tuple[dict[str, Any], ...] = (
             "nfc",
             "peripherie",
         ),
-        "controlIds": ("ASST.4.1", "KONF.3.7", "KONF.11.8"),
+        "controlIds": ("ASST.4.1", "KONF.3.7", "KONF.11.7"),
     },
     {
         "reason": "camera microphone and mobile device physical interfaces",
@@ -241,7 +239,7 @@ GS_PLUSPLUS_RELATED_CONTROL_RULES: tuple[dict[str, Any], ...] = (
             "least privilege",
             "zugriff",
         ),
-        "controlIds": ("KONF.6.1", "KONF.6.4", "BER.5.1"),
+        "controlIds": ("KONF.6.1", "KONF.6.4", "BER.4.1"),
     },
     {
         "reason": "browser and controlled data processing",
@@ -264,7 +262,7 @@ GS_PLUSPLUS_RELATED_CONTROL_RULES: tuple[dict[str, Any], ...] = (
             "datenlokationen",
             "synchronisation",
         ),
-        "controlIds": ("ASST.3.10", "KONF.11.8"),
+        "controlIds": ("ASST.3.10", "KONF.11.7"),
     },
     {
         "reason": "certificates keys and cryptographic trust",
@@ -295,7 +293,7 @@ GS_PLUSPLUS_RELATED_CONTROL_RULES: tuple[dict[str, Any], ...] = (
             "änderung",
             "aenderung",
         ),
-        "controlIds": ("DET.3.4", "DET.4.4", "KONF.2.5"),
+        "controlIds": ("DET.3.5", "DET.4.4", "KONF.2.5"),
     },
     {
         "reason": "backup and recovery controls",

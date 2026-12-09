@@ -660,8 +660,8 @@
       "mappingStatus": "partial",
       "candidateTargets": [
         "ANDROID_ENTERPRISE_DEVICE_PASSCODE",
-        "ANDROID_ENTERPRISE_CERTIFICATE",
         "ANDROID_ENTERPRISE_RECOMMENDED_GLOBAL_PROXY",
+        "ANDROID_ENTERPRISE_CERTIFICATE",
         "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
         "ANDROID_ENTERPRISE_DISPLAY",
         "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT"
@@ -899,10 +899,6 @@
       "mappingStatus": "partial",
       "candidateTargets": [
         "ANDROID_ENTERPRISE_COMPLIANCE_ENFORCEMENT",
-        "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
-        "ANDROID_ENTERPRISE_STRONG_SWAN_PROFILE",
-        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
-        "ANDROID_ENTERPRISE_WIFI_MANAGEMENT",
         "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
         "ANDROID_ENTERPRISE_APP_POLICY",
         "ANDROID_ENTERPRISE_RESTRICTION"
@@ -917,12 +913,9 @@
       "candidateTargets": [
         "ANDROID_ENTERPRISE_PLAY_STORE_MANAGEMENT",
         "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
-        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
-        "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
-        "ANDROID_ENTERPRISE_STRONG_SWAN_PROFILE",
-        "ANDROID_ENTERPRISE_WIFI_MANAGEMENT",
         "ANDROID_ENTERPRISE_COMPLIANCE_ENFORCEMENT",
-        "ANDROID_ENTERPRISE_APP_POLICY"
+        "ANDROID_ENTERPRISE_APP_POLICY",
+        "ANDROID_ENTERPRISE_RESTRICTION"
       ],
       "notes": [
         "Bilingual Android Enterprise setting matching found related Relution settings, but the BSI requirement is broader or lacks concrete enforceable values."
@@ -1259,11 +1252,9 @@
         "ANDROID_ENTERPRISE_COMPLIANCE_ENFORCEMENT",
         "ANDROID_ENTERPRISE_APP_POLICY",
         "ANDROID_ENTERPRISE_SYSTEM_UPDATE",
-        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
-        "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
-        "ANDROID_ENTERPRISE_STRONG_SWAN_PROFILE",
-        "ANDROID_ENTERPRISE_WIFI_MANAGEMENT",
-        "ANDROID_ENTERPRISE_RESTRICTION"
+        "ANDROID_ENTERPRISE_LOCK_SCREEN_MESSAGES",
+        "ANDROID_ENTERPRISE_RESTRICTION",
+        "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES"
       ],
       "notes": [
         "BSI mandatory Basis governance requirement: Relution provides policy, enrollment, inventory, compliance, and reporting evidence, but local scope decisions remain required."
@@ -1344,11 +1335,7 @@
       "recommendationId": "android-enterprise-sys-3-2-4-a3",
       "mappingStatus": "partial",
       "candidateTargets": [
-        "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT",
-        "ANDROID_ENTERPRISE_ALWAYS_ON_VPN",
-        "ANDROID_ENTERPRISE_DEVICE_CONNECTIVITY",
-        "ANDROID_ENTERPRISE_STRONG_SWAN_PROFILE",
-        "ANDROID_ENTERPRISE_WIFI_MANAGEMENT"
+        "ANDROID_ENTERPRISE_HOME_SCREEN_LAYOUT"
       ],
       "notes": [
         "Bilingual setting-name matching found related Relution/Apple settings, but the BSI requirement is broader or lacks a concrete enforceable value."
@@ -1550,9 +1537,9 @@
       "candidateTargets": [
         "profile:com.apple.mobiledevice.passwordpolicy",
         "IOS_PASSCODE",
+        "IOS_WEB_CONTENT_FILTER",
         "IOS_CERTIFICATE",
-        "IOS_SCEP",
-        "IOS_WEB_CONTENT_FILTER"
+        "IOS_SCEP"
       ],
       "notes": [
         "BSI/GS++ concept matching found related Relution targets, but exact remediation requires concrete values and scoped policy decisions."
@@ -1779,12 +1766,6 @@
       "mappingStatus": "partial",
       "candidateTargets": [
         "IOS_APP_COMPLIANCE",
-        "APPLE_DNS_SETTINGS",
-        "IOS_DNS_PROXY",
-        "IOS_CELLULAR",
-        "IOS_GLOBAL_HTTP_PROXY",
-        "IOS_VPN",
-        "IOS_WIFI",
         "IOS_RESTRICTION",
         "IOS_SECURED_SHARED_DEVICE",
         "IOS_SHARED_DEVICE"
@@ -1799,12 +1780,10 @@
       "candidateTargets": [
         "IOS_APP_LOCK",
         "IOS_RESTRICTION",
-        "APPLE_DNS_SETTINGS",
-        "IOS_CELLULAR",
-        "IOS_DNS_PROXY",
-        "IOS_GLOBAL_HTTP_PROXY",
-        "IOS_VPN",
-        "IOS_WIFI"
+        "IOS_APP_COMPLIANCE",
+        "IOS_WEB_CONTENT_FILTER",
+        "IOS_SECURED_SHARED_DEVICE",
+        "IOS_SHARED_DEVICE"
       ],
       "notes": [
         "Bilingual setting-name matching found related Relution/Apple settings, but the BSI requirement is broader or lacks a concrete enforceable value."
@@ -2148,12 +2127,10 @@
       "candidateTargets": [
         "IOS_APP_COMPLIANCE",
         "IOS_RESTRICTION",
-        "APPLE_DNS_SETTINGS",
-        "IOS_CELLULAR",
-        "IOS_DNS_PROXY",
-        "IOS_GLOBAL_HTTP_PROXY",
-        "IOS_VPN",
-        "IOS_WIFI"
+        "com.apple.shareddeviceconfiguration",
+        "profile:com.apple.applicationaccess",
+        "IOS_SHARED_DEVICE",
+        "IOS_SECURED_SHARED_DEVICE"
       ],
       "notes": [
         "BSI mandatory Basis governance requirement: Relution provides policy, enrollment, inventory, compliance, and reporting evidence, but local scope decisions remain required."
@@ -2360,11 +2337,11 @@
         "IOS_PASSCODE",
         "profile:com.apple.mobiledevice.passwordpolicy",
         "IOS_WEB_CONTENT_FILTER",
-        "IOS_CERTIFICATE",
-        "IOS_SCEP",
         "APPLE_DNS_SETTINGS",
         "IOS_CELLULAR",
-        "IOS_DNS_PROXY"
+        "IOS_CERTIFICATE",
+        "IOS_DNS_PROXY",
+        "IOS_GLOBAL_HTTP_PROXY"
       ],
       "notes": [
         "BSI requires an appropriate device-code history value, but does not prescribe a concrete history depth."
@@ -2501,12 +2478,6 @@
       "candidateTargets": [
         "profile:com.apple.applicationaccess",
         "IOS_APP_COMPLIANCE",
-        "APPLE_DNS_SETTINGS",
-        "IOS_DNS_PROXY",
-        "IOS_CELLULAR",
-        "IOS_GLOBAL_HTTP_PROXY",
-        "IOS_VPN",
-        "IOS_WIFI",
         "IOS_RESTRICTION",
         "IOS_SECURED_SHARED_DEVICE",
         "IOS_SHARED_DEVICE"
@@ -2595,13 +2566,7 @@
       "mappingStatus": "parameterized",
       "candidateTargets": [
         "IOS_APP_COMPLIANCE",
-        "IOS_RESTRICTION",
-        "APPLE_DNS_SETTINGS",
-        "IOS_CELLULAR",
-        "IOS_DNS_PROXY",
-        "IOS_GLOBAL_HTTP_PROXY",
-        "IOS_VPN",
-        "IOS_WIFI"
+        "IOS_RESTRICTION"
       ],
       "notes": [
         "BSI profile-removal protection depends on supervision/enrollment and Relution management state evidence."
@@ -2639,17 +2604,9 @@
     },
     {
       "recommendationId": "macos-sys-2-1-a10",
-      "mappingStatus": "partial",
-      "candidateTargets": [
-        "APPLE_DNS_SETTINGS",
-        "IOS_DNS_PROXY",
-        "profile:com.apple.vpn.managed",
-        "profile:com.apple.wifi.managed",
-        "MACOS_NETWORK_PROXY"
-      ],
-      "notes": [
-        "BSI/GS++ concept matching found related Relution targets, but exact remediation requires concrete values and scoped policy decisions."
-      ]
+      "mappingStatus": "none",
+      "candidateTargets": [],
+      "notes": []
     },
     {
       "recommendationId": "macos-sys-2-1-a11",
@@ -3003,12 +2960,7 @@
       "mappingStatus": "partial",
       "candidateTargets": [
         "MACOS_SECURITY_PREFERENCES",
-        "MACOS_SYSTEM_POLICY_CONTROL",
-        "APPLE_DNS_SETTINGS",
-        "IOS_DNS_PROXY",
-        "profile:com.apple.vpn.managed",
-        "profile:com.apple.wifi.managed",
-        "MACOS_NETWORK_PROXY"
+        "MACOS_SYSTEM_POLICY_CONTROL"
       ],
       "notes": [
         "BSI/GS++ concept matching found related Relution targets, but exact remediation requires concrete values and scoped policy decisions."
@@ -3100,8 +3052,8 @@
         "profile:com.apple.mobiledevice.passwordpolicy",
         "IOS_CERTIFICATE",
         "MACOS_SCREENSAVER",
-        "profile:com.apple.security.root",
-        "profile:com.apple.security.scep"
+        "profile:com.apple.preference.security",
+        "profile:com.apple.security.root"
       ],
       "notes": [
         "Bilingual setting-name matching found related Relution/Apple settings, but the BSI requirement is broader or lacks a concrete enforceable value."
@@ -3289,17 +3241,9 @@
     },
     {
       "recommendationId": "macos-sys-2-4-a11",
-      "mappingStatus": "partial",
-      "candidateTargets": [
-        "APPLE_DNS_SETTINGS",
-        "IOS_DNS_PROXY",
-        "profile:com.apple.vpn.managed",
-        "profile:com.apple.wifi.managed",
-        "MACOS_NETWORK_PROXY"
-      ],
-      "notes": [
-        "BSI/GS++ concept matching found related Relution targets, but exact remediation requires concrete values and scoped policy decisions."
-      ]
+      "mappingStatus": "none",
+      "candidateTargets": [],
+      "notes": []
     },
     {
       "recommendationId": "macos-sys-2-4-a12",
@@ -3309,9 +3253,9 @@
         "MACOS_SYSTEM_POLICY_CONTROL",
         "profile:com.apple.mobiledevice.passwordpolicy",
         "MACOS_SCREENSAVER",
+        "MACOS_PARENTAL_CONTROLS",
         "profile:com.apple.security.root",
         "profile:com.apple.security.scep",
-        "MACOS_PARENTAL_CONTROLS",
         "com.apple.security.smartcard",
         "IOS_CERTIFICATE",
         "profile:com.apple.MCX.FileVault2",
@@ -3447,17 +3391,9 @@
     },
     {
       "recommendationId": "windows-sys-2-1-a10",
-      "mappingStatus": "partial",
-      "candidateTargets": [
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_VPN",
-        "WINDOWS_NETWORK_PROXY",
-        "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_WIFI"
-      ],
-      "notes": [
-        "BSI/GS++ concept matching found related Relution targets, but exact remediation requires concrete values and scoped policy decisions."
-      ]
+      "mappingStatus": "none",
+      "candidateTargets": [],
+      "notes": []
     },
     {
       "recommendationId": "windows-sys-2-1-a11",
@@ -3788,11 +3724,7 @@
       "mappingStatus": "partial",
       "candidateTargets": [
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_VPN",
-        "WINDOWS_NETWORK_PROXY",
-        "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_WIFI"
+        "WINDOWS_CUSTOM_CSP"
       ],
       "notes": [
         "BSI/GS++ concept matching found related Relution targets, but exact remediation requires concrete values and scoped policy decisions."

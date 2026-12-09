@@ -70,7 +70,7 @@ SEMANTIC_CONCEPT_RULES_IDENTITY_AND_ENCRYPTION: tuple[SemanticConceptRule, ...] 
                 "Android Enterprise passcode policy can enforce concrete device-code values.",
             ),
         ),
-        ("BER.6.8", "BER.6.7", "BER.3.9", "BER.3.11"),
+        ("BER.6.4", "BER.6.3", "BER.3.10", "BER.3.12"),
     ),
     SemanticConceptRule(
         "mfa",
@@ -187,7 +187,7 @@ SEMANTIC_CONCEPT_RULES_IDENTITY_AND_ENCRYPTION: tuple[SemanticConceptRule, ...] 
                 "Android Enterprise keyguard policy can restrict lock-screen surfaces.",
             ),
         ),
-        ("BER.6.8", "BER.3.11"),
+        ("BER.6.4", "BER.3.12"),
     ),
     SemanticConceptRule(
         "encryption",

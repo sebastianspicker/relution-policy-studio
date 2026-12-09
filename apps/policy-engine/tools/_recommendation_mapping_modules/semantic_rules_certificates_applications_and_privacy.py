@@ -163,7 +163,7 @@ SEMANTIC_CONCEPT_RULES_CERTIFICATES_APPLICATIONS_AND_PRIVACY: tuple[SemanticConc
                 "Android Enterprise app policy can configure managed application scope.",
             ),
         ),
-        ("KONF.6.1", "KONF.6.4", "BER.5.1"),
+        ("KONF.6.1", "KONF.6.4", "BER.4.1"),
     ),
     SemanticConceptRule(
         "permissions_privacy",
@@ -233,7 +233,7 @@ SEMANTIC_CONCEPT_RULES_CERTIFICATES_APPLICATIONS_AND_PRIVACY: tuple[SemanticConc
                 "Android Enterprise permission policy can manage app permissions.",
             ),
         ),
-        ("KONF.6.1", "KONF.6.4", "BER.5.1"),
+        ("KONF.6.1", "KONF.6.4", "BER.4.1"),
     ),
     SemanticConceptRule(
         "cloud_sync",
@@ -323,7 +323,7 @@ SEMANTIC_CONCEPT_RULES_CERTIFICATES_APPLICATIONS_AND_PRIVACY: tuple[SemanticConc
                 ),
             ),
         ),
-        ("ASST.3.10", "KONF.11.8"),
+        ("ASST.3.10", "KONF.11.7"),
     ),
     SemanticConceptRule(
         "telemetry",
@@ -383,6 +383,6 @@ SEMANTIC_CONCEPT_RULES_CERTIFICATES_APPLICATIONS_AND_PRIVACY: tuple[SemanticConc
                 "iOS restrictions expose diagnostic and report-related toggles.",
             ),
         ),
-        ("DET.3.4", "DET.4.4"),
+        ("DET.3.5", "DET.4.4"),
     ),
 )

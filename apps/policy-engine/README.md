@@ -368,14 +368,16 @@ pnpm python:test
 ```
 
 Unused-code analysis (`pnpm knip`) and the cross-app boundary check run from
-the repository root, because they cover the workbench as well.
+the repository root, because they cover the workbench as well. `pnpm knip` is
+included in the root `pnpm verify`.
 
 `pnpm verify:ci` runs the architecture and hygiene checks, both builds, web
 bundle budgets, the Node.js behavioral suites, Ruff, and the offline Python
-pipeline contracts. Knip is not part of it; it runs from the repository root
-(`pnpm knip`, included in the root `pnpm verify`). The strict Node.js build checks the complete TypeScript
-project and emits no output on type errors; `pnpm typecheck` remains available
-for a check without building.
+pipeline contracts. Knip is not part of it.
+
+The strict Node.js build checks the complete TypeScript project and emits no
+output on type errors; `pnpm typecheck` remains available for a check without
+building.
 
 There is no general formatter script. TypeScript formatting is enforced through
 the existing source style and review. Ruff provides Python lint checks.

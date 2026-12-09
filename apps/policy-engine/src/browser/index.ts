@@ -40,7 +40,6 @@ export type {
   QuestionSet,
   QuestionUnit,
   ScoreCell,
-  ScoreGap,
   WizardAnswer,
   WizardAnswersFile,
   WizardCatalogueId,

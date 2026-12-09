@@ -6,7 +6,8 @@ import { join } from "node:path";
 const outputDirectory = join(process.cwd(), process.argv.includes("--demo") ? "dist-demo" : "dist-web");
 const assetDirectory = join(outputDirectory, "assets");
 // Signal Desk shell + modular CSS; budgets track measured gzip of the design cutover.
-const limits = { js: 129_000, css: 13_000 };
+// JS raised from 129_000 for React 19.3, whose react-dom client is ~16 KB gzip larger than 19.2.
+const limits = { js: 138_000, css: 13_000 };
 const totals = { js: 0, css: 0 };
 
 for (const fileName of readdirSync(assetDirectory)) {

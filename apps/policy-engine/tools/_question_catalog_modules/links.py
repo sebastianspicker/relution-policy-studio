@@ -9,7 +9,6 @@ from .devices import DEVICE_KINDS
 KIND_PLATFORM = {kind: platform for kind, _label, platform, _benchmarks in DEVICE_KINDS}
 
 RANK = {"agree": 0, "differ": 1, "contradict": 2}
-MODE_FOR_STATE = {"contradict": "quick"}
 
 
 def _fields(rec):

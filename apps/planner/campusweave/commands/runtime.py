@@ -12,11 +12,10 @@ from .. import profiles
 from ..json_snapshot import load_strict_json
 from ..planning import build_execution_plan, instantiate_profile, validate_execution_plan
 from ..private_artifacts import atomic_write_json, load_json_with_sha256, strict_load_json
-from ..resources import CONCEPT_MANIFEST, REFERENCE_PROFILE, SOURCE_ROOT, TARGET_CONTEXT_TEMPLATE
+from ..resources import CONCEPT_MANIFEST, REFERENCE_PROFILE, TARGET_CONTEXT_TEMPLATE
 from ..targets import validate_target_context
 from .contracts import main as validate_machine_docs
 
-REPOSITORY_ROOT = SOURCE_ROOT
 DEFAULT_PROFILE = REFERENCE_PROFILE
 DEFAULT_MANIFEST = CONCEPT_MANIFEST
 DEFAULT_TARGET_TEMPLATE = TARGET_CONTEXT_TEMPLATE

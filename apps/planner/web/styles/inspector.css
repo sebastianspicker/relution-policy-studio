@@ -45,10 +45,6 @@
   flex: 0 0 auto;
 }
 
-.dossier-icon {
-  display: none;
-}
-
 .inspector-header p {
   margin: 0;
   color: var(--quiet);

@@ -78,7 +78,7 @@ Repository layout:
 | `contracts` | Cross-language JSON schemas and golden fixtures |
 | `tools` | Launcher, task runner and boundary check |
 
-Applications depend on each other only through declared package entry points (`rexp-studio/host`, `rexp-studio/browser`, `rexp-studio/ui`, and `rexp-studio/testing` for integration tests) and the planner's stdio protocol; `pnpm verify` enforces these import rules.
+Applications depend on each other only through declared package entry points (`rexp-studio/host`, `rexp-studio/browser`, and `rexp-studio/ui`) and the planner's stdio protocol; `pnpm verify` enforces these import rules.
 
 Verification:
 

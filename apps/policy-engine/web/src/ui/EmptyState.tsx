@@ -1,8 +1,7 @@
-import type { ReactNode, JSX } from "react";
+import type { JSX } from "react";
 
 export function EmptyState(props: {
   readonly className?: string;
-  readonly children?: ReactNode;
   readonly description?: string;
   readonly headingLevel?: "h1" | "h2";
   readonly title: string;
@@ -14,7 +13,6 @@ export function EmptyState(props: {
       <div>
         <Heading>{props.title}</Heading>
         {props.description === undefined ? null : <p>{props.description}</p>}
-        {props.children}
       </div>
     </section>
   );

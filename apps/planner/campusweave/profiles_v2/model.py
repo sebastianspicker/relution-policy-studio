@@ -5,7 +5,6 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-PROFILE_SCHEMA_ID = "campusweave-profile-v2"
 PLAN_SCHEMA_ID = "campusweave-plan-v2"
 COLLECTIONS = (
     "organizations",

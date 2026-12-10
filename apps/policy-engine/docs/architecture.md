@@ -68,12 +68,11 @@ imports that leave an app and imports of another app's build output.
 | Entry point | Target | Consumers |
 | --- | --- | --- |
 | `rexp-studio/host` | `dist/src/host/index.js` | Root launcher (`pnpm studio`) |
-| `rexp-studio/testing` | `dist/src/host/testing.js` | Root integration tests only |
 | `rexp-studio/browser` | `src/browser/index.ts` (TypeScript source) | Bundled browser code |
 | `rexp-studio/ui` | `web/src/studio-ui.ts` (TypeScript source) | Workbench (editor controller and field editors) |
 
 `browser` and `ui` export TypeScript source for bundler consumers; Node
-consumers use the built `host` and `testing` entries. The legacy UI keeps its
+consumers use the built `host` entry. The legacy UI keeps its
 internal imports and never imports `studio-ui.ts`, so its bundle budget is
 independent of the workbench.
 
@@ -93,7 +92,7 @@ independent of the workbench.
 | `src/platform/` | Bounded filesystem, HTTP, network, and serialization primitives |
 | `src/browser/` | Browser-safe contracts and exact pure projections used by React |
 | `src/cli/` | CLI parsing, dispatch, and command adapters |
-| `src/host/` | Studio composition root (`rexp-studio/host`) and the integration-test entry (`rexp-studio/testing`) |
+| `src/host/` | Studio composition root (`rexp-studio/host`) |
 | `src/mdm/` | Deterministic LAB-only MDM validation and generation |
 | `web/src/app/` | React composition root, navigation, and shared workspace shell |
 | `web/src/shared/` | Small browser-only contracts shared by the app shell and product features |

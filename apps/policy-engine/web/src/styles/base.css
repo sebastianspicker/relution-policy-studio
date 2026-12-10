@@ -421,11 +421,6 @@ input[type="color"] {
   background: var(--ci-color-success-bg);
 }
 
-.inline-status--warning {
-  color: var(--ci-color-warning-text);
-  background: var(--ci-color-warning-bg);
-}
-
 .inline-status--error {
   color: var(--ci-color-danger-text);
   background: var(--ci-color-danger-bg);

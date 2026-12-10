@@ -12,13 +12,11 @@ from __future__ import annotations
 
 import re
 from datetime import timedelta
-from typing import Sequence
 
 from ..resources import (
     CHANGE_PLAN_TEMPLATE,
     CONCEPT_MANIFEST,
     GENERATED_CATALOG,
-    SOURCE_ROOT,
     TARGET_BINDINGS_TEMPLATE,
 )
 from .common_support import (
@@ -28,9 +26,7 @@ from .common_support import (
     expect_list,
     expect_mapping,
     load_json,
-    nested_references,
     parse_timestamp,
-    pointer_exists,
     relative,
     require_exact_keys,
     validate_catalog_freshness,
@@ -40,16 +36,13 @@ from .common_support import (
 )
 
 __all__ = [
-    "Sequence",
     "ValidationFailure",
     "catalog_digest",
     "error",
     "expect_list",
     "expect_mapping",
     "load_json",
-    "nested_references",
     "parse_timestamp",
-    "pointer_exists",
     "relative",
     "require_exact_keys",
     "validate_catalog_freshness",
@@ -59,7 +52,6 @@ __all__ = [
 ]
 
 
-REPOSITORY_ROOT = SOURCE_ROOT
 DEFAULT_MANIFEST = CONCEPT_MANIFEST
 DEFAULT_CATALOG = GENERATED_CATALOG
 DEFAULT_BINDINGS = TARGET_BINDINGS_TEMPLATE

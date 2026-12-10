@@ -1,18 +1,18 @@
 import { assignmentRows } from '../model.mjs'
 import { displayValue, escapeHtml, icon } from './html.mjs'
 
-export function dossierHeader(label, title, id = '') {
+function dossierHeader(label, title, id = '') {
   const idLine = id ? `<p class="dossier-id">${escapeHtml(id)}</p>` : ''
   return `<header class="inspector-header dossier-header"><div class="dossier-kicker"><span class="dossier-kicker-bar" aria-hidden="true"></span>${escapeHtml(label)}</div><h2>${escapeHtml(title)}</h2>${idLine}</header>`
 }
 
-export function definitionList(rows) {
+function definitionList(rows) {
   return `<dl class="inspector-section definition-list fact-grid">${rows.map(([label, value]) =>
     `<div class="fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`
   ).join('')}</dl>`
 }
 
-export function detailList(title, values) {
+function detailList(title, values) {
   return `<section class="inspector-section"><h3>${escapeHtml(title)}</h3><ul class="detail-list">${values.map((value) => `<li>${icon('check')}<span>${escapeHtml(value)}</span></li>`).join('') || '<li class="muted">None declared</li>'}</ul></section>`
 }
 

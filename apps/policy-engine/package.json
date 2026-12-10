@@ -10,7 +10,6 @@
   },
   "exports": {
     "./host": "./dist/src/host/index.js",
-    "./testing": "./dist/src/host/testing.js",
     "./browser": "./src/browser/index.ts",
     "./ui": "./web/src/studio-ui.ts",
     "./package.json": "./package.json"

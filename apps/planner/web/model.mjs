@@ -8,7 +8,7 @@ export {
   assignmentRows,
   organizationTree,
 } from './model/selectors.mjs'
-export { safeFilename, downloadJson, canonicalJson } from './model/serialize.mjs'
+export { safeFilename, downloadJson } from './model/serialize.mjs'
 export {
   loadStoredProfile,
   storeValidatedProfile,

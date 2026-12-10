@@ -43,7 +43,7 @@ export function displayValue(value) {
     .replace(/\b\w/g, (letter) => letter.toUpperCase())
 }
 
-export const paths = new Map(Object.entries({
+const paths = new Map(Object.entries({
   home: '<path d="M3 10.7 12 3l9 7.7v9.8a.5.5 0 0 1-.5.5H15v-7H9v7H3.5a.5.5 0 0 1-.5-.5z"/>',
   institution: '<path d="M3 9h18M5 9v9m4-9v9m6-9v9m4-9v9M2 21h20M12 3 3 7h18z"/>',
   organization: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M5 15.5v-4h14v4"/>',
@@ -60,7 +60,6 @@ export const paths = new Map(Object.entries({
   policy: '<path d="M12 3v18M5 7h14M5 12h14M5 17h14"/>',
   warning: '<path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3h.01"/>',
   download: '<path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16"/>',
-  edit: '<path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10zM14 7l3 3"/>',
   lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   network: '<path d="M5 8.5a10 10 0 0 1 14 0M8 12a6 6 0 0 1 8 0m-5 4a2 2 0 0 1 2 0M12 20h.01"/>',
   database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',

@@ -29,7 +29,3 @@ export function downloadJson(filename, value) {
   link.remove()
   URL.revokeObjectURL(url)
 }
-
-export function canonicalJson(value) {
-  return `${JSON.stringify(sortJson(value))}\n`
-}

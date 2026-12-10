@@ -1,7 +1,7 @@
 /** Renders retryable inline feedback with severity-appropriate live-region behavior. */
 import type { JSX, ReactNode } from "react";
 
-export type InlineStatusKind = "loading" | "info" | "warning" | "error" | "success";
+export type InlineStatusKind = "loading" | "info" | "error" | "success";
 
 export function InlineStatus(props: { readonly children: ReactNode; readonly kind: InlineStatusKind; readonly onRetry?: () => void }): JSX.Element {
   const assertive = props.kind === "error";

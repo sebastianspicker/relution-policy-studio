@@ -12,18 +12,18 @@ import {
   inspectorPolicy,
 } from './inspectors.mjs'
 
-export function emptyLoading(state) {
+function emptyLoading(state) {
   if (state.error) {
     return `<section class="loading-state" aria-live="polite"><span class="loading-error-icon">${icon('warning')}</span><h1>Reference profile unavailable</h1><p>CampusWeave could not load the local reference profile.</p><button class="button primary" data-action="retry-reference" ${state.busy ? 'disabled' : ''}>Retry loading reference profile</button></section>`
   }
   return `<section class="loading-state" aria-live="polite"><div class="loader"></div><h1>Opening the university profile</h1><p>The local compiler is checking the commit-safe reference package.</p></section>`
 }
 
-export function pageHeader(title, description) {
+function pageHeader(title, description) {
   return `<header class="page-header"><div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div></header>`
 }
 
-export function renderStart(state) {
+function renderStart(state) {
   const profile = state.bundle.profile
   const counts = profileCounts(profile)
   return `<section class="screen screen-start">
@@ -55,7 +55,7 @@ export function renderStart(state) {
   </section>`
 }
 
-export function renderInstitution(state) {
+function renderInstitution(state) {
   const pkg = state.bundle.profile.package
   const draft = state.institutionDraft || pkg
   const dirty = draft.institution_label !== pkg.institution_label
@@ -71,7 +71,7 @@ export function renderInstitution(state) {
   </section>`
 }
 
-export function renderOrganization(state) {
+function renderOrganization(state) {
   const profile = state.bundle.profile
   const selected = state.selected.organization || profile.organization_units[0]?.unit_id
   const locationIndex = new Map(profile.locations.map((item) => [item.location_id, item.label]))
@@ -89,7 +89,7 @@ export function renderOrganization(state) {
   </section>`
 }
 
-export function renderGroups(state) {
+function renderGroups(state) {
   const groups = state.bundle.profile.group_blueprints
   const selected = state.selected.groups || groups[0]?.group_id
   return `<section class="screen">
@@ -105,7 +105,7 @@ export function renderGroups(state) {
   </section>`
 }
 
-export function renderPolicies(state) {
+function renderPolicies(state) {
   const policies = state.bundle.profile.policy_units
   const selected = state.selected.policies || policies[0]?.policy_id
   const query = state.filters.policies.toLowerCase()
@@ -124,7 +124,7 @@ export function renderPolicies(state) {
   </section>`
 }
 
-export function renderAssignments(state) {
+function renderAssignments(state) {
   const profile = state.bundle.profile
   const selected = state.selected.assignments || profile.assignment_intents[0]?.assignment_id
   const query = state.filters.assignments.toLowerCase()
@@ -146,7 +146,7 @@ export function renderAssignments(state) {
   </section>`
 }
 
-export function renderReadiness(state) {
+function renderReadiness(state) {
   const profile = state.bundle.profile
   const plan = state.bundle.plan
   const unresolved = profile.unresolved_inputs
@@ -222,7 +222,7 @@ export function renderReadiness(state) {
   </section>`
 }
 
-export function renderReview(state) {
+function renderReview(state) {
   const profile = state.bundle.profile
   const plan = state.bundle.plan
   const counts = profileCounts(profile)

@@ -402,7 +402,6 @@ export function createActions({ state, runtime, app }) {
 
   return {
     render,
-    consumeSelectionAnnouncement,
     institutionDraftIsDirty,
     clearNoticeTimer,
     loadReference,

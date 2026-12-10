@@ -76,7 +76,6 @@
   --s-5: 24px;
   --s-6: 32px;
   --s-7: 48px;
-  --s-8: 64px;
   --gutter: clamp(16px, 3.2vw, 48px);
   --margin-column: clamp(280px, 26vw, 380px);
 

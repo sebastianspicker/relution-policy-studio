@@ -4,7 +4,6 @@
   font-synthesis: none;
   --display: "Avenir Next", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
-  --paper: rgb(238 241 244);
   --canvas: rgb(238 241 244);
   --surface: rgb(255 255 255);
   --surface-raised: rgb(247 249 251);
@@ -25,7 +24,6 @@
   --red: rgb(155 47 56);
   --red-deep: rgb(122 36 44);
   --red-soft: rgb(248 233 234);
-  --seal: rgb(22 58 82);
   --seal-deep: rgb(15 42 61);
   --weave-a: rgb(31 79 122);
   --weave-b: rgb(42 122 102);

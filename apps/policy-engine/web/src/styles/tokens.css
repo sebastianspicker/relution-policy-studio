@@ -17,13 +17,11 @@
   --ci-type-body: 13.5px;
   --ci-type-title: 15px;
   --ci-type-heading: 20px;
-  --ci-type-display: 26px;
   --ci-space-1: 4px;
   --ci-space-2: 8px;
   --ci-space-3: 12px;
   --ci-space-4: 16px;
   --ci-space-5: 24px;
-  --ci-space-6: 32px;
   --ci-space-7: 48px;
   --ci-color-page: #eceff3;
   --ci-color-surface: #f7f9fb;
@@ -43,9 +41,7 @@
   --ci-color-primary-hover: #0a5a54;
   --ci-color-primary-active: #084943;
   --ci-color-primary-contrast: #f4fffd;
-  --ci-color-accent: #0d6e66;
   --ci-color-accent-2: #d9f0ed;
-  --ci-color-accent-3: #0b1420;
   --ci-color-focus: #0d6e66;
   --ci-color-focus-ring: rgb(13 110 102 / 20%);
   --ci-color-active-bg: #d9f0ed;
@@ -59,7 +55,6 @@
   --ci-color-danger-text: #a8322d;
   --ci-color-ink-950: #070b10;
   --ci-color-ink-900: #0c1219;
-  --ci-color-ink-850: #121a24;
   --ci-color-ink-800: #182230;
   --ci-radius-control: 6px;
   --ci-radius-card: 8px;
@@ -75,13 +70,8 @@
   --ci-shadow-card: 0 1px 0 rgb(12 18 25 / 4%);
   --ci-touch-target: 44px;
   --ci-motion-fast: 120ms;
-  --ci-motion-standard: 140ms;
-  --z-dropdown: 100;
   --z-popover: 200;
   --z-sticky: 300;
-  --z-modal-backdrop: 400;
-  --z-modal: 500;
-  --z-toast: 600;
   --z-tooltip: 700;
 }
 
@@ -116,9 +106,7 @@
   --ci-color-primary-hover: #8e0053;
   --ci-color-primary-active: #730044;
   --ci-color-primary-contrast: #ffffff;
-  --ci-color-accent: #a90063;
   --ci-color-accent-2: #fff0f8;
-  --ci-color-accent-3: #090909;
   --ci-color-focus: #007da3;
   --ci-color-focus-ring: rgb(0 125 163 / 22%);
   --ci-color-active-bg: #fff0f8;
@@ -158,9 +146,7 @@
   --ci-color-primary-hover: #1c9486;
   --ci-color-primary-active: #12675e;
   --ci-color-primary-contrast: #f4fffd;
-  --ci-color-accent: #178074;
   --ci-color-accent-2: #163a36;
-  --ci-color-accent-3: #f7f9fc;
   --ci-color-active-bg: #163a36;
   --ci-color-focus: #5ecfc4;
   --ci-color-focus-ring: rgb(23 128 116 / 28%);
@@ -174,7 +160,6 @@
   --ci-color-danger-text: #ff9892;
   --ci-color-ink-950: #070b10;
   --ci-color-ink-900: #0c1219;
-  --ci-color-ink-850: #121a24;
   --ci-color-ink-800: #182230;
   --ci-shadow-card: 0 1px 2px rgb(0 0 0 / 24%);
   --ci-layout-rail-width: 56px;

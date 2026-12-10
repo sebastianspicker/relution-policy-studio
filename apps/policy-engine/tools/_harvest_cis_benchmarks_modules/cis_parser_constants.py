@@ -6,7 +6,6 @@ import re
 from _harvest_cis_benchmarks_modules.cis_benchmarks import CIS_DIR, REPO_ROOT
 
 SOURCES_PATH = CIS_DIR / "sources.json"
-MANIFEST_PATH = CIS_DIR / "downloads" / "manifest.json"
 BASELINE_PATH = CIS_DIR / "cis-relution-baseline.json"
 CATALOG_PATH = CIS_DIR / "cis-recommendations.json"
 RULESET_PATH = CIS_DIR / "cis-relution-ruleset.json"

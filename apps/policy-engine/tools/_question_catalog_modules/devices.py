@@ -34,7 +34,6 @@ BENCHMARK_KINDS = {
     "cis-microsoft-defender-antivirus-1-0-0": ["windows"],
 }
 IPAD_BENCHMARKS = {"cis-apple-ios-17-ipados-17-intune-1-0-0", "cis-apple-ipados-18-2-0-0", "cis-apple-ipados-26-1-0-0"}
-NO_BENCHMARK_FIELD = {"cis-microsoft-defender-antivirus-1-0-0"}
 
 
 def cis_kinds(benchmark_id, supervised):

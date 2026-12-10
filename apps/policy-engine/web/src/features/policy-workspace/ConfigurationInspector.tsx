@@ -7,10 +7,9 @@ import { ConfigurationInspectorValidation } from "./ConfigurationInspectorValida
 import { SidecarPanel } from "../../shared/SidecarPanel.js";
 import type { EditorController } from "../../shared/editor-contracts.js";
 
-export function ConfigurationInspector(props: { readonly controller: EditorController; readonly id?: string; readonly className?: string }): JSX.Element {
-  const className = ["json-panel", props.className ?? ""].filter(Boolean).join(" ");
+export function ConfigurationInspector(props: { readonly controller: EditorController; readonly id?: string }): JSX.Element {
   return (
-    <aside id={props.id} className={className}>
+    <aside id={props.id} className="json-panel">
       <div className="inspector-heading">
         <h2 className="inspector-title">Assurance</h2>
         <span className="chip mono">local checks</span>

@@ -24,9 +24,6 @@ from ._support import (
     _validate_profile_binding_coverage,
 )
 
-INVENTORY_FORMAT = "relution-university-inventory-snapshot"
-INVENTORY_SCHEMA = "urn:campusweave-relution:schema:university-inventory-snapshot:1.0.0"
-
 
 def _validate_header(
     document: Any,

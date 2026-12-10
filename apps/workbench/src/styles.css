@@ -97,7 +97,6 @@ code,
   color: var(--ink-2);
   font-size: var(--text-sm);
 }
-.caps,
 .eyebrow {
   font-family: var(--font-label);
   font-size: var(--text-xs);
@@ -383,10 +382,6 @@ tr.selected td:first-child,
 .badge.is-ok {
   color: var(--ok);
   background: var(--ok-wash);
-}
-.badge.is-danger {
-  color: var(--danger);
-  background: var(--danger-wash);
 }
 .undetermined {
   color: var(--ink-3);
@@ -1237,9 +1232,6 @@ th.numeric {
 .editable-heading input:focus {
   border-color: var(--ink);
 }
-.field-grid .field-control-row {
-  min-width: 0;
-}
 .review-changes .worksheet-footer > button:first-child {
   margin-right: auto;
 }
@@ -1547,9 +1539,6 @@ th.numeric {
   }
   .configuration-editor .savebar {
     padding-top: var(--s-5);
-  }
-  .field-control-row {
-    flex-wrap: wrap;
   }
   .filterbar .field {
     max-width: 100%;

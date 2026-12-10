@@ -7,9 +7,6 @@ const ROOT = process.cwd();
 const SOURCE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs"];
 const importPattern = /(?:\bimport\s*(?:type\s*)?(?:[^"']*?\s+from\s*)?|\bexport\s+(?:type\s+)?[^"']*?\s+from\s*|\bimport\s*\()(["'])([^"']+)\1/g;
 const violations = [];
-const REQUIRED_PYTHON_LAUNCHERS = new Map([
-  ["tools/compare_institution_policy_baseline.py", "institution_policy_comparison.cli"],
-]);
 
 const CAPABILITIES = new Set(["platform", "contracts", "workspace", "workspace-state", "archive", "apple", "assurance", "application", "integrations", "editor", "cli", "mdm", "host"]);
 const EDITOR_RAW_PERSISTENCE_OWNERS = new Map([
@@ -31,7 +28,7 @@ const CAPABILITY_IMPORTS = {
   editor: new Set(["editor", "application", "assurance", "apple", "archive", "workspace-state", "workspace", "platform", "contracts", "integrations"]),
   cli: new Set(["cli", "editor", "application", "assurance", "apple", "archive", "workspace", "platform", "integrations", "mdm"]),
   mdm: new Set(["mdm", "assurance", "archive", "workspace", "platform"]),
-  // The studio host is a composition root like the CLI; its testing entry re-exports what the root suite drives.
+  // The studio host is a composition root like the CLI.
   host: new Set(["host", "editor", "application", "assurance"]),
 };
 // Capability cycles require an explicit architectural decision. There are none today.
@@ -321,18 +318,6 @@ for (const file of pythonFiles) {
     if (file.startsWith("tools/") && file !== target && !publicPythonFacadeFiles.has(file) && publicPythonFacadeFiles.has(target)) {
       violations.push(`${file}: implementation imports public tool facade ${target}`);
     }
-  }
-}
-
-for (const [file, module] of REQUIRED_PYTHON_LAUNCHERS) {
-  if (!pythonFiles.includes(file)) continue;
-  const source = readFileSync(resolve(ROOT, file), "utf8");
-  const expectedImport = new RegExp(`^from ${module.replaceAll(".", "\\.")} import main$`, "mu");
-  if (!expectedImport.test(source)) {
-    violations.push(`${file}: public launcher must import main directly from ${module}`);
-  }
-  if (/^\s*(?:async\s+)?def\s+/mu.test(source) || /^\s*class\s+/mu.test(source)) {
-    violations.push(`${file}: public launcher must delegate instead of implementing behavior`);
   }
 }
 

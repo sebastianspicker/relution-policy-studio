@@ -148,7 +148,7 @@ export function JsonView({value}: {value: unknown}) {
  * A status stamp for a determined state. Tone `ok` is reserved for what a local check actually established.
  * Without a tone nothing has been determined yet, so the state reads as quiet text rather than a stamp.
  */
-export function Stamp({tone, children}: {tone?: 'ok' | 'caution' | 'danger'; children: ReactNode}) {
+export function Stamp({tone, children}: {tone?: 'ok' | 'caution'; children: ReactNode}) {
   return <span className={tone ? 'badge is-' + tone : 'undetermined'}>{children}</span>;
 }
 export function Alert({children}: {children: ReactNode}) {

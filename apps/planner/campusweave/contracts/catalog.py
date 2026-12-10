@@ -2,7 +2,6 @@
 
 from .catalog_concepts import validate_concept_registry
 from .catalog_operations import (
-    operation_key,
     request_body_media_types,
     validate_catalog,
     validate_operation_reference,
@@ -10,7 +9,6 @@ from .catalog_operations import (
 from .catalog_public import validate_public_api_registry
 
 __all__ = [
-    "operation_key",
     "request_body_media_types",
     "validate_catalog",
     "validate_concept_registry",

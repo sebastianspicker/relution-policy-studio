@@ -69,15 +69,13 @@
   letter-spacing: 0.02em;
 }
 
-.chip.ok,
-.chip-ok {
+.chip.ok {
   color: var(--ci-color-success-text);
   background: var(--ci-color-success-bg);
   border-color: color-mix(in srgb, var(--ci-color-success-text) 28%, white);
 }
 
-.chip.warn,
-.chip-warn {
+.chip.warn {
   color: var(--ci-color-warning-text);
   background: var(--ci-color-warning-bg);
   border-color: color-mix(in srgb, var(--ci-color-warning-text) 28%, white);
@@ -136,7 +134,6 @@
 }
 
 .field-path,
-.field-key,
 .nested-field code {
   display: block;
   overflow-wrap: anywhere;
@@ -144,12 +141,6 @@
   font-family: var(--ci-font-mono);
   font-size: var(--ci-type-micro);
   letter-spacing: 0.01em;
-}
-
-.field-constraint {
-  display: block;
-  color: var(--ci-color-muted);
-  font-size: var(--ci-type-micro);
 }
 
 button[data-size="compact"] {

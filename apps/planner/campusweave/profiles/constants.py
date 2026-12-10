@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import re
 
-from ..resources import CONCEPT_MANIFEST, SOURCE_ROOT
+from ..resources import CONCEPT_MANIFEST
 
-REPOSITORY_ROOT = SOURCE_ROOT
 DEFAULT_MANIFEST = CONCEPT_MANIFEST
 MAX_DOCUMENT_BYTES = 2 * 1024 * 1024
 

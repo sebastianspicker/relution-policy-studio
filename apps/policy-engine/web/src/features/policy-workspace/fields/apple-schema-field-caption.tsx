@@ -2,11 +2,8 @@ import type { JSX } from "react";
 import type { AppleSchemaField } from "../../../../../src/browser/apple.js";
 import { InfoButton } from "./InfoButton.js";
 
-export function AppleSchemaFieldCaption(props: { field: AppleSchemaField; detailsOnly?: boolean }): JSX.Element {
+export function AppleSchemaFieldCaption(props: { field: AppleSchemaField }): JSX.Element {
   const infoButton = <InfoButton label={props.field.title} description={props.field.description} source="Apple device-management schema" facts={appleSchemaFieldFacts(props.field)} />;
-  if (props.detailsOnly) {
-    return infoButton;
-  }
   return (
     <div className="field-label-row">
       <span>

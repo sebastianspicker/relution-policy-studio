@@ -24,7 +24,7 @@ export function findAppleSchemaProfileForDetails(
   if (details?.type !== "APPLE_MOBILECONFIG") {
     return undefined;
   }
-  const schemaId = appleSchemaMetadata(details)?.schemaId;
+  const schemaId = appleProfileMetadata(details)?.schemaId;
   if (typeof schemaId === "string") {
     const entry = findAppleSchemaEntry(catalog, schemaId);
     if (entry !== undefined) {
@@ -35,8 +35,4 @@ export function findAppleSchemaProfileForDetails(
   return typeof payloadType === "string"
     ? catalog.entries.find((entry) => entry.kind === "profile" && entry.identifier === payloadType)
     : undefined;
-}
-
-export function appleSchemaMetadata(details: JsonRecord | undefined): JsonRecord | undefined {
-  return appleProfileMetadata(details);
 }

@@ -5,8 +5,8 @@ import {
   prepareWorkspaceReplacement,
   reconcileRoundTripState,
   replaceWorkspaceState,
-  validateWorkspaceState,
 } from "../application/editor-workspace-state.js";
+import { validateWorkspace } from "../workspace/workspace-validation.js";
 import { sendJson } from "./editor-routes-utils.js";
 import { createEditorWorkspaceStatePort } from "../workspace-state/editor-port.js";
 import { parseExpectedRevisionBody, parseWorkspaceBody } from "./editor-domain-request-input.js";
@@ -40,7 +40,7 @@ export async function handleWorkspaceApiRequest(
   if (url.pathname === "/api/workspace/validate" && request.method === "POST") {
     const body = await readJsonBody(request, IMPORT_JSON_BODY_LIMIT_BYTES);
     try {
-      sendJson(response, 200, { validation: validateWorkspaceState(parseWorkspaceBody(body), bundle) });
+      sendJson(response, 200, { validation: validateWorkspace(parseWorkspaceBody(body), bundle) });
     } catch (error) {
       throw clientInputError(error);
     }

@@ -10,7 +10,7 @@ import { sendJson } from "./editor-routes-utils.js";
 import { captureEditorArchiveSnapshot, loadEditorWorkspaceState, mutateEditorWorkspaceState, WorkspaceStateBusyError, WorkspaceStateRevisionConflictError } from "../workspace-state/editor-port.js";
 import type { EditorSidecarState } from "../workspace-state/sidecar-types.js";
 import { buildVerifiedEditorArchive } from "./editor-build-publish.js";
-import { validateWorkspaceState } from "../application/editor-workspace-state.js";
+import { validateWorkspace } from "../workspace/workspace-validation.js";
 import { importEditorArchive } from "./editor-archive-import.js";
 import { optionalString, requireString } from "./editor-api-request-input.js";
 import { parseComplianceTargetBody, parseExpectedRevisionBody, parseRecommendationSourceBody, parseRecommendationSourcesBody, type ComplianceTargetBody } from "./editor-domain-request-input.js";
@@ -58,7 +58,7 @@ export async function handleComplianceApiRequest(
     },
     input.expectedRevision,
   );
-  sendJson(response, 200, { ...persisted, validation: validateWorkspaceState(persisted.workspace, context.bundle),
+  sendJson(response, 200, { ...persisted, validation: validateWorkspace(persisted.workspace, context.bundle),
     report: { ...result!.report, assuranceDigest: campusWeaveAssuranceDigest(context) ?? null } });
   return true;
 }

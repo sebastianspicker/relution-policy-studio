@@ -40,10 +40,6 @@ export function prepareWorkspaceReplacement(workspace: PolicyWorkspace): PolicyW
   return workspace;
 }
 
-export function validateWorkspaceState(workspace: PolicyWorkspace, bundle: RelutionTemplateBundle): WorkspaceValidationResult {
-  return validateWorkspace(workspace, bundle);
-}
-
 export function reconcileRoundTripState<TSidecar>(
   expectedRevision: string,
   bundle: RelutionTemplateBundle,

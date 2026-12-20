@@ -1,12 +1,12 @@
 /** Reads and updates Apple schema profile payload-body JSON without exposing raw plist XML. */
+import { hasOwn } from "./apple-compat-value-primitives.js";
 import { omitPayloadShell, parsePayloadBodyJson, unknownPayloadOverrides } from "./apple-payload-json.js";
-import { appleSchemaMetadata } from "./apple-schema-catalog-access.js";
 import { normalizeAppleSchemaValues } from "./apple-schema-normalization.js";
 import { knownAppleSchemaPayloadKeys, appleSchemaPayloadFromValues } from "./apple-schema-payload.js";
 import { appleSchemaPayloadBodyToJsonRecord } from "./apple-schema-payload-json.js";
 import { appleSchemaValuesFromPayloadBody } from "./apple-schema-payload-values.js";
 import { createAppleSchemaProfileDetails } from "./apple-schema-profile-details.js";
-import { newAppleProfileUuid } from "./apple-profile.js";
+import { appleProfileMetadata, newAppleProfileUuid } from "./apple-profile.js";
 import type { AppleSchemaEntry, AppleSchemaValues, DdmArtifact, MdmCommandArtifact } from "./apple-schema-types.js";
 import { asRecord, type JsonRecord } from "../platform/serialization/json-guards.js";
 
@@ -26,7 +26,7 @@ export function updateAppleSchemaProfileDetailsFromPayloadBodyJson(
 }
 
 export function extractAppleSchemaValues(details: JsonRecord | undefined, entry: AppleSchemaEntry): AppleSchemaValues {
-  const stored = asRecord(appleSchemaMetadata(details)?.values) ?? {};
+  const stored = asRecord(appleProfileMetadata(details)?.values) ?? {};
   const values: AppleSchemaValues = {};
   for (const field of entry.fields) {
     if (hasOwn(stored, field.path)) {
@@ -57,8 +57,4 @@ function extractAppleSchemaPayloadBody(details: JsonRecord | undefined, entry: A
   }
   const values = extractAppleSchemaValues(details, entry);
   return appleSchemaPayloadBodyToJsonRecord(appleSchemaPayloadFromValues(entry, normalizeAppleSchemaValues(entry, values)));
-}
-
-function hasOwn(record: JsonRecord, key: string): boolean {
-  return Object.prototype.hasOwnProperty.call(record, key);
 }

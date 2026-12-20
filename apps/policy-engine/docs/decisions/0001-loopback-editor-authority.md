@@ -45,8 +45,3 @@ not a compatibility requirement.
 On authority failure, stop the editor and use normal CLI startup to obtain a
 new token. Revert a faulty authority change as one unit; do not recover by
 binding a non-loopback address or bypassing token or origin checks.
-
-## Verification
-
-`tests/integration/editor-loopback-authority.test.ts` exercises the real
-listener, bind-address, host, token, and same-origin boundaries.

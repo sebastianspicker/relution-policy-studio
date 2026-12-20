@@ -22,7 +22,6 @@ GS_PLUSPLUS_CATALOG_PATH = BSI_DIR / "downloads" / "pdf-xlsx-html" / "Grundschut
 BASELINE_PATH = BSI_DIR / "bsi-relution-baseline.json"
 README_PATH = BSI_DIR / "README.md"
 CATALOG_PATH = BSI_DIR / "bsi-recommendations.json"
-RULESET_PATH = BSI_DIR / "bsi-relution-ruleset.json"
 GS_PLUSPLUS_SYSTEMATICS_PATH = BSI_DIR / "bsi-grundschutz-plusplus-systematics.json"
 CHECKLIST_COMPARISON_PATH = BSI_DIR / "bsi-grundschutz-kompendium-checklist-comparison.json"
 CELL_REF_RE = re.compile(r"(?P<column>[A-Z]+)")

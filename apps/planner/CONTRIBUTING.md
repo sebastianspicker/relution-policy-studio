@@ -42,8 +42,7 @@ platform, a live Relution target, or a release artifact.
 - Keep the three Python files in `scripts/` as imports of one
   `campusweave.commands.*` entry point. Keep `relution_curl.zsh` separate from
   normal runtime flows.
-- Preserve the acyclic dependency rules enforced by
-  `tests/test_architecture.py`; domain packages must not import commands.
+- Preserve the acyclic dependency rules; domain packages must not import commands.
 - Add every browser module or stylesheet to the explicit static allowlist in
   `campusweave/server.py`.
 - Do not add runtime dependencies, dynamic product imports, `sys.path`

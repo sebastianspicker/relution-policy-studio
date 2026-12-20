@@ -194,11 +194,6 @@
     box-shadow: 0 8px 24px rgba(16, 24, 32, 0.04);
   }
 
-  /* Legacy label|value contract + harmless for fact-grid (display:block cells ignore columns) */
-  .mobile-inline-detail .definition-list div {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr);
-  }
-
   .mobile-inline-detail .definition-list.fact-grid {
     grid-template-columns: 1fr 1fr;
     padding: 0;

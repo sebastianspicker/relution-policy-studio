@@ -1,4 +1,5 @@
 /** Recovers editor field values from an Apple schema payload-body JSON document. */
+import { hasOwn } from "./apple-compat-value-primitives.js";
 import { appleScalarValueFromPayload } from "./apple-profile-values.js";
 import { CUSTOM_SETTINGS_ID, customSettingsValuesFromPayloadBody } from "./apple-schema-custom-settings.js";
 import { appleSchemaDataValueFromPayload } from "./apple-schema-payload-json.js";
@@ -26,10 +27,6 @@ function appleSchemaFieldValueFromPayload(field: AppleSchemaField, value: unknow
   return field.kind === "data"
     ? appleSchemaDataValueFromPayload(value)
     : appleScalarValueFromPayload(field.kind, value, field.defaultValue, schemaListValue);
-}
-
-function hasOwn(record: JsonRecord, key: string): boolean {
-  return Object.prototype.hasOwnProperty.call(record, key);
 }
 
 export function schemaListValue(value: unknown): string[] {

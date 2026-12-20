@@ -72,10 +72,7 @@ flowchart TD
     Planning --> Private
 ```
 
-Dependencies point from adapters and transports toward capabilities. The exact
-allowed Python edges are enforced by `tests/test_architecture.py`, which also
-rejects cycles, dynamic product imports, `sys.path` mutation, domain CLI
-parsers, and Python adapter imports outside `campusweave.commands`.
+Dependencies point from adapters and transports toward capabilities.
 
 ## Runtime flows
 

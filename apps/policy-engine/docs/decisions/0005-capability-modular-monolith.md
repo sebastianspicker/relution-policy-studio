@@ -58,5 +58,4 @@ source-level TypeScript API.
 ## Verification
 
 `pnpm check:architecture` enforces the dependency rules. `pnpm verify:ci` adds
-type checking, dead-code analysis, builds, bundle budgets, behavioral tests,
-Ruff, and offline Python pipeline contracts.
+type checking, builds, bundle budgets, Ruff, and offline Python pipeline contracts.

@@ -47,9 +47,3 @@ Disable the affected external action when its intent or result is uncertain.
 For Zammad, retain the operation record and reconcile against the official
 service response before retrying. Never convert an uncertain completion into a
 second write.
-
-## Verification
-
-`tests/integration/outbound-service-contract.test.ts` covers the Relution
-read-only guard and Zammad reconciliation marker. The editor route and durable
-operation-store behavior remain part of the Node integration gate.

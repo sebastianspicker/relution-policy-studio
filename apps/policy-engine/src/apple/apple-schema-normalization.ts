@@ -1,4 +1,5 @@
 /** Normalizes editor values into the scalar forms expected by Apple schema payloads. */
+import { hasOwn } from "./apple-compat-value-primitives.js";
 import { parseAppleFiniteNumber, parseAppleInteger } from "./apple-profile-values.js";
 import { schemaListValue } from "./apple-schema-payload-values.js";
 import type { AppleSchemaEntry, AppleSchemaField, AppleSchemaValues } from "./apple-schema-types.js";
@@ -32,8 +33,4 @@ const SCHEMA_VALUE_NORMALIZERS: Partial<Record<AppleSchemaField["kind"], (field:
 
 function normalizeStringValue(_field: AppleSchemaField, value: unknown): string {
   return typeof value === "string" ? value : String(value ?? "");
-}
-
-function hasOwn(record: JsonRecord, key: string): boolean {
-  return Object.prototype.hasOwnProperty.call(record, key);
 }

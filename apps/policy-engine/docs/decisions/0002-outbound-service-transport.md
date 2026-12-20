@@ -44,9 +44,3 @@ If a transport change regresses safe connections, revert the transport and its
 adapter changes together or disable the affected external action. Do not recover
 by following redirects, using an unvalidated address, removing limits, or
 silently broadening the host allowlist.
-
-## Verification
-
-`tests/integration/outbound-service-contract.test.ts` proves that the Relution
-and Zammad adapters share the pinned transport. The focused security suites
-under `tests/security/` cover host policy and response bounds.

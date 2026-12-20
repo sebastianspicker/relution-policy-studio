@@ -71,20 +71,3 @@ An interrupted operation is recovered before the next load or mutation. If
 recovery itself fails, surface the failure and stop further mutation. Archive
 builds do not mutate their captured source; publication failures leave both the
 live workspace and any previously published archive intact.
-
-## Verification
-
-`tests/contracts/rexp-archive-contract.test.ts`,
-`tests/security/atomic-private-file.test.ts`,
-`tests/security/rexp-extraction-recovery.test.ts`,
-`tests/security/workspace-storage-transaction.test.ts`, and
-`tests/workspace-state-persistence.test.ts` cover archive authentication,
-containment, sidecar separation, symlink resistance, rollback, and real
-process-crash recovery. `tests/integration/editor-workspace-state.test.ts`
-proves recovery and non-resurrection through the live HTTP boundary.
-Those integration tests also interleave independent editor runtimes to prove
-that stale full saves and stale compliance remediations return HTTP 409 while
-the earlier successful response remains durable.
-`tests/contracts/cli-contract.test.ts` covers forced CLI replacement of stale
-sidecar data, while `tests/integration/editor-mutation-families.test.ts` proves
-that a concurrent process cannot change a captured archive build snapshot.

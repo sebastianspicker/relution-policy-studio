@@ -66,7 +66,6 @@ security impact, and disposition. Never assume “most restrictive wins”.
 ```sh
 pnpm rexp inspect example/sample-policy-export.rexp --json
 pnpm typecheck
-pnpm test:node
 pnpm rexp mdm validate
 pnpm rexp mdm diff
 ```

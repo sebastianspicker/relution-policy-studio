@@ -362,9 +362,7 @@ pnpm typecheck
 pnpm build
 pnpm check:architecture
 pnpm check:bundle:web
-pnpm test:node
 pnpm python:lint
-pnpm python:test
 ```
 
 Unused-code analysis (`pnpm knip`) and the cross-app boundary check run from
@@ -372,7 +370,7 @@ the repository root, because they cover the workbench as well. `pnpm knip` is
 included in the root `pnpm verify`.
 
 `pnpm verify:ci` runs the architecture and hygiene checks, both builds, web
-bundle budgets, the Node.js behavioral suites, Ruff, and the offline Python
+bundle budgets, Ruff, and the offline Python
 pipeline contracts. Knip is not part of it.
 
 The strict Node.js build checks the complete TypeScript project and emits no

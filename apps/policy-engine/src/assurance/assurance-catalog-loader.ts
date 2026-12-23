@@ -1,5 +1,5 @@
-/** Loads current provenance-bound assurance artifacts without cross-request caching. */
-import { existsSync } from "node:fs";
+/** Loads provenance-bound assurance artifacts. A loaded set is reused only while none of its files changed. */
+import { existsSync, lstatSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type {
@@ -30,44 +30,19 @@ export interface AssuranceCatalogRootOptions {
   readonly snapshotDigest?: string;
 }
 
+interface LoadedAssurance {
+  readonly result: Extract<AssuranceCatalogLoadResult, { readonly status: "available" }>;
+  readonly details: ReadonlyMap<string, AssuranceDetailEntry>;
+}
+
+/** Validated artifact sets by path and expected digests: the current one and one retained snapshot. */
+const loadedAssurance = new Map<string, { readonly files: string; readonly loaded: LoadedAssurance }>();
+const MAX_LOADED_ASSURANCE = 2;
+
+/** The returned catalogue is shared between requests and frozen. */
 export function loadAssuranceCatalog(options: AssuranceCatalogRootOptions = {}): AssuranceCatalogLoadResult {
-  const rootDir = options.rootDir ?? DEFAULT_ROOT;
   try {
-    const paths = resolveArtifactPaths(rootDir, options);
-    const catalog = parseAssuranceCatalog(readJson(paths.catalogPath, "assurance catalog"));
-    if (paths.expectedCatalogDigest !== undefined && assuranceCanonicalDigest(catalog) !== paths.expectedCatalogDigest) {
-      throw new Error("Assurance catalog does not match the indexed digest");
-    }
-    if (paths.expectedArtifactVersion !== undefined && catalog.artifactVersion !== paths.expectedArtifactVersion) {
-      throw new Error("Assurance catalog does not match the indexed artifact version");
-    }
-    if (paths.expectedCorpusDigest !== undefined && catalog.corpusDigest !== paths.expectedCorpusDigest) {
-      throw new Error("Assurance catalog does not match the indexed corpus digest");
-    }
-    const presets = parseAssurancePresetCatalog(readJson(paths.presetsPath, "assurance presets"), catalog);
-    const details = parseAssuranceDetails(readJson(paths.detailsPath, "assurance details"), catalog);
-    const detailsDigest = assuranceCanonicalDigest(details);
-    if (paths.expectedDetailsDigest !== undefined && detailsDigest !== paths.expectedDetailsDigest) {
-      throw new Error("Assurance details do not match the indexed digest");
-    }
-    if (catalog.recommendations.some((entry) => entry.detailReference.detailsPath !== DEFAULT_DETAILS_PATH)) {
-      throw new Error("Assurance recommendation detail references do not match their selected snapshot");
-    }
-    const sourceDigests = Object.fromEntries(catalog.sources.map((source) => [source.sourceId, source.digest]));
-    const snapshotDigest = assuranceCanonicalDigest({ catalog, presets });
-    if (paths.expectedSnapshotDigest !== undefined && snapshotDigest !== paths.expectedSnapshotDigest) {
-      throw new Error("Assurance snapshot contents do not match the indexed digest");
-    }
-    return {
-      status: "available",
-      catalog,
-      presets,
-      sourceDigests,
-      presetDigest: assuranceCanonicalDigest(presets),
-      assuranceDigest: snapshotDigest,
-      snapshotDigest,
-      detailsDigest,
-    };
+    return loadAssurance(options).result;
   } catch (error) {
     return { status: "unavailable", error: error instanceof Error ? error.message : "Assurance artifacts are unavailable" };
   }
@@ -77,16 +52,83 @@ export function loadAssuranceDetail(
   recommendationId: string,
   options: AssuranceCatalogRootOptions = {},
 ): AssuranceDetailEntry {
-  const rootDir = options.rootDir ?? DEFAULT_ROOT;
-  const paths = resolveArtifactPaths(rootDir, options);
+  const { result, details } = loadAssurance(options);
+  const recommendation = result.catalog.recommendations.find((entry) => entry.id === recommendationId);
+  const detail = recommendation === undefined ? undefined : details.get(recommendation.detailReference.lookupId);
+  if (detail === undefined) throw new Error(`Assurance recommendation detail not found: ${recommendationId}`);
+  return detail;
+}
+
+function loadAssurance(options: AssuranceCatalogRootOptions): LoadedAssurance {
+  const paths = resolveArtifactPaths(options.rootDir ?? DEFAULT_ROOT, options);
+  const key = JSON.stringify(paths);
+  const before = fileIdentities(paths);
+  const known = loadedAssurance.get(key);
+  if (known !== undefined && before !== undefined && known.files === before) return known.loaded;
+  loadedAssurance.delete(key);
+  const loaded = readAssurance(paths);
+  // Remember the set only if no file was replaced while it was read.
+  if (before !== undefined && fileIdentities(paths) === before) {
+    while (loadedAssurance.size >= MAX_LOADED_ASSURANCE) loadedAssurance.delete(loadedAssurance.keys().next().value as string);
+    loadedAssurance.set(key, { files: before, loaded });
+  }
+  return loaded;
+}
+
+function fileIdentities(paths: ArtifactPaths): string | undefined {
+  try {
+    return [paths.catalogPath, paths.presetsPath, paths.detailsPath].map((path) => {
+      const { dev, ino, size, mtimeNs, ctimeNs } = lstatSync(path, { bigint: true });
+      return [dev, ino, size, mtimeNs, ctimeNs].join(":");
+    }).join("|");
+  } catch {
+    return undefined;
+  }
+}
+
+function readAssurance(paths: ArtifactPaths): LoadedAssurance {
   const catalog = parseAssuranceCatalog(readJson(paths.catalogPath, "assurance catalog"));
+  if (paths.expectedCatalogDigest !== undefined && assuranceCanonicalDigest(catalog) !== paths.expectedCatalogDigest) {
+    throw new Error("Assurance catalog does not match the indexed digest");
+  }
+  if (paths.expectedArtifactVersion !== undefined && catalog.artifactVersion !== paths.expectedArtifactVersion) {
+    throw new Error("Assurance catalog does not match the indexed artifact version");
+  }
+  if (paths.expectedCorpusDigest !== undefined && catalog.corpusDigest !== paths.expectedCorpusDigest) {
+    throw new Error("Assurance catalog does not match the indexed corpus digest");
+  }
+  const presets = parseAssurancePresetCatalog(readJson(paths.presetsPath, "assurance presets"), catalog);
   const details = parseAssuranceDetails(readJson(paths.detailsPath, "assurance details"), catalog);
   const detailsDigest = assuranceCanonicalDigest(details);
-  if (paths.expectedDetailsDigest !== undefined && detailsDigest !== paths.expectedDetailsDigest) throw new Error("Assurance details do not match the indexed digest");
-  const recommendation = catalog.recommendations.find((entry) => entry.id === recommendationId);
-  const detail = details.recommendations.find((entry) => entry.id === recommendation?.detailReference.lookupId);
-  if (recommendation === undefined || detail === undefined) throw new Error(`Assurance recommendation detail not found: ${recommendationId}`);
-  return detail;
+  if (paths.expectedDetailsDigest !== undefined && detailsDigest !== paths.expectedDetailsDigest) {
+    throw new Error("Assurance details do not match the indexed digest");
+  }
+  if (catalog.recommendations.some((entry) => entry.detailReference.detailsPath !== DEFAULT_DETAILS_PATH)) {
+    throw new Error("Assurance recommendation detail references do not match their selected snapshot");
+  }
+  const sourceDigests = Object.fromEntries(catalog.sources.map((source) => [source.sourceId, source.digest]));
+  const snapshotDigest = assuranceCanonicalDigest({ catalog, presets });
+  if (paths.expectedSnapshotDigest !== undefined && snapshotDigest !== paths.expectedSnapshotDigest) {
+    throw new Error("Assurance snapshot contents do not match the indexed digest");
+  }
+  const result = deepFreeze({
+    status: "available" as const,
+    catalog,
+    presets,
+    sourceDigests,
+    presetDigest: assuranceCanonicalDigest(presets),
+    assuranceDigest: snapshotDigest,
+    snapshotDigest,
+    detailsDigest,
+  });
+  return { result, details: new Map(details.recommendations.map((entry) => [entry.id, deepFreeze(entry)])) };
+}
+
+function deepFreeze<T>(value: T): T {
+  if (typeof value !== "object" || value === null || Object.isFrozen(value)) return value;
+  Object.freeze(value);
+  for (const child of Object.values(value)) deepFreeze(child);
+  return value;
 }
 
 export function listAssuranceSnapshots(options: Pick<AssuranceCatalogRootOptions, "rootDir"> = {}): AssuranceSnapshotIndex {
@@ -120,7 +162,7 @@ function readJson(path: string, label: string): unknown {
   return value;
 }
 
-function resolveArtifactPaths(rootDir: string, options: AssuranceCatalogRootOptions): {
+interface ArtifactPaths {
   readonly catalogPath: string;
   readonly presetsPath: string;
   readonly detailsPath: string;
@@ -129,7 +171,9 @@ function resolveArtifactPaths(rootDir: string, options: AssuranceCatalogRootOpti
   readonly expectedCatalogDigest?: string;
   readonly expectedArtifactVersion?: string;
   readonly expectedCorpusDigest?: string;
-} {
+}
+
+function resolveArtifactPaths(rootDir: string, options: AssuranceCatalogRootOptions): ArtifactPaths {
   if (options.catalogPath !== undefined || options.presetsPath !== undefined) {
     if (options.catalogPath === undefined || options.presetsPath === undefined || options.snapshotDigest !== undefined) {
       throw new Error("Assurance catalogPath and presetsPath must be supplied together without snapshotDigest");

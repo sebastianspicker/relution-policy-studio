@@ -17,6 +17,7 @@ from .constants import (
 from .helpers import (
     add,
     array,
+    is_one_of,
     records,
     require_references,
     string_list,
@@ -139,29 +140,37 @@ def validate_group_membership(group: Mapping[str, Any], path: str, errors: list[
 
 
 def validate_group_kind_and_mode(group: Mapping[str, Any], path: str, errors: list[str]) -> None:
-    if group.get("group_kind") not in {
-        "primitive",
-        "assignment_scope",
-        "compliance_state",
-        "exception",
-    }:
+    if not is_one_of(
+        group.get("group_kind"),
+        {
+            "primitive",
+            "assignment_scope",
+            "compliance_state",
+            "exception",
+        },
+    ):
         add(errors, f"{path}.group_kind", "is not an allowed group blueprint kind")
-    if group.get("membership_mode") not in {"static", "dynamic", "target_contract_required"}:
+    if not is_one_of(
+        group.get("membership_mode"), {"static", "dynamic", "target_contract_required"}
+    ):
         add(errors, f"{path}.membership_mode", "is not an allowed membership mode")
 
 
 def validate_group_membership_fields(
     group: Mapping[str, Any], path: str, errors: list[str]
 ) -> None:
-    if group.get("membership_authority") not in {
-        "device_inventory",
-        "asset_purpose_register",
-        "explicit_ring_register",
-        "compliance_observation",
-        "approved_exception_register",
-        "boolean_intersection",
-        "target_contract_required",
-    }:
+    if not is_one_of(
+        group.get("membership_authority"),
+        {
+            "device_inventory",
+            "asset_purpose_register",
+            "explicit_ring_register",
+            "compliance_observation",
+            "approved_exception_register",
+            "boolean_intersection",
+            "target_contract_required",
+        },
+    ):
         add(errors, f"{path}.membership_authority", "is not an allowed source of group membership")
     if group.get("filter_tree") is not None and not isinstance(group.get("filter_tree"), Mapping):
         add(errors, f"{path}.filter_tree", "must be an object or null")
@@ -178,7 +187,7 @@ def validate_group_values(
     cohort_index: Mapping[str, Any],
     errors: list[str],
 ) -> None:
-    if dimension not in REQUIRED_GROUP_DIMENSIONS:
+    if not is_one_of(dimension, REQUIRED_GROUP_DIMENSIONS):
         add(errors, f"{path}.primary_dimension", "is not an allowed group dimension")
     values = set(string_list(group.get("values"), errors, f"{path}.values", nonempty=True))
     expected = group_dimension_values(dimension, cohort_index)

@@ -1,4 +1,5 @@
 /** Pure helpers and download actions extracted from the workspace toolbar. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { editorApiFetch } from "../../shared/editor-api-client.js";
 import type { AppSection } from "../../shared/application-sections.js";
 import type { EditorController } from "../../shared/editor-contracts.js";
@@ -18,12 +19,12 @@ export function workspaceContext(section: AppSection, controller: EditorControll
 }
 
 export function reportDownloadError(error: unknown, setStatus: (status: string) => void): void {
-  setStatus(`Download failed: ${error instanceof Error ? error.message : String(error)}`);
+  setStatus(`Download failed: ${errorMessage(error)}`);
 }
 
-export async function downloadOutputArchive(): Promise<void> {
-  // editorApiFetch sends the workspace header, so a tab opened on another workspace gets 409 instead of its archive.
-  const response = await editorApiFetch("/api/output");
+/** Downloads the build of one revision; the host answers 409 when the file on disk belongs to another workspace or revision. */
+export async function downloadOutputArchive(revision: string): Promise<void> {
+  const response = await editorApiFetch(`/api/output?revision=${revision}`);
   if (!response.ok) {
     throw new Error(`Failed to download output archive (${response.status}${response.statusText.length > 0 ? ` ${response.statusText}` : ""})`);
   }

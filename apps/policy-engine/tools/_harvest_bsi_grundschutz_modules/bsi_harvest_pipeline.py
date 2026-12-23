@@ -8,6 +8,7 @@ from pathlib import Path
 from _build_relution_import_artifacts_modules.orchestration import (
     build_source_artifacts,
 )
+from _generated_trees import RESTORE_PENDING, restore_tree
 from _recommendation_mapping_modules.candidate_inference_apple_mobileconfig import (
     load_apple_mobileconfig_evidence,
 )
@@ -92,7 +93,8 @@ def main() -> None:
                 write_refresh_status(refresh_status)
         raise
     finally:
-        if backup_root is not None:
+        # Only a restore that failed leaves the marker; its backup is then kept.
+        if backup_root is not None and not (backup_root / RESTORE_PENDING).exists():
             shutil.rmtree(backup_root, ignore_errors=True)
 
 
@@ -149,9 +151,8 @@ def build_bsi_artifacts(defer_artifacts: bool) -> None:
 def restore_downloads(backup_root: Path) -> None:
     """Restore the complete pre-refresh BSI download tree."""
 
-    downloads = BSI_DIR / "downloads"
-    if downloads.exists():
-        shutil.rmtree(downloads)
-    retained = backup_root / "downloads"
-    if retained.exists():
-        shutil.copytree(retained, downloads)
+    pending = backup_root / RESTORE_PENDING
+    pending.touch()
+    if (backup_root / "downloads").exists():
+        restore_tree(BSI_DIR / "downloads", backup_root / "downloads")
+    pending.unlink()

@@ -42,13 +42,15 @@ pnpm bootstrap
 pnpm studio
 ```
 
-Use Node.js 22.12 or newer, Python 3.11 or newer, pnpm 10.34.5 and uv 0.10.7 or newer. Recent Node.js releases no longer bundle corepack; without a pnpm installation, run each command as `npx -y pnpm@10.34.5 …` (for example `npx -y pnpm@10.34.5 bootstrap`).
+Use Node.js 22.12 or newer, Python 3.11 or newer, pnpm 10.34.5 and uv 0.10.7 or newer; `pnpm verify` also needs `zsh`. Recent Node.js releases no longer bundle corepack; without a pnpm installation, run each command as `npx -y pnpm@10.34.5 …` (for example `npx -y pnpm@10.34.5 bootstrap`).
 
 One pnpm workspace with a single lockfile covers the JavaScript applications; the planner and the policy engine's data tooling keep separate locked uv environments.
 
 The launcher builds the workbench, starts one loopback host and opens its capability URL in the browser. `pnpm studio --help` describes port, data-directory and headless options.
 
 Create a blank project or adapt the supplied institution reference. Edit organizations, locations, cohorts, intent and blueprints. In Policies, create a policy workspace, author configurations and review explicit intent-to-field mappings. Save and validate policy changes before building an archive. Attach evidence-file and artifact hashes, then export a review package retaining unresolved requirements. Planning drafts autosave; concrete policy edits require Save changes.
+
+The Wizard builds one policy per kind of device from answers to questions and scores it against Grundschutz++, IT-Grundschutz, the CIS Benchmarks and vendor guidance; see the [wizard guide](apps/policy-engine/docs/WIZARD.md).
 
 Archives, Device assessment and Settings remain directly accessible. Native and Apple configurations, sidecar artifacts, baseline construction, recommendations, compliance and archive import/export use the retained engine behavior. Zammad ticket creation requires an explicit reviewed ticket action. MDM generation remains LAB-only. Local validation and review never grant deployment authority.
 
@@ -76,7 +78,7 @@ Repository layout:
 | `apps/policy-engine` | Policy domain, `rexp` CLI, the authenticated loopback host and project store, legacy editor UI and offline data tooling |
 | `apps/planner` | Offline Python planner: profile compilation, stdio bridge, v1 CLI and legacy planner browser |
 | `contracts` | Cross-language JSON schemas and golden fixtures |
-| `tools` | Launcher, task runner and boundary check |
+| `tools` | Launcher, task runner and the checks that cover all applications |
 
 Applications depend on each other only through declared package entry points (`rexp-studio/host`, `rexp-studio/browser`, and `rexp-studio/ui`) and the planner's stdio protocol; `pnpm verify` enforces these import rules.
 
@@ -86,7 +88,7 @@ Verification:
 pnpm verify
 ```
 
-`pnpm verify` runs the boundary, formatting, lint, type, hygiene and build gates; it is also what public CI runs. General CI starts automatically only for Dependabot-authored pull requests and can be dispatched manually. CodeQL and Scorecard retain their security-only push/scheduled triggers. No automatic deployment or release workflow is configured. The regression test suites are maintained privately and are not part of the public tree.
+`pnpm verify` runs the boundary, file-length, duplicate-code, formatting, lint, type, hygiene and build gates; it is also what public CI runs. General CI starts automatically only for Dependabot-authored pull requests and can be dispatched manually. CodeQL and Scorecard retain their security-only push/scheduled triggers. No automatic deployment or release workflow is configured. The regression test suites are maintained privately and are not part of the public tree; where they are present, `pnpm verify` ends by running them and `pnpm test` runs only them.
 
 New to the code? Start with [How Relution Policy Studio works](docs/ARCHITECTURE.md): runtime, user journeys, data directory and code map. See the [architecture decision](docs/architecture/0001-unified-product.md) and the [approved design manifest](docs/design/manifest.json). Local macOS results, prepared Ubuntu CI, browser checks and live-service/device verification are reported separately.
 

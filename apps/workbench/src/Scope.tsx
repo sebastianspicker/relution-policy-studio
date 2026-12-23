@@ -225,7 +225,7 @@ export function Scope({
                 </datalist>
               </Field>
             ))}
-            <Field label="Ownership">
+            <Field label="Device ownership">
               <input
                 required
                 list="scope-ownership"

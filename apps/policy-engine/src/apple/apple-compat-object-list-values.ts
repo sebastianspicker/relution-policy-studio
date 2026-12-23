@@ -2,15 +2,43 @@
 import type { AppleCompatField, AppleCompatObjectField, JsonRecord } from "./apple-compat-types.js";
 import { asRecord } from "../platform/serialization/json-guards.js";
 import { normalizeScalarValue } from "./apple-compat-scalar-values.js";
+import { samePayloadValue } from "./apple-stored-payload.js";
 
-export function objectListPayloadValue(
+/**
+ * Payload rows after an edit. A row that still shows the same values is taken over unchanged; an edited row keeps the
+ * keys the form does not know. While no row was added or removed, a row that is still in its place is matched first:
+ * during typing, another row can show the same values for a moment.
+ */
+export function changedObjectListRows(
   field: AppleCompatField,
-  value: unknown,
-  payloadValue: (field: AppleCompatObjectField, value: unknown) => unknown,
+  storedRows: unknown,
+  rows: unknown,
+  fromPayload: (field: AppleCompatField, value: unknown) => unknown,
+  toPayload: (field: AppleCompatObjectField, value: unknown) => unknown,
 ): JsonRecord[] {
-  return mapObjectListRows(field, value, (itemField, input) => {
-    const nextValue = payloadValue(itemField, input[itemField.id] ?? itemField.defaultValue);
-    return itemField.payloadKey === undefined || nextValue === undefined ? undefined : [itemField.payloadKey, nextValue];
+  const stored = Array.isArray(storedRows) ? storedRows.map((row) => asRecord(row) ?? {}) : [];
+  const shown = fromPayload(field, stored) as JsonRecord[];
+  const next = Array.isArray(rows) ? rows.map((row) => asRecord(row) ?? {}) : [];
+  const unused = new Set(stored.keys());
+  const inPlace = next.map((row, index) => next.length === stored.length && samePayloadValue(shown[index], row));
+  inPlace.forEach((same, index) => { if (same) unused.delete(index); });
+  const same = next.map((row, place) => {
+    const match = inPlace[place] ? place : [...unused].find((index) => samePayloadValue(shown[index], row));
+    if (match !== undefined) unused.delete(match);
+    return match;
+  });
+  return next.map((row, index) => {
+    const match = same[index];
+    if (match !== undefined) return stored[match]!;
+    const isEdit = next.length === stored.length && unused.has(index);
+    const edited: JsonRecord = isEdit ? { ...stored[index] } : {};
+    for (const itemField of field.itemFields ?? []) {
+      if (itemField.payloadKey === undefined || (isEdit && samePayloadValue(normalizeScalarValue(itemField, shown[index]?.[itemField.id]), row[itemField.id]))) continue;
+      const value = toPayload(itemField, row[itemField.id] ?? itemField.defaultValue);
+      if (value === undefined || value === "" || samePayloadValue(value, []) || samePayloadValue(value, {})) delete edited[itemField.payloadKey];
+      else edited[itemField.payloadKey] = value;
+    }
+    return edited;
   });
 }
 

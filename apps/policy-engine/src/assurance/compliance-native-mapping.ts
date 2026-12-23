@@ -3,6 +3,7 @@ import type { RecommendationRulesetMapping } from "./recommendation-types.js";
 import {
   candidatesWithSameNativeIdentity,
   configurationCandidates,
+  isSwitchedOn,
   type ComplianceConfigurationCandidate,
 } from "./compliance-configurations.js";
 import type { ComplianceMappingResult, JsonRecord } from "./compliance-types.js";
@@ -16,7 +17,7 @@ export function evaluateNativeMapping(
   configurations: JsonRecord[],
 ): ComplianceMappingResult {
   const candidates = configurationCandidates(configurations, (details) => details.type === type);
-  const matching = candidates.filter((candidate) => mappingValuesMatch(mapping, expectedValues, candidate.details));
+  const matching = candidates.filter((candidate) => isSwitchedOn(candidate) && mappingValuesMatch(mapping, expectedValues, candidate.details));
   return mappingResult("relution-native", type, expectedValues, matching, candidates, nativeMappingStatus(type, expectedValues, matching.length, candidates));
 }
 

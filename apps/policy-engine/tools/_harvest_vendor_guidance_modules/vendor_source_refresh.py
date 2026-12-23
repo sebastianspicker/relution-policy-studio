@@ -8,7 +8,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from _harvest_vendor_guidance_modules.common import VENDOR_DIR
+from _generated_trees import MARKER_NAME, ensure_replaceable
+from _harvest_vendor_guidance_modules.common import REPO_ROOT, VENDOR_DIR
 from _harvest_vendor_guidance_modules.vendor_mapping_text import (
     relative_output_path,
     write_json,
@@ -31,9 +32,11 @@ def copy_downloads(output_vendor_dir: Path) -> None:
 
     source_downloads = VENDOR_DIR / "downloads"
     target_downloads = output_vendor_dir / "downloads"
+    ensure_replaceable(target_downloads, REPO_ROOT, source_downloads)
     if target_downloads.exists():
         shutil.rmtree(target_downloads)
     shutil.copytree(source_downloads, target_downloads)
+    (target_downloads / MARKER_NAME).touch()
 
 
 def refresh_downloads(output_vendor_dir: Path) -> None:
@@ -62,7 +65,7 @@ def refresh_downloads(output_vendor_dir: Path) -> None:
             target.replace(backup)
         try:
             staged_downloads.replace(target)
-        except Exception:
+        except BaseException:  # Ctrl-C must restore too, the temporary directory holds the backup
             if backup.exists() and not target.exists():
                 backup.replace(target)
             raise
@@ -79,6 +82,7 @@ def refresh_vendor_source(
         output_vendor_dir, source_id, url
     )
     body, headers, final_url = download_vendor_source(source_id, url)
+    check_source_content(source_id, raw_path.suffix, body)
     if raw_path.suffix == ".html":
         body = redact_public_tokens(body)
     raw_path.write_bytes(body)
@@ -100,6 +104,18 @@ def refresh_vendor_source(
         "sizeBytes": len(body),
         "sha256": hashlib.sha256(body).hexdigest(),
     }
+
+
+def check_source_content(source_id: str, suffix: str, body: bytes) -> None:
+    """Refuse an answer that is not the expected file type, such as an error page for an archive."""
+
+    start = body[:4096].lower()
+    if suffix == ".zip":
+        valid = body.startswith(b"PK")
+    else:
+        valid = b"<html" in start or b"<!doctype html" in start
+    if not valid:
+        raise ValueError(f"Vendor source {source_id} did not return a {suffix} file")
 
 
 def vendor_source_output_paths(

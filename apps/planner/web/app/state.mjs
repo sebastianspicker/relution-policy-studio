@@ -4,6 +4,7 @@ import { stepFromHash } from '../model.mjs'
 export function createState() {
   return {
     bundle: undefined,
+    storedDraft: false,
     step: stepFromHash(window.location.hash),
     selected: {},
     filters: { policies: '', assignments: '' },
@@ -28,5 +29,6 @@ export function createRuntime() {
     noticeTimer: undefined,
     confirmationResolve: undefined,
     confirmationReturnFocus: undefined,
+    heldFocus: undefined,
   }
 }

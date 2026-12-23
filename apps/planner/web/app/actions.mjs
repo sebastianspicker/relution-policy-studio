@@ -19,7 +19,10 @@ export function createActions({ state, runtime, app }) {
   function render(options = {}) {
     app.setAttribute('aria-busy', String(state.busy || !state.bundle))
     const rendered = new DOMParser().parseFromString(renderApp(state), 'text/html')
+    // Rendering replaces every control, and a busy control cannot take the focus until the next rendering.
+    const held = controlKey(app, document.activeElement) ?? runtime.heldFocus
     app.replaceChildren(...rendered.body.childNodes)
+    holdFocus(held)
     consumeSelectionAnnouncement()
     if (state.bundle) {
       document.title = `${state.bundle.profile.package.institution_label} · CampusWeave`
@@ -42,6 +45,17 @@ export function createActions({ state, runtime, app }) {
       window.requestAnimationFrame(() => {
         document.querySelector('.confirmation-dialog [data-action="confirm-cancel"]')?.focus()
       })
+    }
+  }
+
+  function holdFocus(held) {
+    runtime.heldFocus = undefined
+    if (!held || state.confirmation) return
+    const control = findControl(app, held)
+    if (control?.disabled) runtime.heldFocus = held
+    else {
+      ;(control ?? document.getElementById('main-content'))?.focus({ preventScroll: true })
+      if (control && held.caret) control.setSelectionRange(...held.caret)
     }
   }
 
@@ -178,8 +192,10 @@ export function createActions({ state, runtime, app }) {
   }
 
   async function initialize() {
-    render()
     const stored = loadStoredProfile()
+    state.storedDraft = Boolean(stored)
+    state.error = undefined
+    render()
     if (stored) {
       const request = beginRequest()
       state.busy = true
@@ -196,10 +212,44 @@ export function createActions({ state, runtime, app }) {
           handleRequestError(request, error)
           return
         }
-        clearStoredProfile()
+        await rebuildDraft(stored)
+        return
       }
     }
     await loadReference()
+  }
+
+  /** An update of the reference profile makes an older draft invalid; its name and namespace are all it adds. */
+  async function rebuildDraft(stored) {
+    const { institution_code: code, institution_label: label } = stored.package ?? {}
+    const request = beginRequest()
+    try {
+      const reference = await campusWeaveApi.reference(request.signal)
+      if (!isCurrentRequest(request)) return
+      let bundle = reference
+      let message = 'The saved draft was not a usable profile. The reference profile replaced it.'
+      try {
+        bundle = await campusWeaveApi.instantiate(reference.profile, String(code ?? ''), String(label ?? ''), request.signal)
+        message = `The saved draft did not fit the current reference profile. It was rebuilt for ${label} with the same name and namespace.`
+      } catch (error) {
+        if (!(error instanceof CampusWeaveApiError && error.status === 400)) throw error
+      }
+      if (!isCurrentRequest(request)) return
+      acceptBundle(bundle, { preserveSelection: false })
+      showNotice(message)
+    } catch (error) {
+      handleRequestError(request, error)
+    }
+  }
+
+  /** Another tab saved the only draft of this browser: show it, unless this tab holds typed changes or is working on one. */
+  async function adoptDraftOfOtherTab() {
+    if (state.confirmation || state.busy || institutionDraftIsDirty()) {
+      showError(new Error('Another tab saved a different draft. Validating or saving here replaces it.'))
+      return
+    }
+    await initialize()
+    if (state.bundle && !state.error) showNotice('Another tab changed the draft. This tab shows it now.')
   }
 
   function requestConfirmation({ title, message, confirmLabel }) {
@@ -270,7 +320,7 @@ export function createActions({ state, runtime, app }) {
   }
 
   async function confirmDraftReplacement(action) {
-    if (!state.bundle) return true
+    if (!state.bundle && !loadStoredProfile()) return true
     return requestConfirmation({
       title: 'Replace the autosaved draft?',
       message: `${action} replaces the only draft saved in this browser. Export the current profile first if you need to keep it.`,
@@ -407,6 +457,7 @@ export function createActions({ state, runtime, app }) {
     loadReference,
     compileCurrent,
     initialize,
+    adoptDraftOfOtherTab,
     resolveConfirmation,
     navigate,
     importFile,
@@ -417,4 +468,28 @@ export function createActions({ state, runtime, app }) {
     beginImport,
     resetToReference,
   }
+}
+
+/** Names a control in a way that finds the same control after the page is rendered again. */
+function controlKey(app, element) {
+  if (!element || element === app || !app.contains(element)) return undefined
+  if (element.id) {
+    const caret = typeof element.selectionStart === 'number' ? [element.selectionStart, element.selectionEnd] : undefined
+    return { id: element.id, caret }
+  }
+  const { action, kind, id, step, filter } = element.dataset
+  return action ? { action, kind, dataId: id, step, filter } : undefined
+}
+
+function findControl(app, key) {
+  const controls = [...app.querySelectorAll(key.id ? '[id]' : '[data-action]')]
+  return controls.find((control) =>
+    key.id
+      ? control.id === key.id
+      : control.dataset.action === key.action &&
+        control.dataset.kind === key.kind &&
+        control.dataset.id === key.dataId &&
+        control.dataset.step === key.step &&
+        control.dataset.filter === key.filter,
+  )
 }

@@ -63,6 +63,9 @@ pnpm verify:ci
 git diff --check
 ```
 
+In a checkout that has the regression suites, also run `pnpm test` in the
+repository root. CI does not run them.
+
 Required MDM checks:
 
 ```sh

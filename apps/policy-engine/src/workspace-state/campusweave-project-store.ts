@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { readBoundedRegularFileNoFollow } from "../platform/filesystem/bounded-file-read.js";
 import { resolveSymlinkFreePath } from "../platform/filesystem/path-safety.js";
 import { isProcessAlive } from "../platform/filesystem/filesystem.js";
-import { writePrivateFileAtomic } from "../platform/filesystem/atomic-private-file.js";
+import { removeAbandonedPrivateFileTemporaries, writePrivateFileAtomic } from "../platform/filesystem/atomic-private-file.js";
+import { withStaleLockTakeover } from "../platform/filesystem/stale-lock.js";
 import type { CampusWeaveProfile, CampusWeaveProject, CampusWeaveWorkspaceRef } from "../contracts/campusweave.js";
 import type { JsonRecord } from "../platform/serialization/json-guards.js";
 import { CampusWeaveCapacityError, CampusWeaveInputError, CampusWeaveNotFoundError, CampusWeaveRevisionConflictError, CampusWeaveStoreBusyError } from "../contracts/campusweave-errors.js";
@@ -73,6 +74,8 @@ export function openCampusWeaveProjectStore(projectRoot: string): CampusWeavePro
   const artifacts = privateSubdirectory(root, "artifacts");
   const wizards = privateSubdirectory(root, "wizards");
   const releaseLock = acquireWriterLock(root);
+  // Copies of projects that a killed write left behind; this process is the only writer now.
+  for (const directory of [root, projects, artifacts]) removeAbandonedPrivateFileTemporaries(directory);
   let closed = false;
   return {
     projectRoot: root,
@@ -361,8 +364,10 @@ function acquireWriterLock(root: string): () => void {
       const current = parseLockOwner(lock);
       // A lock whose recorded process is gone was left by a crash or a closed terminal; take it over once.
       if (attempt === 0 && current !== undefined && !isProcessAlive(current.pid)) {
-        // Re-read right before the delete, so a lock that another starting studio just took over is left alone.
-        if (parseLockOwner(lock)?.token === current.token) unlinkIfPresent(lock);
+        withStaleLockTakeover(lock, () => {
+          if (parseLockOwner(lock)?.token === current.token) unlinkIfPresent(lock);
+          return true;
+        });
         continue;
       }
       const owner = current === undefined ? "unknown" : `PID ${String(current.pid)}`;

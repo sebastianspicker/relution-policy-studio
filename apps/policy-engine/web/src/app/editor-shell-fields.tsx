@@ -7,7 +7,12 @@ import { MobileConfigFields } from "../features/policy-workspace/fields/MobileCo
 import { EmptyState } from "../ui/EmptyState.js";
 import type { EditorController } from "../shared/editor-contracts.js";
 
+/** A new key per configuration, so that unapplied text of one never shows up in another. */
 export function EditorFields({ controller }: { readonly controller: EditorController }): JSX.Element {
+  return <SelectedFields key={`${JSON.stringify(controller.selection)}${String(controller.details?.uuid)}`} controller={controller} />;
+}
+
+function SelectedFields({ controller }: { readonly controller: EditorController }): JSX.Element {
   const details = controller.details;
   const configuration = controller.configuration;
   if (configuration === undefined || details === undefined) return <EmptyState title="No editable configuration selected." />;

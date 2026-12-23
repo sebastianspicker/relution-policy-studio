@@ -29,3 +29,8 @@ export function clearStoredProfile() {
     // Storage is optional; the authoritative in-memory result remains usable.
   }
 }
+
+/** True for a `storage` event of another tab that saved a draft; a removed draft is followed by the next one. */
+export function isStoredProfileChange(event) {
+  return event.key === PROFILE_STORAGE_KEY && event.newValue !== null
+}

@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { withArrayDefaults } from "./apple-schema-catalog-field-values.js";
 import type { AppleSchemaCatalog, AppleSchemaKind } from "./apple-schema-types.js";
 import { asRecord } from "../platform/serialization/json-guards.js";
 
@@ -42,7 +43,8 @@ export function loadStoredAppleSchemaCatalog(path: string): AppleSchemaCatalog {
   if (catalog === undefined || catalog.version !== 1 || !Array.isArray(catalog.entries)) {
     throw new Error(`Invalid Apple schema catalog: ${resolved}`);
   }
-  return parsed as AppleSchemaCatalog;
+  const stored = parsed as AppleSchemaCatalog;
+  return { ...stored, entries: stored.entries.map(withArrayDefaults) };
 }
 
 export function writeAppleSchemaCatalog(out: string, catalog: AppleSchemaCatalog): void {

@@ -7,9 +7,8 @@ import type {
   AssuranceSelectionPreview,
   AssuranceSelectionRequest,
   AssuranceApplicabilityContext,
-  AssuranceReviewReceipt,
 } from 'rexp-studio/browser';
-import {queueAssuranceReceipt} from './assurance-receipts';
+import {queueAssuranceReceipt, useAppliedReceipt} from './assurance-receipts';
 import type {EditorController, Project} from './types';
 import {Alert, Field, Icon, JsonView} from './ui';
 import {download, request} from './api';
@@ -46,7 +45,7 @@ export function AssuranceReview({c, project, bundle, selection, snapshot, contex
     input: AssuranceSelectionRequest;
     formKey: string;
   }>();
-  const [receipt, setReceipt] = useState<AssuranceReviewReceipt>();
+  const [receipt, setApplied] = useAppliedReceipt(c.state.workspace);
   const [appliedPreview, setAppliedPreview] = useState<AssuranceSelectionPreview>();
   const preset =
     selection.kind === 'preset' ? bundle.presets.presets.find(p => p.id === selection.presetId) : undefined;
@@ -155,10 +154,12 @@ export function AssuranceReview({c, project, bundle, selection, snapshot, contex
         setError('The reviewed draft could not be applied. Check workspace status and create a fresh preview.');
         return;
       }
-      setReceipt(response.receipt);
+      const {receipt: reviewed, workspace: after} = response;
+      const selection = {receipt: reviewed, before: preview.input.workspace, after};
+      setApplied(selection);
       setAppliedPreview(p);
       // Recorded in the project only when this draft is saved; discarding the draft drops it.
-      queueAssuranceReceipt(projectId, response.receipt, c.state.revision, c.isDirty);
+      queueAssuranceReceipt(projectId, c.state.revision, selection);
       setPreview(undefined);
     } catch (e) {
       setError(String(e));
@@ -290,7 +291,7 @@ export function AssuranceReview({c, project, bundle, selection, snapshot, contex
       ))}
     </fieldset>
   );
-  const displayedPreview = preview?.value ?? appliedPreview;
+  const displayedPreview = preview?.value ?? (receipt ? appliedPreview : undefined);
   const exactPreview = (
     <>
       {displayedPreview && (

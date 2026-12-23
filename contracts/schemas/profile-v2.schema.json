@@ -23,14 +23,20 @@
       "const": 2
     },
     "id": {
-      "$ref": "#/$defs/trimmed"
+      "$ref": "#/$defs/trimmed",
+      "type": "string",
+      "maxLength": 256,
+      "$comment": "The planner and the store count UTF-16 units, so they accept fewer characters outside the basic multilingual plane, such as emoji. The same holds for the name."
     },
     "name": {
-      "$ref": "#/$defs/nonblank"
+      "$ref": "#/$defs/nonblank",
+      "type": "string",
+      "maxLength": 160
     },
     "organizations": {
       "description": "Organizational context only; organization records never imply targeting.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/organization"
       }
@@ -38,6 +44,7 @@
     "locations": {
       "description": "Named physical or logical locations used to describe scopes.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/location"
       }
@@ -45,6 +52,7 @@
     "cohorts": {
       "description": "Functional populations with explicit organization, locations, role, and ownership context.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/cohort"
       }
@@ -52,6 +60,7 @@
     "intents": {
       "description": "Desired outcomes and setting requirements; intents never contain target payloads.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/intent"
       }
@@ -59,6 +68,7 @@
     "scope_blueprints": {
       "description": "Abstract intersections of cohort, organization, location, platform, ownership, and functional role.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/scope"
       }
@@ -66,6 +76,7 @@
     "assignments": {
       "description": "Offline links between one intent, one abstract scope, and an optional rollout stage.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/assignment"
       }
@@ -73,6 +84,7 @@
     "rollout_stages": {
       "description": "Ordered review stages and their abstract dependencies.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/rollout"
       }
@@ -80,6 +92,7 @@
     "unresolved": {
       "description": "Decisions or evidence that remain unresolved and may refer to other profile records.",
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "$ref": "#/$defs/unresolved"
       }
@@ -181,6 +194,7 @@
           "$ref": "#/$defs/nullableString"
         },
         "ownership": {
+          "description": "Who owns the devices of this population, for example institution or personal.",
           "$ref": "#/$defs/nullableString"
         },
         "requirements": {
@@ -215,6 +229,7 @@
           "$ref": "#/$defs/nonblank"
         },
         "ownership": {
+          "description": "Who owns the devices this outcome is for, for example institution or personal; not who maintains the setting.",
           "$ref": "#/$defs/nullableString"
         },
         "role": {

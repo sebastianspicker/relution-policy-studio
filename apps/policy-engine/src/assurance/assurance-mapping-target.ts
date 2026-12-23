@@ -2,16 +2,17 @@
 import {
   extractAppleCompatValues,
   findAppleCompatSettingForDetails,
+  storedCompatValues,
   updateAppleCompatDetails,
 } from "../apple/apple-compat-values.js";
 import { findAppleSchemaProfileForDetails } from "../apple/apple-schema-catalog-access.js";
-import { extractAppleSchemaValues } from "../apple/apple-schema-body.js";
+import { extractAppleSchemaValues, storedAppleSchemaValues } from "../apple/apple-schema-body.js";
 import { updateAppleSchemaProfileDetails } from "../apple/apple-schema-profile-details.js";
 import type { AppleSchemaCatalog } from "../apple/apple-schema-types.js";
 import type { RelutionTemplateBundle } from "../contracts/template.js";
 import { asRecord, type JsonRecord } from "../platform/serialization/json-guards.js";
 import type { AssuranceMapping } from "./assurance-contracts.js";
-import { applyAppleCompatValues, applyAppleSchemaValues } from "./compliance-apple-application.js";
+import { applyAppleCompatValues, applyAppleSchemaValues, mergedChanges } from "./compliance-apple-application.js";
 import { applyNativeValues } from "./compliance-native-application.js";
 import { deepMergePreservingExistingUuids } from "./compliance-deep-values.js";
 import type { AppleProfileCreateOptions } from "../apple/apple-profile.js";
@@ -20,11 +21,13 @@ export function assuranceMappingKey(mapping: AssuranceMapping): string {
   return `${mapping.family}:${mapping.target}${mapping.instanceId === undefined ? "" : `:${mapping.instanceId}`}`;
 }
 
-export function currentAssuranceMappingValues(
-  configurations: readonly JsonRecord[],
-  mapping: AssuranceMapping,
-  appleSchema: AppleSchemaCatalog,
-): JsonRecord | undefined {
+/** The details of the mapping's configuration when it exists but is switched off. */
+export function switchedOffTarget(configurations: readonly JsonRecord[], mapping: AssuranceMapping, appleSchema: AppleSchemaCatalog): JsonRecord | undefined {
+  const details = mappingTargetDetails(configurations, mapping, appleSchema);
+  return details?.enabled === false ? details : undefined;
+}
+
+function mappingTargetDetails(configurations: readonly JsonRecord[], mapping: AssuranceMapping, appleSchema: AppleSchemaCatalog): JsonRecord | undefined {
   const candidates = configurations.flatMap((configuration) => {
     const details = asRecord(configuration.details);
     return details !== undefined && mappingMatches(details, mapping, appleSchema) ? [details] : [];
@@ -33,15 +36,23 @@ export function currentAssuranceMappingValues(
     ? nativeIdentityCandidates(candidates, mapping)
     : candidates.filter((details) => details.uuid === mapping.instanceId || details.name === mapping.instanceId);
   if (identified.length > 1) throw new Error(`Assurance mapping target is ambiguous: ${assuranceMappingKey(mapping)}`);
-  const details = identified[0];
+  return identified[0];
+}
+
+export function currentAssuranceMappingValues(
+  configurations: readonly JsonRecord[],
+  mapping: AssuranceMapping,
+  appleSchema: AppleSchemaCatalog,
+): JsonRecord | undefined {
+  const details = mappingTargetDetails(configurations, mapping, appleSchema);
   if (details === undefined) return undefined;
   if (mapping.family === "relution-native") return details;
   if (mapping.family === "apple-schema-profile") {
     const entry = findAppleSchemaProfileForDetails(appleSchema, details);
-    return entry === undefined ? undefined : extractAppleSchemaValues(details, entry);
+    return entry === undefined ? undefined : storedAppleSchemaValues(details, entry);
   }
   const setting = findAppleCompatSettingForDetails(details);
-  return setting === undefined ? undefined : extractAppleCompatValues(details, setting);
+  return setting === undefined ? undefined : storedCompatValues(details, setting);
 }
 
 export function applyAssuranceMappingValues(
@@ -88,7 +99,7 @@ function applyIdentifiedMappingValues(
     configuration.details = updateAppleSchemaProfileDetails(
       details,
       entry,
-      deepMergePreservingExistingUuids(extractAppleSchemaValues(details, entry), values),
+      mergedChanges(extractAppleSchemaValues(details, entry), values),
       createOptions,
     );
     return;
@@ -98,7 +109,7 @@ function applyIdentifiedMappingValues(
   configuration.details = updateAppleCompatDetails(
     details,
     setting.id,
-    deepMergePreservingExistingUuids(extractAppleCompatValues(details, setting), values),
+    mergedChanges(extractAppleCompatValues(details, setting), values),
     createOptions,
   );
 }

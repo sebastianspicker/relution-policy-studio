@@ -68,7 +68,9 @@ if (args.includes('--no-open')) {
 } else {
   console.log(`Relution Policy Studio is running locally. To reopen it, open ${host.launchFile}`);
   const command = process.platform === 'darwin' ? 'open' : 'xdg-open';
-  const browser = spawn(command, [host.launchFile], {stdio: 'ignore'});
+  // Its own process group: on Linux, Ctrl-C in this terminal would otherwise close a browser started here.
+  const browser = spawn(command, [host.launchFile], {stdio: 'ignore', detached: true});
+  browser.unref();
   browser.on('error', () => console.log(`Could not start a browser. Open ${host.launchFile} in your browser.`));
 }
 

@@ -1,4 +1,5 @@
 /** Loads full evidence only for the selected recommendation; errors remain retryable. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { useEffect, useState, type JSX } from "react";
 import type { RecommendationRecord, RecommendationSource, RecommendationSourceSummary } from "../../../../src/browser/assurance.js";
 import { loadRecommendationData } from "../../shared/editor-recommendation-request.js";
@@ -12,7 +13,7 @@ export function RecommendationEvidence(props: { readonly source: RecommendationS
     let active = true;
     setRecord(undefined);
     setError(undefined);
-    void loadRecommendationData<RecommendationRecord>(`/api/recommendations/${props.source}/records/${encodeURIComponent(props.id)}`).then((value) => { if (active) setRecord(value); }, (reason: unknown) => { if (active) setError(reason instanceof Error ? reason.message : String(reason)); });
+    void loadRecommendationData<RecommendationRecord>(`/api/recommendations/${props.source}/records/${encodeURIComponent(props.id)}`).then((value) => { if (active) setRecord(value); }, (reason: unknown) => { if (active) setError(errorMessage(reason)); });
     return () => { active = false; };
   }, [props.source, props.id, attempt]);
   if (record !== undefined) return <RecommendationDetail source={props.source} summary={props.summary} recommendation={record} onBack={props.onBack} />;

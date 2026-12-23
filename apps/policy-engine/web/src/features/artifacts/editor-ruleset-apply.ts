@@ -1,4 +1,5 @@
 /** Applies a validated ruleset to the live editor workspace. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { postJson } from "../../shared/editor-api-client.js";
 import { readJsonResponse } from "../../shared/editor-record-utils.js";
 import { firstConfigurationSelection } from "../../shared/editor-workspace-utils.js";
@@ -7,10 +8,6 @@ import type { WorkspaceRequest } from "../../shared/editor-workspace-request-gua
 import { importRulesetWorkspace } from "./ruleset-import.js";
 import { pushUndoState } from "../../shared/workspace-history.js";
 import type { WorkspaceValidationResult } from "../../../../src/browser/workspace.js";
-
-export function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
 
 export function reportImportError(input: ImportBuildActionInput, error: unknown, kind: string): void {
   const message = errorMessage(error);
@@ -47,7 +44,6 @@ export async function applyRulesetJson(input: ImportBuildActionInput, name: stri
   input.setSelectedType("");
   input.setSelectedRecommendationId(undefined);
   input.setIsDirty(true);
-  input.setHasFreshBuild(false);
   input.setActionSuccessStatus(`Imported ruleset ${name}`);
   return "applied";
 }

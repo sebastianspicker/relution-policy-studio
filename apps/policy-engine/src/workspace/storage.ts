@@ -1,6 +1,7 @@
 /** Loads and writes the managed workspace JSON surface. */
 import { chmodSync, closeSync, constants, fchmodSync, fstatSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
+import { parseExactJson } from "../platform/serialization/exact-json.js";
 import { decodeStrictUtf8 } from "../platform/serialization/strict-utf8.js";
 import { readBoundedRegularFileNoFollow } from "../platform/filesystem/bounded-file-read.js";
 import { fsyncDirectory } from "../platform/filesystem/atomic-private-file.js";
@@ -74,7 +75,7 @@ function readWorkspaceDocuments(root: string, paths: string[]): Map<string, Json
 }
 
 function parseWorkspaceJson(buffer: Buffer, path: string): JsonRecord {
-  try { return requireRecord(JSON.parse(decodeStrictUtf8(buffer, "workspace JSON file")) as unknown, path); }
+  try { return requireRecord(parseExactJson(decodeStrictUtf8(buffer, "workspace JSON file")), path); }
   catch (error) { throw new Error(`Failed to parse workspace JSON file ${path}: ${error instanceof Error ? error.message : String(error)}`, { cause: error }); }
 }
 

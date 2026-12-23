@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "331B6177-FD15-4DB6-ACEE-FAFA24DD7144": "ANDROID-ENTERPRISE-BYOD-WORK-PROFILE-WORK-PROFILE-BOUNDARY-L3-LAB-v1"
+    "331B6177-FD15-4DB6-ACEE-FAFA24DD7144": {
+      "errors": [],
+      "policyName": "ANDROID-ENTERPRISE-BYOD-WORK-PROFILE-WORK-PROFILE-BOUNDARY-L3-LAB-v1",
+      "policyUuid": "331B6177-FD15-4DB6-ACEE-FAFA24DD7144",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "331B6177-FD15-4DB6-ACEE-FAFA24DD7144"
+  ]
 }

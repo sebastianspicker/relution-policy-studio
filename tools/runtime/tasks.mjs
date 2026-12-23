@@ -1,5 +1,5 @@
-import {readdirSync} from 'node:fs';
-import {spawnSync} from 'node:child_process';
+import {existsSync, readdirSync} from 'node:fs';
+import {spawn, spawnSync} from 'node:child_process';
 import {dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -35,6 +35,58 @@ function appFiles(app, directories, pattern) {
     .sort();
 }
 
+/**
+ * The regression suites are kept outside the public tree, so each runs only where its folder exists.
+ * They do not share files and mostly wait for child processes or the disk, so they run side by side.
+ */
+async function runTests() {
+  console.log('\n==> Regression tests');
+  const node = process.execPath;
+  const suites = [
+    {label: 'policy engine', app: ENGINE, folder: 'tests', command: node, args: ['--test'], pattern: /\.test\.mjs$/},
+    {label: 'workbench', app: WORKBENCH, folder: 'tests', command: node, args: ['--test'], pattern: /\.test\.mjs$/},
+    {label: 'planner web', app: PLANNER, folder: 'tests/web', command: node, args: ['--test'], pattern: /\.test\.mjs$/},
+    {
+      label: 'data tools',
+      app: ENGINE,
+      folder: 'tests/python',
+      command: 'uv',
+      args: ['run', '--locked', 'python', '-m', 'unittest', 'discover', '-s', 'tests/python'],
+    },
+    {
+      label: 'planner',
+      app: PLANNER,
+      folder: 'tests',
+      ...plannerUv('python', '-m', 'unittest', 'discover', '-s', 'tests'),
+    },
+  ];
+  const results = await Promise.all(suites.map(runSuite));
+  if (results.includes(false)) process.exit(1);
+}
+
+/** Runs one suite with its output held back until it ends; an absent folder is reported, not failed. */
+function runSuite({label, app, folder, command, args, pattern}) {
+  if (!existsSync(join(root, app, folder))) {
+    console.log(`${label}: tests absent (${app}/${folder} is not part of the public tree)`);
+    return true;
+  }
+  const files = pattern === undefined ? [] : appFiles(app, [folder], pattern);
+  return new Promise((finish, reject) => {
+    const child = spawn(command, [...args, ...files], {cwd: join(root, app), stdio: ['ignore', 'pipe', 'pipe']});
+    const output = [];
+    child.stdout.on('data', chunk => output.push(chunk));
+    child.stderr.on('data', chunk => output.push(chunk));
+    child.once('error', reject);
+    child.once('close', code => {
+      const text = Buffer.concat(output).toString('utf8');
+      const count = /^ℹ pass (\d+)$/mu.exec(text)?.[1] ?? /^Ran (\d+) tests?/mu.exec(text)?.[1] ?? '?';
+      if (code !== 0) console.error(text);
+      console.log(`${label}: ${code === 0 ? `${count} tests passed` : `FAILED (exit ${String(code)})`}`);
+      finish(code === 0);
+    });
+  });
+}
+
 function plannerUv(...args) {
   return {command: 'uv', args: ['run', '--locked', ...args], cwd: PLANNER};
 }
@@ -42,6 +94,8 @@ function plannerUv(...args) {
 function verifySteps() {
   return [
     {label: 'Workspace boundaries', command: 'node', args: ['tools/check-boundaries.mjs']},
+    {label: 'File length', command: 'node', args: ['tools/check-loc.mjs']},
+    {label: 'Duplicate code', command: 'pnpm', args: ['check:duplicates']},
     {label: 'Format check', command: 'pnpm', args: ['format:check']},
     {label: 'Unused code and dependencies (knip)', command: 'pnpm', args: ['knip']},
     {label: 'Planner: ruff check', ...plannerUv('ruff', 'check', '.')},
@@ -90,8 +144,13 @@ if (task === 'setup') {
   }
 } else if (task === 'rexp') {
   run('pnpm', ['rexp', ...taskArgs], ENGINE);
+} else if (task === 'test') {
+  // The engine tests import the built modules, so build them first.
+  runSteps([{label: 'Build policy engine', command: 'pnpm', args: ['build:node'], cwd: ENGINE}]);
+  await runTests();
 } else if (task === 'verify') {
   runSteps(verifySteps());
+  await runTests();
 } else {
   throw new Error(`Unknown task ${task}`);
 }

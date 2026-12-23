@@ -43,3 +43,8 @@ export function keyBadgeState(state: Pick<AppState, "keySet" | "keyValidated">):
   }
   return { label: "Passphrase set, not validated", warn: true };
 }
+
+/** A build counts while nothing changed since: same revision, no unsaved edits, and a passphrase that opens the archive. */
+export function isBuildCurrent(state: AppState, isDirty: boolean): boolean {
+  return !isDirty && state.output_built_revision === state.revision && (!state.keySet || state.keyValidated);
+}

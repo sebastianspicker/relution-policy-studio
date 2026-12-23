@@ -189482,7 +189482,8 @@
           "kind": "relution-native",
           "target": "MACOS_FILE_VAULT",
           "fieldPaths": [
-            "enabled"
+            "enabled",
+            "fdeFileVault.enable"
           ]
         },
         {
@@ -189593,7 +189594,10 @@
         {
           "kind": "relution-native",
           "values": {
-            "enabled": true
+            "enabled": true,
+            "fdeFileVault": {
+              "enable": "ON"
+            }
           },
           "type": "MACOS_FILE_VAULT"
         }
@@ -232337,7 +232341,8 @@
           "kind": "relution-native",
           "target": "MACOS_FILE_VAULT",
           "fieldPaths": [
-            "enabled"
+            "enabled",
+            "fdeFileVault.enable"
           ]
         },
         {
@@ -232464,7 +232469,10 @@
         {
           "kind": "relution-native",
           "values": {
-            "enabled": true
+            "enabled": true,
+            "fdeFileVault": {
+              "enable": "ON"
+            }
           },
           "type": "MACOS_FILE_VAULT"
         }
@@ -277393,6 +277401,7 @@
           "target": "MACOS_FILE_VAULT",
           "fieldPaths": [
             "enabled",
+            "fdeFileVault.enable",
             "fdeFileVaultOptions.dontAllowFDEDisable"
           ]
         },
@@ -277505,6 +277514,9 @@
           "kind": "relution-native",
           "values": {
             "enabled": true,
+            "fdeFileVault": {
+              "enable": "ON"
+            },
             "fdeFileVaultOptions": {
               "dontAllowFDEDisable": true
             }
@@ -402846,8 +402858,8 @@
       }
     ],
     "relutionMapping": {
-      "status": "exact",
-      "mergeableInImportableRuleset": true,
+      "status": "suggested",
+      "mergeableInImportableRuleset": false,
       "candidates": [
         {
           "kind": "relution-native",
@@ -402863,7 +402875,77 @@
               "windows"
             ],
             "valueCompatibility": "boolean-state",
-            "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+          "fieldPaths": [
+            "clientDigitallySignCommunicationServerAgrees"
+          ],
+          "match": {
+            "score": 12,
+            "matchedTerms": [
+              "client",
+              "security",
+              "server",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+          "fieldPaths": [
+            "serverDigitallySignCommunicationClientAgrees"
+          ],
+          "match": {
+            "score": 12,
+            "matchedTerms": [
+              "client",
+              "security",
+              "server",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_BITLOCKER",
+          "fieldPaths": [
+            "allowWarningForOtherDiskEncryption"
+          ],
+          "match": {
+            "score": 11,
+            "matchedTerms": [
+              "encryption",
+              "warning",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_BITLOCKER",
+          "fieldPaths": [
+            "removableDrivesRequireEncryption"
+          ],
+          "match": {
+            "score": 11,
+            "matchedTerms": [
+              "encryption",
+              "require",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
           }
         },
         {
@@ -402917,80 +402999,12 @@
             "valueCompatibility": "concept-candidate",
             "reason": "BSI/GS++ concept match: Windows proxy policy can configure concrete proxy values."
           }
-        },
-        {
-          "kind": "relution-native",
-          "target": "WINDOWS_REMOTE_DESKTOP",
-          "fieldPaths": [
-            "allowToConnectRemotely"
-          ],
-          "semanticConceptId": "network_connectivity",
-          "match": {
-            "score": 82,
-            "matchedTerms": [
-              "smb"
-            ],
-            "valueCompatibility": "concept-candidate",
-            "reason": "BSI/GS++ concept match: Windows Remote Desktop policy is relevant to RDP exposure decisions."
-          }
-        },
-        {
-          "kind": "relution-native",
-          "target": "WINDOWS_VPN",
-          "fieldPaths": [
-            "alwaysOn",
-            "serverNames",
-            "vpnType"
-          ],
-          "semanticConceptId": "network_connectivity",
-          "match": {
-            "score": 82,
-            "matchedTerms": [
-              "smb"
-            ],
-            "valueCompatibility": "concept-candidate",
-            "reason": "BSI/GS++ concept match: Windows VPN policy can enforce VPN profile properties once local values are known."
-          }
-        },
-        {
-          "kind": "relution-native",
-          "target": "WINDOWS_WIFI",
-          "fieldPaths": [
-            "ssid",
-            "authenticationType",
-            "encryptionType"
-          ],
-          "semanticConceptId": "network_connectivity",
-          "match": {
-            "score": 82,
-            "matchedTerms": [
-              "smb"
-            ],
-            "valueCompatibility": "concept-candidate",
-            "reason": "BSI/GS++ concept match: Windows Wi-Fi policy can configure institution networks."
-          }
         }
       ],
-      "rulesetMappings": [
-        {
-          "kind": "relution-native",
-          "values": {
-            "requireDeviceEncryption": true
-          },
-          "match": {
-            "score": 21,
-            "matchedTerms": [
-              "encryption",
-              "require",
-              "windows"
-            ],
-            "valueCompatibility": "boolean-state",
-            "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
-          },
-          "type": "WINDOWS_BITLOCKER"
-        }
-      ],
-      "notes": []
+      "rulesetMappings": [],
+      "notes": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     },
     "semanticConcepts": [
       {
@@ -403170,16 +403184,15 @@
       }
     ],
     "implementation": {
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native",
         "helper"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "blockingReasons": []
+      "importableVia": [],
+      "blockingReasons": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     }
   },
   {
@@ -554469,8 +554482,8 @@
       }
     ],
     "relutionMapping": {
-      "status": "exact",
-      "mergeableInImportableRuleset": true,
+      "status": "suggested",
+      "mergeableInImportableRuleset": false,
       "candidates": [
         {
           "kind": "relution-native",
@@ -554486,7 +554499,77 @@
               "windows"
             ],
             "valueCompatibility": "boolean-state",
-            "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+          "fieldPaths": [
+            "clientDigitallySignCommunicationServerAgrees"
+          ],
+          "match": {
+            "score": 12,
+            "matchedTerms": [
+              "client",
+              "security",
+              "server",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+          "fieldPaths": [
+            "serverDigitallySignCommunicationClientAgrees"
+          ],
+          "match": {
+            "score": 12,
+            "matchedTerms": [
+              "client",
+              "security",
+              "server",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_BITLOCKER",
+          "fieldPaths": [
+            "allowWarningForOtherDiskEncryption"
+          ],
+          "match": {
+            "score": 11,
+            "matchedTerms": [
+              "encryption",
+              "warning",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+          }
+        },
+        {
+          "kind": "relution-native",
+          "target": "WINDOWS_BITLOCKER",
+          "fieldPaths": [
+            "removableDrivesRequireEncryption"
+          ],
+          "match": {
+            "score": 11,
+            "matchedTerms": [
+              "encryption",
+              "require",
+              "windows"
+            ],
+            "valueCompatibility": "boolean-state",
+            "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
           }
         },
         {
@@ -554540,80 +554623,12 @@
             "valueCompatibility": "concept-candidate",
             "reason": "BSI/GS++ concept match: Windows proxy policy can configure concrete proxy values."
           }
-        },
-        {
-          "kind": "relution-native",
-          "target": "WINDOWS_REMOTE_DESKTOP",
-          "fieldPaths": [
-            "allowToConnectRemotely"
-          ],
-          "semanticConceptId": "network_connectivity",
-          "match": {
-            "score": 82,
-            "matchedTerms": [
-              "smb"
-            ],
-            "valueCompatibility": "concept-candidate",
-            "reason": "BSI/GS++ concept match: Windows Remote Desktop policy is relevant to RDP exposure decisions."
-          }
-        },
-        {
-          "kind": "relution-native",
-          "target": "WINDOWS_VPN",
-          "fieldPaths": [
-            "alwaysOn",
-            "serverNames",
-            "vpnType"
-          ],
-          "semanticConceptId": "network_connectivity",
-          "match": {
-            "score": 82,
-            "matchedTerms": [
-              "smb"
-            ],
-            "valueCompatibility": "concept-candidate",
-            "reason": "BSI/GS++ concept match: Windows VPN policy can enforce VPN profile properties once local values are known."
-          }
-        },
-        {
-          "kind": "relution-native",
-          "target": "WINDOWS_WIFI",
-          "fieldPaths": [
-            "ssid",
-            "authenticationType",
-            "encryptionType"
-          ],
-          "semanticConceptId": "network_connectivity",
-          "match": {
-            "score": 82,
-            "matchedTerms": [
-              "smb"
-            ],
-            "valueCompatibility": "concept-candidate",
-            "reason": "BSI/GS++ concept match: Windows Wi-Fi policy can configure institution networks."
-          }
         }
       ],
-      "rulesetMappings": [
-        {
-          "kind": "relution-native",
-          "values": {
-            "requireDeviceEncryption": true
-          },
-          "match": {
-            "score": 21,
-            "matchedTerms": [
-              "encryption",
-              "require",
-              "windows"
-            ],
-            "valueCompatibility": "boolean-state",
-            "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
-          },
-          "type": "WINDOWS_BITLOCKER"
-        }
-      ],
-      "notes": []
+      "rulesetMappings": [],
+      "notes": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     },
     "semanticConcepts": [
       {
@@ -554793,16 +554808,15 @@
       }
     ],
     "implementation": {
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native",
         "helper"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "blockingReasons": []
+      "importableVia": [],
+      "blockingReasons": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     }
   },
   {

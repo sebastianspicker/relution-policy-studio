@@ -1,4 +1,5 @@
 /** Prevents stale dashboard responses from overwriting the newest request's state. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { useRef, useState } from "react";
 import type { RequestDomain } from "./relution-dashboard-types.js";
 
@@ -23,7 +24,7 @@ export function useLatestDashboardRequest(): { readonly loading: boolean; readon
     activeRequestCount.current += 1;
     setLoading(true); setError(undefined);
     try { await task(() => latestRequest.current[domain] === requestId); }
-    catch (taskError) { if (latestErrorRequestId.current === requestId) setError(taskError instanceof Error ? taskError.message : String(taskError)); }
+    catch (taskError) { if (latestErrorRequestId.current === requestId) setError(errorMessage(taskError)); }
     finally { activeRequestCount.current -= 1; setLoading(activeRequestCount.current > 0); }
   }
   return { loading, error, run, invalidate };

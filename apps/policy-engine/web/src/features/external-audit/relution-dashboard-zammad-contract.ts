@@ -8,4 +8,4 @@ export interface ZammadSectionProps {
   readonly onSubmit: () => void; readonly onTest: () => void; readonly onReview: () => void; readonly onCancel: () => void; readonly onCreate: () => void;
 }
 export type ZammadConnectionProps = Pick<ZammadSectionProps, "protocol" | "host" | "port" | "token" | "group" | "customer" | "loading" | "session" | "onProtocol" | "onHost" | "onPort" | "onToken" | "onGroup" | "onCustomer" | "onSubmit" | "onTest">;
-export type ZammadTicketDraftProps = Pick<ZammadSectionProps, "draft" | "result" | "confirming" | "loading" | "session" | "host" | "group" | "customer" | "onReview" | "onCancel" | "onCreate">;
+export type ZammadTicketDraftProps = Pick<ZammadSectionProps, "draft" | "result" | "confirming" | "loading" | "session" | "host" | "onReview" | "onCancel" | "onCreate">;

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Collection, Mapping, Sequence
 
 from ..json_snapshot import load_strict_json
 from .constants import (
@@ -39,6 +39,11 @@ def array(value: Any, errors: list[str], location: str) -> list[Any]:
         add(errors, location, "must be an array")
         return []
     return value
+
+
+def is_one_of(value: Any, allowed: Collection[str]) -> bool:
+    """Membership that also answers for lists and objects, which cannot be looked up in a set."""
+    return isinstance(value, str) and value in allowed
 
 
 def exact_keys(

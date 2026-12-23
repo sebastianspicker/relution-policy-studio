@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Relution Bidirectional Semantic Index",
-  "generatedAt": "2026-11-16T16:36:13Z",
+  "generatedAt": "2026-12-23T15:49:49Z",
   "concepts": [
     {
       "id": "administration_procedures",
@@ -470,7 +470,9 @@
         "vendor:windows-0265-initializeandscriptactivexcontrolsnotmarkedassaf",
         "vendor:windows-0270-removerunthistimebuttonforoutdatedactivexcontrol",
         "vendor:windows-0271-turnoffblockingofoutdatedactivexcontrolsforinter",
-        "vendor:windows-0277-internetexplorerprocesses"
+        "vendor:windows-0277-internetexplorerprocesses",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded"
       ],
       "exactRecommendationIds": [
         "cis:cis-apple-ios-17-ipados-17-intune-1-0-0-3-1-5",
@@ -702,7 +704,9 @@
         "vendor:windows-0265-initializeandscriptactivexcontrolsnotmarkedassaf",
         "vendor:windows-0270-removerunthistimebuttonforoutdatedactivexcontrol",
         "vendor:windows-0271-turnoffblockingofoutdatedactivexcontrolsforinter",
-        "vendor:windows-0277-internetexplorerprocesses"
+        "vendor:windows-0277-internetexplorerprocesses",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded"
       ]
     },
     {
@@ -3077,7 +3081,9 @@
         "vendor:windows-0248-showsecuritywarningforpotentiallyunsafefiles",
         "vendor:windows-0266-javapermissions",
         "vendor:windows-0267-javapermissions",
-        "vendor:windows-0306-auditfileshareaccess"
+        "vendor:windows-0306-auditfileshareaccess",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0364-machineidentityisolation"
       ],
       "exactRecommendationIds": [
         "bsi:android-enterprise-sys-3-2-1-a8",
@@ -3373,7 +3379,9 @@
         "vendor:windows-0248-showsecuritywarningforpotentiallyunsafefiles",
         "vendor:windows-0266-javapermissions",
         "vendor:windows-0267-javapermissions",
-        "vendor:windows-0306-auditfileshareaccess"
+        "vendor:windows-0306-auditfileshareaccess",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0364-machineidentityisolation"
       ]
     },
     {
@@ -3866,21 +3874,14 @@
         "vendor:windows-0349-cloudextendedtimeout",
         "vendor:windows-0361-configuresystemguardlaunch",
         "vendor:windows-0363-enablevirtualizationbasedsecurity",
-        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0365-requireplatformsecurityfeatures",
         "vendor:windows-0369-deviceenumerationpolicy",
-        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0396-pkinithashalgorithmconfiguration",
         "vendor:windows-0397-pkinithashalgorithmsha256",
         "vendor:windows-0398-pkinithashalgorithmsha384",
         "vendor:windows-0399-pkinithashalgorithmsha512",
         "vendor:windows-0400-pkinithashalgorithmsha1pkinithashalgorithmsha1",
-        "vendor:windows-0402-auditclientdoesnotsupportsigning",
-        "vendor:windows-0404-authratelimiterdelayinms",
-        "vendor:windows-0405-enableauthratelimiter",
-        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0412-enableinsecureguestlogons",
-        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0419-interactivelogonmachineinactivitylimit",
         "vendor:windows-0421-microsoftnetworkclientdigitallysigncommunication",
         "vendor:windows-0423-microsoftnetworkserverdigitallysigncommunication",
@@ -3902,7 +3903,6 @@
         "vendor:windows-0449-notifymalicious",
         "vendor:windows-0451-notifyunsafeapp",
         "vendor:windows-0452-serviceenabled",
-        "vendor:windows-0453-enablesudo",
         "vendor:windows-0454-configurexboxaccessorymanagementservicestartupmo",
         "vendor:windows-0455-configurexboxliveauthmanagerservicestartupmode",
         "vendor:windows-0456-configurexboxlivegamesaveservicestartupmode",
@@ -4035,21 +4035,14 @@
         "vendor:windows-0349-cloudextendedtimeout",
         "vendor:windows-0361-configuresystemguardlaunch",
         "vendor:windows-0363-enablevirtualizationbasedsecurity",
-        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0365-requireplatformsecurityfeatures",
         "vendor:windows-0369-deviceenumerationpolicy",
-        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0396-pkinithashalgorithmconfiguration",
         "vendor:windows-0397-pkinithashalgorithmsha256",
         "vendor:windows-0398-pkinithashalgorithmsha384",
         "vendor:windows-0399-pkinithashalgorithmsha512",
         "vendor:windows-0400-pkinithashalgorithmsha1pkinithashalgorithmsha1",
-        "vendor:windows-0402-auditclientdoesnotsupportsigning",
-        "vendor:windows-0404-authratelimiterdelayinms",
-        "vendor:windows-0405-enableauthratelimiter",
-        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0412-enableinsecureguestlogons",
-        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0419-interactivelogonmachineinactivitylimit",
         "vendor:windows-0421-microsoftnetworkclientdigitallysigncommunication",
         "vendor:windows-0423-microsoftnetworkserverdigitallysigncommunication",
@@ -4071,7 +4064,6 @@
         "vendor:windows-0449-notifymalicious",
         "vendor:windows-0451-notifyunsafeapp",
         "vendor:windows-0452-serviceenabled",
-        "vendor:windows-0453-enablesudo",
         "vendor:windows-0454-configurexboxaccessorymanagementservicestartupmo",
         "vendor:windows-0455-configurexboxliveauthmanagerservicestartupmode",
         "vendor:windows-0456-configurexboxlivegamesaveservicestartupmode",
@@ -5096,7 +5088,6 @@
         "windows-relution-native-windows-bitlocker-tpmstartuppinandkey",
         "windows-relution-native-windows-certificate-usercertificatesubtype",
         "windows-relution-native-windows-certificate-usercertificatesubtype-certificate-certificatetemplateforidentitycertificate-store",
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic",
         "windows-relution-native-windows-custom-csp-installsyncml",
         "windows-relution-native-windows-local-device-security-minsessionsecurtiyntlmsspclients",
         "windows-relution-native-windows-local-device-security-minsessionsecurtiyntlmsspclients-inactivitytimeuntilscreensaver-userinformationonlockscreenconfiguration",
@@ -5527,16 +5518,12 @@
         "vendor:windows-0306-auditfileshareaccess",
         "vendor:windows-0401-auditclientdoesnotsupportencryption",
         "vendor:windows-0410-auditserverdoesnotsupportencryption",
-        "vendor:windows-0416-requireencryption"
+        "vendor:windows-0416-requireencryption",
+        "vendor:windows-0417-backupdirectory"
       ],
       "exactRecommendationIds": [
         "bsi:windows-sys-2-1-a8",
-        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
-        "vendor:macos-001-enablefilevaultonmanagedmacs",
-        "vendor:windows-0401-auditclientdoesnotsupportencryption",
-        "vendor:windows-0410-auditserverdoesnotsupportencryption",
-        "vendor:windows-0416-requireencryption"
+        "vendor:macos-001-enablefilevaultonmanagedmacs"
       ],
       "candidateRecommendationIds": [
         "bsi:android-enterprise-sys-3-2-1-a10",
@@ -5694,6 +5681,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-7-6",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-2",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-6",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-10",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-9",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-19-4",
@@ -5816,6 +5804,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-7-6",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-6",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-10",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-9",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-19-2",
@@ -5926,7 +5915,11 @@
         "vendor:windows-0288-encryptionlevel",
         "vendor:windows-0295-allowunencryptedtraffic",
         "vendor:windows-0298-allowunencryptedtraffic",
-        "vendor:windows-0306-auditfileshareaccess"
+        "vendor:windows-0306-auditfileshareaccess",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0416-requireencryption",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -6878,7 +6871,8 @@
         "vendor:windows-0295-allowunencryptedtraffic",
         "vendor:windows-0298-allowunencryptedtraffic",
         "vendor:windows-0316-objectaccessauditremovablestorage",
-        "vendor:windows-0332-allowfullscanremovabledrivescanning"
+        "vendor:windows-0332-allowfullscanremovabledrivescanning",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb"
       ],
       "exactRecommendationIds": [
         "cis:cis-apple-ios-17-ipados-17-intune-1-0-0-2-4-2",
@@ -7059,7 +7053,8 @@
         "vendor:windows-0266-javapermissions",
         "vendor:windows-0267-javapermissions",
         "vendor:windows-0295-allowunencryptedtraffic",
-        "vendor:windows-0298-allowunencryptedtraffic"
+        "vendor:windows-0298-allowunencryptedtraffic",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb"
       ]
     },
     {
@@ -7641,7 +7636,8 @@
         "vendor:windows-0394-enablelogsuccessconnections",
         "vendor:windows-0395-allowlocalipsecpolicymerge",
         "vendor:windows-0406-enablemailslots",
-        "vendor:windows-0413-enablemailslots"
+        "vendor:windows-0413-enablemailslots",
+        "vendor:windows-0416-requireencryption"
       ],
       "exactRecommendationIds": [
         "bsi:macos-sys-2-4-a10",
@@ -8062,7 +8058,8 @@
         "vendor:windows-0389-logmaxfilesize",
         "vendor:windows-0394-enablelogsuccessconnections",
         "vendor:windows-0406-enablemailslots",
-        "vendor:windows-0413-enablemailslots"
+        "vendor:windows-0413-enablemailslots",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -10227,7 +10224,13 @@
         "vendor:windows-0359-realtimescandirection",
         "vendor:windows-0360-submitsamplesconsent",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
         "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
@@ -10250,17 +10253,6 @@
         "vendor:windows-0333-allowonaccessprotection",
         "vendor:windows-0334-allowrealtimemonitoring",
         "vendor:windows-0336-allowscriptscanning",
-        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
-        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
-        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
-        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
-        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
-        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
-        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
-        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
-        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
-        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
-        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0348-cloudblocklevel",
         "vendor:windows-0349-cloudextendedtimeout",
         "vendor:windows-0350-disablelocaladminmerge",
@@ -10273,8 +10265,7 @@
         "vendor:windows-0357-puaprotection",
         "vendor:windows-0358-quickscanincludeexclusions",
         "vendor:windows-0359-realtimescandirection",
-        "vendor:windows-0360-submitsamplesconsent",
-        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
+        "vendor:windows-0360-submitsamplesconsent"
       ],
       "candidateRecommendationIds": [
         "bsi:android-enterprise-sys-3-2-1-a28",
@@ -10784,10 +10775,28 @@
         "vendor:windows-0298-allowunencryptedtraffic",
         "vendor:windows-0306-auditfileshareaccess",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
-        "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom"
+        "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -11419,8 +11428,18 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0362-credentialguard",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
         "vendor:windows-0374-enablelogsuccessconnections",
         "vendor:windows-0376-enablelogdroppedpackets",
@@ -11433,14 +11452,21 @@
         "vendor:windows-0393-allowlocalpolicymerge",
         "vendor:windows-0394-enablelogsuccessconnections",
         "vendor:windows-0395-allowlocalipsecpolicymerge",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0432-useraccountcontrolbehavioroftheelevationpromptfo",
         "vendor:windows-0436-useraccountcontrolrunalladministratorsinadminapp",
         "vendor:windows-0437-useraccountcontroluseadminapprovalmode",
@@ -11448,8 +11474,10 @@
         "vendor:windows-0440-allowgamedvr",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
-        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
+        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ],
       "exactRecommendationIds": [
         "cis:cis-apple-macos-15-sequoia-2-0-0-2-13-1",
@@ -11669,8 +11697,18 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0362-credentialguard",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
         "vendor:windows-0374-enablelogsuccessconnections",
         "vendor:windows-0376-enablelogdroppedpackets",
@@ -11681,18 +11719,27 @@
         "vendor:windows-0388-enablelogdroppedpackets",
         "vendor:windows-0389-logmaxfilesize",
         "vendor:windows-0394-enablelogsuccessconnections",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
-        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
+        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -12018,14 +12065,19 @@
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
         "vendor:windows-0362-credentialguard",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
         "vendor:windows-0393-allowlocalpolicymerge",
         "vendor:windows-0395-allowlocalipsecpolicymerge",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
@@ -12036,6 +12088,7 @@
         "vendor:windows-0440-allowgamedvr",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
         "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
       ],
@@ -12192,17 +12245,23 @@
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
         "vendor:windows-0362-credentialguard",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
         "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
       ]
@@ -14199,6 +14258,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-4",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-5",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-6",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-2",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-3",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-4",
@@ -14297,6 +14357,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-5",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-6",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-3",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-4",
@@ -14377,10 +14438,12 @@
         "vendor:windows-0286-requiresecurerpccommunication",
         "vendor:windows-0287-setclientconnectionencryptionlevel",
         "vendor:windows-0288-encryptionlevel",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0416-requireencryption",
         "vendor:windows-0422-microsoftnetworkclientsendunencryptedpasswordtot",
         "vendor:windows-0466-denyremotedesktopserviceslogon",
         "vendor:windows-0477-allowautoconnecttowifisensehotspots",
@@ -14811,6 +14874,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-4",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-5",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-6",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-2",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-3",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-4",
@@ -14897,6 +14961,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-5",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-6",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-3",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-4",
@@ -14969,10 +15034,12 @@
         "vendor:windows-0285-alwayspromptforpassworduponconnection",
         "vendor:windows-0287-setclientconnectionencryptionlevel",
         "vendor:windows-0288-encryptionlevel",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0416-requireencryption",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking"
       ]
     },
@@ -15920,9 +15987,11 @@
         "vendor:windows-0297-allowbasicauthentication",
         "vendor:windows-0299-disallowwinrmfromstoringrunascredentials",
         "vendor:windows-0323-allowpasswordmanager",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0366-devicepasswordenabled",
         "vendor:windows-0367-devicepasswordhistory",
         "vendor:windows-0368-mindevicepasswordlength",
+        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0418-accountslimitlocalaccountuseofblankpasswordstoco",
         "vendor:windows-0422-microsoftnetworkclientsendunencryptedpasswordtot",
         "vendor:windows-0428-networksecuritydonotstorelanmanagerhashvalueonne",
@@ -16471,7 +16540,9 @@
         "vendor:windows-0290-configurethetransmissionoftheuserspasswordinthec",
         "vendor:windows-0294-allowbasicauthentication",
         "vendor:windows-0297-allowbasicauthentication",
-        "vendor:windows-0299-disallowwinrmfromstoringrunascredentials"
+        "vendor:windows-0299-disallowwinrmfromstoringrunascredentials",
+        "vendor:windows-0364-machineidentityisolation",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -18489,9 +18560,22 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0355-oobeenablertpandsigupdate",
         "vendor:windows-0362-credentialguard",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
         "vendor:windows-0374-enablelogsuccessconnections",
         "vendor:windows-0376-enablelogdroppedpackets",
@@ -18502,18 +18586,27 @@
         "vendor:windows-0388-enablelogdroppedpackets",
         "vendor:windows-0389-logmaxfilesize",
         "vendor:windows-0394-enablelogsuccessconnections",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
-        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
+        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ],
       "exactRecommendationIds": [
         "bsi:android-enterprise-sys-3-2-1-a5",
@@ -18940,8 +19033,21 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0362-credentialguard",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
         "vendor:windows-0374-enablelogsuccessconnections",
         "vendor:windows-0376-enablelogdroppedpackets",
@@ -18952,18 +19058,27 @@
         "vendor:windows-0388-enablelogdroppedpackets",
         "vendor:windows-0389-logmaxfilesize",
         "vendor:windows-0394-enablelogsuccessconnections",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
-        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
+        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     }
   ],
@@ -19599,7 +19714,8 @@
         "vendor:windows-0008-mssdisableipsourceroutingipv6ipsourceroutingprot",
         "vendor:windows-0010-mssdisableipsourceroutingipsourceroutingprotecti",
         "vendor:windows-0035-protectionleveldevice",
-        "vendor:windows-0288-encryptionlevel"
+        "vendor:windows-0288-encryptionlevel",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -20489,8 +20605,17 @@
         "vendor:windows-0281-configuretheblockatfirstsightfeature",
         "vendor:windows-0282-turnonprocessscanningwheneverrealtimeprotectioni",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
-        "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom"
+        "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -20765,8 +20890,26 @@
         "vendor:windows-0291-signinandlocklastinteractiveuserautomaticallyaft",
         "vendor:windows-0294-allowbasicauthentication",
         "vendor:windows-0297-allowbasicauthentication",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0370-allowwindowsspotlightuser",
-        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser"
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
+        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -20961,8 +21104,26 @@
         "vendor:windows-0291-signinandlocklastinteractiveuserautomaticallyaft",
         "vendor:windows-0294-allowbasicauthentication",
         "vendor:windows-0297-allowbasicauthentication",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0370-allowwindowsspotlightuser",
-        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser"
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
+        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -21111,8 +21272,24 @@
         "vendor:windows-0291-signinandlocklastinteractiveuserautomaticallyaft",
         "vendor:windows-0294-allowbasicauthentication",
         "vendor:windows-0297-allowbasicauthentication",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0370-allowwindowsspotlightuser",
-        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser"
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
+        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -21277,8 +21454,21 @@
         "vendor:windows-0291-signinandlocklastinteractiveuserautomaticallyaft",
         "vendor:windows-0294-allowbasicauthentication",
         "vendor:windows-0297-allowbasicauthentication",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0370-allowwindowsspotlightuser",
-        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser"
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
+        "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning"
       ]
     },
     {
@@ -21503,19 +21693,27 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
         "vendor:windows-0362-credentialguard",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
         "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
       ]
@@ -21659,7 +21857,9 @@
         "vendor:windows-0265-initializeandscriptactivexcontrolsnotmarkedassaf",
         "vendor:windows-0270-removerunthistimebuttonforoutdatedactivexcontrol",
         "vendor:windows-0271-turnoffblockingofoutdatedactivexcontrolsforinter",
-        "vendor:windows-0277-internetexplorerprocesses"
+        "vendor:windows-0277-internetexplorerprocesses",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded"
       ]
     },
     {
@@ -21939,7 +22139,9 @@
       ],
       "exactRecommendationIds": [],
       "candidateRecommendationIds": [
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-2-2-26",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-2-26"
       ]
     },
@@ -22320,6 +22522,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-59-5",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-7-1",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-2",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-26-3",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-35-6-4",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-4-1",
@@ -22364,6 +22567,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-59-5",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-7-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-2",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-35-6-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-4-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-1",
@@ -22379,7 +22583,10 @@
         "vendor:windows-0092-turnoffencryptionsupport",
         "vendor:windows-0093-secureprotocolcombinations",
         "vendor:windows-0287-setclientconnectionencryptionlevel",
-        "vendor:windows-0288-encryptionlevel"
+        "vendor:windows-0288-encryptionlevel",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -22462,7 +22669,8 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-1-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-2-20",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-2-7",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-15-2"
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-15-2",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -22518,7 +22726,9 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-17-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-2-20",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-2-7",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-2-1"
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-2-1",
+        "vendor:windows-0364-machineidentityisolation",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -22828,7 +23038,8 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-10",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-2-20",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-2-7",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-15-2"
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-15-2",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -22920,7 +23131,9 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-2-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-3-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-17-1",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-2-1"
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-2-1",
+        "vendor:windows-0364-machineidentityisolation",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -23415,7 +23628,8 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-8-3",
         "vendor:windows-0059-turnoffautoplay",
         "vendor:windows-0062-denywriteaccesstoremovabledrivesnotprotectedbybi",
-        "vendor:windows-0063-donotallowwriteaccesstodevicesconfiguredinanothe"
+        "vendor:windows-0063-donotallowwriteaccesstodevicesconfiguredinanothe",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb"
       ]
     },
     {
@@ -23466,6 +23680,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-10-3-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-10-3-8",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-10-3-9",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-10",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-3-10",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-3-3",
@@ -23474,8 +23689,10 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-3-6",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-3-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-3-9",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-10",
-        "vendor:windows-0063-donotallowwriteaccesstodevicesconfiguredinanothe"
+        "vendor:windows-0063-donotallowwriteaccesstodevicesconfiguredinanothe",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -23492,10 +23709,7 @@
       "conceptIds": [
         "encryption"
       ],
-      "exactRecommendationIds": [
-        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7"
-      ],
+      "exactRecommendationIds": [],
       "candidateRecommendationIds": [
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-1-1-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-10-1-3",
@@ -23506,6 +23720,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-10-3-9",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-57-3-9-3",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-57-3-9-5",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-2-3-11-10",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-2-3-11-4",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-2-3-11-7",
@@ -23518,10 +23733,12 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-10-3-6",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-57-3-9-3",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-57-3-9-5",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-10",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-7",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-9"
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-9",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -23875,7 +24092,8 @@
         "vendor:windows-0183-javapermissions",
         "vendor:windows-0248-showsecuritywarningforpotentiallyunsafefiles",
         "vendor:windows-0266-javapermissions",
-        "vendor:windows-0267-javapermissions"
+        "vendor:windows-0267-javapermissions",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb"
       ]
     },
     {
@@ -24025,7 +24243,8 @@
         "vendor:windows-0120-automaticpromptingforfiledownloads",
         "vendor:windows-0121-automaticpromptingforfiledownloads",
         "vendor:windows-0214-automaticpromptingforfiledownloads",
-        "vendor:windows-0215-automaticpromptingforfiledownloads"
+        "vendor:windows-0215-automaticpromptingforfiledownloads",
+        "vendor:windows-0364-machineidentityisolation"
       ]
     },
     {
@@ -24358,15 +24577,21 @@
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
         "vendor:windows-0362-credentialguard",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
         "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
       ]
@@ -24738,8 +24963,18 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0362-credentialguard",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
         "vendor:windows-0374-enablelogsuccessconnections",
         "vendor:windows-0376-enablelogdroppedpackets",
@@ -24750,18 +24985,27 @@
         "vendor:windows-0388-enablelogdroppedpackets",
         "vendor:windows-0389-logmaxfilesize",
         "vendor:windows-0394-enablelogsuccessconnections",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
-        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
+        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -24880,7 +25124,6 @@
         "certificates",
         "cloud_sync",
         "device_attestation_posture",
-        "encryption",
         "exploit_mitigation",
         "external_media",
         "firewall",
@@ -24985,17 +25228,6 @@
         "vendor:windows-0328-allowdirectmemoryaccess",
         "vendor:windows-0332-allowfullscanremovabledrivescanning",
         "vendor:windows-0333-allowonaccessprotection",
-        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
-        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
-        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
-        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
-        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
-        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
-        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
-        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
-        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
-        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
-        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0349-cloudextendedtimeout",
         "vendor:windows-0350-disablelocaladminmerge",
         "vendor:windows-0351-enableconvertwarntoblock",
@@ -25006,13 +25238,11 @@
         "vendor:windows-0358-quickscanincludeexclusions",
         "vendor:windows-0361-configuresystemguardlaunch",
         "vendor:windows-0363-enablevirtualizationbasedsecurity",
-        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0365-requireplatformsecurityfeatures",
         "vendor:windows-0366-devicepasswordenabled",
         "vendor:windows-0367-devicepasswordhistory",
         "vendor:windows-0368-mindevicepasswordlength",
         "vendor:windows-0369-deviceenumerationpolicy",
-        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0393-allowlocalpolicymerge",
         "vendor:windows-0395-allowlocalipsecpolicymerge",
         "vendor:windows-0396-pkinithashalgorithmconfiguration",
@@ -25020,15 +25250,7 @@
         "vendor:windows-0398-pkinithashalgorithmsha384",
         "vendor:windows-0399-pkinithashalgorithmsha512",
         "vendor:windows-0400-pkinithashalgorithmsha1pkinithashalgorithmsha1",
-        "vendor:windows-0401-auditclientdoesnotsupportencryption",
-        "vendor:windows-0402-auditclientdoesnotsupportsigning",
-        "vendor:windows-0404-authratelimiterdelayinms",
-        "vendor:windows-0405-enableauthratelimiter",
-        "vendor:windows-0410-auditserverdoesnotsupportencryption",
-        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0412-enableinsecureguestlogons",
-        "vendor:windows-0416-requireencryption",
-        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0419-interactivelogonmachineinactivitylimit",
         "vendor:windows-0421-microsoftnetworkclientdigitallysigncommunication",
         "vendor:windows-0422-microsoftnetworkclientsendunencryptedpasswordtot",
@@ -25055,7 +25277,6 @@
         "vendor:windows-0450-notifypasswordreuse",
         "vendor:windows-0451-notifyunsafeapp",
         "vendor:windows-0452-serviceenabled",
-        "vendor:windows-0453-enablesudo",
         "vendor:windows-0454-configurexboxaccessorymanagementservicestartupmo",
         "vendor:windows-0455-configurexboxliveauthmanagerservicestartupmode",
         "vendor:windows-0456-configurexboxlivegamesaveservicestartupmode",
@@ -25082,8 +25303,7 @@
         "vendor:windows-0477-allowautoconnecttowifisensehotspots",
         "vendor:windows-0478-allowinternetsharing",
         "vendor:windows-0479-facialfeaturesuseenhancedantispoofing",
-        "vendor:windows-0480-allowwindowsinkworkspace",
-        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
+        "vendor:windows-0480-allowwindowsinkworkspace"
       ],
       "candidateRecommendationIds": []
     },
@@ -25405,6 +25625,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-1",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-2",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-3",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-11",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-15",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-16",
@@ -25637,6 +25858,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-3",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-11",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-15",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-16",
@@ -25845,6 +26067,17 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0362-credentialguard",
         "vendor:windows-0374-enablelogsuccessconnections",
         "vendor:windows-0376-enablelogdroppedpackets",
@@ -25855,14 +26088,19 @@
         "vendor:windows-0388-enablelogdroppedpackets",
         "vendor:windows-0389-logmaxfilesize",
         "vendor:windows-0394-enablelogsuccessconnections",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
         "vendor:windows-0403-auditinsecureguestlogon",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
         "vendor:windows-0413-enablemailslots",
+        "vendor:windows-0416-requireencryption",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
-        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
+        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -26301,7 +26539,10 @@
       ],
       "conceptIds": [],
       "exactRecommendationIds": [],
-      "candidateRecommendationIds": []
+      "candidateRecommendationIds": [
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter"
+      ]
     },
     {
       "id": "windows-relution-native-windows-email-outgoingmailserverdomain",
@@ -26336,7 +26577,8 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-3",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-4",
-        "vendor:windows-0403-auditinsecureguestlogon"
+        "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0405-enableauthratelimiter"
       ]
     },
     {
@@ -26573,6 +26815,7 @@
         "vendor:windows-0006-configuresmbv1server",
         "vendor:windows-0030-manageprocessingofqueuespecificfiles",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect"
@@ -27323,7 +27566,8 @@
         "vendor:windows-0052-configuresolicitedremoteassistance",
         "vendor:windows-0065-specifythemaximumlogfilesizekb",
         "vendor:windows-0067-specifythemaximumlogfilesizekb",
-        "vendor:windows-0069-specifythemaximumlogfilesizekb"
+        "vendor:windows-0069-specifythemaximumlogfilesizekb",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -27597,7 +27841,8 @@
         "vendor:windows-0222-enabledraggingofcontentfromdifferentdomainsacros",
         "vendor:windows-0223-enabledraggingofcontentfromdifferentdomainsacros",
         "vendor:windows-0224-enabledraggingofcontentfromdifferentdomainswithi",
-        "vendor:windows-0225-enabledraggingofcontentfromdifferentdomainswithi"
+        "vendor:windows-0225-enabledraggingofcontentfromdifferentdomainswithi",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -28313,7 +28558,8 @@
         "vendor:windows-0052-configuresolicitedremoteassistance",
         "vendor:windows-0065-specifythemaximumlogfilesizekb",
         "vendor:windows-0067-specifythemaximumlogfilesizekb",
-        "vendor:windows-0069-specifythemaximumlogfilesizekb"
+        "vendor:windows-0069-specifythemaximumlogfilesizekb",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -29243,7 +29489,9 @@
         "vendor:windows-0290-configurethetransmissionoftheuserspasswordinthec",
         "vendor:windows-0294-allowbasicauthentication",
         "vendor:windows-0297-allowbasicauthentication",
-        "vendor:windows-0299-disallowwinrmfromstoringrunascredentials"
+        "vendor:windows-0299-disallowwinrmfromstoringrunascredentials",
+        "vendor:windows-0364-machineidentityisolation",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -30977,6 +31225,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-3",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-4",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-5",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-14",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-38-2",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-53-1-1",
@@ -31001,6 +31250,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-3",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-5",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-14",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-38-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-53-1-1",
@@ -31019,7 +31269,9 @@
         "vendor:windows-0170-javapermissions",
         "vendor:windows-0176-javapermissions",
         "vendor:windows-0226-includelocalpathwhenuserisuploadingfilestoaserve",
-        "vendor:windows-0227-includelocaldirectorypathwhenuploadingfilestoase"
+        "vendor:windows-0227-includelocaldirectorypathwhenuploadingfilestoase",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning"
       ]
     },
     {
@@ -31834,7 +32086,8 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-57-2-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-10-57-3-9-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-8",
-        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-3"
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-2-3-11-3",
+        "vendor:windows-0405-enableauthratelimiter"
       ]
     },
     {
@@ -32015,6 +32268,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-3",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-4",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-5",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-14",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-38-2",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-53-1-1",
@@ -32035,6 +32289,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-3",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-5",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-14",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-38-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-53-1-1",
@@ -32046,7 +32301,9 @@
         "vendor:windows-0014-turnoffmulticastnameresolution",
         "vendor:windows-0045-turnoffdownloadingofprintdriversoverhttp",
         "vendor:windows-0132-includelocalpathwhenuserisuploadingfilestoaserve",
-        "vendor:windows-0226-includelocalpathwhenuserisuploadingfilestoaserve"
+        "vendor:windows-0226-includelocalpathwhenuserisuploadingfilestoaserve",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning"
       ]
     },
     {
@@ -32779,6 +33036,7 @@
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-4",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-5",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-6",
+        "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-7-2",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-29-1",
         "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-9-31-1-1",
@@ -32838,6 +33096,7 @@
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-4",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-5",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-6",
+        "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-7-2",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-29-1",
         "cis:cis-microsoft-windows-11-standalone-5-0-0-18-9-35-6-1",
@@ -32871,7 +33130,8 @@
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0414-maxsmb2dialect",
-        "vendor:windows-0415-minsmb2dialect"
+        "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0416-requireencryption"
       ]
     },
     {
@@ -33236,7 +33496,9 @@
         "vendor:windows-0290-configurethetransmissionoftheuserspasswordinthec",
         "vendor:windows-0294-allowbasicauthentication",
         "vendor:windows-0297-allowbasicauthentication",
-        "vendor:windows-0299-disallowwinrmfromstoringrunascredentials"
+        "vendor:windows-0299-disallowwinrmfromstoringrunascredentials",
+        "vendor:windows-0364-machineidentityisolation",
+        "vendor:windows-0417-backupdirectory"
       ]
     },
     {
@@ -34074,6 +34336,7 @@
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
         "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
       ]
@@ -35992,7 +36255,8 @@
       "exactRecommendationIds": [],
       "candidateRecommendationIds": [
         "cis:cis-microsoft-defender-antivirus-1-0-0-1-6-1-6",
-        "cis:cis-microsoft-defender-antivirus-1-0-0-1-6-1-9"
+        "cis:cis-microsoft-defender-antivirus-1-0-0-1-6-1-9",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded"
       ]
     },
     {
@@ -38306,8 +38570,21 @@
         "vendor:windows-0326-preventsmartscreenpromptoverride",
         "vendor:windows-0327-preventsmartscreenpromptoverrideforfiles",
         "vendor:windows-0335-allowscanningofalldownloadedfilesandattachments",
+        "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+        "vendor:windows-0338-blockwin32apicallsfromofficemacros",
+        "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
+        "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+        "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+        "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+        "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
+        "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+        "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+        "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+        "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
         "vendor:windows-0362-credentialguard",
+        "vendor:windows-0364-machineidentityisolation",
         "vendor:windows-0370-allowwindowsspotlightuser",
+        "vendor:windows-0371-allowwindowsconsumerfeatures",
         "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
         "vendor:windows-0374-enablelogsuccessconnections",
         "vendor:windows-0376-enablelogdroppedpackets",
@@ -38318,18 +38595,27 @@
         "vendor:windows-0388-enablelogdroppedpackets",
         "vendor:windows-0389-logmaxfilesize",
         "vendor:windows-0394-enablelogsuccessconnections",
+        "vendor:windows-0401-auditclientdoesnotsupportencryption",
+        "vendor:windows-0402-auditclientdoesnotsupportsigning",
         "vendor:windows-0403-auditinsecureguestlogon",
+        "vendor:windows-0404-authratelimiterdelayinms",
+        "vendor:windows-0405-enableauthratelimiter",
         "vendor:windows-0406-enablemailslots",
         "vendor:windows-0407-maxsmb2dialect",
         "vendor:windows-0408-minsmb2dialect",
         "vendor:windows-0409-auditinsecureguestlogon",
+        "vendor:windows-0410-auditserverdoesnotsupportencryption",
+        "vendor:windows-0411-auditserverdoesnotsupportsigning",
         "vendor:windows-0413-enablemailslots",
         "vendor:windows-0414-maxsmb2dialect",
         "vendor:windows-0415-minsmb2dialect",
+        "vendor:windows-0417-backupdirectory",
         "vendor:windows-0443-configuremicrosoftdefendersmartscreen",
         "vendor:windows-0444-preventbypassingmicrosoftdefendersmartscreenprom",
+        "vendor:windows-0453-enablesudo",
         "vendor:windows-0481-configurewindowsreadyprintdriverranking",
-        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation"
+        "vendor:windows-0482-disableinternetexplorer11launchviacomautomation",
+        "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
       ]
     },
     {
@@ -39003,7 +39289,8 @@
         "vendor:windows-0120-automaticpromptingforfiledownloads",
         "vendor:windows-0121-automaticpromptingforfiledownloads",
         "vendor:windows-0214-automaticpromptingforfiledownloads",
-        "vendor:windows-0215-automaticpromptingforfiledownloads"
+        "vendor:windows-0215-automaticpromptingforfiledownloads",
+        "vendor:windows-0364-machineidentityisolation"
       ]
     },
     {
@@ -72150,10 +72437,7 @@
         "Enabled"
       ],
       "conceptIds": [],
-      "exactRecommendationIds": [
-        "cis:cis-apple-macos-15-sequoia-2-0-0-2-6-6",
-        "cis:cis-apple-macos-26-tahoe-1-0-0-2-6-6"
-      ],
+      "exactRecommendationIds": [],
       "candidateRecommendationIds": []
     },
     {
@@ -72176,12 +72460,30 @@
       ]
     },
     {
-      "id": "macos-relution-native-macos-file-vault-enabled-fdefilevaultoptions-dontallowfdedisable",
+      "id": "macos-relution-native-macos-file-vault-enabled-fdefilevault-enable",
       "platform": "MACOS",
       "kind": "relution-native",
       "target": "MACOS_FILE_VAULT",
       "fieldPaths": [
         "enabled",
+        "fdeFileVault.enable"
+      ],
+      "labels": [],
+      "conceptIds": [],
+      "exactRecommendationIds": [
+        "cis:cis-apple-macos-15-sequoia-2-0-0-2-6-6",
+        "cis:cis-apple-macos-26-tahoe-1-0-0-2-6-6"
+      ],
+      "candidateRecommendationIds": []
+    },
+    {
+      "id": "macos-relution-native-macos-file-vault-enabled-fdefilevault-enable-fdefilevaultoptions-dontallowfdedisable",
+      "platform": "MACOS",
+      "kind": "relution-native",
+      "target": "MACOS_FILE_VAULT",
+      "fieldPaths": [
+        "enabled",
+        "fdeFileVault.enable",
         "fdeFileVaultOptions.dontAllowFDEDisable"
       ],
       "labels": [],
@@ -144016,12 +144318,20 @@
       "platform": "WINDOWS",
       "title": "Ensure 'Require Encryption' is set to 'Enabled'",
       "semanticConceptIds": [
-        "encryption"
+        "encryption",
+        "network_connectivity"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-bitlocker-requiredeviceencryption"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-bitlocker-requiredeviceencryption",
+        "windows-relution-native-windows-local-device-security-clientdigitallysigncommunicationserveragrees",
+        "windows-relution-native-windows-local-device-security-serverdigitallysigncommunicationclientagrees",
+        "windows-relution-native-windows-bitlocker-allowwarningforotherdiskencryption",
+        "windows-relution-native-windows-bitlocker-removabledrivesrequireencryption",
+        "windows-relution-native-windows-bitlocker-encryptiontypeforosdrives-fixeddrivesencryptiontype-removabledrivesencryptiontype",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-network-proxy-useproxyserver-proxyserver-proxyserverport"
+      ]
     },
     {
       "source": "cis",
@@ -154111,12 +154421,20 @@
       "platform": "WINDOWS",
       "title": "Ensure 'Require Encryption' is set to 'Enabled'",
       "semanticConceptIds": [
-        "encryption"
+        "encryption",
+        "network_connectivity"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-bitlocker-requiredeviceencryption"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-bitlocker-requiredeviceencryption",
+        "windows-relution-native-windows-local-device-security-clientdigitallysigncommunicationserveragrees",
+        "windows-relution-native-windows-local-device-security-serverdigitallysigncommunicationclientagrees",
+        "windows-relution-native-windows-bitlocker-allowwarningforotherdiskencryption",
+        "windows-relution-native-windows-bitlocker-removabledrivesrequireencryption",
+        "windows-relution-native-windows-bitlocker-encryptiontypeforosdrives-fixeddrivesencryptiontype-removabledrivesencryptiontype",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-network-proxy-useproxyserver-proxyserver-proxyserverport"
+      ]
     },
     {
       "source": "cis",
@@ -159824,7 +160142,7 @@
         "permissions_privacy"
       ],
       "exactTargetIds": [
-        "macos-relution-native-macos-file-vault-enabled"
+        "macos-relution-native-macos-file-vault-enabled-fdefilevault-enable"
       ],
       "candidateTargetIds": []
     },
@@ -162290,7 +162608,7 @@
         "mdm_strategy_selection"
       ],
       "exactTargetIds": [
-        "macos-relution-native-macos-file-vault-enabled"
+        "macos-relution-native-macos-file-vault-enabled-fdefilevault-enable"
       ],
       "candidateTargetIds": []
     },
@@ -164793,7 +165111,7 @@
         "permissions_privacy"
       ],
       "exactTargetIds": [
-        "macos-relution-native-macos-file-vault-enabled-fdefilevaultoptions-dontallowfdedisable"
+        "macos-relution-native-macos-file-vault-enabled-fdefilevault-enable-fdefilevaultoptions-dontallowfdedisable"
       ],
       "candidateTargetIds": []
     },
@@ -181186,12 +181504,21 @@
       "platform": "WINDOWS",
       "title": "Block execution of potentially obfuscated scripts",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "app_allowlist"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-app-control-appcontrolid-filebaseinfo",
+        "windows-relution-native-windows-custom-csp-installsyncml"
+      ]
     },
     {
       "source": "vendor",
@@ -181199,12 +181526,21 @@
       "platform": "WINDOWS",
       "title": "Block Win32 API calls from Office macros",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181212,12 +181548,21 @@
       "platform": "WINDOWS",
       "title": "Block Office communication application from creating child processes",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181225,12 +181570,21 @@
       "platform": "WINDOWS",
       "title": "Block all Office applications from creating child processes",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181238,12 +181592,21 @@
       "platform": "WINDOWS",
       "title": "Block JavaScript or VBScript from launching downloaded executable content",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "app_allowlist"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-script-script-content",
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-app-control-appcontrolid-filebaseinfo",
+        "windows-relution-native-windows-custom-csp-installsyncml"
+      ]
     },
     {
       "source": "vendor",
@@ -181251,12 +181614,22 @@
       "platform": "WINDOWS",
       "title": "Block untrusted and unsigned processes that run from USB",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "certificates",
+        "external_media"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-certificate-certificate-certificatetemplateforidentitycertificate-store",
+        "windows-relution-native-windows-bitlocker-removabledrivesencryptiontype-removabledrivesconfigurerecovery",
+        "windows-relution-native-windows-custom-csp-installsyncml"
+      ]
     },
     {
       "source": "vendor",
@@ -181264,12 +181637,21 @@
       "platform": "WINDOWS",
       "title": "Block Adobe Reader from creating child processes",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181277,12 +181659,21 @@
       "platform": "WINDOWS",
       "title": "Block credential stealing from the Windows local security authority subsystem",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181290,12 +181681,21 @@
       "platform": "WINDOWS",
       "title": "Block Office applications from creating executable content",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181303,12 +181703,21 @@
       "platform": "WINDOWS",
       "title": "Block Office applications from injecting code into other processes",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181316,12 +181725,21 @@
       "platform": "WINDOWS",
       "title": "Block executable content from email client and webmail",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -181550,12 +181968,23 @@
       "platform": "WINDOWS",
       "title": "Machine Identity Isolation",
       "semanticConceptIds": [
-        "cloud_sync"
+        "updates",
+        "passcode_authentication",
+        "certificates",
+        "network_connectivity",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-bitlocker-fixeddrivesactivedirectorybackupoption",
+        "windows-relution-native-windows-bitlocker-osdrivesactivedirectorybackupoption",
+        "windows-relution-native-windows-certificate-identitycertificateusage",
+        "windows-relution-native-windows-vpn-identitycertificateusage",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-hello-minimumpinlength-allowbiometricauthentication-usetpm",
+        "windows-relution-native-windows-passcode-minlength-quality-history-maxinactivitytime"
+      ]
     },
     {
       "source": "vendor",
@@ -181652,12 +182081,22 @@
       "platform": "WINDOWS",
       "title": "Allow Windows Consumer Features",
       "semanticConceptIds": [
-        "cloud_sync"
+        "updates",
+        "malware_protection",
+        "mdm_compliance",
+        "mdm_strategy_selection"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-companion-enabled-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -182137,12 +182576,22 @@
       "platform": "WINDOWS",
       "title": "Audit Client Does Not Support Encryption",
       "semanticConceptIds": [
-        "encryption"
+        "updates",
+        "malware_protection",
+        "encryption",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-local-device-security-clientdigitallysigncommunicationserveragrees",
+        "windows-relution-native-windows-local-device-security-serverdigitallysigncommunicationclientagrees",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-bitlocker-encryptiontypeforosdrives-fixeddrivesencryptiontype-removabledrivesencryptiontype",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -182150,12 +182599,22 @@
       "platform": "WINDOWS",
       "title": "Audit Client Does Not Support Signing",
       "semanticConceptIds": [
-        "cloud_sync"
+        "updates",
+        "malware_protection",
+        "mdm_compliance",
+        "mdm_strategy_selection"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-local-device-security-clientdigitallysigncommunicationserveragrees",
+        "windows-relution-native-windows-local-device-security-serverdigitallysigncommunicationclientagrees",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-companion-enabled-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -182185,12 +182644,22 @@
       "platform": "WINDOWS",
       "title": "Auth Rate Limiter Delay In Ms",
       "semanticConceptIds": [
-        "cloud_sync"
+        "updates",
+        "malware_protection",
+        "mdm_compliance",
+        "mdm_strategy_selection"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-email-outgoingmailserverauthrequired",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-companion-enabled-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -182198,12 +182667,21 @@
       "platform": "WINDOWS",
       "title": "Enable Auth Rate Limiter",
       "semanticConceptIds": [
-        "cloud_sync"
+        "updates",
+        "mdm_compliance",
+        "mdm_strategy_selection"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-email-outgoingmailserverauthrequired",
+        "windows-relution-native-windows-email-serverdeleteactiontype",
+        "windows-relution-native-windows-local-device-security-remoteserverexceptionsntlmauth",
+        "windows-relution-native-windows-email-outgoingmailserverenabled",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-companion-enabled-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -182300,12 +182778,22 @@
       "platform": "WINDOWS",
       "title": "Audit Server Does Not Support Encryption",
       "semanticConceptIds": [
-        "encryption"
+        "updates",
+        "malware_protection",
+        "encryption",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-bitlocker-encryptiontypeforosdrives-fixeddrivesencryptiontype-removabledrivesencryptiontype",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -182313,12 +182801,22 @@
       "platform": "WINDOWS",
       "title": "Audit Server Does Not Support Signing",
       "semanticConceptIds": [
-        "cloud_sync"
+        "updates",
+        "malware_protection",
+        "mdm_compliance",
+        "mdm_strategy_selection"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-threatseveredefaultaction",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-companion-enabled-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -182407,12 +182905,21 @@
       "platform": "WINDOWS",
       "title": "Require Encryption",
       "semanticConceptIds": [
-        "encryption"
+        "encryption",
+        "firewall",
+        "network_connectivity"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-bitlocker-requiredeviceencryption",
+        "windows-relution-native-windows-bitlocker-removabledrivesrequireencryption",
+        "windows-relution-native-windows-firewall-configureglobalproperties",
+        "windows-relution-native-windows-firewall-domainprofile-configureprofileproperties",
+        "windows-relution-native-windows-firewall-privateprofile-configureprofileproperties",
+        "windows-relution-native-windows-bitlocker-encryptiontypeforosdrives-fixeddrivesencryptiontype-removabledrivesencryptiontype",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-network-proxy-useproxyserver-proxyserver-proxyserverport"
+      ]
     },
     {
       "source": "vendor",
@@ -182420,12 +182927,22 @@
       "platform": "WINDOWS",
       "title": "Backup Directory",
       "semanticConceptIds": [
-        "cloud_sync"
+        "passcode_authentication",
+        "updates",
+        "encryption",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-bitlocker-fixeddrivesactivedirectorybackupoption",
+        "windows-relution-native-windows-bitlocker-osdrivesactivedirectorybackupoption",
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-bitlocker-fixeddrivesactivedirectorybackup",
+        "windows-relution-native-windows-bitlocker-fixeddrivesrequireactivedirectorybackup",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-hello-minimumpinlength-allowbiometricauthentication-usetpm",
+        "windows-relution-native-windows-passcode-minlength-quality-history-maxinactivitytime"
+      ]
     },
     {
       "source": "vendor",
@@ -182916,12 +183433,19 @@
       "platform": "WINDOWS",
       "title": "Enable Sudo",
       "semanticConceptIds": [
-        "cloud_sync"
+        "updates",
+        "mdm_compliance",
+        "mdm_strategy_selection"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-app-compliance-requiredapps",
+        "windows-relution-native-windows-companion-enabled-pollinterval-managewingetdependencies",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-restriction-allowmanualunenrollment-allowsettings"
+      ]
     },
     {
       "source": "vendor",
@@ -183324,12 +183848,21 @@
       "platform": "WINDOWS",
       "title": "Block process creations originating from PSExec and WMI commands",
       "semanticConceptIds": [
-        "malware_protection"
+        "updates",
+        "malware_protection",
+        "mdm_compliance"
       ],
-      "exactTargetIds": [
-        "windows-relution-native-windows-custom-csp-deletesyncml-enabled-installsyncml-name-wrapinatomic"
-      ],
-      "candidateTargetIds": []
+      "exactTargetIds": [],
+      "candidateTargetIds": [
+        "windows-relution-native-windows-update-releaseversion",
+        "windows-relution-native-windows-antivirus-cloudblocklevel",
+        "windows-relution-native-windows-antivirus-threathighdefaultaction",
+        "windows-relution-native-windows-antivirus-threatlowdefaultaction",
+        "windows-relution-native-windows-antivirus-threatmoderatedefaultaction",
+        "windows-relution-native-windows-antivirus-signatureupdateinterval-allowarchivescanning-realtimescandirection",
+        "windows-relution-native-windows-custom-csp-installsyncml",
+        "windows-relution-native-windows-companion-pollinterval-managewingetdependencies"
+      ]
     },
     {
       "source": "vendor",
@@ -184139,7 +184672,7 @@
   ],
   "summary": {
     "totalConcepts": 36,
-    "totalRelutionTargets": 5871,
+    "totalRelutionTargets": 5872,
     "totalRecommendations": 2810,
     "bySource": {
       "bsi": 278,

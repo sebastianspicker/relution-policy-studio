@@ -27,7 +27,7 @@ export function DangerSettings({ controller }: { readonly controller: EditorCont
   return (
     <section className="settings-section settings-danger" id="settings-danger">
       <h2>Danger zone</h2>
-      <p className="settings-hint">Permanently removes all local policy data. This cannot be undone.</p>
+      <p className="settings-hint">Removes all policies from the draft. Undo brings them back; saving writes the empty workspace.</p>
       {confirming ? (
         <div className="settings-field-row">
           <button type="button" className="btn-danger" onClick={clearWorkspace}>Yes, clear workspace</button>

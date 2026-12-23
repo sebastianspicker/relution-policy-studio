@@ -12,9 +12,18 @@ import {
   inspectorPolicy,
 } from './inspectors.mjs'
 
+function referenceUnavailable(state) {
+  return `<h1>Reference profile unavailable</h1><p>CampusWeave could not load the local reference profile.</p><button class="button primary" data-action="retry-start" ${state.busy ? 'disabled' : ''}>Retry loading reference profile</button>`
+}
+
+function storedDraftUnavailable(state) {
+  const disabled = state.busy ? 'disabled' : ''
+  return `<h1>Saved draft not opened</h1><p>The local compiler could not check the draft saved in this browser. The draft is unchanged.</p><div class="button-row"><button class="button primary" data-action="retry-start" ${disabled}>Try again</button><button class="button secondary" data-action="use-reference" ${disabled}>Replace the draft with the reference</button></div>`
+}
+
 function emptyLoading(state) {
   if (state.error) {
-    return `<section class="loading-state" aria-live="polite"><span class="loading-error-icon">${icon('warning')}</span><h1>Reference profile unavailable</h1><p>CampusWeave could not load the local reference profile.</p><button class="button primary" data-action="retry-reference" ${state.busy ? 'disabled' : ''}>Retry loading reference profile</button></section>`
+    return `<section class="loading-state" aria-live="polite"><span class="loading-error-icon">${icon('warning')}</span>${state.storedDraft ? storedDraftUnavailable(state) : referenceUnavailable(state)}</section>`
   }
   return `<section class="loading-state" aria-live="polite"><div class="loader"></div><h1>Opening the university profile</h1><p>The local compiler is checking the commit-safe reference package.</p></section>`
 }
@@ -63,10 +72,10 @@ function renderInstitution(state) {
   return `<section class="screen">
     ${pageHeader('Define the institution', 'Use a neutral namespace and label. Target organization identifiers do not belong in this profile.')}
     <form class="form-sheet" data-form="institution">
-      <label><span>Institution name</span><input data-institution-field name="institution_label" maxlength="200" pattern=".*[^ ].*" title="Enter a nonblank institution name" required value="${escapeHtml(draft.institution_label)}" autocomplete="off" ${state.busy ? 'disabled' : ''}><small>Human-readable label used throughout the portable design. Do not enter secrets or target identifiers.</small></label>
-      <label><span>Institution code</span><input data-institution-field name="institution_code" maxlength="48" pattern="[a-z0-9](?:[a-z0-9]|-)*" required value="${escapeHtml(draft.institution_code)}" autocomplete="off" spellcheck="false" ${state.busy ? 'disabled' : ''}><small>Lowercase namespace used to rebind every institution-owned policy and workflow ID.</small></label>
+      <label><span>Institution name</span><input id="institution-label" data-institution-field name="institution_label" maxlength="200" pattern=".*[^ ].*" title="Enter a nonblank institution name" required value="${escapeHtml(draft.institution_label)}" autocomplete="off" ${state.busy ? 'disabled' : ''}><small>Human-readable label used throughout the portable design. Do not enter secrets or target identifiers.</small></label>
+      <label><span>Institution code</span><input id="institution-code" data-institution-field name="institution_code" maxlength="48" pattern="[a-z0-9](?:[a-z0-9]|-)*" required value="${escapeHtml(draft.institution_code)}" autocomplete="off" spellcheck="false" ${state.busy ? 'disabled' : ''}><small>Lowercase namespace used to rebind every institution-owned policy and workflow ID.</small></label>
       <div class="form-boundary"><span>${icon('lock')}</span><p><strong>Commit-safe only</strong>No URL, organization UUID, user data, or credential field can be added through this interface.</p></div>
-      <div class="form-actions"><button class="button primary" type="submit" ${state.busy ? 'disabled' : ''}>Save institution</button><p class="form-status ${dirty ? 'is-dirty' : ''}" data-form-status role="status">${dirty ? 'Unsaved changes. Save the institution before continuing.' : 'Institution matches the validated local draft.'}</p></div>
+      <div class="form-actions"><button id="institution-save" class="button primary" type="submit" ${state.busy ? 'disabled' : ''}>Save institution</button><p class="form-status ${dirty ? 'is-dirty' : ''}" data-form-status role="status">${dirty ? 'Unsaved changes. Save the institution before continuing.' : 'Institution matches the validated local draft.'}</p></div>
     </form>
   </section>`
 }

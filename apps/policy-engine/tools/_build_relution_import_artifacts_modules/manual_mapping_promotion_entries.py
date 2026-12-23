@@ -73,7 +73,8 @@ def validated_manual_mapping_platform(
     platform = normalize_policy_platform(str(recommendation.get("platform", "")))
     if normalize_policy_platform(str(entry.get("platform", platform))) != platform:
         errors.append(f"entry {index}: platform does not match recommendation")
-    if str(recommendation.get("relutionMapping", {}).get("status", "none")) == "exact":
+    mapping = recommendation.get("relutionMapping", {})
+    if mapping.get("statusBeforePromotion", mapping.get("status", "none")) == "exact":
         errors.append(f"entry {index}: recommendation is already exact")
     return platform
 

@@ -21,7 +21,7 @@ export function GeneratedFields(props: {
         </p>
       ) : null}
       {fieldTree.map((node) => (
-        <GeneratedFieldNode key={node.field.path} node={node} details={props.details} onChange={props.onChange} nested={false} keyPrefix="" />
+        <GeneratedFieldNode key={node.field.path} node={node} details={props.details} onChange={props.onChange} nested={false} />
       ))}
     </div>
   );

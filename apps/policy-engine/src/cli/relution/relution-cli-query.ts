@@ -1,6 +1,6 @@
 /** Builds Relution inventory and audit query options from CLI arguments. */
 import { applyRelutionDeviceQueryOptions, requireRelutionDeviceSortField, unsupportedRelutionDeviceSortFieldMessage } from "../../integrations/relution/relution-device-query.js";
-import type { RelutionDeviceQueryInput } from "../../integrations/relution/relution-api-types.js";
+import type { RelutionAssessmentOptions, RelutionDeviceQueryInput } from "../../integrations/relution/relution-api-types.js";
 import { optionalBoolean, optionalCsv, optionalInteger, optionalString, type RelutionCliArgs } from "./relution-cli-options.js";
 
 export function queryFromArgs(args: RelutionCliArgs): RelutionDeviceQueryInput {
@@ -23,7 +23,19 @@ export function queryFromArgs(args: RelutionCliArgs): RelutionDeviceQueryInput {
   });
 }
 
-export function expectedPoliciesFromArgs(args: RelutionCliArgs): Record<string, string[]> | undefined {
+/** The thresholds and expected policies that audit and assess share. */
+export function assessmentOptionsFromArgs(args: RelutionCliArgs): RelutionAssessmentOptions {
+  const expectedPoliciesByPlatform = expectedPoliciesFromArgs(args);
+  const inactiveWarningDays = optionalInteger(args, "inactive-warning-days");
+  const inactiveProblemDays = optionalInteger(args, "inactive-problem-days");
+  return {
+    ...(expectedPoliciesByPlatform === undefined ? {} : { expectedPoliciesByPlatform }),
+    ...(inactiveWarningDays === undefined ? {} : { inactiveWarningDays }),
+    ...(inactiveProblemDays === undefined ? {} : { inactiveProblemDays }),
+  };
+}
+
+function expectedPoliciesFromArgs(args: RelutionCliArgs): Record<string, string[]> | undefined {
   const values = optionalCsv(args, "expected-policy");
   if (values === undefined) return undefined;
   const result = Object.create(null) as Record<string, string[]>;

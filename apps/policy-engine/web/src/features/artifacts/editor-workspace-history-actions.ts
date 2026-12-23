@@ -12,13 +12,13 @@ export function createWorkspaceHistoryActions(input: WorkspaceHistoryActionsInpu
   function restoreHistoryEntry(entry: WorkspaceHistoryEntry, status: string): void {
     if (!input.requestGuard.recordEdit()) { input.setActionErrorStatus("A server workspace mutation is in progress"); return; }
     input.setState((current) => current === undefined ? current : { ...current, workspace: entry.workspace });
-    input.setSelection(entry.selection); input.setIsDirty(entry.isDirty); input.setHasFreshBuild(false); input.setActionSuccessStatus(status);
+    input.setSelection(entry.selection); input.setIsDirty(entry.isDirty); input.setActionSuccessStatus(status);
   }
   function clearWorkspace(): void {
     if (input.currentWorkspace.policies.length === 0 && !input.isDirty) return;
     if (!input.requestGuard.recordEdit()) { input.setActionErrorStatus("A server workspace mutation is in progress"); return; }
     input.pushUndoState(); input.setState((current) => current === undefined ? current : { ...current, workspace: { ...current.workspace, report: {}, policies: [] } });
-    input.setSelection(undefined); input.setIsDirty(true); input.setHasFreshBuild(false); input.setActionSuccessStatus("Cleared workspace");
+    input.setSelection(undefined); input.setIsDirty(true); input.setActionSuccessStatus("Cleared workspace");
   }
   function undoWorkspace(): void {
     if (!input.requestGuard.canEditWorkspace()) { input.setActionErrorStatus("A server workspace mutation is in progress"); return; }

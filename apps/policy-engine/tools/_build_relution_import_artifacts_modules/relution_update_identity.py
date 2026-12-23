@@ -33,11 +33,6 @@ def relution_mapping_update_reason(classification: str, confidence_tier: str) ->
     """Explain why a mapping update row is safe, parameterized, or manual."""
     if confidence_tier == "safe-retain":
         return "Mapping targets and values are stable; only semantic or evidence metadata changed."
-    if confidence_tier == "safe-mechanical-update":
-        return (
-            "Exact mapping target and field paths are stable, and value changes are "
-            "type-compatible."
-        )
     if confidence_tier == "parameter-needed":
         return "Recommendation remains parameterized; local values or evidence are required."
     if confidence_tier == "gap-or-parser-work":

@@ -1,5 +1,5 @@
 /** Coordinates workspace request epochs so stale responses cannot overwrite newer edits. */
-export type WorkspaceRequest = { readonly revision: number; readonly intent: number };
+export type WorkspaceRequest = { readonly revision: number; readonly selection: number; readonly intent: number };
 export type ActivityRequest = { readonly intent: number };
 
 /**
@@ -11,19 +11,35 @@ export class WorkspaceRequestGuard {
   private workspaceIntentValue = 0;
   private exclusiveMutationIntent: number | undefined;
   private buildActivityIntent = 0;
+  private saving = false;
   private selectionValue: string | undefined;
+  private selectionRevision = 0;
 
+  get isSaving(): boolean { return this.saving; }
   get revision(): number { return this.revisionValue; }
-  begin(): WorkspaceRequest { return { revision: this.revisionValue, intent: ++this.workspaceIntentValue }; }
-  isCurrent(request: WorkspaceRequest): boolean { return this.revisionValue === request.revision && this.workspaceIntentValue === request.intent; }
+  begin(): WorkspaceRequest { return { revision: this.revisionValue, selection: this.selectionRevision, intent: ++this.workspaceIntentValue }; }
+  isCurrent(request: WorkspaceRequest): boolean { return this.revisionValue === request.revision && this.selectionRevision === request.selection && this.workspaceIntentValue === request.intent; }
   beginExclusiveMutation(): WorkspaceRequest | undefined {
-    if (this.exclusiveMutationIntent !== undefined) return undefined;
+    if (this.exclusiveMutationIntent !== undefined || this.saving) return undefined;
     const request = this.begin();
     this.exclusiveMutationIntent = request.intent;
     return request;
   }
   isExclusiveCurrent(request: WorkspaceRequest): boolean { return this.exclusiveMutationIntent === request.intent; }
-  isApplicable(request: WorkspaceRequest): boolean { return this.isCurrent(request) || this.isExclusiveCurrent(request); }
+  /** Whether the draft is still the one the request was started with. Selecting something else is not an edit. */
+  isUnedited(request: WorkspaceRequest): boolean { return this.revisionValue === request.revision; }
+  /** Only one save runs at a time: a second one would send the revision the first is about to replace. */
+  beginSave(): boolean {
+    if (this.saving) return false;
+    this.saving = true;
+    return true;
+  }
+  /** Results for the previous selection must not land on the new one, but selecting is not an edit of the draft. */
+  synchronizeSelection(selection: string): void {
+    if (this.selectionValue !== undefined && this.selectionValue !== selection) this.selectionRevision += 1;
+    this.selectionValue = selection;
+  }
+  finishSave(): void { this.saving = false; }
   finishExclusiveMutation(request: WorkspaceRequest): void {
     if (this.isExclusiveCurrent(request)) this.exclusiveMutationIntent = undefined;
   }
@@ -34,9 +50,5 @@ export class WorkspaceRequestGuard {
     if (!this.canEditWorkspace()) return false;
     this.revisionValue += 1;
     return true;
-  }
-  synchronizeSelection(selection: string): void {
-    if (this.selectionValue !== undefined && this.selectionValue !== selection) this.recordEdit();
-    this.selectionValue = selection;
   }
 }

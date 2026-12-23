@@ -4,20 +4,13 @@ import { queryRelutionDevices } from "../../integrations/relution/relution-devic
 import type { HttpServiceTransportOptions } from "../../platform/network/http-service-transport.js";
 import { writeRelutionReport } from "../../integrations/relution/relution-reports.js";
 import { connectionFromArgs } from "./relution-cli-connection.js";
-import { optionalInteger, optionalString, type RelutionCliArgs } from "./relution-cli-options.js";
+import { optionalString, type RelutionCliArgs } from "./relution-cli-options.js";
 import { absoluteReportPaths, printJson, printReportPaths, warnIfDeviceQueryIncomplete } from "./relution-cli-output.js";
-import { expectedPoliciesFromArgs, queryFromArgs } from "./relution-cli-query.js";
+import { assessmentOptionsFromArgs, queryFromArgs } from "./relution-cli-query.js";
 
 export async function runRelutionAuditCommand(args: RelutionCliArgs, transportOptions: HttpServiceTransportOptions): Promise<void> {
   const connection = connectionFromArgs(args);
-  const auditOptions: Parameters<typeof auditRelutionDevices>[2] = {};
-  const expectedPoliciesByPlatform = expectedPoliciesFromArgs(args);
-  const inactiveWarningDays = optionalInteger(args, "inactive-warning-days");
-  const inactiveProblemDays = optionalInteger(args, "inactive-problem-days");
-  if (expectedPoliciesByPlatform !== undefined) auditOptions.expectedPoliciesByPlatform = expectedPoliciesByPlatform;
-  if (inactiveWarningDays !== undefined) auditOptions.inactiveWarningDays = inactiveWarningDays;
-  if (inactiveProblemDays !== undefined) auditOptions.inactiveProblemDays = inactiveProblemDays;
-
+  const auditOptions = assessmentOptionsFromArgs(args);
   const output = await auditRelutionDevices(connection, queryFromArgs(args), auditOptions, {
     query: (activeConnection, query) => queryRelutionDevices(activeConnection, query, transportOptions),
   });
@@ -31,8 +24,8 @@ export async function runRelutionAuditCommand(args: RelutionCliArgs, transportOp
   console.log(`Devices: ${String(output.report.summary.totalDevices)}`);
   console.log(`Issues: ${String(output.report.summary.issue)}`);
   console.log(`Missing policy: ${String(output.report.summary.missingPolicy)}`);
-  console.log(`Inactive ${String(inactiveWarningDays ?? 30)}+: ${String(output.report.summary.inactiveWarning)}`);
-  console.log(`Inactive ${String(inactiveProblemDays ?? 90)}+: ${String(output.report.summary.inactiveProblem)}`);
+  console.log(`Inactive ${String(auditOptions.inactiveWarningDays ?? 30)}+: ${String(output.report.summary.inactiveWarning)}`);
+  console.log(`Inactive ${String(auditOptions.inactiveProblemDays ?? 90)}+: ${String(output.report.summary.inactiveProblem)}`);
   if (files !== undefined && workspace !== undefined) {
     printReportPaths(workspace, files);
   }

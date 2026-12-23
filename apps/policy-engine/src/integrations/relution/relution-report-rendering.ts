@@ -1,5 +1,6 @@
 /** Redacts persisted report data and renders the operator-safe markdown view. */
 import type { RelutionAssessmentReport } from "./relution-api-types.js";
+import type { RelutionAssessmentScope } from "../../contracts/relution-assessment.js";
 
 export function renderRelutionMarkdownReport(report: RelutionAssessmentReport): string {
   const lines = reportHeader(report);
@@ -24,12 +25,22 @@ function reportHeader(report: RelutionAssessmentReport): string[] {
     "# Relution Compliance Report", "", `Generated: ${report.generatedAt}`, "Server: [redacted]", "", "## Summary", "",
     `- Devices: ${String(report.summary.totalDevices)}`,
     `- Assessed: ${String(report.completeness.assessedCount)}${assessedTotal}`,
-    `- Coverage: ${report.completeness.status}`,
+    `- Coverage: ${report.completeness.status}${report.scope === undefined ? "" : " for the filtered devices only"}`,
+    ...(report.scope === undefined ? [] : [`- Filters: ${scopeText(report.scope)}`]),
     `- Compliant: ${String(report.summary.compliant)}`,
     `- Issues: ${String(report.summary.issue)}`,
     `- Not checkable: ${String(report.summary.notCheckable)}`,
     "", "## Device Findings", "",
   ];
+}
+
+function scopeText(scope: RelutionAssessmentScope): string {
+  const lists = [["platform", scope.platforms], ["status", scope.statuses], ["ownership", scope.ownerships]] as const;
+  return [
+    ...lists.flatMap(([label, values]) => values === undefined ? [] : [`${label} ${values.map(markdownText).join(", ")}`]),
+    ...(scope.search === true ? ["a search text"] : []),
+    ...(scope.offset === undefined ? [] : [`without the first ${String(scope.offset)} devices`]),
+  ].join("; ");
 }
 
 function appendDeviceFindings(lines: string[], entry: RelutionAssessmentReport["devices"][number]): void {

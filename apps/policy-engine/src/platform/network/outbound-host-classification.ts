@@ -62,6 +62,9 @@ export function isBlockedServiceAddress(address: string): boolean {
   return true;
 }
 
+/** Error code of a request that ended because its host has such an address. */
+export const BLOCKED_ADDRESS_CODE = "ERR_BLOCKED_SERVICE_ADDRESS";
+
 export function blockedServiceAddressReason(serviceName: string, address: string): string {
-  return `${serviceName} host resolves to a blocked local/private address (${address}); use --allow-local-service-hosts only for local Docker or lab targets`;
+  return `${serviceName} host resolves to a private or local address (${address}). The studio does not contact such addresses; the rexp command line does with --allow-local-service-hosts, for local Docker or lab targets only`;
 }

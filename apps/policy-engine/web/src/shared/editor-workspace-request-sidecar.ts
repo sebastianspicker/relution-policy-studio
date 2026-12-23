@@ -1,4 +1,5 @@
 /** Serializes sidecar artifact mutations and exposes their request operations. */
+import { errorMessage } from "./editor-action-failure.js";
 import type { WorkspaceRequestGuard } from "./editor-workspace-request-guard.js";
 import { beginSidecarMutation, finishSidecarMutation, isCurrentSidecarMutation } from "./editor-workspace-request-orthogonal.js";
 import type { JsonRecord } from "./editor-contracts.js";
@@ -28,7 +29,7 @@ export function createSidecarRequester(input: SidecarRequesterInput) {
       input.onSuccess(success);
     } catch (error) {
       if (!isCurrentSidecarMutation(input.guard, request)) return;
-      input.onError(actionErrorMessage(error));
+      input.onError(errorMessage(error));
     } finally {
       finishSidecarMutation(input.guard, request);
     }
@@ -38,13 +39,9 @@ export function createSidecarRequester(input: SidecarRequesterInput) {
     try {
       await postSidecarAction(url, { uuid, values: parseArtifactValuesJson(valuesJson) }, success);
     } catch (error) {
-      input.onError(actionErrorMessage(error));
+      input.onError(errorMessage(error));
     }
   }
 
   return { postSidecarAction, postArtifactUpdate };
-}
-
-function actionErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }

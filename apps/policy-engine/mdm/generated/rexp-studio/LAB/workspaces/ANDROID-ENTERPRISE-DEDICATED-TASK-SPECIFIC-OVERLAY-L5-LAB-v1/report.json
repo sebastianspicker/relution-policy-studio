@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "F91270E3-F76E-4D55-A511-D1AD945CC529": "ANDROID-ENTERPRISE-DEDICATED-TASK-SPECIFIC-OVERLAY-L5-LAB-v1"
+    "F91270E3-F76E-4D55-A511-D1AD945CC529": {
+      "errors": [],
+      "policyName": "ANDROID-ENTERPRISE-DEDICATED-TASK-SPECIFIC-OVERLAY-L5-LAB-v1",
+      "policyUuid": "F91270E3-F76E-4D55-A511-D1AD945CC529",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "F91270E3-F76E-4D55-A511-D1AD945CC529"
+  ]
 }

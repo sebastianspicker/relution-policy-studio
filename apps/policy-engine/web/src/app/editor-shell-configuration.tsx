@@ -4,7 +4,7 @@ import { APPLE_COMPAT_HINT } from "../../../src/browser/apple.js";
 import { asRecord } from "../shared/editor-record-utils.js";
 import { InfoButton } from "../features/policy-workspace/fields/InfoButton.js";
 import { EditorFields } from "./editor-shell-fields.js";
-import { JsonTemplateImportControl } from "../ui/JsonTemplateImportControl.js";
+import { FileImportControl } from "../ui/FileImportControl.js";
 import { Button } from "../ui/Button.js";
 import type { EditorController } from "../shared/editor-contracts.js";
 
@@ -45,7 +45,7 @@ export const EditorConfiguration = {
           </dl>
           <div className="configuration-tools">
             <Button type="button" className="btn-add-configuration" size="compact" variant="secondary" onClick={onOpenPicker}>+ Add configuration</Button>
-            <JsonTemplateImportControl label="Apply JSON" ariaLabel="Selected setting JSON file" disabled={false} onFileChange={controller.setJsonTemplateFile} onImport={() => void controller.importJsonTemplates()} />
+            <FileImportControl label="Apply JSON" ariaLabel="Selected setting JSON file" accept=".json,application/json" onFileChange={controller.setJsonTemplateFile} onImport={() => void controller.importJsonTemplates()} />
           </div>
         </div>
         {pickerModal}

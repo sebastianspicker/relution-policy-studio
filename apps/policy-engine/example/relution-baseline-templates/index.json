@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Relution Baseline Import Templates",
-  "generatedAt": "2026-11-16T16:36:16Z",
+  "generatedAt": "2026-12-23T15:49:55Z",
   "format": "relution-ruleset-json",
   "platforms": [
     "windows",
@@ -14,37 +14,37 @@
       "path": "example/relution-baseline-templates/consolidated/windows-full.json",
       "platform": "WINDOWS",
       "policyCount": 1,
-      "ruleCount": 1782,
-      "actionableRuleCount": 160,
-      "informationalRuleCount": 1622,
-      "suppressedConflictRuleCount": 1
+      "ruleCount": 1769,
+      "actionableRuleCount": 148,
+      "informationalRuleCount": 1621,
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/consolidated/macos-full.json",
       "platform": "MACOS",
       "policyCount": 1,
-      "ruleCount": 460,
+      "ruleCount": 458,
       "actionableRuleCount": 11,
-      "informationalRuleCount": 449,
-      "suppressedConflictRuleCount": 4
+      "informationalRuleCount": 447,
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/consolidated/ios-full.json",
       "platform": "IOS",
       "policyCount": 1,
-      "ruleCount": 569,
+      "ruleCount": 566,
       "actionableRuleCount": 4,
-      "informationalRuleCount": 565,
-      "suppressedConflictRuleCount": 4
+      "informationalRuleCount": 562,
+      "suppressedConflictRuleCount": 1
     },
     {
       "path": "example/relution-baseline-templates/consolidated/android-enterprise-full.json",
       "platform": "ANDROID_ENTERPRISE",
       "policyCount": 1,
-      "ruleCount": 205,
+      "ruleCount": 159,
       "actionableRuleCount": 9,
-      "informationalRuleCount": 196,
-      "suppressedConflictRuleCount": 3
+      "informationalRuleCount": 150,
+      "suppressedConflictRuleCount": 2
     }
   ],
   "modularBundleTemplates": [
@@ -52,10 +52,10 @@
       "path": "example/relution-baseline-templates/modular/windows-modules.json",
       "platform": "WINDOWS",
       "policyCount": 8,
-      "ruleCount": 160,
-      "actionableRuleCount": 160,
+      "ruleCount": 148,
+      "actionableRuleCount": 148,
       "informationalRuleCount": 0,
-      "suppressedConflictRuleCount": 1
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/modular/macos-modules.json",
@@ -64,7 +64,7 @@
       "ruleCount": 11,
       "actionableRuleCount": 11,
       "informationalRuleCount": 0,
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/modular/ios-modules.json",
@@ -73,7 +73,7 @@
       "ruleCount": 4,
       "actionableRuleCount": 4,
       "informationalRuleCount": 0,
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 1
     },
     {
       "path": "example/relution-baseline-templates/modular/android-enterprise-modules.json",
@@ -82,7 +82,7 @@
       "ruleCount": 9,
       "actionableRuleCount": 9,
       "informationalRuleCount": 0,
-      "suppressedConflictRuleCount": 3
+      "suppressedConflictRuleCount": 2
     }
   ],
   "modularTemplates": [
@@ -120,8 +120,8 @@
       "path": "example/relution-baseline-templates/modular/windows/relution-native-windows-custom-csp.json",
       "platform": "WINDOWS",
       "policyCount": 1,
-      "ruleCount": 153,
-      "actionableRuleCount": 153,
+      "ruleCount": 141,
+      "actionableRuleCount": 141,
       "informationalRuleCount": 0,
       "module": {
         "kind": "relution-native",
@@ -572,29 +572,29 @@
       "path": "example/relution-baseline-templates/tiered/windows/tier-1-full.json",
       "platform": "WINDOWS",
       "policyCount": 1,
-      "ruleCount": 161,
-      "actionableRuleCount": 160,
-      "informationalRuleCount": 1,
+      "ruleCount": 148,
+      "actionableRuleCount": 148,
+      "informationalRuleCount": 0,
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 1
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/tiered/windows/tier-2-full.json",
       "platform": "WINDOWS",
       "policyCount": 1,
-      "ruleCount": 7,
+      "ruleCount": 6,
       "actionableRuleCount": 6,
-      "informationalRuleCount": 1,
+      "informationalRuleCount": 0,
       "tier": 2,
       "tierLabel": "Tier 2 - strengthened BSI baseline",
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 1
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/tiered/windows/tier-3-full.json",
@@ -614,15 +614,15 @@
       "path": "example/relution-baseline-templates/tiered/macos/tier-1-full.json",
       "platform": "MACOS",
       "policyCount": 1,
-      "ruleCount": 15,
+      "ruleCount": 13,
       "actionableRuleCount": 11,
-      "informationalRuleCount": 4,
+      "informationalRuleCount": 2,
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/tiered/macos/tier-2-full.json",
@@ -656,29 +656,29 @@
       "path": "example/relution-baseline-templates/tiered/ios/tier-1-full.json",
       "platform": "IOS",
       "policyCount": 1,
-      "ruleCount": 8,
+      "ruleCount": 5,
       "actionableRuleCount": 4,
-      "informationalRuleCount": 4,
+      "informationalRuleCount": 1,
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 1
     },
     {
       "path": "example/relution-baseline-templates/tiered/ios/tier-2-full.json",
       "platform": "IOS",
       "policyCount": 1,
-      "ruleCount": 4,
+      "ruleCount": 3,
       "actionableRuleCount": 3,
-      "informationalRuleCount": 1,
+      "informationalRuleCount": 0,
       "tier": 2,
       "tierLabel": "Tier 2 - strengthened BSI baseline",
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 1
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/tiered/ios/tier-3-full.json",
@@ -698,15 +698,15 @@
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-1-full.json",
       "platform": "ANDROID_ENTERPRISE",
       "policyCount": 1,
-      "ruleCount": 12,
+      "ruleCount": 11,
       "actionableRuleCount": 9,
-      "informationalRuleCount": 3,
+      "informationalRuleCount": 2,
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 3
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-2-full.json",
@@ -742,15 +742,15 @@
       "path": "example/relution-baseline-templates/tiered/windows/tier-1-modules.json",
       "platform": "WINDOWS",
       "policyCount": 8,
-      "ruleCount": 160,
-      "actionableRuleCount": 160,
+      "ruleCount": 148,
+      "actionableRuleCount": 148,
       "informationalRuleCount": 0,
       "tier": 1,
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 1
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/tiered/windows/tier-2-modules.json",
@@ -764,7 +764,7 @@
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 1
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/tiered/windows/tier-3-modules.json",
@@ -792,7 +792,7 @@
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/tiered/macos/tier-2-modules.json",
@@ -834,7 +834,7 @@
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 4
+      "suppressedConflictRuleCount": 1
     },
     {
       "path": "example/relution-baseline-templates/tiered/ios/tier-2-modules.json",
@@ -848,7 +848,7 @@
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 1
+      "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/tiered/ios/tier-3-modules.json",
@@ -876,7 +876,7 @@
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
       "tierCoverage": "distinct",
-      "suppressedConflictRuleCount": 3
+      "suppressedConflictRuleCount": 2
     },
     {
       "path": "example/relution-baseline-templates/tiered/android-enterprise/tier-2-modules.json",
@@ -945,15 +945,15 @@
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "distinct",
+      "tierCoverage": "inherited",
       "suppressedConflictRuleCount": 0
     },
     {
       "path": "example/relution-baseline-templates/tiered/windows/tier-1/relution-native-windows-custom-csp.json",
       "platform": "WINDOWS",
       "policyCount": 1,
-      "ruleCount": 153,
-      "actionableRuleCount": 153,
+      "ruleCount": 141,
+      "actionableRuleCount": 141,
       "informationalRuleCount": 0,
       "module": {
         "kind": "relution-native",
@@ -1025,7 +1025,7 @@
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "inherited",
+      "tierCoverage": "distinct",
       "suppressedConflictRuleCount": 0
     },
     {
@@ -1105,7 +1105,7 @@
       "tierLabel": "Tier 2 - strengthened BSI baseline",
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "distinct",
+      "tierCoverage": "inherited",
       "suppressedConflictRuleCount": 0
     },
     {
@@ -1145,7 +1145,7 @@
       "tierLabel": "Tier 2 - strengthened BSI baseline",
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "inherited",
+      "tierCoverage": "distinct",
       "suppressedConflictRuleCount": 0
     },
     {
@@ -1385,7 +1385,7 @@
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "inherited",
+      "tierCoverage": "distinct",
       "suppressedConflictRuleCount": 0
     },
     {
@@ -1485,7 +1485,7 @@
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "inherited",
+      "tierCoverage": "distinct",
       "suppressedConflictRuleCount": 0
     },
     {
@@ -1505,7 +1505,7 @@
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "inherited",
+      "tierCoverage": "distinct",
       "suppressedConflictRuleCount": 0
     },
     {
@@ -1845,7 +1845,7 @@
       "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
       "securityLevel": "grundschutz",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "inherited",
+      "tierCoverage": "distinct",
       "suppressedConflictRuleCount": 0
     },
     {
@@ -1905,7 +1905,7 @@
       "tierLabel": "Tier 2 - strengthened BSI baseline",
       "securityLevel": "standard-hardening",
       "tierSourcePolicy": "bsi-cis-vendor",
-      "tierCoverage": "inherited",
+      "tierCoverage": "distinct",
       "suppressedConflictRuleCount": 0
     },
     {

@@ -14,14 +14,14 @@
     "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
     "securityLevel": "grundschutz",
     "tierSourcePolicy": "bsi-cis-vendor",
-    "tierCoverage": "inherited",
+    "tierCoverage": "distinct",
     "module": {
       "kind": "relution-native",
       "target": "MACOS_RESTRICTION",
       "slug": "relution-native-macos-restriction",
       "label": "macOS Restriction"
     },
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "MACOS",
@@ -63,10 +63,14 @@
           "id": "consolidated-macos-relution-native-merged-macos-restriction",
           "title": "Consolidated Relution aggregate: MACOS_RESTRICTION",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-apple-macos-15-sequoia-2-0-0",
+            "cis-apple-macos-family",
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -74,6 +78,12 @@
               "ruleId": "bsi-macos-macos-restriction-aggregate",
               "sourceRecommendationId": "bsi-macos-macos-restriction-aggregate",
               "title": "Relution aggregate: MACOS_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "apple-schema-profile-profile-com-apple-applicationaccess-aggregate--policy-fab62df8a4b9",
+              "sourceRecommendationId": "apple-schema-profile-profile-com-apple-applicationaccess-aggregate",
+              "title": "Relution aggregate: profile:com.apple.applicationaccess"
             }
           ],
           "mappings": [
@@ -82,12 +92,19 @@
               "values": {
                 "allowActivityContinuation": false,
                 "allowAirDrop": false,
+                "allowAirPlayIncomingRequests": false,
+                "allowAssistant": false,
                 "allowCloudDesktopAndDocuments": false,
                 "allowCloudDocumentSync": false,
                 "allowCloudKeychainSync": false,
                 "allowCloudPhotoLibrary": false,
                 "allowDiagnosticSubmission": false,
-                "enabled": true
+                "allowExternalIntelligenceIntegrations": false,
+                "allowMailSummary": false,
+                "allowNotesTranscriptionSummary": false,
+                "allowWritingTools": false,
+                "enabled": true,
+                "forceOnDeviceOnlyDictation": true
               },
               "type": "MACOS_RESTRICTION"
             }

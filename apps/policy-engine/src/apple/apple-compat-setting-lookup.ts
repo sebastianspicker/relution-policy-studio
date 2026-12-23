@@ -21,15 +21,8 @@ export function requireAppleCompatSetting(settingId: string): AppleCompatSetting
   return setting;
 }
 
+/** The setting whose editor wrote the profile. A matching payload type alone proves nothing about its content. */
 export function findAppleCompatSettingForDetails(details: JsonRecord | undefined): AppleCompatSetting | undefined {
-  if (details?.type !== "APPLE_MOBILECONFIG" || typeof details.secondLevelPayloadType !== "string") {
-    return undefined;
-  }
-  const meta = appleProfileMetadata(details);
-  if (typeof meta?.settingId === "string") {
-    return findAppleCompatSetting(meta.settingId);
-  }
-  return APPLE_COMPAT_SETTINGS.find(
-    (setting) => setting.status === "mobileconfig-backed" && setting.payloadType === details.secondLevelPayloadType,
-  );
+  const settingId = details?.type === "APPLE_MOBILECONFIG" ? appleProfileMetadata(details)?.settingId : undefined;
+  return typeof settingId === "string" ? findAppleCompatSetting(settingId) : undefined;
 }

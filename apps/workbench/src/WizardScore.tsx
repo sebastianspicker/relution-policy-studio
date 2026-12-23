@@ -5,6 +5,7 @@ import {request} from './api';
 import {Alert, Stamp} from './ui';
 import {
   catalogueTitle,
+  isStale,
   percent,
   points,
   questionOfId,
@@ -329,7 +330,8 @@ function ScoreView({ctx, score}: {ctx: WizardContext; score: WizardScore}) {
 }
 
 export function WizardScoreStep({ctx}: {ctx: WizardContext}) {
-  const {project, built} = ctx;
+  const {project, file} = ctx;
+  const {built} = ctx.build;
   const [data, setData] = useState<ScoreResponse>();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -356,6 +358,15 @@ export function WizardScoreStep({ctx}: {ctx: WizardContext}) {
     <div className="wizard-scoreboard">
       {loading && <p role="status">Reading the score…</p>}
       {error && <Alert>{error}</Alert>}
+      {data?.notices.map(notice => (
+        <Alert key={notice}>{notice}</Alert>
+      ))}
+      {score && (!built || isStale(built, file)) && (
+        <p>
+          {built ? 'The answers changed after the last build.' : 'Nothing has been built in this session.'} This score
+          shows what a build with the current answers would hold.
+        </p>
+      )}
       {score && <ScoreView ctx={ctx} score={score} />}
       {data && !score && (
         <>

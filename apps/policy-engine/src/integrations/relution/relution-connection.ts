@@ -1,15 +1,12 @@
 // Normalizes Relution connection inputs and exposes redacted public session state.
-import { HttpConnectionInputError, normalizeHttpConnectionInput } from "../../platform/network/connection-normalization.js";
+import { HttpConnectionInputError, normalizeHttpConnectionInput, requiredServiceToken } from "../../platform/network/connection-normalization.js";
 import type { RelutionConnection, RelutionConnectionInput, RelutionPublicSession } from "./relution-api-types.js";
 
 export function normalizeRelutionConnection(input: RelutionConnectionInput): RelutionConnection {
-  const apiToken = input.apiToken.trim();
-  if (apiToken.length === 0) {
-    throw new HttpConnectionInputError("Relution API token is required");
-  }
+  const apiToken = requiredServiceToken(input.apiToken, "Relution");
   const connection = normalizeHttpConnectionInput({ ...input, serviceName: "Relution" });
   if (connection.protocol === "http" && !connection.allowLocalServiceHosts) {
-    throw new HttpConnectionInputError("Relution HTTP connections require --allow-local-service-hosts; use HTTPS for remote services");
+    throw new HttpConnectionInputError("Relution needs HTTPS. Plain HTTP is only possible on the rexp command line with --allow-local-service-hosts, for local lab targets");
   }
   return {
     ...connection,

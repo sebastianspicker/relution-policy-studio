@@ -1,4 +1,4 @@
-/* Title-block design tokens. Every later rule traces back to these; see docs/design/system.md. */
+/* Title-block design tokens. Every later rule traces back to these; the approved screens are listed in docs/design/manifest.json. */
 @font-face {
   font-family: Plex;
   src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
@@ -97,10 +97,10 @@
   --sheet: #fcfbf8;
   --ink: #1a1c1e;
   --ink-2: #4b5058;
-  --ink-3: #646973;
+  --ink-3: #5e636d;
   --rule: #d6d1c6;
   --rule-strong: #8e877b;
-  --signal: #b8410f;
+  --signal: #b03d0d;
   --select: #e8e3d7;
   --on-ink: #f3f1ec;
   --ok: #2e6b3f;

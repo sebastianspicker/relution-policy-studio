@@ -36,11 +36,16 @@ type Phase = "initializing" | "prepared" | "previous-published" | "replacement-p
   | "rollback-previous-restored" | "rolled-back" | "complete";
 interface Journal { readonly version: 1; phase: Phase; }
 
+/** Finishes or rolls back an extraction that was stopped, so that the directory holds the workspace it should. */
+export function recoverExtraction(outputDir: string): void {
+  recoverInterruptedExtraction(resolveSymlinkFreePath(outputDir, "Output path"));
+}
+
 /** Extracts an authenticated REXP archive, recovering an interrupted prior extraction first. */
 export function extractRexp(filePath: string, outputDir: string, password: string, options: ExtractOptions = {}): void {
   const output = resolveSymlinkFreePath(outputDir, "Output path");
   recoverInterruptedExtraction(output);
-  replaceManagedProjectSurface(output, decryptRexpProject(readRexpEntries(filePath), password, options.pretty), options.force === true);
+  replaceManagedProjectSurface(output, decryptRexpProject(readRexpEntries(filePath), password, options.pretty), options);
 }
 
 /** Authenticates every entry and decrypts the project in memory; materializing parses each JSON file once. */
@@ -64,22 +69,22 @@ function formattedOrOriginal(data: Buffer, label: string, pretty: boolean | unde
   return pretty === true ? formatJsonBuffer(data, label) : data;
 }
 
-function replaceManagedProjectSurface(output: string, files: Map<string, Buffer>, force: boolean): void {
-  assertSafeExtractionDestination(output, force);
+function replaceManagedProjectSurface(output: string, files: Map<string, Buffer>, options: ExtractOptions): void {
+  assertSafeExtractionDestination(output, options.force === true);
   mkdirSync(dirname(output), { recursive: true, mode: 0o700 });
   const transaction = transactionPath(output);
   assertNoSymlinkPath(dirname(output), basename(transaction), "Extraction transaction path");
   createPrivateDirectoryExclusive(transaction, "Extraction transaction path");
   let journaled = false;
   try {
-    installStagedProject(transaction, output, files);
+    installStagedProject(transaction, output, files, options.discard ?? []);
     journaled = true;
   } finally {
     if (!journaled && lstatIfPresent(transaction) !== undefined && lstatIfPresent(join(transaction, JOURNAL_FILE)) === undefined) removeTransactionDirectory(transaction);
   }
 }
 
-function installStagedProject(transaction: string, output: string, files: Map<string, Buffer>): void {
+function installStagedProject(transaction: string, output: string, files: Map<string, Buffer>, discard: readonly string[]): void {
   const staging = join(transaction, STAGING_DIRECTORY);
   const backup = join(transaction, BACKUP_DIRECTORY);
   const hadOutput = lstatIfPresent(output) !== undefined;
@@ -87,7 +92,7 @@ function installStagedProject(transaction: string, output: string, files: Map<st
   let committed = false;
   try {
     writeJournal(transaction, { version: 1, phase: "initializing" });
-    stageProject(staging, output, files, hadOutput);
+    stageProject(staging, output, files, hadOutput, discard);
     const journal: Journal = { version: 1, phase: "prepared" };
     writeJournal(transaction, journal);
     if (hadOutput) {
@@ -118,10 +123,11 @@ function installStagedProject(transaction: string, output: string, files: Map<st
   }
 }
 
-function stageProject(staging: string, output: string, files: Map<string, Buffer>, hadOutput: boolean): void {
+function stageProject(staging: string, output: string, files: Map<string, Buffer>, hadOutput: boolean, discard: readonly string[]): void {
   if (hadOutput) {
     assertSafeExtractionDestination(output, true);
-    cpSync(output, staging, { recursive: true, dereference: false });
+    const left = new Set(discard.map((name) => join(output, name)));
+    cpSync(output, staging, { recursive: true, dereference: false, filter: (source) => !left.has(source) });
   } else mkdirSync(staging, { mode: 0o700 });
   chmodSync(staging, 0o700);
   for (const path of MANAGED_PROJECT_PATHS) rmSync(resolveManagedProjectPath(staging, path), { recursive: true, force: true });

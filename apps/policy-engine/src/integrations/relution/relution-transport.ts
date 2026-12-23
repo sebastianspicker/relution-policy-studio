@@ -1,7 +1,7 @@
 // Enforces read-only Relution requests and delegates authenticated network transport.
 import type { HttpServiceTransportOptions } from "../../platform/network/http-service-transport.js";
 import type { RelutionConnection } from "./relution-api-types.js";
-import { createServiceNetworkError, fetchServiceApi } from "../../platform/network/service-api-request.js";
+import { fetchServiceApi } from "../../platform/network/service-api-request.js";
 
 export async function relutionFetch(
   connection: RelutionConnection,
@@ -22,7 +22,6 @@ export async function relutionFetch(
       "content-type": "application/json",
       "X-User-Access-Token": connection.apiToken,
     },
-    createNetworkError: createServiceNetworkError("RelutionNetworkError"),
   });
 }
 

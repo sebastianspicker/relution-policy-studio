@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "artifactVersion": "1.0.0",
-  "catalogDigest": "a912ec89a1b868f9d8f2416403a628ca1efe8e5aec03e5a96e675d544149d2b6",
+  "catalogDigest": "a34ae8f092bcd82822d354f8f8118a9cf0a7c044b0d01f1505bd7edea5152cf6",
   "recommendations": [
     {
       "id": "bsi:android-enterprise-sys-3-2-1-a1",
@@ -19767,7 +19767,24 @@
                 "minLength": 8,
                 "passcodeHistory": 5,
                 "maxFailedPasswordsForWipe": 10
-              }
+              },
+              "constraints": [
+                {
+                  "path": "maxFailedPasswordsForWipe",
+                  "operator": "atMost",
+                  "value": 10
+                },
+                {
+                  "path": "minLength",
+                  "operator": "atLeast",
+                  "value": 8
+                },
+                {
+                  "path": "passcodeHistory",
+                  "operator": "atLeast",
+                  "value": 5
+                }
+              ]
             },
             {
               "kind": "relution-native",
@@ -19776,7 +19793,14 @@
                 "enabled": true,
                 "screenTimeoutMode": "SCREEN_TIMEOUT_ENFORCED",
                 "screenTimeout": 300000
-              }
+              },
+              "constraints": [
+                {
+                  "path": "screenTimeout",
+                  "operator": "atMost",
+                  "value": 300000
+                }
+              ]
             }
           ],
           "notes": [
@@ -60506,7 +60530,34 @@
                 "maxGracePeriodMinutes": 0,
                 "maxFailedAttempts": 10,
                 "pinHistory": 5
-              }
+              },
+              "constraints": [
+                {
+                  "path": "maxFailedAttempts",
+                  "operator": "atMost",
+                  "value": 10
+                },
+                {
+                  "path": "maxGracePeriodMinutes",
+                  "operator": "atMost",
+                  "value": 0
+                },
+                {
+                  "path": "maxInactivityMinutes",
+                  "operator": "atMost",
+                  "value": 5
+                },
+                {
+                  "path": "minLength",
+                  "operator": "atLeast",
+                  "value": 8
+                },
+                {
+                  "path": "pinHistory",
+                  "operator": "atLeast",
+                  "value": 5
+                }
+              ]
             }
           ],
           "notes": [
@@ -94259,7 +94310,34 @@
                 "maxGracePeriod": 0,
                 "maxFailedAttempts": 10,
                 "pinHistory": 5
-              }
+              },
+              "constraints": [
+                {
+                  "path": "maxFailedAttempts",
+                  "operator": "atMost",
+                  "value": 10
+                },
+                {
+                  "path": "maxGracePeriod",
+                  "operator": "atMost",
+                  "value": 0
+                },
+                {
+                  "path": "maxInactivity",
+                  "operator": "atMost",
+                  "value": 5
+                },
+                {
+                  "path": "minLength",
+                  "operator": "atLeast",
+                  "value": 8
+                },
+                {
+                  "path": "pinHistory",
+                  "operator": "atLeast",
+                  "value": 5
+                }
+              ]
             },
             {
               "kind": "relution-native",
@@ -94269,7 +94347,19 @@
                 "askForPassword": true,
                 "askForPasswordDelay": 0,
                 "loginWindowIdleTime": 900
-              }
+              },
+              "constraints": [
+                {
+                  "path": "askForPasswordDelay",
+                  "operator": "atMost",
+                  "value": 0
+                },
+                {
+                  "path": "loginWindowIdleTime",
+                  "operator": "atMost",
+                  "value": 900
+                }
+              ]
             }
           ],
           "notes": [
@@ -132340,16 +132430,45 @@
                 "history": 5,
                 "maxFailAttempts": 10,
                 "maxInactivityTime": 15
-              }
+              },
+              "constraints": [
+                {
+                  "path": "history",
+                  "operator": "atLeast",
+                  "value": 5
+                },
+                {
+                  "path": "maxFailAttempts",
+                  "operator": "atMost",
+                  "value": 10
+                },
+                {
+                  "path": "maxInactivityTime",
+                  "operator": "atMost",
+                  "value": 15
+                },
+                {
+                  "path": "minLength",
+                  "operator": "atLeast",
+                  "value": 12
+                }
+              ]
             },
             {
               "kind": "relution-native",
               "type": "WINDOWS_LOCAL_DEVICE_SECURITY",
               "values": {
                 "enabled": true,
-                "inactivityTimeUntilScreenSaver": 900,
+                "inactivityTimeUntilScreenSaver": 15,
                 "userInformationOnLockScreenConfiguration": "NO_USER_INFORMATION"
-              }
+              },
+              "constraints": [
+                {
+                  "path": "inactivityTimeUntilScreenSaver",
+                  "operator": "atMost",
+                  "value": 15
+                }
+              ]
             }
           ],
           "notes": [
@@ -160425,7 +160544,14 @@
                 "puaProtection": "ON",
                 "signatureUpdateInterval": 4,
                 "realTimeScanDirection": "ALL"
-              }
+              },
+              "constraints": [
+                {
+                  "path": "signatureUpdateInterval",
+                  "operator": "atMost",
+                  "value": 4
+                }
+              ]
             }
           ],
           "notes": [
@@ -178526,7 +178652,14 @@
                 "puaProtection": "ON",
                 "signatureUpdateInterval": 4,
                 "realTimeScanDirection": "ALL"
-              }
+              },
+              "constraints": [
+                {
+                  "path": "signatureUpdateInterval",
+                  "operator": "atMost",
+                  "value": 4
+                }
+              ]
             }
           ],
           "notes": [
@@ -379090,7 +379223,8 @@
               "kind": "relution-native",
               "target": "MACOS_FILE_VAULT",
               "fieldPaths": [
-                "enabled"
+                "enabled",
+                "fdeFileVault.enable"
               ]
             },
             {
@@ -379201,7 +379335,10 @@
             {
               "kind": "relution-native",
               "values": {
-                "enabled": true
+                "enabled": true,
+                "fdeFileVault": {
+                  "enable": "ON"
+                }
               },
               "type": "MACOS_FILE_VAULT"
             }
@@ -422565,7 +422702,8 @@
               "kind": "relution-native",
               "target": "MACOS_FILE_VAULT",
               "fieldPaths": [
-                "enabled"
+                "enabled",
+                "fdeFileVault.enable"
               ]
             },
             {
@@ -422692,7 +422830,10 @@
             {
               "kind": "relution-native",
               "values": {
-                "enabled": true
+                "enabled": true,
+                "fdeFileVault": {
+                  "enable": "ON"
+                }
               },
               "type": "MACOS_FILE_VAULT"
             }
@@ -467812,6 +467953,7 @@
               "target": "MACOS_FILE_VAULT",
               "fieldPaths": [
                 "enabled",
+                "fdeFileVault.enable",
                 "fdeFileVaultOptions.dontAllowFDEDisable"
               ]
             },
@@ -467924,6 +468066,9 @@
               "kind": "relution-native",
               "values": {
                 "enabled": true,
+                "fdeFileVault": {
+                  "enable": "ON"
+                },
                 "fdeFileVaultOptions": {
                   "dontAllowFDEDisable": true
                 }
@@ -605944,8 +606089,8 @@
           }
         ],
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
@@ -605961,7 +606106,77 @@
                   "windows"
                 ],
                 "valueCompatibility": "boolean-state",
-                "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+              "fieldPaths": [
+                "clientDigitallySignCommunicationServerAgrees"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "client",
+                  "security",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+              "fieldPaths": [
+                "serverDigitallySignCommunicationClientAgrees"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "client",
+                  "security",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_BITLOCKER",
+              "fieldPaths": [
+                "allowWarningForOtherDiskEncryption"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "encryption",
+                  "warning",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_BITLOCKER",
+              "fieldPaths": [
+                "removableDrivesRequireEncryption"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "encryption",
+                  "require",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
               }
             },
             {
@@ -606015,80 +606230,12 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows proxy policy can configure concrete proxy values."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_REMOTE_DESKTOP",
-              "fieldPaths": [
-                "allowToConnectRemotely"
-              ],
-              "semanticConceptId": "network_connectivity",
-              "match": {
-                "score": 82,
-                "matchedTerms": [
-                  "smb"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows Remote Desktop policy is relevant to RDP exposure decisions."
-              }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_VPN",
-              "fieldPaths": [
-                "alwaysOn",
-                "serverNames",
-                "vpnType"
-              ],
-              "semanticConceptId": "network_connectivity",
-              "match": {
-                "score": 82,
-                "matchedTerms": [
-                  "smb"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows VPN policy can enforce VPN profile properties once local values are known."
-              }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_WIFI",
-              "fieldPaths": [
-                "ssid",
-                "authenticationType",
-                "encryptionType"
-              ],
-              "semanticConceptId": "network_connectivity",
-              "match": {
-                "score": 82,
-                "matchedTerms": [
-                  "smb"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows Wi-Fi policy can configure institution networks."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "requireDeviceEncryption": true
-              },
-              "match": {
-                "score": 21,
-                "matchedTerms": [
-                  "encryption",
-                  "require",
-                  "windows"
-                ],
-                "valueCompatibility": "boolean-state",
-                "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
-              },
-              "type": "WINDOWS_BITLOCKER"
-            }
-          ],
-          "notes": []
+          "rulesetMappings": [],
+          "notes": [
+            "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+          ]
         },
         "semanticConcepts": [
           {
@@ -606268,16 +606415,15 @@
           }
         ],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native",
             "helper"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+          ]
         }
       }
     },
@@ -759606,8 +759752,8 @@
           }
         ],
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
@@ -759623,7 +759769,77 @@
                   "windows"
                 ],
                 "valueCompatibility": "boolean-state",
-                "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+              "fieldPaths": [
+                "clientDigitallySignCommunicationServerAgrees"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "client",
+                  "security",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
+              "fieldPaths": [
+                "serverDigitallySignCommunicationClientAgrees"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "client",
+                  "security",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_BITLOCKER",
+              "fieldPaths": [
+                "allowWarningForOtherDiskEncryption"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "encryption",
+                  "warning",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_BITLOCKER",
+              "fieldPaths": [
+                "removableDrivesRequireEncryption"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "encryption",
+                  "require",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
               }
             },
             {
@@ -759677,80 +759893,12 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows proxy policy can configure concrete proxy values."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_REMOTE_DESKTOP",
-              "fieldPaths": [
-                "allowToConnectRemotely"
-              ],
-              "semanticConceptId": "network_connectivity",
-              "match": {
-                "score": 82,
-                "matchedTerms": [
-                  "smb"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows Remote Desktop policy is relevant to RDP exposure decisions."
-              }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_VPN",
-              "fieldPaths": [
-                "alwaysOn",
-                "serverNames",
-                "vpnType"
-              ],
-              "semanticConceptId": "network_connectivity",
-              "match": {
-                "score": 82,
-                "matchedTerms": [
-                  "smb"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows VPN policy can enforce VPN profile properties once local values are known."
-              }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_WIFI",
-              "fieldPaths": [
-                "ssid",
-                "authenticationType",
-                "encryptionType"
-              ],
-              "semanticConceptId": "network_connectivity",
-              "match": {
-                "score": 82,
-                "matchedTerms": [
-                  "smb"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows Wi-Fi policy can configure institution networks."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "requireDeviceEncryption": true
-              },
-              "match": {
-                "score": 21,
-                "matchedTerms": [
-                  "encryption",
-                  "require",
-                  "windows"
-                ],
-                "valueCompatibility": "boolean-state",
-                "reason": "Exact boolean mapping inferred from matching setting label and recommended state."
-              },
-              "type": "WINDOWS_BITLOCKER"
-            }
-          ],
-          "notes": []
+          "rulesetMappings": [],
+          "notes": [
+            "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+          ]
         },
         "semanticConcepts": [
           {
@@ -759930,16 +760078,15 @@
           }
         ],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native",
             "helper"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+          ]
         }
       }
     },
@@ -912743,43 +912890,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -912816,49 +913014,22 @@
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_ANTIVIRUS",
+              "target": "WINDOWS_CUSTOM_CSP",
               "fieldPaths": [
-                "signatureUpdateInterval",
-                "allowArchiveScanning",
-                "realTimeScanDirection"
+                "installSyncML"
               ],
-              "semanticConceptId": "malware_protection",
+              "semanticConceptId": "app_allowlist",
               "match": {
-                "score": 78,
+                "score": 90,
                 "matchedTerms": [
-                  "defender",
-                  "script scanning"
+                  "scripts"
                 ],
                 "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows Antivirus policy covers Microsoft Defender-related settings."
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes PowerShell and application-control policy nodes."
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -913072,15 +913243,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -913104,43 +913274,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -913163,6 +913384,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -913177,49 +913415,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -913380,15 +913578,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -913412,43 +913609,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -913471,6 +913719,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -913485,49 +913750,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -913688,15 +913913,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -913720,43 +913944,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -913779,6 +914054,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -913793,49 +914085,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -913996,15 +914248,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -914028,43 +914279,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_SCRIPT",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "script.content"
+              ],
+              "match": {
+                "score": 19,
+                "matchedTerms": [
+                  "content",
+                  "script",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "name"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -914101,49 +914403,22 @@
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_ANTIVIRUS",
+              "target": "WINDOWS_CUSTOM_CSP",
               "fieldPaths": [
-                "signatureUpdateInterval",
-                "allowArchiveScanning",
-                "realTimeScanDirection"
+                "installSyncML"
               ],
-              "semanticConceptId": "malware_protection",
+              "semanticConceptId": "app_allowlist",
               "match": {
-                "score": 78,
+                "score": 90,
                 "matchedTerms": [
-                  "defender",
-                  "script scanning"
+                  "vbscript"
                 ],
                 "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows Antivirus policy covers Microsoft Defender-related settings."
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes PowerShell and application-control policy nodes."
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -914357,15 +914632,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -914389,43 +914663,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -914464,10 +914789,9 @@
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_RESTRICTION",
+              "target": "WINDOWS_CUSTOM_CSP",
               "fieldPaths": [
-                "allowBluetooth",
-                "allowVPNOverCellular"
+                "installSyncML"
               ],
               "semanticConceptId": "external_media",
               "match": {
@@ -914476,35 +914800,11 @@
                   "usb"
                 ],
                 "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows restrictions expose selected peripheral and connectivity controls."
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes removable-storage audit and encryption nodes."
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -914755,15 +915055,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -914787,43 +915086,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -914846,6 +915196,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -914860,49 +915227,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -915063,15 +915390,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -915095,43 +915421,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -915154,6 +915531,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -915168,49 +915562,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -915371,15 +915725,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -915403,43 +915756,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -915462,6 +915866,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -915476,49 +915897,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -915679,15 +916060,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -915711,43 +916091,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -915770,6 +916201,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -915784,49 +916232,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -915987,15 +916395,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -916019,43 +916426,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -916078,6 +916536,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -916092,49 +916567,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -916295,15 +916730,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -921430,43 +921864,94 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "name"
-              ]
+                "fixedDrivesActiveDirectoryBackupOption"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "key",
+                  "passcode",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "osDrivesActiveDirectoryBackupOption"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "key",
+                  "passcode",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_CERTIFICATE",
               "fieldPaths": [
-                "enabled"
-              ]
+                "identityCertificateUsage"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "identity",
+                  "key",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_VPN",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "identityCertificateUsage"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "identity",
+                  "key",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -921523,31 +922008,7 @@
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "MachineIdentityIsolation (Disabled -> Windows Enterprise Policy)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/DeviceGuard/MachineIdentityIsolation</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/DeviceGuard/MachineIdentityIsolation</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "MachineIdentityIsolation (Disabled -> Windows Enterprise Policy)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/DeviceGuard/MachineIdentityIsolation",
-                "matchedSignature": [
-                  "identity",
-                  "isolation",
-                  "machine"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -921701,15 +922162,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -923568,43 +924028,98 @@
           "parentTitle": "Allow Windows Spotlight (User)"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "allow",
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "allow",
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "allow",
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 12,
+                "matchedTerms": [
+                  "allow",
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "enum-value",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -923658,32 +924173,7 @@
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "AllowWindowsConsumerFeatures (Disabled -> Windows Enterprise Policy)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Experience/AllowWindowsConsumerFeatures</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Experience/AllowWindowsConsumerFeatures</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowWindowsConsumerFeatures (Disabled -> Windows Enterprise Policy)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Experience/AllowWindowsConsumerFeatures",
-                "matchedSignature": [
-                  "allow",
-                  "consumer",
-                  "feature",
-                  "window"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -923789,15 +924279,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -933132,43 +933621,94 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
               "fieldPaths": [
-                "name"
-              ]
+                "clientDigitallySignCommunicationServerAgrees"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "client",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "serverDigitallySignCommunicationClientAgrees"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "client",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -933190,6 +933730,22 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "encryption",
+              "match": {
+                "score": 90,
+                "matchedTerms": [
+                  "encryption"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes BitLocker and encryption-related policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -933204,52 +933760,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "AuditClientDoesNotSupportEncryption (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AuditClientDoesNotSupportEncryption (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportEncryption",
-                "matchedSignature": [
-                  "audit",
-                  "client",
-                  "does",
-                  "encryption",
-                  "not",
-                  "support"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -933400,15 +933913,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -933432,43 +933944,94 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
               "fieldPaths": [
-                "name"
-              ]
+                "clientDigitallySignCommunicationServerAgrees"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "client",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "serverDigitallySignCommunicationClientAgrees"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "client",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -933522,34 +934085,7 @@
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "AuditClientDoesNotSupportSigning (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportSigning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportSigning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AuditClientDoesNotSupportSigning (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportSigning",
-                "matchedSignature": [
-                  "audit",
-                  "client",
-                  "does",
-                  "not",
-                  "signing",
-                  "support"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -933655,15 +934191,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -933964,43 +934499,94 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_EMAIL",
               "fieldPaths": [
-                "name"
-              ]
+                "outgoingMailServerAuthRequired"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "auth",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "configured",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "configured",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "configured",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -934054,33 +934640,7 @@
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "AuthRateLimiterDelayInMs (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuthRateLimiterDelayInMs</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>2000</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuthRateLimiterDelayInMs</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AuthRateLimiterDelayInMs (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuthRateLimiterDelayInMs",
-                "matchedSignature": [
-                  "auth",
-                  "delay",
-                  "limiter",
-                  "ms",
-                  "rate"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -934186,15 +934746,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -934218,43 +934777,94 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_EMAIL",
               "fieldPaths": [
-                "name"
-              ]
+                "outgoingMailServerAuthRequired"
+              ],
+              "match": {
+                "score": 11,
+                "matchedTerms": [
+                  "auth",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_EMAIL",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "serverDeleteActionType"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
               "fieldPaths": [
-                "enabled"
-              ]
+                "remoteServerExceptionsNTLMAuth"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "auth",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_EMAIL",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "outgoingMailServerEnabled"
+              ],
+              "match": {
+                "score": 8,
+                "matchedTerms": [
+                  "enabled",
+                  "server",
+                  "windows"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -934308,32 +934918,7 @@
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "EnableAuthRateLimiter (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/EnableAuthRateLimiter</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/EnableAuthRateLimiter</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "EnableAuthRateLimiter (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/LanmanServer/EnableAuthRateLimiter",
-                "matchedSignature": [
-                  "auth",
-                  "enable",
-                  "limiter",
-                  "rate"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -934439,15 +935024,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -935701,43 +936285,94 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -935759,6 +936394,22 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "encryption",
+              "match": {
+                "score": 90,
+                "matchedTerms": [
+                  "encryption"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes BitLocker and encryption-related policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -935773,52 +936424,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "AuditServerDoesNotSupportEncryption (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AuditServerDoesNotSupportEncryption (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportEncryption",
-                "matchedSignature": [
-                  "audit",
-                  "does",
-                  "encryption",
-                  "not",
-                  "server",
-                  "support"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -935969,15 +936577,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -936001,43 +936608,94 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatSevereDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "default",
+                  "not",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -936091,34 +936749,7 @@
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "AuditServerDoesNotSupportSigning (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportSigning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportSigning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AuditServerDoesNotSupportSigning (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportSigning",
-                "matchedSignature": [
-                  "audit",
-                  "does",
-                  "not",
-                  "server",
-                  "signing",
-                  "support"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -936224,15 +936855,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -937482,43 +938112,88 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "requireDeviceEncryption"
+              ],
+              "match": {
+                "score": 20,
+                "matchedTerms": [
+                  "encryption",
+                  "require"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "name"
-              ]
+                "removableDrivesRequireEncryption"
+              ],
+              "match": {
+                "score": 10,
+                "matchedTerms": [
+                  "encryption",
+                  "require"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_FIREWALL",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "configureGlobalProperties"
+              ],
+              "match": {
+                "score": 10,
+                "matchedTerms": [
+                  "configure",
+                  "properties"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_FIREWALL",
               "fieldPaths": [
-                "enabled"
-              ]
+                "domainProfile.configureProfileProperties"
+              ],
+              "match": {
+                "score": 10,
+                "matchedTerms": [
+                  "configure",
+                  "properties"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_FIREWALL",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "privateProfile.configureProfileProperties"
+              ],
+              "match": {
+                "score": 10,
+                "matchedTerms": [
+                  "configure",
+                  "properties"
+                ],
+                "valueCompatibility": "boolean-state",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -937540,6 +938215,22 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "encryption",
+              "match": {
+                "score": 90,
+                "matchedTerms": [
+                  "encryption"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes BitLocker and encryption-related policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_NETWORK_PROXY",
               "fieldPaths": [
                 "useProxyServer",
@@ -937555,48 +938246,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows proxy policy can configure concrete proxy values."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_REMOTE_DESKTOP",
-              "fieldPaths": [
-                "allowToConnectRemotely"
-              ],
-              "semanticConceptId": "network_connectivity",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "smb"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows Remote Desktop policy is relevant to RDP exposure decisions."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "RequireEncryption (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/RequireEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/RequireEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "RequireEncryption (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/RequireEncryption",
-                "matchedSignature": [
-                  "encryption",
-                  "require"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -937724,15 +938376,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -937756,43 +938407,96 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "fixedDrivesActiveDirectoryBackupOption"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "backup",
+                  "directory",
+                  "passcode",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "name"
-              ]
+                "osDrivesActiveDirectoryBackupOption"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "backup",
+                  "directory",
+                  "passcode",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "enabled"
-              ]
+                "fixedDrivesActiveDirectoryBackup"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "backup",
+                  "directory",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_BITLOCKER",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "fixedDrivesRequireActiveDirectoryBackup"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "backup",
+                  "directory",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -937849,30 +938553,7 @@
               }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "BackupDirectory (Disabled -> Error)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/LAPS/Policies/BackupDirectory</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/LAPS/Policies/BackupDirectory</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "BackupDirectory (Disabled -> Error)",
-                "locUri": "./Device/Vendor/MSFT/LAPS/Policies/BackupDirectory",
-                "matchedSignature": [
-                  "backup",
-                  "directory"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -938026,15 +938707,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -948202,43 +948882,26 @@
           "parentTitle": null
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
-              "fieldPaths": [
-                "name"
-              ]
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
-              "fieldPaths": [
-                "installSyncML"
-              ]
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
-              "fieldPaths": [
-                "enabled"
-              ]
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
-              "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -948290,32 +948953,42 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion settings are a Relution management-support surface, not an exact MDM strategy implementation."
               }
-            }
-          ],
-          "rulesetMappings": [
+            },
             {
               "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": false,
-                "name": "EnableSudo (Disabled -> Min OS Version)",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "mdm_strategy_selection",
               "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "EnableSudo (Disabled -> Min OS Version)",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo",
-                "matchedSignature": [
-                  "enable",
-                  "sudo"
+                "score": 74,
+                "matchedTerms": [
+                  "mdm"
                 ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Windows Custom CSP can support strategy-specific policy requirements."
+              }
+            },
+            {
+              "kind": "relution-native",
+              "target": "WINDOWS_RESTRICTION",
+              "fieldPaths": [
+                "allowManualUnenrollment",
+                "allowSettings"
+              ],
+              "semanticConceptId": "mdm_strategy_selection",
+              "match": {
+                "score": 74,
+                "matchedTerms": [
+                  "mdm"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Windows restrictions can support selected management strategy constraints."
               }
             }
           ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -948421,15 +949094,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     },
@@ -955958,43 +956630,94 @@
           "parentTitle": "Allow Script Scanning"
         },
         "relutionMapping": {
-          "status": "exact",
-          "mergeableInImportableRuleset": true,
+          "status": "suggested",
+          "mergeableInImportableRuleset": false,
           "candidates": [
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_UPDATE",
               "fieldPaths": [
-                "wrapInAtomic"
-              ]
+                "releaseVersion"
+              ],
+              "match": {
+                "score": 13,
+                "matchedTerms": [
+                  "11",
+                  "h2",
+                  "version",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "name"
-              ]
+                "cloudBlockLevel"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "installSyncML"
-              ]
+                "threatHighDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "enabled"
-              ]
+                "threatLowDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
-              "target": "WINDOWS_CUSTOM_CSP",
+              "target": "WINDOWS_ANTIVIRUS",
               "fieldPaths": [
-                "deleteSyncML"
-              ]
+                "threatModerateDefaultAction"
+              ],
+              "match": {
+                "score": 9,
+                "matchedTerms": [
+                  "block",
+                  "default",
+                  "windows"
+                ],
+                "valueCompatibility": "unknown",
+                "reason": "Bilingual normalized setting-name match against Relution/Apple field metadata."
+              }
             },
             {
               "kind": "relution-native",
@@ -956017,6 +956740,23 @@
             },
             {
               "kind": "relution-native",
+              "target": "WINDOWS_CUSTOM_CSP",
+              "fieldPaths": [
+                "installSyncML"
+              ],
+              "semanticConceptId": "malware_protection",
+              "match": {
+                "score": 78,
+                "matchedTerms": [
+                  "defender",
+                  "script scanning"
+                ],
+                "valueCompatibility": "concept-candidate",
+                "reason": "BSI/GS++ concept match: Relution Windows CSP evidence includes Defender and SmartScreen policy nodes."
+              }
+            },
+            {
+              "kind": "relution-native",
               "target": "WINDOWS_COMPANION",
               "fieldPaths": [
                 "pollInterval",
@@ -956031,49 +956771,9 @@
                 "valueCompatibility": "concept-candidate",
                 "reason": "BSI/GS++ concept match: Windows companion policy is a candidate Relution management surface."
               }
-            },
-            {
-              "kind": "relution-native",
-              "target": "WINDOWS_APP_COMPLIANCE",
-              "fieldPaths": [
-                "requiredApps"
-              ],
-              "semanticConceptId": "mdm_strategy_selection",
-              "match": {
-                "score": 74,
-                "matchedTerms": [
-                  "mdm"
-                ],
-                "valueCompatibility": "concept-candidate",
-                "reason": "BSI/GS++ concept match: Windows app compliance can support MDM strategy checks for required software."
-              }
             }
           ],
-          "rulesetMappings": [
-            {
-              "kind": "relution-native",
-              "type": "WINDOWS_CUSTOM_CSP",
-              "values": {
-                "enabled": true,
-                "name": "AllowScriptScanning",
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "wrapInAtomic": true
-              },
-              "match": {
-                "sourceFile": "example/Windows Security Baselines Win11 24H2.rexp",
-                "policyName": "Windows Security Baselines Win11 24H2",
-                "settingName": "AllowScriptScanning",
-                "locUri": "./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning",
-                "matchedSignature": [
-                  "allow",
-                  "scanning",
-                  "script"
-                ],
-                "reason": "Exact Windows Custom CSP mapping verified against the Relution Windows security baseline .rexp exports."
-              }
-            }
-          ],
+          "rulesetMappings": [],
           "notes": []
         },
         "semanticConcepts": [
@@ -956234,15 +956934,14 @@
         ],
         "fallbackTranslations": [],
         "implementation": {
-          "category": "relution-achievable",
+          "category": "relution-partial",
           "surfaces": [
             "relution-native"
           ],
-          "importableVia": [
-            "ruleset-import",
-            "apply-json"
-          ],
-          "blockingReasons": []
+          "importableVia": [],
+          "blockingReasons": [
+            "Current repo mappings cover only part of this recommendation."
+          ]
         }
       }
     }

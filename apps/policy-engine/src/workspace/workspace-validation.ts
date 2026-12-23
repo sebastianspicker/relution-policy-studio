@@ -4,12 +4,13 @@ import type { PolicyWorkspace, SchemaCompatibilityIssue, WorkspaceValidationResu
 import { validateWorkspacePolicy } from "./workspace-configuration-validation.js";
 import { getValidatorContext } from "./workspace-schema-context.js";
 import { workspaceIntegrityErrors } from "./workspace-integrity.js";
+import { unlistedPolicyErrors } from "./workspace-report-integrity.js";
 
 // Template bundles are immutable after loading, so their AJV contexts remain
 // cacheable for editor requests without recompiling schemas.
 export function validateWorkspace(workspace: PolicyWorkspace, bundle: RelutionTemplateBundle): WorkspaceValidationResult {
   const context = getValidatorContext(bundle);
-  const errors = [...workspaceIntegrityErrors(workspace), ...workspace.policies.flatMap((policy) => validateWorkspacePolicy(policy, bundle, context))];
+  const errors = [...workspaceIntegrityErrors(workspace), ...unlistedPolicyErrors(workspace), ...workspace.policies.flatMap((policy) => validateWorkspacePolicy(policy, bundle, context))];
   return {
     ok: errors.length === 0,
     errors,

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-import shutil
+
+from _generated_trees import replacing_repository_tree
 
 from .artifact_io_json import read_json, write_json
 from .artifact_paths import (
+    REPO_ROOT,
     SOURCE_CONFIGS,
 )
 from .baseline_template_builders import (
@@ -37,12 +39,9 @@ from .tiered_baseline_builders import (
 def write_baseline_templates() -> None:
     """Regenerate all baseline template files and the template index."""
 
-    if BASELINE_TEMPLATE_ROOT.exists():
-        shutil.rmtree(BASELINE_TEMPLATE_ROOT)
-
-    write_baseline_template_index(
-        write_platform_baseline_templates(source_templates_by_platform())
-    )
+    templates = source_templates_by_platform()
+    with replacing_repository_tree(BASELINE_TEMPLATE_ROOT, REPO_ROOT):
+        write_baseline_template_index(write_platform_baseline_templates(templates))
 
 
 def source_templates_by_platform() -> dict[str, dict[str, dict]]:

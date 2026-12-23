@@ -1,5 +1,5 @@
 import {editorApiFetch} from 'rexp-studio/ui';
-import {INSTITUTION_KIND, scoreRowKey} from 'rexp-studio/browser';
+import {canonicalJson, INSTITUTION_KIND, scoreRowKey} from 'rexp-studio/browser';
 import type {
   QuestionBundle,
   QuestionCatalog,
@@ -66,8 +66,8 @@ export interface WizardContext {
   units: QuestionUnit[];
   c?: EditorController;
   edit: (change: (file: WizardAnswersFile) => WizardAnswersFile) => void;
-  /** Writes the answers of one or more units in one change; returns the engine's message when it refuses. */
-  answer: (given: {unit: QuestionUnit; response: UnitResponse}[]) => string | undefined;
+  /** Writes the answer of a unit; returns the engine's message when it refuses. */
+  answer: (unit: QuestionUnit, response: UnitResponse) => string | undefined;
   /** Sets (or with undefined clears) one department's answer; returns the engine's message when it refuses. */
   answerDepartment: (
     kind: string,
@@ -77,13 +77,15 @@ export interface WizardContext {
   ) => string | undefined;
   /** Records (or with undefined removes) the device-check mark of an item. */
   verify: (kind: string, item: string, mark: WizardVerifiedMark | undefined) => void;
+  /** Runs a change the server makes to the saved project inside the save queue, so an edit meanwhile is no conflict. */
+  exclusive: <T extends {project: Project}>(change: (saved: Project) => Promise<T>) => Promise<T>;
   flush: () => Promise<Project | undefined>;
-  refreshSaved: () => Promise<void>;
   unitId: string | undefined;
+  backToList: () => void;
   openUnit: (id: string | undefined, step?: WizardStep) => void;
   setStep: (step: WizardStep) => void;
-  built?: BuildResult;
-  setBuilt: (built: BuildResult | undefined) => void;
+  build: BuildState;
+  setBuild: (change: Partial<BuildState>) => void;
   /** Reloads the page on the given section so the editor adopts the workspace the server has open now. */
   reloadWorkspace: (view: Section) => void;
 }
@@ -91,8 +93,22 @@ export interface WizardContext {
 export interface BuildResult {
   score: WizardScore | null;
   files: {kind: string; name: string}[];
-  /** Open questions of the institution questionnaire; they do not block a build. */
-  institutionOpen?: number;
+  /** The answers the files were built from, as the server saved them. */
+  answers: WizardAnswersFile;
+  draft: boolean;
+}
+
+/** Lives in the wizard's frame, so that leaving the Build step loses neither a running build nor its error. */
+export interface BuildState {
+  busy: boolean;
+  error: string;
+  built?: BuildResult;
+}
+
+/** Whether the answers differ from those the files were built from. Later device checks do not change a file. */
+export function isStale(built: BuildResult, file: WizardAnswersFile): boolean {
+  const relevant = ({verified: _marks, setAside: _aside, ...rest}: WizardAnswersFile) => canonicalJson(rest);
+  return built.answers !== file && relevant(built.answers) !== relevant(file);
 }
 
 export interface ScoreResponse {
@@ -101,6 +117,7 @@ export interface ScoreResponse {
   problems: string[];
   conflicts: {kind: string; field: string; items: [string, string]; values: [unknown, unknown]}[];
   errors: string[];
+  notices: string[];
 }
 
 function archiveUrl(projectId: string, kind: string, department?: string) {
@@ -127,6 +144,10 @@ export async function fetchFile(projectId: string, name: string): Promise<Blob> 
   );
   if (!response.ok) throw new Error(await problemOf(response, `${name} is not available`));
   return response.blob();
+}
+
+async function savedProject(id: string): Promise<Project> {
+  return (await request<{project: Project}>('/api/campusweave/project?id=' + encodeURIComponent(id))).project;
 }
 
 async function toBase64(blob: Blob): Promise<string> {
@@ -157,32 +178,33 @@ export async function handOver(
   const previous = c.state.active_workspace_id ?? undefined;
   const name = `Wizard: ${rowLabel(ctx, scoreRowKey(kind, department))}`;
   status('Creating a policy workspace…');
-  const saved = await ctx.flush();
-  const made = await request<{workspace: {id: string}; workspace_revision: string}>('/api/campusweave/workspaces', {
-    projectId: project.id,
-    expectedRevision: saved?.revision ?? project.revision,
-    name,
-    platform,
-  }).catch(async cause => {
-    // A failed creation still changes the project revision on the host; adopt it so autosave does not conflict.
-    await ctx.refreshSaved().catch(() => undefined);
-    throw cause;
+  // The host changes the project also when the creation fails, so its state is adopted in both cases.
+  const made = await ctx.exclusive(async saved => {
+    const created = await request<{workspace: {id: string}; workspace_revision: string}>(
+      '/api/campusweave/workspaces',
+      {projectId: project.id, expectedRevision: saved.revision, name, platform},
+    ).then(
+      value => ({value}),
+      (cause: unknown) => ({cause}),
+    );
+    return {created, project: await savedProject(project.id)};
   });
+  if ('cause' in made.created) throw made.created.cause;
+  const {workspace, workspace_revision: expectedRevision} = made.created.value;
   status('Importing the archive…');
   let problem = '';
   try {
     const response = await editorApiFetch('/api/import', {
       method: 'POST',
       // The page still holds the old workspace; this request is meant for the new one.
-      headers: {'content-type': 'application/json', 'x-rexp-studio-workspace': made.workspace.id},
-      body: JSON.stringify({fileName: `${name}.rexp`, dataBase64, expectedRevision: made.workspace_revision}),
+      headers: {'content-type': 'application/json', 'x-rexp-studio-workspace': workspace.id},
+      body: JSON.stringify({fileName: `${name}.rexp`, dataBase64, expectedRevision}),
     });
     if (!response.ok) problem = await problemOf(response, 'Import failed');
   } catch (cause) {
     problem = cause instanceof Error ? cause.message : String(cause);
   }
   if (problem) {
-    await ctx.refreshSaved().catch(() => undefined);
     let restored = false;
     if (previous)
       restored = await request('/api/campusweave/workspaces/activate', {
@@ -201,6 +223,9 @@ export async function handOver(
   }
   ctx.reloadWorkspace('Policies');
 }
+
+/** The heading of the open question; opening a question moves the focus here. */
+export const QUESTION_HEADING_ID = 'wizard-question';
 
 export const modeLabels = {quick: 'Quick', normal: 'Normal', detailed: 'Detailed'} as const;
 export const useLabels = {
@@ -262,6 +287,13 @@ export function hasDepartmentDifference(file: WizardAnswersFile, unit: QuestionU
 export function unitRecords(index: WizardIndex, unit: QuestionUnit): QuestionRecord[] {
   const items = [...new Set(unit.members.map(member => member.item))];
   return items.flatMap(item => index.records.get(item) ?? []);
+}
+
+export function memberRecords(index: WizardIndex, unit: QuestionUnit): {kind: string; record: QuestionRecord}[] {
+  return unit.members.flatMap(({kind, item}) => {
+    const record = index.records.get(item);
+    return record ? [{kind, record}] : [];
+  });
 }
 
 export function unitKinds(unit: QuestionUnit): string[] {
@@ -342,4 +374,10 @@ export function percent(value: number | null | undefined): string {
 
 export function points(value: number): string {
   return String(Math.round(value * 10) / 10);
+}
+
+/** The local date; the UTC date is still yesterday shortly after midnight. */
+export function today(now = new Date()): string {
+  const two = (value: number) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 }

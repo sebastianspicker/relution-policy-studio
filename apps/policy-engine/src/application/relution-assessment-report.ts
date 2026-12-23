@@ -4,25 +4,20 @@ import type {
   RelutionAssessmentIssue,
   RelutionAssessmentOptions,
   RelutionAssessmentReport,
+  RelutionAssessmentScope,
   RelutionDeviceAssessment,
+  RelutionDeviceQueryInput,
   RelutionDeviceQueryResult,
   RelutionDeviceSummary,
 } from "../contracts/relution-assessment.js";
 import { asRecord } from "../platform/serialization/json-guards.js";
-
-export function assessRelutionDevices(
-  baseUrl: string,
-  devices: RelutionDeviceSummary[],
-  completeness: RelutionAssessmentCompleteness = assessmentCompleteness({ count: devices.length, truncated: false }),
-): RelutionAssessmentReport {
-  return createRelutionAssessmentReport(baseUrl, devices, {}, completeness);
-}
 
 export function createRelutionAssessmentReport(
   baseUrl: string,
   devices: RelutionDeviceSummary[],
   options: RelutionAssessmentOptions = {},
   completeness: RelutionAssessmentCompleteness = assessmentCompleteness({ count: devices.length, truncated: false }),
+  scope?: RelutionAssessmentScope,
 ): RelutionAssessmentReport {
   const normalizedOptions = normalizeAssessmentOptions(options);
   const assessments = devices.map((device) => assessDevice(device, normalizedOptions));
@@ -38,7 +33,7 @@ export function createRelutionAssessmentReport(
     byStatus: countBy(devices.map((device) => device.status ?? "UNKNOWN")),
     byPolicyStatus: countBy(devices.map((device) => device.policyStatus ?? "UNKNOWN")),
   };
-  return { generatedAt: new Date().toISOString(), baseUrl, completeness, summary, devices: assessments };
+  return { generatedAt: new Date().toISOString(), baseUrl, completeness, ...(scope === undefined ? {} : { scope }), summary, devices: assessments };
 }
 
 export function assessmentCompleteness(query: Pick<RelutionDeviceQueryResult, "count" | "total" | "truncated">): RelutionAssessmentCompleteness {
@@ -48,6 +43,19 @@ export function assessmentCompleteness(query: Pick<RelutionDeviceQueryResult, "c
     truncated: query.truncated,
     status: query.total === undefined ? "unknown" : query.truncated ? "partial" : "complete",
   };
+}
+
+/** The filters of a device query, or undefined when it asked for every device. */
+export function assessmentScope(query: RelutionDeviceQueryInput): RelutionAssessmentScope | undefined {
+  const { platforms = [], statuses = [], ownerships = [], search = "", offset = 0 } = query;
+  const scope: RelutionAssessmentScope = {
+    ...(platforms.length === 0 ? {} : { platforms }),
+    ...(statuses.length === 0 ? {} : { statuses }),
+    ...(ownerships.length === 0 ? {} : { ownerships }),
+    ...(search.trim().length === 0 ? {} : { search: true }),
+    ...(offset === 0 ? {} : { offset }),
+  };
+  return Object.keys(scope).length === 0 ? undefined : scope;
 }
 
 export function validateRelutionAssessmentOptions(options: RelutionAssessmentOptions): void {
@@ -60,7 +68,7 @@ function assessDevice(device: RelutionDeviceSummary, options: Required<RelutionA
   const assessedDevice = inactiveDays === undefined ? device : { ...device, inactiveDays };
   addDeviceClassificationIssues(issues, device);
   addMissingPolicyIssues(issues, device, options.expectedPoliciesByPlatform);
-  addInactiveIssues(issues, inactiveDays, options);
+  addInactiveIssues(issues, device.lastConnectionDate, inactiveDays, options);
   return {
     device: assessedDevice,
     status: issues.length === 0
@@ -157,12 +165,22 @@ function addMissingPolicyIssues(
 
 function addInactiveIssues(
   issues: RelutionAssessmentIssue[],
+  lastConnectionDate: string | undefined,
   inactiveDays: number | undefined,
   options: Required<RelutionAssessmentOptions>,
 ): void {
-  if (inactiveDays === undefined || inactiveDays < options.inactiveWarningDays) {
+  if (inactiveDays === undefined) {
+    issues.push({
+      id: "last-connection-missing",
+      severity: "unknown",
+      message: lastConnectionDate === undefined
+        ? "The last contact of the device is not exposed by the query response."
+        : "The last contact of the device is not a readable date.",
+      evidence: lastConnectionDate === undefined ? {} : { lastConnectionDate },
+    });
     return;
   }
+  if (inactiveDays < options.inactiveWarningDays) return;
   if (inactiveDays >= options.inactiveProblemDays) {
     issues.push(inactiveIssue("inactive-problem", "problem", inactiveDays, options.inactiveProblemDays));
     return;

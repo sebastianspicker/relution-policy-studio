@@ -17,6 +17,7 @@ from .constants import (
 from .helpers import (
     add,
     exact_keys,
+    is_one_of,
     mapping,
     records,
     require_references,
@@ -179,21 +180,27 @@ def validate_source_authority(
     source: Mapping[str, Any], authority: Any, location: str, errors: list[str]
 ) -> None:
     authority_rank = {"bsi": 1, "cis": 2, "vendor": 3}
-    if authority not in authority_rank:
+    if not is_one_of(authority, authority_rank):
         add(errors, f"{location}.authority", "must be bsi, cis, or vendor")
     elif source.get("authority_rank") != authority_rank[authority]:
         add(errors, f"{location}.authority_rank", "does not match the authority rank")
-    if source.get("status") not in {
-        "documented",
-        "licensed_local_reference",
-        "applicability_pending",
-    }:
+    if not is_one_of(
+        source.get("status"),
+        {
+            "documented",
+            "licensed_local_reference",
+            "applicability_pending",
+        },
+    ):
         add(errors, f"{location}.status", "is not an allowed evidence status")
-    if source.get("mapping_status") not in {
-        "unresolved",
-        "metadata_only",
-        "verified_local",
-    }:
+    if not is_one_of(
+        source.get("mapping_status"),
+        {
+            "unresolved",
+            "metadata_only",
+            "verified_local",
+        },
+    ):
         add(errors, f"{location}.mapping_status", "is not an allowed mapping status")
 
 
@@ -245,10 +252,13 @@ def validate_verified_source(
 def validate_source_redistribution(
     source: Mapping[str, Any], authority: Any, location: str, errors: list[str]
 ) -> None:
-    if source.get("redistribution") not in {
-        "public_metadata_only",
-        "no_benchmark_body",
-    }:
+    if not is_one_of(
+        source.get("redistribution"),
+        {
+            "public_metadata_only",
+            "no_benchmark_body",
+        },
+    ):
         add(errors, f"{location}.redistribution", "is not an allowed redistribution class")
     if authority == "cis" and source.get("redistribution") != "no_benchmark_body":
         add(errors, f"{location}.redistribution", "CIS content must remain metadata/reference only")

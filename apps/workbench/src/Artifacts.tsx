@@ -1,15 +1,16 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import type {EditorController} from './types';
 import {Alert, Field, JsonEditor, JsonView} from './ui';
 import {download, downloadArchive} from './api';
-import {hasCurrentBuild} from './ArtifactFlow';
 export function Archives({c}: {c: EditorController}) {
   const [error, setError] = useState('');
+  // The file input is empty after a return to this screen, so the chosen file must not stay behind.
+  useEffect(() => () => c.setImportFile(undefined), []);
   return (
     <div className="page-body">
       <div className="two-columns">
         <section>
-          <h3>Import archive</h3>
+          <h2>Import archive</h2>
           <Field label="Archive file">
             <input type="file" accept=".rexp" onChange={e => c.setImportFile(e.target.files?.[0])} />
           </Field>
@@ -17,8 +18,14 @@ export function Archives({c}: {c: EditorController}) {
           <button disabled={c.isDirty || !c.state.keySet} onClick={() => void c.importArchive()}>
             Inspect and import archive
           </button>
-          <h3>Local archive output</h3>
-          <button disabled={!hasCurrentBuild(c)} onClick={() => void downloadArchive().catch(e => setError(String(e)))}>
+          <h2>Local archive output</h2>
+          <button
+            disabled={!c.hasCurrentBuild}
+            onClick={() => {
+              setError('');
+              void downloadArchive(c.state.revision).catch(e => setError(String(e)));
+            }}
+          >
             Download archive
           </button>
           <p className="muted">
@@ -38,7 +45,7 @@ export function Archives({c}: {c: EditorController}) {
           </details>
         </section>
         <section>
-          <h3>Import policy data</h3>
+          <h2>Import policy data</h2>
           <Field label="JSON templates">
             <input type="file" accept=".json" onChange={e => c.setJsonTemplateFile(e.target.files?.[0])} />
           </Field>

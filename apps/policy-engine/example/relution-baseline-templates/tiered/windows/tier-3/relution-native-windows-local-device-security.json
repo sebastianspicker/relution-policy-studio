@@ -21,7 +21,7 @@
       "slug": "relution-native-windows-local-device-security",
       "label": "Windows Local Device Security"
     },
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "WINDOWS",
@@ -81,7 +81,7 @@
               "kind": "relution-native",
               "values": {
                 "enabled": true,
-                "inactivityTimeUntilScreenSaver": 900,
+                "inactivityTimeUntilScreenSaver": 15,
                 "userInformationOnLockScreenConfiguration": "NO_USER_INFORMATION"
               },
               "type": "WINDOWS_LOCAL_DEVICE_SECURITY"

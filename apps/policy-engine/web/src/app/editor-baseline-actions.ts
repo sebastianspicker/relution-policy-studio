@@ -1,7 +1,7 @@
 /** Applies baseline templates through the shared ruleset mutation path. */
+import { errorMessage } from "../shared/editor-action-failure.js";
 import { baselineTemplateImportName, fetchBaselineTemplateRuleset, type BaselineExpertApplyRuleset, type BaselineTemplateClientSelection } from "../features/assurance/baseline-template-client.js";
 import type { ImportBuildActionInput } from "../shared/editor-import-build-contract.js";
-import { errorMessage } from "../features/artifacts/editor-ruleset-apply.js";
 import type { WorkspaceRequest } from "../shared/editor-workspace-request-guard.js";
 
 type ApplyRuleset = (name: string, parsed: unknown, request: WorkspaceRequest) => Promise<"applied" | "blocked">;

@@ -1,6 +1,6 @@
 import {editorApiFetch, postJson} from 'rexp-studio/ui';
 import {canonicalJson} from 'rexp-studio/browser';
-export class RequestError extends Error {
+class RequestError extends Error {
   constructor(
     message: string,
     readonly status: number,
@@ -38,8 +38,9 @@ export function download(value: unknown, name: string) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export async function downloadArchive() {
-  const response = await editorApiFetch('/api/output');
+/** Downloads the archive built from this workspace revision; the host refuses any other one. */
+export async function downloadArchive(revision: string) {
+  const response = await editorApiFetch('/api/output?revision=' + revision);
   if (!response.ok) {
     const reason = await response
       .json()

@@ -59,5 +59,7 @@ export interface ZammadTicketDraft {
 /** Stable operation failures emitted by the Zammad integration, independent of any transport. */
 export type ZammadOperationErrorContext =
   | { readonly kind: "uncertain-outcome"; readonly operationId: string }
+  | { readonly kind: "unconfirmed"; readonly operationId: string }
+  | { readonly kind: "not-sent"; readonly operationId: string }
   | { readonly kind: "store-capacity" }
   | { readonly kind: "store-busy" };

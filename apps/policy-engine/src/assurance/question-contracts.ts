@@ -161,6 +161,8 @@ export interface WizardDevices {
   /** Catalogues to answer, in the user's order; the order decides the recommendation where sources contradict. */
   readonly catalogues: readonly WizardCatalogueId[];
   readonly weights?: Readonly<Partial<Record<WizardCatalogueId, number>>>;
+  /** Kinds that were chosen before, with their settings and departments; choosing one again restores them. */
+  readonly removedKinds?: readonly WizardDeviceChoice[];
 }
 
 export interface WizardAnswer {
@@ -188,6 +190,17 @@ export interface WizardAnswersFile {
   readonly departmentAnswers?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, WizardAnswer>>>>>>;
   /** Device kind id → item id → the recorded outcome of a check on a device. */
   readonly verified?: Readonly<Record<string, Readonly<Record<string, WizardVerifiedMark>>>>;
+  /** Taken out of the run by the user because the catalogue no longer knows them; never built or scored. */
+  readonly setAside?: readonly WizardSetAsideAnswer[];
+}
+
+/** An answer or check mark that the catalogue or the devices no longer know, kept for reference. */
+export interface WizardSetAsideAnswer {
+  readonly kind: string;
+  readonly department?: string;
+  readonly item: string;
+  readonly answer?: WizardAnswer;
+  readonly verified?: WizardVerifiedMark;
 }
 
 /** A person's record that an item was checked on a device; `at` is a date, YYYY-MM-DD. */

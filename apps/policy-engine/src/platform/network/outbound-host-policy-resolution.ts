@@ -1,5 +1,6 @@
 /** Resolves service hosts and rejects private addresses before socket pinning. */
 import {
+  BLOCKED_ADDRESS_CODE,
   blockedServiceAddressReason,
   isBlockedServiceAddress,
 } from "./outbound-host-classification.js";
@@ -20,7 +21,9 @@ export async function resolveAllowedServiceAddresses(
   const resolved = await resolveValidatedServiceAddresses(serviceName, host, resolveAddresses, timeoutMs);
   if (!allowLocalServiceHosts) {
     const blockedAddress = resolved.addresses.find((entry) => isBlockedServiceAddress(entry.address));
-    if (blockedAddress !== undefined) throw new Error(blockedServiceAddressReason(serviceName, blockedAddress.address));
+    if (blockedAddress !== undefined) {
+      throw Object.assign(new Error(blockedServiceAddressReason(serviceName, blockedAddress.address)), { code: BLOCKED_ADDRESS_CODE });
+    }
   }
   return resolved.addresses;
 }

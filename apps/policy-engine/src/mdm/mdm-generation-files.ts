@@ -1,23 +1,21 @@
 /** Provides deterministic serialization and file inventory for generated MDM artifacts. */
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname } from "node:path";
 import type { MdmGeneratedFile } from "./mdm-types.js";
 
-export function writeGenerated(
-  root: string,
-  path: string,
-  value: unknown,
-  kind: MdmGeneratedFile["kind"],
-  files: MdmGeneratedFile[],
-): void {
-  const serialized = `${JSON.stringify(sortJson(value), null, 2)}\n`;
-  writeStableText(resolve(root, path), serialized);
-  files.push({ path, sha256: sha256(serialized), kind });
+export function stableJson(value: unknown): string {
+  return `${JSON.stringify(sortJson(value), null, 2)}\n`;
 }
 
-export function writeStableJson(path: string, value: unknown): void {
-  writeStableText(path, `${JSON.stringify(sortJson(value), null, 2)}\n`);
+export function generatedFile(path: string, value: unknown, kind: MdmGeneratedFile["kind"]): MdmGeneratedFile & { readonly text: string } {
+  const text = stableJson(value);
+  return { path, sha256: sha256(text), kind, text };
+}
+
+export function writeStableText(path: string, value: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, value);
 }
 
 export function sha256(value: Buffer | string): string {
@@ -39,9 +37,4 @@ export function sortJson(value: unknown): unknown {
     );
   }
   return value;
-}
-
-function writeStableText(path: string, value: string): void {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, value);
 }

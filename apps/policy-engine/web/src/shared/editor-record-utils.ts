@@ -34,14 +34,23 @@ export async function readJsonResponse<T>(response: Response): Promise<T> {
   }
 }
 
-type KeyValueEntry = { key: string; value: string };
+export type KeyValueEntry = { key: string; value: string };
 
-export function keyValueEntries(value: unknown): KeyValueEntry[] {
+function keyValueEntries(value: unknown): KeyValueEntry[] {
   const record = asRecord(value);
   if (record === undefined) {
     return [];
   }
   return Object.entries(record).map(([key, entry]) => ({ key, value: typeof entry === "string" ? entry : String(entry ?? "") }));
+}
+
+/**
+ * The rows as they were typed, while the record is still the one they gave. A record cannot hold a row whose name is
+ * empty or for a moment the same as another, so without them such a row would vanish in the middle of typing.
+ */
+export function shownKeyValueEntries(typed: KeyValueEntry[], value: unknown): KeyValueEntry[] {
+  const saved = keyValueEntries(value);
+  return JSON.stringify(keyValueEntries(entriesToRecord(typed))) === JSON.stringify(saved) ? typed : saved;
 }
 
 export function replaceKeyValueEntry(entries: KeyValueEntry[], index: number, entry: KeyValueEntry): KeyValueEntry[] {

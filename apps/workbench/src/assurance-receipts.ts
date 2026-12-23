@@ -1,42 +1,46 @@
-import {useEffect} from 'react';
-import type {AssuranceReviewReceipt} from 'rexp-studio/browser';
+import {useEffect, useState} from 'react';
+import {
+  followDraft,
+  followWorkspace,
+  withApplied,
+  type AppliedSelection,
+  type HeldSelection,
+  type ReceiptQueue,
+} from './receipt-queue';
 import type {EditorController, Project} from './types';
 
 /** Receipts wait for the policy draft they describe; they survive navigation between screens. */
-let pending: {projectId: string; receipts: AssuranceReviewReceipt[]; revision: string; sawDirty: boolean} | undefined;
+let pending: ReceiptQueue | undefined;
 
-export function queueAssuranceReceipt(
-  projectId: string,
-  receipt: AssuranceReviewReceipt,
-  revision: string,
-  draftDirty: boolean,
-) {
-  // Several applies onto one draft are all recorded when that draft is saved.
-  if (pending?.projectId === projectId && pending.revision === revision) {
-    pending.receipts.push(receipt);
-    pending.sawDirty ||= draftDirty;
-  } else pending = {projectId, receipts: [receipt], revision, sawDirty: draftDirty};
+export function queueAssuranceReceipt(projectId: string, revision: string, selection: AppliedSelection) {
+  pending = withApplied(pending, projectId, revision, selection);
 }
 
-/** Records receipts once the draft is saved (a new workspace revision) and drops them when it is discarded. */
+/** The receipt of the selection applied last. Undo takes it back, and edits after that do not bring it back. */
+export function useAppliedReceipt(workspace: AppliedSelection['after']) {
+  const [applied, setApplied] = useState<HeldSelection>();
+  const followed = applied && followWorkspace(applied, workspace);
+  if (followed !== applied) setApplied(followed);
+  const apply = (selection: AppliedSelection) => setApplied({...selection, held: true});
+  return [followed?.held ? followed.receipt : undefined, apply] as const;
+}
+
+/** Records receipts once the draft is saved. */
 export function usePendingAssuranceReceipt(
   c: EditorController | undefined,
+  project: Project | undefined,
   update: (change: (project: Project) => Project) => void,
 ) {
   useEffect(() => {
     if (!pending || !c) return;
-    if (c.isDirty) {
-      pending.sawDirty = true;
-      return;
-    }
-    if (!pending.sawDirty) return;
-    const done = pending;
-    pending = undefined;
-    if (c.state.revision === done.revision) return;
-    update(current =>
-      current.id === done.projectId
-        ? {...current, assurance_reviews: [...(current.assurance_reviews ?? []), ...done.receipts]}
-        : current,
-    );
-  }, [c?.isDirty, c?.state.revision]);
+    const {projectId} = pending;
+    const next = followDraft(pending, {
+      workspace: c.state.workspace,
+      revision: c.state.revision,
+      isDirty: c.isDirty,
+    });
+    pending = next.queue;
+    if (next.record.length === 0 || project?.id !== projectId) return;
+    update(current => ({...current, assurance_reviews: [...(current.assurance_reviews ?? []), ...next.record]}));
+  }, [c?.state.workspace, c?.isDirty, c?.state.revision]);
 }

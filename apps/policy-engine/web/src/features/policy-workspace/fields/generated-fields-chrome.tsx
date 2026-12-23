@@ -1,6 +1,9 @@
-import { useEffect, useState, type JSX } from "react";
+import { errorMessage } from "../../../shared/editor-action-failure.js";
+import { useState, type JSX } from "react";
 import type { TemplateField } from "../../../../../src/browser/workspace.js";
-import { InfoButton } from "./InfoButton.js";
+import { sameJson, STALE_DRAFT_MESSAGE } from "../../../shared/text-draft.js";
+import { useTextDraft } from "../../../shared/useTextDraft.js";
+import { FieldLabel } from "./field-label.js";
 import { SwitchControl } from "../../../ui/SwitchControl.js";
 import { formatJsonDraft, parseJsonDraft } from "./generated-fields-json-model.js";
 import { fieldAccessibleName, fieldContainerClass, safeFieldId } from "./generated-fields-tree.js";
@@ -15,17 +18,8 @@ export type FieldControlProps = {
 };
 
 export function FieldCaption(props: Pick<FieldControlProps, "field">): JSX.Element {
-  return (
-    <div className="field-label-row">
-      <span>
-        <span className="field-label">{props.field.label}</span>
-        <code className="field-path">{props.field.path}</code>
-      </span>
-      {props.field.description !== undefined ? (
-        <InfoButton label={props.field.label} description={props.field.description} source={props.field.descriptionSource} />
-      ) : null}
-    </div>
-  );
+  const { label, path, description, descriptionSource } = props.field;
+  return <FieldLabel label={label} path={path} description={description} source={descriptionSource} />;
 }
 
 export function FieldResetActions(props: FieldControlProps): JSX.Element | null {
@@ -64,21 +58,13 @@ export function BooleanFieldInput(props: FieldControlProps): JSX.Element {
 
 export function JsonFieldInput(props: FieldControlProps): JSX.Element {
   const canonicalJson = formatJsonDraft(props.value);
-  const [draft, setDraft] = useState(canonicalJson);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (draft !== canonicalJson) {
-      setError("Unsaved JSON draft preserved. Apply or clear it before switching fields.");
-      return;
-    }
-    setDraft(canonicalJson);
-    setError("");
-  }, [canonicalJson, draft, props.field.path]);
+  const { draft, type, reset } = useTextDraft(canonicalJson, sameJson, true);
+  const [failure, setError] = useState("");
+  const error = failure || (draft.stale ? STALE_DRAFT_MESSAGE : "");
 
   function applyDraft(): void {
     try {
-      const parsed = parseJsonDraft(props.field, draft);
+      const parsed = parseJsonDraft(props.field, draft.text);
       if (parsed !== undefined) {
         props.onChange(parsed);
         setError("");
@@ -92,7 +78,7 @@ export function JsonFieldInput(props: FieldControlProps): JSX.Element {
         setError(`${props.field.label} is required.`);
       }
     } catch (draftError) {
-      setError(draftError instanceof Error ? draftError.message : String(draftError));
+      setError(errorMessage(draftError));
     }
   }
 
@@ -104,15 +90,15 @@ export function JsonFieldInput(props: FieldControlProps): JSX.Element {
         aria-label={fieldAccessibleName(props.field)}
         aria-invalid={error.length > 0 || undefined}
         aria-describedby={error.length > 0 ? `${safeFieldId(props.field.path)}-error` : undefined}
-        value={draft}
-        onChange={(event) => setDraft(event.target.value)}
+        value={draft.text}
+        onChange={(event) => type(event.target.value)}
       />
       <div className="inline-actions">
         <button type="button" aria-label={`Apply ${props.field.label} JSON`} onClick={applyDraft}>
           Apply JSON
         </button>
         <button type="button" aria-label={`Reset ${props.field.label} JSON`} onClick={() => {
-          setDraft(canonicalJson);
+          reset();
           setError("");
         }}>
           Reset

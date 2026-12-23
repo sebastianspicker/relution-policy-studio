@@ -15,7 +15,7 @@
     "securityLevel": "grundschutz",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "MACOS",
@@ -48,7 +48,7 @@
     },
     "actionableRuleCounts": {
       "bsi": 7,
-      "cis": 5,
+      "cis": 9,
       "vendor": 4
     },
     "informationalRuleCounts": {
@@ -63,7 +63,12 @@
         "sourceRecommendationId": "apple-schema-profile-profile-com-apple-applicationaccess-aggregate",
         "target": "profile:com.apple.applicationaccess",
         "preferredTarget": "MACOS_RESTRICTION",
-        "reason": "Relution treats macOS restrictions and the application access payload as conflicting server singletons; the BSI native restriction mapping has precedence."
+        "reason": "Relution treats macOS restrictions and the application access payload as conflicting server singletons; the BSI native restriction mapping has precedence.",
+        "conflictingPaths": [
+          "forceAutomaticDateAndTime",
+          "forceLimitAdTracking",
+          "safariForceFraudWarning"
+        ]
       },
       {
         "source": "cis",
@@ -71,23 +76,10 @@
         "sourceRecommendationId": "apple-schema-profile-profile-com-apple-screensaver-aggregate",
         "target": "profile:com.apple.screensaver",
         "preferredTarget": "MACOS_SCREENSAVER",
-        "reason": "Relution imports the macOS screensaver profile as the server-side screensaver singleton; the BSI native screensaver mapping has precedence."
-      },
-      {
-        "source": "cis",
-        "ruleId": "cis-macos-ios-passcode-aggregate",
-        "sourceRecommendationId": "cis-macos-ios-passcode-aggregate",
-        "target": "IOS_PASSCODE",
-        "preferredTarget": "profile:com.apple.mobiledevice.passwordpolicy",
-        "reason": "Relution imports the macOS password policy profile as the server-side passcode singleton."
-      },
-      {
-        "source": "cis",
-        "ruleId": "cis-macos-macos-firewall-aggregate",
-        "sourceRecommendationId": "cis-macos-macos-firewall-aggregate",
-        "target": "MACOS_FIREWALL",
-        "preferredTarget": "profile:com.apple.security.firewall",
-        "reason": "Relution imports the macOS firewall profile as the server-side firewall singleton."
+        "reason": "Relution imports the macOS screensaver profile as the server-side screensaver singleton; the BSI native screensaver mapping has precedence.",
+        "conflictingPaths": [
+          "idleTime"
+        ]
       }
     ]
   },
@@ -222,10 +214,14 @@
           "id": "consolidated-macos-apple-schema-profile-merged-profile-com-apple-mobiledevice-passwordpolicy",
           "title": "Consolidated Relution aggregate: profile:com.apple.mobiledevice.passwordpolicy",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-apple-macos-15-sequoia-2-0-0",
+            "cis-apple-macos-family",
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -233,6 +229,12 @@
               "ruleId": "apple-schema-profile-profile-com-apple-mobiledevice-passwordpolicy-aggregate",
               "sourceRecommendationId": "apple-schema-profile-profile-com-apple-mobiledevice-passwordpolicy-aggregate",
               "title": "Relution aggregate: profile:com.apple.mobiledevice.passwordpolicy"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-macos-ios-passcode-aggregate",
+              "sourceRecommendationId": "cis-macos-ios-passcode-aggregate",
+              "title": "Relution aggregate: IOS_PASSCODE"
             }
           ],
           "mappings": [
@@ -245,7 +247,7 @@
                 "maxGracePeriod": 0,
                 "maxInactivity": 5,
                 "minLength": 8,
-                "pinHistory": 5,
+                "pinHistory": 24,
                 "requireAlphanumeric": true
               },
               "schemaId": "profile:com.apple.mobiledevice.passwordpolicy"
@@ -285,6 +287,12 @@
               "ruleId": "apple-schema-profile-profile-com-apple-security-firewall-aggregate",
               "sourceRecommendationId": "apple-schema-profile-profile-com-apple-security-firewall-aggregate",
               "title": "Relution aggregate: profile:com.apple.security.firewall"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-macos-macos-firewall-aggregate",
+              "sourceRecommendationId": "cis-macos-macos-firewall-aggregate",
+              "title": "Relution aggregate: MACOS_FIREWALL"
             }
           ],
           "mappings": [
@@ -441,10 +449,14 @@
           "id": "consolidated-macos-relution-native-merged-macos-restriction",
           "title": "Consolidated Relution aggregate: MACOS_RESTRICTION",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-apple-macos-15-sequoia-2-0-0",
+            "cis-apple-macos-family",
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -452,6 +464,12 @@
               "ruleId": "bsi-macos-macos-restriction-aggregate",
               "sourceRecommendationId": "bsi-macos-macos-restriction-aggregate",
               "title": "Relution aggregate: MACOS_RESTRICTION"
+            },
+            {
+              "source": "cis",
+              "ruleId": "apple-schema-profile-profile-com-apple-applicationaccess-aggregate--policy-fab62df8a4b9",
+              "sourceRecommendationId": "apple-schema-profile-profile-com-apple-applicationaccess-aggregate",
+              "title": "Relution aggregate: profile:com.apple.applicationaccess"
             }
           ],
           "mappings": [
@@ -460,12 +478,19 @@
               "values": {
                 "allowActivityContinuation": false,
                 "allowAirDrop": false,
+                "allowAirPlayIncomingRequests": false,
+                "allowAssistant": false,
                 "allowCloudDesktopAndDocuments": false,
                 "allowCloudDocumentSync": false,
                 "allowCloudKeychainSync": false,
                 "allowCloudPhotoLibrary": false,
                 "allowDiagnosticSubmission": false,
-                "enabled": true
+                "allowExternalIntelligenceIntegrations": false,
+                "allowMailSummary": false,
+                "allowNotesTranscriptionSummary": false,
+                "allowWritingTools": false,
+                "enabled": true,
+                "forceOnDeviceOnlyDictation": true
               },
               "type": "MACOS_RESTRICTION"
             }
@@ -482,10 +507,14 @@
           "id": "consolidated-macos-relution-native-merged-macos-screensaver",
           "title": "Consolidated Relution aggregate: MACOS_SCREENSAVER",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-apple-macos-15-sequoia-2-0-0",
+            "cis-apple-macos-family",
+            "cis-apple-macos-26-tahoe-1-0-0",
+            "cis-apple-macos-27-golden-gate-1-0-0"
           ],
           "sourceRules": [
             {
@@ -493,6 +522,12 @@
               "ruleId": "bsi-macos-macos-screensaver-aggregate",
               "sourceRecommendationId": "bsi-macos-macos-screensaver-aggregate",
               "title": "Relution aggregate: MACOS_SCREENSAVER"
+            },
+            {
+              "source": "cis",
+              "ruleId": "apple-schema-profile-profile-com-apple-screensaver-aggregate",
+              "sourceRecommendationId": "apple-schema-profile-profile-com-apple-screensaver-aggregate",
+              "title": "Relution aggregate: profile:com.apple.screensaver"
             }
           ],
           "mappings": [

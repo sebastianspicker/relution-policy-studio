@@ -1,16 +1,21 @@
 /** Recognizes only a closed plist element tree and the fixed public DTD. */
-import { isIgnoredXmlToken, isPermittedPlistPrologue, xmlElement } from "./plist-inspection-xml-syntax.js";
+import { isIgnoredXmlToken, isPlistDoctype, isXmlDeclaration, xmlElement } from "./plist-inspection-xml-syntax.js";
 
 interface PlistDocumentState {
   elements: string[];
   sawRoot: boolean;
+  sawDoctype: boolean;
 }
 
 export function isPlistDocument(tokens: string[]): boolean {
-  const state: PlistDocumentState = { elements: [], sawRoot: false };
-  for (const token of tokens) {
+  const state: PlistDocumentState = { elements: [], sawRoot: false, sawDoctype: false };
+  for (const [index, token] of tokens.entries()) {
+    if (index === 0 && isXmlDeclaration(token)) continue;
     if (isIgnoredXmlToken(token)) continue;
-    if (isPermittedPlistPrologue(token) && isBeforeRoot(state)) continue;
+    if (isPlistDoctype(token) && isBeforeRoot(state) && !state.sawDoctype) {
+      state.sawDoctype = true;
+      continue;
+    }
     if (!acceptElement(state, token)) return false;
   }
   return state.sawRoot && state.elements.length === 0;

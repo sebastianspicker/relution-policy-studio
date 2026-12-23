@@ -9,7 +9,7 @@ purpose: work_profile_boundary
 status: active
 evidence_status: NOT_EVIDENCED
 minimum_os: NOT_EVIDENCED
-controls: [MDM-AUTH-001, MDM-DATA-001, MDM-LIFE-001]
+controls: [MDM-AUTH-001, MDM-DATA-001]
 dependencies: []
 environment_placeholders: []
 settings:

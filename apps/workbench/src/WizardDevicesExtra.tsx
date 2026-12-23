@@ -157,7 +157,7 @@ export function DepartmentsEditor({
 
   return (
     <section className="wizard-departments">
-      <h4>Departments</h4>
+      <h3>Departments</h3>
       <p className="muted">
         Departments that need different answers get their own package: a base policy holds what all departments share
         and one package per department holds what differs.

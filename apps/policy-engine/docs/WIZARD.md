@@ -64,7 +64,8 @@ Compliance per device kind and catalogue is points divided by applicable items. 
 kind is the mean of its catalogue scores weighted 35 % Grundschutz++, 15 % IT-Grundschutz 2023, 35 % CIS, 15 %
 vendor (adjustable). While a mandatory item is not met, the overall number is capped at 50 % and the items are
 named. The number for the run is the mean over the device kinds, weighted by fleet size where given. Every
-score carries the digests of the catalogue files it was computed against.
+score carries the digests of the catalogue files it was computed against, and says so when the answers were
+given for an earlier catalogue or when no CIS benchmark matches the OS version of a kind.
 
 The score can be lower than the answers suggest, because it counts what the built files set. An item answered
 "comply" whose mapping is not confirmed counts nothing, and an item met only by the system's default counts
@@ -79,6 +80,7 @@ rexp wizard init --kinds ipados-supervised,macos --mode quick --out answers.json
 rexp wizard --answers answers.json --score-only            # score, nothing written
 rexp wizard --answers answers.json --out out --draft       # build although items are open
 rexp wizard --answers answers.json --mode detailed --out out
+rexp wizard --answers answers.json --out out --set-aside-unknown   # after a catalogue update
 ```
 
 `--out` receives `<kind>.rexp` per device kind (and `<kind>--<department>.rexp` per department), `answers.json` (with the defaults recorded), `score.json`,
@@ -87,6 +89,10 @@ setting needs on the device first, such as Microsoft Edge's policy definitions f
 lists these under `needs`, and an entry that starts with a platform id, `WINDOWS: …`, counts only on that platform) and
 `device-checks.json`. The archive passphrase comes from `--key` or `RELUTION_REXP_KEY`. The answers file is the
 durable record: the same file gives the same policies and the same score.
+
+A catalogue update can drop an item that was answered. Such a file is refused until its unknown answers are set
+aside: with `--set-aside-unknown`, or with the button under "Problems in the answers" in the studio. They stay
+in the answers file under `setAside` and are not built or scored.
 
 ## The question catalogue
 
@@ -122,6 +128,9 @@ follows how Relution combines the policies assigned to one device:
 
 - Apple restriction keys that every department sets equally go to the base, the other keys to the packages of
   the departments that have them.
+- Windows custom settings (`WINDOWS_CUSTOM_CSP`) are split entry by entry: an entry that all departments share is
+  in the base, any other in the packages. This assumes that Relution adds up the entries of all assigned
+  policies; confirm it once on your server.
 - Every other configuration type stays in the base when all departments write it equally, and otherwise goes
   whole into each department's package, because the device takes such a configuration from one policy only.
 - A device gets the base and exactly one package, and the package must rank better than the base.

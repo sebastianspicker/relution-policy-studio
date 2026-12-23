@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import type {CampusWeaveEvidence} from 'rexp-studio/browser';
+import {MAX_PROJECT_LABEL_LENGTH, type CampusWeaveEvidence} from 'rexp-studio/browser';
 import type {EditorController, Project, Section} from './types';
 import {Alert, Empty, Field, Icon, JsonView, Stamp} from './ui';
 import {digest, download, request} from './api';
@@ -55,6 +55,7 @@ export function Evidence({
   const buildDigest = builds.find(b => b.workspace_id === c.state.active_workspace_id)?.artifact?.artifactDigest;
   async function attach() {
     setAttaching(true);
+    setError('');
     try {
       if (!file || !artifact || !intent || !requirement.trim())
         throw new Error('Select intent, requirement, evidence and related artifact files.');
@@ -95,7 +96,6 @@ export function Evidence({
           'The related artifact does not match the current build. Select the campusweave.rexp from that build.',
         );
       update(p => ({...p, evidence: [...p.evidence, record]}));
-      setError('');
     } catch (e) {
       setError(String(e));
     } finally {
@@ -119,7 +119,9 @@ export function Evidence({
               <th>Evidence</th>
               <th>Type</th>
               <th>Freshness</th>
-              <th />
+              <th scope="col">
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -188,7 +190,12 @@ export function Evidence({
           </select>
         </Field>
         <Field label="Requirement">
-          <input list="evidence-requirements" value={requirement} onChange={e => setRequirement(e.target.value)} />
+          <input
+            list="evidence-requirements"
+            maxLength={MAX_PROJECT_LABEL_LENGTH}
+            value={requirement}
+            onChange={e => setRequirement(e.target.value)}
+          />
           <datalist id="evidence-requirements">
             {[
               ...(project.profile.intents.find(i => i.id === intent)?.requirements ?? []),
@@ -305,18 +312,19 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
                 complete?: boolean;
                 unresolved?: unknown[];
                 evidence?: Array<{id: string; intent_id?: string; current: boolean}>;
-                mappings?: Array<{id: string; intent_id?: string; projectable: boolean}>;
+                mappings?: Array<{id: string; intent_id?: string; current: boolean}>;
+                artifact_manifest?: BuildRecord[];
               };
             }
           ).review
         : undefined
       : undefined;
   async function exportReview() {
+    setError('');
     try {
       const r = await request('/api/campusweave/review', {projectId: project.id, expectedRevision: project.revision});
       setReport(r);
       download(r, 'campusweave-review.json');
-      setError('');
     } catch (e) {
       setError(String(e));
     }
@@ -365,7 +373,7 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
                       {!project.mappings.some(m => m.intent_id === i.id) ? (
                         <Stamp>Needs mapping</Stamp>
                       ) : reviewed?.mappings?.some(m => m.intent_id === i.id) &&
-                        reviewed.mappings.filter(m => m.intent_id === i.id).every(m => m.projectable) ? (
+                        reviewed.mappings.filter(m => m.intent_id === i.id).every(m => m.current) ? (
                         <Stamp tone="ok">Mapping current</Stamp>
                       ) : (
                         <Stamp tone="caution">Needs review</Stamp>
@@ -380,11 +388,17 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
           <div className="package-rows">
             {[
               ['Profile', 'Institution, organizational units and environment summary', project.profile],
-              ['Offline intent plan', 'All intents with scopes and policy mappings', project.compiled_plan],
+              [
+                'Offline intent plan',
+                project.compiled_plan
+                  ? 'All intents with scopes and policy mappings'
+                  : 'Not compiled since the last change of the profile',
+                project.compiled_plan,
+              ],
               [
                 'Artifact manifest',
-                'Local artifacts referenced in this package',
-                project.evidence.map(e => ({name: e.artifact_name, digest: e.artifact_digest})),
+                reviewed ? 'Builds of this project and their digests' : 'Available after the review has loaded',
+                reviewed?.artifact_manifest,
               ],
               ['Evidence index', 'Evidence items linked to intents and requirements', project.evidence],
               [
@@ -395,6 +409,7 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
             ].map(([name, desc, value]) => (
               <button
                 key={String(name)}
+                disabled={!value}
                 onClick={() => download(value, String(name).toLowerCase().replaceAll(' ', '-') + '.json')}
               >
                 <Icon name="Evidence" />
@@ -434,7 +449,13 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
               ))}
             </ul>
           ) : (
-            <p>Loading current review requirements…</p>
+            <p>
+              {!saved
+                ? 'Shown after the project is saved.'
+                : error
+                  ? 'The review could not be loaded.'
+                  : 'Loading current review requirements…'}
+            </p>
           )}
           <p>
             Local validation checks local artifacts only. Evidence freshness is bound to the profile, workspace

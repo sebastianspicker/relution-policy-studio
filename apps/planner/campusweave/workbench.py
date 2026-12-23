@@ -135,6 +135,15 @@ def _assert_supported_rebinding(profile: Mapping[str, Any]) -> None:
         )
 
 
+def _require_valid_package(profile: Mapping[str, Any]) -> None:
+    errors = profiles.validate_package(profile, _concept_ids())
+    if errors:
+        raise CampusWeaveInputError(
+            "profile does not satisfy the offline university contract",
+            _safe_validation_details(errors),
+        )
+
+
 def compile_profile(
     profile: Any,
     *,
@@ -146,12 +155,7 @@ def compile_profile(
         raise CampusWeaveInputError(
             "profile must be an object", [{"path": "$.profile", "message": "must be an object"}]
         )
-    errors = profiles.validate_package(profile, _concept_ids())
-    if errors:
-        raise CampusWeaveInputError(
-            "profile does not satisfy the offline university contract",
-            _safe_validation_details(errors),
-        )
+    _require_valid_package(profile)
     _assert_supported_rebinding(profile)
     digest = canonical_sha256(profile)
     plan = build_execution_plan(profile, digest)
@@ -231,6 +235,7 @@ def _instantiate_profile_request(request: Any) -> dict[str, Any]:
         raise CampusWeaveInputError("profile must be an object")
     if not isinstance(code, str) or not isinstance(label, str):
         raise CampusWeaveInputError("institution identity must be strings")
+    _require_valid_package(profile)
     try:
         return compile_profile(instantiate_profile(profile, code, label))
     except ValueError as exc:

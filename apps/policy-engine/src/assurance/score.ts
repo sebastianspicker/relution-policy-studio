@@ -90,7 +90,7 @@ export function computeScore(file: WizardAnswersFile, verdicts: readonly ItemVer
   const costliest = [...groups.values()].filter((group) => group.pointsLost > 0)
     .sort((a, b) => Number(b.by === "default") - Number(a.by === "default") || b.pointsLost - a.pointsLost || (a.unit < b.unit ? -1 : a.unit > b.unit ? 1 : 0)).slice(0, 10);
   return {
-    catalogDigests: file.catalogDigests,
+    catalogDigests: catalog?.digests ?? file.catalogDigests,
     note: "This score describes the built policy files, not a device.",
     cells, overall, run,
     grundschutz: { device: cellOf(forKinds(deviceKinds, "gspp")), organization: cellOf(forKinds(kinds.filter((row) => !deviceKinds.includes(row)), "gspp")), whole: cellOf(forKinds(kinds, "gspp")) },

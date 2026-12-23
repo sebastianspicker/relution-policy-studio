@@ -1,6 +1,9 @@
 /** Contracts for the unified CampusWeave project host. */
 import type { JsonRecord } from "../platform/serialization/json-guards.js";
 
+/** Longest identifier or label of a mapping or evidence entry, in characters. */
+export const MAX_PROJECT_LABEL_LENGTH = 256;
+
 export interface CampusWeaveProfile extends JsonRecord {
   schema_version: 2;
   id: string;
@@ -76,6 +79,8 @@ export interface CampusWeaveReviewMapping extends JsonRecord {
   current: boolean;
   reviewed: boolean;
   projectable: boolean;
+  /** The policy holds the reviewed value; a mapping can be projectable without having been projected. */
+  applied: boolean;
   reasons: string[];
 }
 

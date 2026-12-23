@@ -21,7 +21,6 @@ export interface WorkspaceHistoryActionsInput {
   readonly setState: Dispatch<SetStateAction<AppState | undefined>>;
   readonly setSelection: (selection: Selection | undefined) => void;
   readonly setIsDirty: (value: boolean) => void;
-  readonly setHasFreshBuild: (value: boolean) => void;
   readonly setUndoStack: SetHistoryStack;
   readonly setRedoStack: SetHistoryStack;
   readonly setActionSuccessStatus: (message: string) => void;

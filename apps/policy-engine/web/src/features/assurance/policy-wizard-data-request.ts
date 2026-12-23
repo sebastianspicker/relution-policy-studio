@@ -1,4 +1,5 @@
 /** Runs one cancellable policy-wizard data request. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { editorApiFetch } from "../../shared/editor-api-client.js";
 import { readJsonResponse } from "../../shared/editor-record-utils.js";
 
@@ -28,6 +29,6 @@ async function executePolicyWizardRequest<T>(
     }
     onSuccess(result);
   } catch (error) {
-    if (!isCancelled()) onError(error instanceof Error ? error.message : String(error));
+    if (!isCancelled()) onError(errorMessage(error));
   }
 }

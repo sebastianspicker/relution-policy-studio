@@ -9,7 +9,7 @@ purpose: managed_data_overlay
 status: active
 evidence_status: NOT_EVIDENCED
 minimum_os: NOT_EVIDENCED
-controls: [MDM-DATA-001, MDM-LIFE-001]
+controls: []
 dependencies: []
 environment_placeholders: []
 settings: []

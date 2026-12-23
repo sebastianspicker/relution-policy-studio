@@ -29,7 +29,7 @@ export interface ScopeDraft {
 const firstId = (value: unknown) => (Array.isArray(value) ? String(value[0] ?? '') : '');
 const named = (rows: Row[], id: string) => rows.find(row => row.id === id)?.name ?? '';
 
-export function scopeDraft(project: Project, intentId?: string): ScopeDraft {
+export function scopeDraft(project: Pick<Project, 'profile'>, intentId?: string): ScopeDraft {
   const p = project.profile;
   const intent = p.intents.find(row => row.id === intentId) ?? p.intents[0] ?? blankIntent();
   const cohort = p.cohorts.find(row => row.id === intent.cohort_ids[0]);
@@ -58,8 +58,73 @@ export function scopeDraft(project: Project, intentId?: string): ScopeDraft {
   };
 }
 
+const list = (value: unknown) => (Array.isArray(value) ? value.map(String) : []);
+/** Puts the id in the shown first place; the other entries stay. Without an id nothing changes. */
+const replaceFirst = (ids: string[], id?: string) =>
+  !id ? [...ids] : ids.includes(id) ? [id, ...ids.filter(value => value !== id)] : [id, ...ids.slice(1)];
+
+/** Names what other intents have of a cohort or scope, also through a scope of theirs. */
+function otherUsers(profile: Profile, intentId: string, id: string, seen = new Set<string>()): string[] {
+  if (seen.has(id)) return [];
+  seen.add(id);
+  const uses = (row: Row) =>
+    [...list(row.cohort_ids), ...list(row.scope_ids), ...list(row.depends_on), row.scope_id].includes(id);
+  return [
+    ...profile.intents.filter(row => row.id !== intentId && uses(row)).map(row => row.name || row.id),
+    ...profile.assignments.filter(row => row.intent_id !== intentId && uses(row)).map(row => row.name || row.id),
+    ...profile.scope_blueprints.filter(uses).flatMap(row => otherUsers(profile, intentId, row.id, seen)),
+  ];
+}
+
+/**
+ * The form shows the organization and location of the intent's cohort, or of its scope where the cohort has none. Only
+ * a place the user changed is written: another cohort brings its own along. It goes to the record that shows it, if
+ * this intent alone uses that; a record others use too is not changed behind their back. An empty field is unfinished,
+ * not a wish to clear what is saved.
+ */
+function moveToPlace(
+  next: Profile,
+  draft: ScopeDraft,
+  before: ScopeDraft,
+  place: {organization?: Row; location?: Row},
+  cohort?: Row,
+  scope?: Row,
+) {
+  for (const field of ['organization', 'location'] as const) {
+    const wanted = place[field]?.id;
+    if (!wanted || draft[field].trim() === before[field]) continue;
+    const placesOf = (row: Row) =>
+      field === 'location'
+        ? list(row.location_ids)
+        : list(row === cohort ? [row.organization_id ?? []].flat() : row.organization_ids);
+    const usersOf = (row: Row) => otherUsers(next, draft.intentId, row.id);
+    const shows = cohort && (!scope || placesOf(cohort).length > 0 || usersOf(cohort).length === 0) ? cohort : scope;
+    for (const row of [shows === cohort ? cohort : undefined, scope]) {
+      if (!row) continue;
+      const places = placesOf(row);
+      if (row === shows ? places[0] === wanted : places.length === 0 || places.includes(wanted)) continue;
+      const kind = row === cohort ? 'cohort' : 'scope';
+      const [user] = usersOf(row);
+      if (user !== undefined) {
+        const has = `The ${kind} “${row.name}” has ${places.length > 0 ? 'another' : 'no'} ${field} and is also used by “${user}”.`;
+        if (places.length > 0)
+          throw new Error(`${has} Enter a new ${kind} name, or change this ${kind} in Institution tools.`);
+        const own = scope
+          ? 'Enter a new scope name for this intent'
+          : 'Enter a scope for this intent, which can hold it';
+        throw new Error(`${has} ${own}, or set the ${field} for all of them in Institution tools.`);
+      }
+      if (field === 'location') row.location_ids = replaceFirst(places, wanted);
+      else if (row === cohort) row.organization_id = wanted;
+      else row.organization_ids = replaceFirst(places, wanted);
+    }
+  }
+}
+
 /** Reuse named records without changing shared constraints; append only explicit new records. */
 export function applyScopeDraft(profile: Profile, draft: ScopeDraft): Profile {
+  if (draft.stage.trim() && !draft.scope.trim())
+    throw new Error('Enter a scope as well: the rollout stage is stored with it.');
   const next = structuredClone(profile);
   const row = (
     collection: 'organizations' | 'locations' | 'cohorts' | 'scope_blueprints' | 'rollout_stages',
@@ -98,8 +163,6 @@ export function applyScopeDraft(profile: Profile, draft: ScopeDraft): Profile {
   });
   const stage = row('rollout_stages', draft.stage, {order: next.rollout_stages.length, depends_on: []});
   const previous = next.intents.find(item => item.id === draft.intentId);
-  const replaceFirst = (ids: string[], id?: string) =>
-    !id ? [...ids] : ids.includes(id) ? [id, ...ids.filter(value => value !== id)] : [id, ...ids.slice(1)];
   const intent: Intent = {
     ...(previous ?? blankIntent()),
     id: draft.intentId,
@@ -115,6 +178,8 @@ export function applyScopeDraft(profile: Profile, draft: ScopeDraft): Profile {
   next.intents = previous
     ? next.intents.map(item => (item.id === intent.id ? intent : item))
     : [...next.intents, intent];
+  const before = previous ? scopeDraft({profile}, draft.intentId) : {...draft, organization: '', location: ''};
+  moveToPlace(next, draft, before, {organization, location}, cohort, scope);
   if (scope) {
     const assignment =
       next.assignments.find(item => item.intent_id === intent.id && item.scope_id === scope.id) ??

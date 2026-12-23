@@ -41,6 +41,8 @@ def _validate_regular_metadata(
             raise ValueError(f"{path}: target-local artifact must be owned by the current user")
         if stat.S_IMODE(metadata.st_mode) != 0o600:
             raise ValueError(f"{path}: target-local artifact must have mode 0600")
+        if metadata.st_nlink != 1:
+            raise ValueError(f"{path}: target-local artifact must not have another hard link")
 
 
 def _read_descriptor(descriptor: int, path: Path, *, private: bool) -> bytes:

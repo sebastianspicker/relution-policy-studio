@@ -1,29 +1,25 @@
 /** Builds the archive while preserving request activity ownership. */
+import { reportEditorActionFailure } from "../../shared/editor-action-failure.js";
 import { postJson } from "../../shared/editor-api-client.js";
 import { asRecord, isEditorSidecarState, readJsonResponse } from "../../shared/editor-record-utils.js";
 import type { ImportBuildActionInput } from "../../shared/editor-import-build-contract.js";
-import { errorMessage } from "./editor-ruleset-apply.js";
 import type { WorkspaceRequest } from "../../shared/editor-workspace-request-guard.js";
 import type { JsonRecord } from "../../shared/editor-contracts.js";
-
-async function persistDirtyWorkspace(input: ImportBuildActionInput, request: WorkspaceRequest): Promise<boolean> {
-  if (!input.isDirty) return true;
-  const workspace = input.currentState.workspace;
-  return await input.persistWorkspace(workspace, request) !== undefined;
-}
 
 function isSuccessfulBuild(response: Response, verification: JsonRecord | undefined): boolean {
   return response.ok && verification?.ok === true;
 }
 
-function applySuccessfulBuild(input: ImportBuildActionInput, result: JsonRecord): void {
+function applySuccessfulBuild(input: ImportBuildActionInput, result: JsonRecord, unedited: boolean): void {
   input.setState((current) => current === undefined ? current : {
     ...current,
     outputFile: typeof result.outputFile === "string" ? result.outputFile : current.outputFile,
     sidecar: isEditorSidecarState(result.sidecar) ? result.sidecar : current.sidecar,
+    keyValidated: true,
+    output_built_revision: String(result.revision),
+    output_artifact_digest: String(result.artifact_digest),
   });
-  input.setHasFreshBuild(true);
-  input.setActionSuccessStatus(`Built ${String(result.outputFile)}`);
+  input.setActionSuccessStatus(`Built ${String(result.outputFile)}${unedited ? "" : " from the last saved state, without newer changes"}`);
 }
 
 function validationErrorSummary(validation: JsonRecord | undefined): string | undefined {
@@ -41,10 +37,9 @@ function buildFailureStatus(verification: JsonRecord | undefined, result: JsonRe
 }
 
 function applyCurrentBuildResponse(input: ImportBuildActionInput, request: WorkspaceRequest, response: Response, result: JsonRecord): void {
-  if (!input.requestGuard.isCurrent(request)) return;
   const verification = asRecord(result.verification);
   if (isSuccessfulBuild(response, verification)) {
-    applySuccessfulBuild(input, result);
+    applySuccessfulBuild(input, result, input.requestGuard.isUnedited(request));
     return;
   }
   input.setActionErrorStatus(buildFailureStatus(verification, result));
@@ -58,18 +53,13 @@ export async function buildArchive(input: ImportBuildActionInput): Promise<void>
   const request = input.requestGuard.begin();
   const activity = input.requestGuard.beginBuildActivity(request);
   input.setIsBuildLoading(true);
-  input.setHasFreshBuild(false);
   try {
-    if (!await persistDirtyWorkspace(input, request)) return;
-    const response = await postJson("/api/build", {});
+    const saved = input.isDirty ? await input.persistWorkspace(input.currentState.workspace, request) : input.currentState;
+    const response = await postJson("/api/build", { expectedRevision: saved.revision });
     const result = await readJsonResponse<JsonRecord>(response);
     applyCurrentBuildResponse(input, request, response, result);
   } catch (error) {
-    if (input.requestGuard.isCurrent(request)) {
-      const message = errorMessage(error);
-      input.setLastActionResult({ ok: false, error: message });
-      input.setStatus(`Build failed: ${message}`);
-    }
+    reportEditorActionFailure(input, "Build failed", error);
   } finally {
     if (input.requestGuard.finishBuildActivity(activity)) input.setIsBuildLoading(false);
   }

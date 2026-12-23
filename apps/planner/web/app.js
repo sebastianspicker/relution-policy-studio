@@ -1,4 +1,4 @@
-import { stepFromHash } from './model.mjs'
+import { isStoredProfileChange, stepFromHash } from './model.mjs'
 import { createState, createRuntime } from './app/state.mjs'
 import { createActions } from './app/actions.mjs'
 
@@ -11,9 +11,9 @@ const {
   render,
   institutionDraftIsDirty,
   clearNoticeTimer,
-  loadReference,
   compileCurrent,
   initialize,
+  adoptDraftOfOtherTab,
   resolveConfirmation,
   navigate,
   importFile,
@@ -34,7 +34,7 @@ const actionHandlers = new Map([
   ['use-reference', () => void resetToReference()],
   ['confirm-accept', () => resolveConfirmation(true)],
   ['confirm-cancel', () => resolveConfirmation(false)],
-  ['retry-reference', () => void loadReference()],
+  ['retry-start', () => void initialize()],
   ['dismiss', dismissNotice],
   ['export', (control) => exportArtifact(control.dataset.kind)],
   ['copy-digest', () => void copyProfileDigest()],
@@ -170,6 +170,10 @@ compactQuery.addEventListener('change', (event) => {
 window.addEventListener('hashchange', () => {
   const step = stepFromHash(window.location.hash)
   if (step !== state.step) void navigate(step, { updateHistory: 'none' })
+})
+
+window.addEventListener('storage', (event) => {
+  if (isStoredProfileChange(event)) void adoptDraftOfOtherTab()
 })
 
 void initialize()

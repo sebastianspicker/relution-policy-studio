@@ -9,7 +9,11 @@ import { requestPinnedHttpServiceUrl } from "./http-service-pinned-request.js";
 import { responseWithinLimit } from "./http-service-response.js";
 import { httpServiceRequestDeadline } from "./http-service-deadline.js";
 import { assertHttpServiceUrl } from "./http-service-url-validation.js";
+import { markRequestUnsent } from "./http-service-unsent.js";
 import { isHttpServiceRedirectStatus, positiveHttpServiceSafeInteger } from "./http-service-transport-validation.js";
+
+/** Error code of a request that was answered with a redirect. */
+export const REDIRECT_CODE = "ERR_SERVICE_REDIRECT";
 
 const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
 const DEFAULT_REQUEST_LIMIT_BYTES = 16 * 1024 * 1024;
@@ -68,9 +72,9 @@ export async function fetchHttpServiceUrl(
     const addresses = await waitForAbort(
       adapter.resolveAddresses(serviceName, url.hostname, connection.allowLocalServiceHosts, deadline.signal),
       deadline.signal,
-    );
+    ).catch((error: unknown) => { throw markRequestUnsent(error); });
     if (addresses.length === 0) {
-      throw new Error(`${serviceName} host resolution returned no approved addresses`);
+      throw markRequestUnsent(new Error(`${serviceName} host resolution returned no approved addresses`));
     }
     const requestInit: RequestInit = {
       ...init,
@@ -84,7 +88,7 @@ export async function fetchHttpServiceUrl(
     );
     if (isHttpServiceRedirectStatus(response.status)) {
       await response.body?.cancel().catch(() => undefined);
-      throw new Error(`${serviceName} API redirects are not allowed`);
+      throw Object.assign(new Error(`${serviceName} API redirects are not allowed`), { code: REDIRECT_CODE });
     }
     return await responseWithinLimit(response, maxResponseBytes, serviceName, deadline.signal);
   } finally {

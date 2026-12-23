@@ -9,7 +9,7 @@ import { parseRelutionAssessmentOptions } from "./relution-editor-assessment-inp
 import { requireRelutionConnection } from "./relution-editor-connection.js";
 import type { RelutionEditorRuntime, RelutionRouteHandler } from "./relution-editor-contract.js";
 import { parseRelutionDeviceQuery } from "./relution-editor-device-query.js";
-import { assessmentCompleteness } from "../../../application/relution-assessment-report.js";
+import { assessmentCompleteness, assessmentScope } from "../../../application/relution-assessment-report.js";
 import { auditRelutionDevices } from "../../../application/relution-audit.js";
 import { normalizeRelutionDeviceSummary } from "../../../integrations/relution/relution-device-normalization.js";
 import { queryRelutionDevices } from "../../../integrations/relution/relution-device-query.js";
@@ -19,31 +19,37 @@ const MAX_CACHED_ASSESSMENTS = 16;
 
 export const handleRelutionDeviceRoute: RelutionRouteHandler = async (url, request, response, runtime, _workspace, allowLocalServiceHosts, transportOptions) => {
   if (url.pathname === "/api/relution/devices/query" && request.method === "POST") {
-    const result = await queryRelutionDevices(requireRelutionConnection(runtime, allowLocalServiceHosts), parseRelutionDeviceQuery(await readJsonBody(request)), transportOptions);
+    const input = parseRelutionDeviceQuery(await readJsonBody(request));
+    const result = await queryRelutionDevices(requireRelutionConnection(runtime, allowLocalServiceHosts), input, transportOptions);
     runtime.lastDevices = result.devices;
-    runtime.lastDeviceQuery = result;
+    runtime.lastDeviceQuery = { input, result };
     sendJson(response, 200, result);
     return true;
   }
   if (url.pathname === "/api/relution/devices/assess" && request.method === "POST") return await sendRelutionAssessment(request, response, runtime);
   if (url.pathname !== "/api/relution/devices/audit" || request.method !== "POST") return false;
   const body = await readJsonBody(request);
-  const result = await auditRelutionDevices(requireRelutionConnection(runtime, allowLocalServiceHosts), parseRelutionDeviceQuery(body), parseRelutionAssessmentOptions(body), {
+  const input = parseRelutionDeviceQuery(body);
+  const result = await auditRelutionDevices(requireRelutionConnection(runtime, allowLocalServiceHosts), input, parseRelutionAssessmentOptions(body), {
     query: (connection, query) => queryRelutionDevices(connection, query, transportOptions),
   });
   runtime.lastDevices = result.query.devices;
-  runtime.lastDeviceQuery = result.query;
+  runtime.lastDeviceQuery = { input, result: result.query };
   sendJson(response, 200, { ...result, assessmentId: rememberAssessment(runtime, result.report) });
   return true;
 };
 
 async function sendRelutionAssessment(request: Parameters<RelutionRouteHandler>[1], response: Parameters<RelutionRouteHandler>[2], runtime: RelutionEditorRuntime): Promise<boolean> {
-  const suppliedDevices = parseDevices(await readJsonBody(request));
+  const body = await readJsonBody(request);
+  const suppliedDevices = parseDevices(body);
   const devices = suppliedDevices ?? runtime.lastDevices;
-  const completeness = suppliedDevices === undefined && runtime.lastDeviceQuery !== undefined
-    ? assessmentCompleteness(runtime.lastDeviceQuery) : assessmentCompleteness({ count: devices.length, truncated: false });
+  const last = suppliedDevices === undefined ? runtime.lastDeviceQuery : undefined;
+  const completeness = assessmentCompleteness(last?.result ?? { count: devices.length, truncated: false });
   const connection = requireRuntimeConnection(runtime, "Relution");
-  sendJson(response, 200, runRelutionAssessment({ baseUrl: connection.baseUrl, devices, completeness }, relutionAssessmentStore(runtime)));
+  sendJson(response, 200, runRelutionAssessment({
+    baseUrl: connection.baseUrl, devices, options: parseRelutionAssessmentOptions(body), completeness,
+    scope: last === undefined ? undefined : assessmentScope(last.input),
+  }, relutionAssessmentStore(runtime)));
   return true;
 }
 

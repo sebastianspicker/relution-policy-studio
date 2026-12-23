@@ -16,7 +16,7 @@ export function ConfigurationPickerContent(props: ConfigurationPickerContentProp
         {selectedVisible && selectedOption !== undefined ? (
           <span className="config-picker-selection"><strong>{selectedOption.label}</strong><span className="config-card-meta">{selectedOption.meta}</span><span className="config-card-meta">Double-click or press Enter to add.</span></span>
         ) : <span className="config-picker-hint">Select a configuration above, or double-click to add immediately.</span>}
-        <div className="config-picker-actions"><button type="button" onClick={props.onClose}>Cancel</button><button type="button" className="btn-primary" disabled={!selectedVisible} onClick={props.onAdd}>Add configuration</button></div>
+        <div className="config-picker-actions"><button type="button" onClick={props.onClose}>Cancel</button><button type="button" className="btn-primary" disabled={!selectedVisible} onClick={() => props.onAdd(props.selectedType)}>Add configuration</button></div>
       </footer>
     </>
   );

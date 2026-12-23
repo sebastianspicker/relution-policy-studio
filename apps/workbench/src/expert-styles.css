@@ -117,7 +117,7 @@ tr.selected td:first-child {
   margin: 20px 0;
   color: var(--ink-2);
 }
-.empty h3 {
+.empty-title {
   margin: 12px 0;
   color: var(--ink);
 }
@@ -390,11 +390,128 @@ summary {
   gap: 12px;
   align-items: center;
 }
-.switch-control button[role='switch'] {
-  border-radius: 24px;
-  min-width: 44px;
-  min-height: 25px;
-  padding: 3px;
+.switch-control input[type='checkbox'] {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.switch-control input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: var(--rule-strong);
+  border-radius: 50%;
+  transition: transform var(--dur) var(--ease);
+}
+.switch-control input[type='checkbox']:checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.switch-control input[type='checkbox']:checked::after {
+  background: var(--on-ink);
+  transform: translateX(20px);
+}
+/* Parts of the field editors that the workbench shares with the policy engine's own interface. */
+.field-wide,
+.object-list-field {
+  grid-column: 1 / -1;
+}
+.field-wide .field-control > *,
+.object-list-field .field-control > * {
+  width: 100%;
+}
+.field-control textarea {
+  width: 100%;
+}
+.payload-json-textarea,
+.compact-code-textarea,
+.mobileconfig-textarea {
+  min-height: 180px;
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+.payload-json-editor,
+.object-list-rows,
+.object-list-fields,
+.key-value-list {
+  display: grid;
+  gap: 10px;
+}
+.object-list-row {
+  padding: 14px;
+  border: 1px solid var(--rule);
+}
+.object-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.object-list-fields {
+  margin-top: 12px;
+}
+.key-value-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.info-popover {
+  display: inline-flex;
+  position: relative;
+}
+.info-button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+.info-popover-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: min(340px, calc(100vw - 48px));
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  font-weight: 400;
+}
+.info-popover-title {
+  font-weight: 600;
+}
+.info-popover-facts {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-2);
+}
+.info-popover-source {
+  color: var(--ink-3);
+  font-family: var(--font-data);
+  font-size: 11px;
+}
+.info-popover-close {
+  justify-self: start;
 }
 .warning {
   font-size: 13px;

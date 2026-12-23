@@ -11,7 +11,6 @@ export function GeneratedFieldNode(props: {
   details: JsonRecord;
   onChange: (details: JsonRecord) => void;
   nested: boolean;
-  keyPrefix: string;
 }): JSX.Element | null {
   if (props.node.field.kind === "object" && props.node.children.some(hasRenderableContent)) {
     return <NestedObjectField {...props} />;
@@ -27,7 +26,6 @@ function NestedObjectField(props: {
   details: JsonRecord;
   onChange: (details: JsonRecord) => void;
   nested: boolean;
-  keyPrefix: string;
 }): JSX.Element {
   return (
     <section className={`${fieldContainerClass(props.nested, true)} object-list-field`}>
@@ -35,12 +33,11 @@ function NestedObjectField(props: {
       <div className="field-grid">
         {props.node.children.map((child) => (
           <GeneratedFieldNode
-            key={nodeKey(props.keyPrefix, child.field.path)}
+            key={child.field.path}
             node={child}
             details={props.details}
             onChange={props.onChange}
             nested={props.nested}
-            keyPrefix={nodeKey(props.keyPrefix, props.node.field.path)}
           />
         ))}
       </div>
@@ -53,7 +50,6 @@ function NodeFieldInput(props: {
   details: JsonRecord;
   onChange: (details: JsonRecord) => void;
   nested: boolean;
-  keyPrefix: string;
 }): JSX.Element {
   const field = props.node.field;
   const value = getPath(props.details, field.path);
@@ -65,22 +61,17 @@ function NodeFieldInput(props: {
       onChange={(nextValue) => setValue(props.details, field.path, nextValue, props.onChange)}
       onClear={() => clearValue(props.details, field.path, props.onChange)}
       onSetNull={() => setValue(props.details, field.path, null, props.onChange)}
-      renderRowField={(node, row, rowIndex, onChange) => (
+      renderRowField={(node, row, onChange) => (
         <GeneratedFieldNode
-          key={nodeKey(field.path, `${rowIndex}.${node.field.path}`)}
+          key={node.field.path}
           node={node}
           details={row}
           onChange={onChange}
           nested
-          keyPrefix={`${field.path}.${rowIndex}`}
         />
       )}
     />
   );
-}
-
-function nodeKey(keyPrefix: string, path: string): string {
-  return keyPrefix.length > 0 ? `${keyPrefix}.${path}` : path;
 }
 
 function setValue(details: JsonRecord, path: string, value: unknown, onChange: (details: JsonRecord) => void): void {

@@ -1,4 +1,5 @@
 /** Refreshes compliance results while avoiding needless requests during active edits. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { useEffect } from "react";
 import { complianceReportMatchesTarget } from "./editor-compliance-report.js";
 import { requestComplianceReport } from "./editor-compliance-request.js";
@@ -73,7 +74,7 @@ async function refreshComplianceReport(
     const report = await requestComplianceReport(workspace, selection, props.complianceSources, props.state!.revision);
     if (!isCancelled()) props.setComplianceReportState({ report, workspace });
   } catch (error) {
-    if (!isCancelled()) props.setComplianceError(error instanceof Error ? error.message : String(error));
+    if (!isCancelled()) props.setComplianceError(errorMessage(error));
   } finally {
     if (!isCancelled() && !hasExplicitComplianceActivity(props.setComplianceLoading)) {
       props.setComplianceLoading(false);

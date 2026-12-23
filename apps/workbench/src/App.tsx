@@ -1,9 +1,10 @@
 import {Activity, useEffect, useRef, useState} from 'react';
 import {useEditorController} from 'rexp-studio/ui';
 import {useProject} from './useProject';
-import {sections, steps, stepLabels, type Section} from './types';
+import {sections, steps, stepLabels, type Project, type Section} from './types';
 import {Alert, Empty, Icon} from './ui';
-import {Institution, IntentScreen, Overview, ProfileTools} from './Planning';
+import {Institution, IntentScreen, Overview} from './Planning';
+import {ProfileTools} from './ProfileTools';
 import {Policies} from './Policies';
 import {Archives} from './Artifacts';
 import {Evidence, Review} from './Evidence';
@@ -15,6 +16,7 @@ import {ArtifactFlow} from './ArtifactFlow';
 import {download} from './api';
 import {usePendingAssuranceReceipt} from './assurance-receipts';
 import {Wizard} from './Wizard';
+import {mayLeaveAnswer} from './unsaved-answers';
 const descriptions: Partial<Record<Section, string>> = {
   Wizard:
     'Choose devices, answer the questions of one mode, build one archive per device kind and read the score of the built files.',
@@ -40,9 +42,20 @@ export default function App() {
   const tools = useRef<HTMLDetailsElement>(null);
   const main = useRef<HTMLElement>(null);
   const c = editor.kind === 'ready' ? editor.controller : undefined;
-  usePendingAssuranceReceipt(c, p.update);
+  const {store} = p;
+  const projectId = p.project?.id;
+  // Screens change the project they were drawn for; the store refuses work that finishes after another one was opened.
+  const update = (change: (project: Project) => Project) => {
+    if (projectId) store.update(projectId, change);
+  };
+  usePendingAssuranceReceipt(c, p.project, update);
+  function attempt(action: () => Promise<unknown>) {
+    store.setLoadError('');
+    void action().catch(cause => store.setLoadError(String(cause)));
+  }
   const guided = steps.includes(section);
   function navigate(next: Section) {
+    if (next !== section && !mayLeaveAnswer()) return;
     setSection(next);
     if (tools.current) tools.current.open = false;
     const url = new URL(location.href);
@@ -129,8 +142,7 @@ export default function App() {
       </a>
       <header className="masthead">
         <button className="wordmark" onClick={() => navigate('Overview')} aria-label="Relution Policy Studio projects">
-          <span className="wordmark-kicker">Relution</span>
-          <span className="wordmark-name">Policy Studio</span>
+          <span className="wordmark-kicker">Relution</span> <span className="wordmark-name">Policy Studio</span>
         </button>
         <div className="project-breadcrumb">
           <button onClick={() => navigate('Overview')}>Projects</button>
@@ -149,11 +161,8 @@ export default function App() {
                 disabled={scopeDirty || c?.isDirty || (p.status !== 'Saved locally' && !!p.project)}
                 value={p.project?.id ?? ''}
                 onChange={event => {
-                  if (event.target.value)
-                    void p
-                      .open(event.target.value)
-                      .then(() => navigate('Scope'))
-                      .catch(cause => p.setLoadError(String(cause)));
+                  const id = event.target.value;
+                  if (id) attempt(() => store.open(id).then(() => navigate('Scope')));
                 }}
               >
                 <option value="">Choose a project</option>
@@ -173,7 +182,7 @@ export default function App() {
                 onChange={event => {
                   const file = event.target.files?.[0];
                   event.target.value = '';
-                  if (file) void p.restore(file).catch(cause => p.setLoadError(String(cause)));
+                  if (file) attempt(() => store.restore(file));
                 }}
               />
             </label>
@@ -229,18 +238,16 @@ export default function App() {
             <Alert>{p.saveError}</Alert>
             {p.conflicted ? (
               <>
-                <button onClick={() => void p.downloadLatest().catch(cause => p.setLoadError(String(cause)))}>
+                <button
+                  onClick={() => attempt(async () => download(await store.latestSaved(), 'latest-saved-project.json'))}
+                >
                   Download latest saved version
                 </button>
-                <button onClick={() => void p.discardAndLoadLatest().catch(cause => p.setLoadError(String(cause)))}>
-                  Discard my changes and load latest
-                </button>
-                <button onClick={() => void p.keepOnTopOfLatest().catch(cause => p.setLoadError(String(cause)))}>
-                  Keep my changes on top of latest
-                </button>
+                <button onClick={() => attempt(store.discardAndLoadLatest)}>Discard my changes and load latest</button>
+                <button onClick={() => attempt(store.keepOnTopOfLatest)}>Keep my changes on top of latest</button>
               </>
             ) : (
-              <button onClick={p.retry}>Retry save</button>
+              <button onClick={store.retry}>Retry save</button>
             )}
             {p.project && (
               <button onClick={() => download(p.project, 'unsaved-project-recovery.json')}>
@@ -285,11 +292,11 @@ export default function App() {
                 project={p.project}
                 c={c}
                 status={p.status}
-                update={p.update}
-                flush={p.flush}
+                update={update}
+                flush={store.flush}
                 navigate={navigate}
                 reloadWorkspace={reloadWorkspace}
-                refreshSaved={p.refreshSaved}
+                refreshSaved={store.refreshSaved}
                 onDirtyChange={setScopeDirty}
               />
             </Activity>
@@ -300,7 +307,7 @@ export default function App() {
                 key={p.project.id}
                 project={p.project}
                 c={c}
-                update={p.update}
+                update={update}
                 onContinue={() => navigate('Save & map')}
                 onBack={() => navigate('Scope')}
               />
@@ -312,7 +319,7 @@ export default function App() {
                 key={p.project.id}
                 c={c}
                 project={p.project}
-                update={p.update}
+                update={update}
                 projectSaved={p.status === 'Saved locally'}
                 onContinue={() => navigate('Artifacts')}
                 onBack={() => navigate('Changes')}
@@ -335,11 +342,11 @@ export default function App() {
               project={p.project}
               projects={p.projects}
               openBlocked={scopeDirty || !!c?.isDirty || (p.status !== 'Saved locally' && !!p.project)}
-              open={p.open}
+              open={store.open}
               create={async (name, reference) => {
                 if (scopeDirty || c?.isDirty)
                   throw new Error('Save the current scope and policy drafts before creating another project.');
-                await p.create(name, reference);
+                await store.create(name, reference);
                 navigate('Scope');
               }}
               navigate={navigate}
@@ -355,8 +362,9 @@ export default function App() {
               c={c}
               projectSaved={p.status === 'Saved locally'}
               project={p.project}
-              update={p.update}
+              update={update}
               navigate={navigate}
+              refreshSaved={store.refreshSaved}
               onWorkspaceChange={() => location.reload()}
             />
           ) : !p.project ? (
@@ -368,21 +376,21 @@ export default function App() {
           ) : section === 'Wizard' ? (
             <Wizard
               project={p.project}
-              update={p.update}
-              flush={p.flush}
-              refreshSaved={p.refreshSaved}
+              update={update}
+              flush={store.flush}
+              exclusive={store.exclusive}
               reloadWorkspace={reloadWorkspace}
               c={c}
             />
           ) : section === 'Institution' ? (
             <>
-              <Institution project={p.project} update={p.update} />
-              <ProfileTools project={p.project} update={p.update} />
+              <Institution project={p.project} update={update} />
+              <ProfileTools project={p.project} update={update} />
             </>
           ) : section === 'Intent' ? (
-            <IntentScreen project={p.project} update={p.update} navigate={navigate} />
+            <IntentScreen project={p.project} update={update} navigate={navigate} />
           ) : section === 'Evidence' && c ? (
-            <Evidence project={p.project} update={p.update} c={c} />
+            <Evidence project={p.project} update={update} c={c} />
           ) : section === 'Review' ? (
             <Review project={p.project} navigate={navigate} saved={p.status === 'Saved locally'} />
           ) : (

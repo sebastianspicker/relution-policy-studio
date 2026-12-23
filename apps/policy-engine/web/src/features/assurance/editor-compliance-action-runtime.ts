@@ -19,7 +19,6 @@ export type ComplianceActionsInput = {
   readonly historyInput: WorkspaceHistoryInput;
   readonly setState: (state: SetStateAction<AppState | undefined>) => void;
   readonly setIsDirty: (value: boolean) => void;
-  readonly setHasFreshBuild: (value: boolean) => void;
   readonly setComplianceLoading: (value: boolean) => void;
   readonly setComplianceError: (value: string | undefined) => void;
   readonly setComplianceReportForWorkspace: (report: ComplianceReport, workspace: PolicyWorkspace) => void;

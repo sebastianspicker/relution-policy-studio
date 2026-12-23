@@ -5,16 +5,35 @@ from __future__ import annotations
 from typing import Any
 
 from .artifact_io_values import path_to_string, stable_json
+from .limit_directions import is_text_set, text_set_union
 
 
 def find_conflicting_paths(entries: list[dict[str, Any]]) -> set[tuple[str, ...]]:
-    """Return flattened value paths with more than one serialized value."""
+    """Return flattened value paths with several values that cannot be combined."""
 
-    values_by_path: dict[tuple[str, ...], set[str]] = {}
+    values_by_path: dict[tuple[str, ...], dict[str, Any]] = {}
     for entry in entries:
         for path, value in entry["flattenedValues"].items():
-            values_by_path.setdefault(path, set()).add(stable_json(value))
-    return {path for path, values in values_by_path.items() if len(values) > 1}
+            values_by_path.setdefault(path, {})[stable_json(value)] = value
+    return {
+        path
+        for path, values in values_by_path.items()
+        if len(values) > 1 and not all(is_text_set(value) for value in values.values())
+    }
+
+
+def add_merged_values(
+    merged: dict[tuple[str, ...], Any], flattened: dict[tuple[str, ...], Any]
+) -> None:
+    """Add flattened values in place; sets of names are united, other values replace."""
+
+    for path, value in sorted(flattened.items()):
+        current = merged.get(path)
+        merged[path] = (
+            text_set_union(current, value)
+            if is_text_set(current) and is_text_set(value) and current != value
+            else value
+        )
 
 
 def merged_non_conflicting_paths(
@@ -24,10 +43,14 @@ def merged_non_conflicting_paths(
 
     merged: dict[tuple[str, ...], Any] = {}
     for entry in entries:
-        for path, value in sorted(entry["flattenedValues"].items()):
-            if path in conflicting_paths:
-                continue
-            merged[path] = value
+        add_merged_values(
+            merged,
+            {
+                path: value
+                for path, value in entry["flattenedValues"].items()
+                if path not in conflicting_paths
+            },
+        )
     return merged
 
 

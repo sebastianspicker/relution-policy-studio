@@ -15,7 +15,7 @@
     "securityLevel": "standard-hardening",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "ANDROID_ENTERPRISE",
@@ -48,7 +48,7 @@
     },
     "actionableRuleCounts": {
       "bsi": 7,
-      "cis": 4,
+      "cis": 2,
       "vendor": 10
     },
     "informationalRuleCounts": {
@@ -108,13 +108,7 @@
             },
             {
               "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate--policy-948562bc28e8",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate--policy-b41919c3152a",
+              "ruleId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate",
               "sourceRecommendationId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES"
             },
@@ -307,13 +301,7 @@
             },
             {
               "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-948562bc28e8",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate--policy-b41919c3152a",
+              "ruleId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
               "sourceRecommendationId": "cis-android-enterprise-android-enterprise-restriction-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_RESTRICTION"
             },

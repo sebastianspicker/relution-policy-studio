@@ -33,7 +33,7 @@ function importSheet(result: ReturnType<typeof buildFromAnswers>): string {
     "Import the files in this order. Every department package must rank better than its base: give it a lower priority number.",
     "A device gets the base and exactly one package of its department; never assign two packages of one kind to a device.", "",
     "| Order | File | Policy | Role | Configuration types |", "|---:|---|---|---|---|", ...rows, "",
-    "Restrictions of an Apple base and its package are delivered together (the stricter value per key applies). Every other configuration type comes whole from the package when it has one, otherwise from the base.", "",
+    "Restrictions of an Apple base and its package are delivered together (the stricter value per key applies). Windows custom settings (WINDOWS_CUSTOM_CSP) are single entries: those every department shares are in the base, the others in the packages, and a device needs both. Every other configuration type comes whole from the package when it has one, otherwise from the base.", "",
   ].join("\n");
 }
 

@@ -50,7 +50,6 @@
   ],
   "controls": [
     "MDM-AUTH-001",
-    "MDM-ENC-001",
     "MDM-INT-001",
     "MDM-UPD-001"
   ],

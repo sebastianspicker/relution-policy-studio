@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "14F48D2F-BA7F-42E3-ABD2-948A1BDE680D": "ANDROID-ENTERPRISE-FULLY-MANAGED-BASELINE-L1-LAB-v1"
+    "14F48D2F-BA7F-42E3-ABD2-948A1BDE680D": {
+      "errors": [],
+      "policyName": "ANDROID-ENTERPRISE-FULLY-MANAGED-BASELINE-L1-LAB-v1",
+      "policyUuid": "14F48D2F-BA7F-42E3-ABD2-948A1BDE680D",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "14F48D2F-BA7F-42E3-ABD2-948A1BDE680D"
+  ]
 }

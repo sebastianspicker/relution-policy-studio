@@ -2,11 +2,13 @@
 import {
   candidatesWithSameNativeIdentity,
   configurationCandidates,
+  isSwitchedOn,
 } from "./compliance-configurations.js";
 import {
   applyOrCreateConfiguration,
   requireCandidateRecord,
   throwIfAmbiguousComplianceTarget,
+  throwIfSwitchedOff,
 } from "./compliance-configuration-application.js";
 import { deepMergePreservingExistingUuids, deepSubsetMatch } from "./compliance-deep-values.js";
 import type { JsonRecord } from "./compliance-types.js";
@@ -37,8 +39,9 @@ export function applyNativeValues(
   const updateCandidate = (candidateRecord: JsonRecord) => {
     candidateRecord.details = deepMergePreservingExistingUuids(asRecord(candidateRecord.details) ?? {}, values);
   };
-  if (candidates.some(matches)) return;
+  if (candidates.some((candidate) => isSwitchedOn(candidate) && matches(candidate))) return;
   if (sameIdentity.length === 1) {
+    throwIfSwitchedOff(targetType, sameIdentity[0]!);
     updateCandidate(requireCandidateRecord(configurations, sameIdentity[0]!, targetType, "configuration"));
     return;
   }

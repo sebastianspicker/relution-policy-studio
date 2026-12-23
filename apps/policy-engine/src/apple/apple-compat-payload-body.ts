@@ -1,75 +1,116 @@
-/** Exposes editable Apple compatibility payload JSON bodies. */
-import type { AppleCompatSetting, JsonRecord } from "./apple-compat-types.js";
+/** Creates, reads and changes the payload of an Apple compatibility setting. The stored payload is the truth. */
+import type { AppleCompatField, AppleCompatSetting, JsonRecord } from "./apple-compat-types.js";
 import { asRecord } from "../platform/serialization/json-guards.js";
-import { omitPayloadShell, parsePayloadBodyJson, unknownPayloadOverrides } from "./apple-payload-json.js";
-import { createAppleCompatPayload } from "./apple-compat-payload-build.js";
+import { hasOwn } from "./apple-compat-value-primitives.js";
+import { fieldValueFromPayload, normalizeFieldValue, payloadValueFromField } from "./apple-compat-field-values.js";
+import { changedObjectListRows } from "./apple-compat-object-list-values.js";
+import { formPayload, formPayloadKey } from "./apple-compat-payload-build.js";
+import { compatValuesFromPayload } from "./apple-compat-payload-values.js";
+import { createAppleCompatDetails } from "./apple-compat-profile-creation.js";
 import { requireAppleCompatSetting } from "./apple-compat-setting-lookup.js";
-import { extractAppleCompatValues } from "./apple-compat-values-normalization.js";
-import { knownPayloadKeysForAppleCompatSetting } from "./apple-compat-payload-build.js";
-import { createAppleCompatDetails, updateAppleCompatDetails } from "./apple-compat-profile-creation.js";
-import { firstEntry, stringValue } from "./apple-compat-value-primitives.js";
+import { parsePayloadBodyJson } from "./apple-payload-json.js";
+import { assertPayloadType } from "./apple-profile-values.js";
+import { appleProfileMetadata, createAppleProfileConfiguration } from "./apple-profile.js";
+import { assertFormShowsAll, formShowsAll, storedPayloadBody } from "./apple-stored-payload.js";
+
+const PAYLOAD_JSON = "payloadKeysJson";
+
+export interface AppleCompatCreateOptions {
+  uuidFactory?: () => string;
+  now?: () => number;
+}
+
+export function createAppleCompatConfiguration(settingId: string, values: JsonRecord = {}, options: AppleCompatCreateOptions = {}): JsonRecord {
+  const setting = requireAppleCompatSetting(settingId);
+  return createAppleProfileConfiguration(() => createAppleCompatDetails(setting, newBody(setting, values), undefined, options.uuidFactory), options);
+}
 
 export function extractAppleCompatPayloadBodyJson(details: JsonRecord | undefined, setting: AppleCompatSetting): string {
-  return JSON.stringify(extractAppleCompatPayloadBody(details, setting), null, 2);
+  return JSON.stringify(currentBody(details, setting), null, 2);
 }
 
-export function updateAppleCompatDetailsFromPayloadBodyJson(
+/** Form values of a setting: read from the stored payload, or its defaults when there is none yet. */
+export function extractAppleCompatValues(details: JsonRecord | undefined, setting: AppleCompatSetting): JsonRecord {
+  return compatValuesFromPayload(setting, currentBody(details, setting));
+}
+
+/** Only what the payload states, for comparing it with a recommendation. */
+export function storedCompatValues(details: JsonRecord, setting: AppleCompatSetting): JsonRecord | undefined {
+  const body = storedPayloadBody(details);
+  return body === undefined ? asRecord(appleProfileMetadata(details)?.values) : compatValuesFromPayload(setting, body, "omit");
+}
+
+/** Stores a submitted payload body as it stands; the form values are only derived from it. */
+export function updateAppleCompatDetailsFromPayloadBodyJson(details: JsonRecord, settingId: string, payloadBodyJson: string): JsonRecord {
+  const setting = requireAppleCompatSetting(settingId);
+  return createAppleCompatDetails(setting, submittedBody(setting, payloadBodyJson, "body"), details);
+}
+
+function submittedBody(setting: AppleCompatSetting, json: string, part: string): JsonRecord {
+  const body = parsePayloadBodyJson(json, `setting ${setting.id} payload ${part}`);
+  for (const { kind, payloadKey } of setting.fields) if (payloadKey !== undefined && hasOwn(body, payloadKey)) assertPayloadType(kind, payloadKey, body[payloadKey]);
+  return body;
+}
+
+/** Applies changed form values and leaves every other payload key as it is. A value of undefined removes the key. */
+export function updateAppleCompatDetails(
   details: JsonRecord,
   settingId: string,
-  payloadBodyJson: string,
+  changes: JsonRecord,
+  options: { uuidFactory?: () => string } = {},
 ): JsonRecord {
   const setting = requireAppleCompatSetting(settingId);
-  const payloadBody = parsePayloadBodyJson(payloadBodyJson, `setting ${settingId} payload body`);
-  if (setting.builder === "generic-json") {
-    return updateAppleCompatDetails(details, settingId, { payloadKeysJson: JSON.stringify(payloadBody, null, 2) });
-  }
-  const payloadOverrides = unknownPayloadOverrides(payloadBody, knownPayloadKeysForAppleCompatSetting(setting));
-  return createAppleCompatDetailsFromPayloadBody(details, setting, payloadBody, payloadOverrides);
+  return createAppleCompatDetails(setting, changedBody(setting, currentBody(details, setting), changes), details, options.uuidFactory);
 }
 
-function extractAppleCompatPayloadBody(details: JsonRecord | undefined, setting: AppleCompatSetting): JsonRecord {
-  const payload = asRecord(asRecord(details?.payloadContent)?.payload);
-  if (payload !== undefined) {
-    return omitPayloadShell(payload);
-  }
-  return omitPayloadShell(createAppleCompatPayload(
-    setting,
-    extractAppleCompatValues(details, setting),
-    { payloadUuid: "", payloadIdentifier: "" },
-    {},
-  ));
+/** The payload key whose content the form cannot show completely; its fields must not be edited then. */
+export function appleCompatHiddenContent(details: JsonRecord | undefined, setting: AppleCompatSetting): string | undefined {
+  const key = formPayloadKey(setting);
+  const body = currentBody(details, setting);
+  return key === undefined || formShowsAll(shownContent(setting, body, key), body[key]) ? undefined : key;
 }
 
-function createAppleCompatDetailsFromPayloadBody(
-  details: JsonRecord,
-  setting: AppleCompatSetting,
-  payloadBody: JsonRecord,
-  payloadOverrides: JsonRecord,
-): JsonRecord {
-  return createAppleCompatDetails(setting, valuesFromAppleCompatPayloadBody(setting, payloadBody), details, payloadOverrides);
+function currentBody(details: JsonRecord | undefined, setting: AppleCompatSetting): JsonRecord {
+  return storedPayloadBody(details) ?? newBody(setting, {});
 }
 
-function valuesFromAppleCompatPayloadBody(setting: AppleCompatSetting, payloadBody: JsonRecord): JsonRecord {
-  const values = extractAppleCompatValues(undefined, setting);
-  switch (setting.builder) {
-    case "pppc": {
-      const [service, rules] = firstEntry(asRecord(payloadBody.Services));
-      const rule = Array.isArray(rules) ? asRecord(rules[0]) : undefined;
-      return { ...values, service: service ?? values.service, authorization: stringValue(rule?.Authorization) ?? values.authorization, codeRequirement: stringValue(rule?.CodeRequirement) ?? values.codeRequirement, identifier: stringValue(rule?.Identifier) ?? values.identifier, identifierType: stringValue(rule?.IdentifierType) ?? values.identifierType };
-    }
-    case "managed-preferences": {
-      const [domain, domainPayload] = firstEntry(asRecord(payloadBody.PayloadContent));
-      const forced = asRecord(domainPayload)?.Forced;
-      const [key, value] = firstEntry(asRecord(Array.isArray(forced) ? asRecord(forced[0])?.mcx_preference_settings : undefined));
-      return { ...values, domain: domain ?? values.domain, key: key ?? values.key, value: value === undefined ? values.value : JSON.stringify(value, null, 2) };
-    }
-    case "associated-domains":
-      return { ...values, applicationIdentifier: stringValue(payloadBody.ApplicationIdentifier) ?? values.applicationIdentifier, associatedDomains: Array.isArray(payloadBody.AssociatedDomains) ? payloadBody.AssociatedDomains.filter((entry): entry is string => typeof entry === "string") : values.associatedDomains };
-    case "managed-login-items": {
-      const rule = asRecord(Array.isArray(payloadBody.Rules) ? payloadBody.Rules[0] : undefined);
-      return { ...values, comment: stringValue(rule?.Comment) ?? values.comment, bundleIdentifier: stringValue(rule?.RuleValue) ?? values.bundleIdentifier, teamIdentifier: stringValue(rule?.TeamIdentifier) ?? values.teamIdentifier };
-    }
-    case "generic-json":
-      return { ...values, payloadKeysJson: JSON.stringify(payloadBody, null, 2) };
+function newBody(setting: AppleCompatSetting, values: JsonRecord): JsonRecord {
+  const defaults = Object.fromEntries(setting.fields.map((field) => [field.id, field.defaultValue]));
+  return PAYLOAD_JSON in defaults
+    ? changedBody(setting, {}, { [PAYLOAD_JSON]: defaults[PAYLOAD_JSON], ...values })
+    : formPayload(setting, { ...defaults, ...normalizedChanges(setting, values) });
+}
+
+/** What the form would write if nothing was changed. */
+function shownContent(setting: AppleCompatSetting, body: JsonRecord, key: string): unknown {
+  return formPayload(setting, compatValuesFromPayload(setting, body))[key];
+}
+
+function changedBody(setting: AppleCompatSetting, stored: JsonRecord, changes: JsonRecord): JsonRecord {
+  const { [PAYLOAD_JSON]: json, ...fields } = changes;
+  const start = typeof json === "string" ? submittedBody(setting, json, "keys") : stored;
+  if (Object.keys(fields).length === 0) return start;
+  const key = formPayloadKey(setting);
+  if (key !== undefined) {
+    assertFormShowsAll(shownContent(setting, start, key), start[key], setting.label, key);
+    return { ...start, ...formPayload(setting, { ...compatValuesFromPayload(setting, start), ...normalizedChanges(setting, fields) }) };
   }
+  const body: JsonRecord = { ...start };
+  for (const field of setting.fields) {
+    if (field.payloadKey !== undefined && hasOwn(fields, field.id)) changeKey(body, field, field.payloadKey, fields[field.id]);
+  }
+  return body;
+}
+
+function normalizedChanges(setting: AppleCompatSetting, changes: JsonRecord): JsonRecord {
+  return Object.fromEntries(setting.fields.filter((field) => hasOwn(changes, field.id)).map((field) => [field.id, normalizeFieldValue(field, changes[field.id])]));
+}
+
+function changeKey(body: JsonRecord, field: AppleCompatField, key: string, change: unknown): void {
+  const normalized = change === undefined ? undefined : normalizeFieldValue(field, change);
+  const value = normalized === undefined ? undefined
+    : field.kind === "object-list" ? changedObjectListRows(field, body[key], normalized, fieldValueFromPayload, payloadValueFromField)
+      : payloadValueFromField(field, normalized);
+  if (value === undefined || value === "") delete body[key];
+  else body[key] = value;
 }

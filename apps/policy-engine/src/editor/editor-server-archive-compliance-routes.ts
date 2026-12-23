@@ -1,9 +1,11 @@
 /** Handles archive creation and compliance evaluation editor endpoints. */
+import { InexactNumberError } from "../platform/serialization/exact-json.js";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import {
   applyCompliance,
   buildVerifiedArchive,
   checkCompliance,
+  ImportedWorkspaceInvalidError,
 } from "../application/editor-archive-compliance.js";
 import { loadComplianceArtifacts } from "../assurance/compliance-artifacts.js";
 import { sendJson } from "./editor-routes-utils.js";
@@ -36,8 +38,10 @@ export async function handleComplianceApiRequest(
     const sources = parseRecommendationSourcesBody(body);
     const expectedRevision = parseExpectedRevisionBody(body);
     const current = loadEditorWorkspaceState(editorWorkspaceStateInput(context), expectedRevision);
+    const dependencies = loadedComplianceDependencies(context, sources, body);
+    const selection = resolveComplianceSelection(current.workspace, target);
     sendJson(response, 200, {
-      report: { ...checkCompliance({ workspace: current.workspace, selection: resolveComplianceSelection(current.workspace, target), sources }, loadedComplianceDependencies(context, sources, body)),
+      report: { ...orClientInputError(() => checkCompliance({ workspace: current.workspace, selection, sources }, dependencies)),
         assuranceDigest: campusWeaveAssuranceDigest(context) ?? null },
       revision: current.revision,
     });
@@ -53,7 +57,8 @@ export async function handleComplianceApiRequest(
   const persisted = mutateEditorWorkspaceState(
     editorWorkspaceStateInput(context),
     (workspace) => {
-      result = applyCompliance({ ...input, workspace, selection: resolveComplianceSelection(workspace, input.target) }, dependencies);
+      const selection = resolveComplianceSelection(workspace, input.target);
+      result = orClientInputError(() => applyCompliance({ ...input, workspace, selection }, dependencies));
       return result.workspace;
     },
     input.expectedRevision,
@@ -71,7 +76,7 @@ export async function handleArchiveApiRequest(
     return true;
   }
   if (url.pathname === "/api/build" && request.method === "POST") {
-    handleArchiveBuildRequest(response, context);
+    handleArchiveBuildRequest(parseExpectedRevisionBody(await readJsonBody(request)), response, context);
     return true;
   }
   return false;
@@ -100,6 +105,8 @@ async function handleArchiveImportRequest(
     // Conflicts, a busy lock and file-system failures keep their own status; anything else is the archive's fault.
     if (error instanceof HttpError || error instanceof WorkspaceStateRevisionConflictError
       || error instanceof WorkspaceStateBusyError || (error instanceof Error && "syscall" in error)) throw error;
+    // The passphrase was right in these two cases, so the message names what is in the archive.
+    if (error instanceof ImportedWorkspaceInvalidError || (error instanceof Error && error.cause instanceof InexactNumberError)) throw badRequest(error.message);
     throw badRequest("The archive could not be imported. Check the passphrase and that the file is an unmodified .rexp export.");
   }
   runtimeState.key = result.key;
@@ -107,7 +114,8 @@ async function handleArchiveImportRequest(
   sendJson(response, 200, { ...result, keySet: true });
 }
 
-function handleArchiveBuildRequest(response: ServerResponse, context: EditorRequestContext): void {
+/** Packs exactly the revision the client shows; a workspace saved elsewhere meanwhile is a conflict. */
+function handleArchiveBuildRequest(expectedRevision: string, response: ServerResponse, context: EditorRequestContext): void {
   const { runtimeState } = context;
   if (runtimeState.key.length === 0) {
     sendJson(response, 400, { error: "Build requires an archive passphrase. Enter one in Settings and click Set passphrase." });
@@ -119,7 +127,6 @@ function handleArchiveBuildRequest(response: ServerResponse, context: EditorRequ
     return;
   }
   let result: ReturnType<typeof buildVerifiedArchive<EditorSidecarState>>;
-  let packedRevision: string | undefined;
   try {
     result = buildVerifiedArchive(runtimeState.key, {
       bundle: context.bundle,
@@ -129,12 +136,13 @@ function handleArchiveBuildRequest(response: ServerResponse, context: EditorRequ
             editorWorkspaceStateInput(context),
             (key, workspace) => buildVerifiedEditorArchive({ workspace, output: context.options.out, key }),
           );
-          packedRevision = snapshot.revision;
+          if (snapshot.revision !== expectedRevision) throw new WorkspaceStateRevisionConflictError(expectedRevision, snapshot.revision);
           return snapshot;
         },
       },
     });
   } catch (error) {
+    if (error instanceof WorkspaceStateRevisionConflictError) throw error;
     if (error instanceof RexpArchiveTooLargeError) throw badRequest(error.message);
     console.error("[editor archive build error]", error);
     throw badRequest("Archive build failed");
@@ -149,12 +157,12 @@ function handleArchiveBuildRequest(response: ServerResponse, context: EditorRequ
   }
   runtimeState.keyValidation = { keySet: true, validated: true };
   const artifactDigest = createHash("sha256").update(readOutputFileNoFollow(context.options.out)).digest("hex");
-  const currentRevision = packedRevision ?? loadEditorWorkspaceState(editorWorkspaceStateInput(context)).revision;
+  runtimeState.lastBuild = { workspaceDir: editorWorkspacePath(context), revision: expectedRevision, artifactDigest };
   const assuranceDigest = campusWeaveAssuranceDigest(context);
   if (runtimeState.campusweave?.activeWorkspaceId !== undefined) {
     runtimeState.campusweave.store.recordArtifact({
       workspaceId: runtimeState.campusweave.activeWorkspaceId,
-      policyRevision: currentRevision,
+      policyRevision: expectedRevision,
       artifactDigest,
       catalogDigest: runtimeState.campusweave.catalogDigest,
       ...(assuranceDigest === undefined ? {} : { assuranceDigest }),
@@ -166,6 +174,7 @@ function handleArchiveBuildRequest(response: ServerResponse, context: EditorRequ
     verification: result.verification,
     outputFile: context.options.out,
     sidecar: result.sidecar,
+    revision: expectedRevision,
     artifact_digest: artifactDigest,
     assurance_digest: assuranceDigest ?? null,
     ...(result.constraintsRemoved.length === 0 ? {} : { constraintsRemoved: result.constraintsRemoved }),
@@ -213,4 +222,9 @@ function resolveComplianceSelection(workspace: { readonly policies: readonly { r
   if (policyIndex < 0) throw badRequest(`Policy not found in workspace: ${target.policyPath}`);
   return { policyIndex, versionIndex: target.versionIndex };
 }
+/** Runs a pure evaluation whose only failures are a target, recommendation or remediation that does not fit. */
+function orClientInputError<T>(evaluate: () => T): T {
+  try { return evaluate(); } catch (error) { throw error instanceof TypeError ? error : clientInputError(error); }
+}
+
 function clientInputError(error: unknown): HttpError { return error instanceof HttpError ? error : badRequest(error instanceof Error ? error.message : String(error)); }

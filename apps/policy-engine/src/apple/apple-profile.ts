@@ -5,7 +5,7 @@ import { PROFILE_EDITOR_META_PROPERTY } from "./profile-editor-meta.js";
 import { asRecord, type JsonRecord } from "../platform/serialization/json-guards.js";
 
 export interface AppleProfileCreateOptions { uuidFactory?: () => string; now?: () => number; }
-export interface AppleProfileIdentifiers { detailUuid: string; enabled: boolean; profileUuid: string; payloadUuid: string; profileIdentifier: string; payloadIdentifier: string; }
+interface AppleProfileIdentifiers { detailUuid: string; enabled: boolean; profileUuid: string; payloadUuid: string; profileIdentifier: string; payloadIdentifier: string; }
 export interface AppleProfileDetailsInput {
   previousDetails?: JsonRecord; title: string; itemId: string; payloadType: string; identifierPrefix: string; uuidFactory?: () => string;
   createPayload: (previousMetadata: JsonRecord | undefined, identifiers: AppleProfileIdentifiers) => Record<string, PlistValue>;
@@ -32,16 +32,8 @@ export function createAppleProfileDetails(input: AppleProfileDetailsInput): Json
 
 export function appleProfileMetadata(details: JsonRecord | undefined): JsonRecord | undefined { return asRecord(asRecord(details?.payloadContent)?.[PROFILE_EDITOR_META_PROPERTY]); }
 
-export function newAppleProfileUuid(uuidFactory?: () => string): string {
-  if (uuidFactory !== undefined) return uuidFactory();
-  const runtimeCrypto = globalThis.crypto;
-  if (runtimeCrypto !== undefined && typeof runtimeCrypto.randomUUID === "function") return runtimeCrypto.randomUUID().toUpperCase();
-  if (runtimeCrypto !== undefined && typeof runtimeCrypto.getRandomValues === "function") {
-    const bytes = runtimeCrypto.getRandomValues(new Uint8Array(16));
-    bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x40; bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80;
-    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
-    return [hex.slice(0, 4).join(""), hex.slice(4, 6).join(""), hex.slice(6, 8).join(""), hex.slice(8, 10).join(""), hex.slice(10, 16).join("")].join("-").toUpperCase();
-  }
-  throw new Error("A cryptographic random source is required to generate Apple schema UUIDs");
+/** randomUUID exists in Node and on every page this app is served from (loopback or HTTPS). */
+export function newAppleProfileUuid(uuidFactory: () => string = () => globalThis.crypto.randomUUID().toUpperCase()): string {
+  return uuidFactory();
 }
 function stringValue(value: unknown): string | undefined { return typeof value === "string" ? value : undefined; }

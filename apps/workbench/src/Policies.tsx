@@ -11,6 +11,7 @@ export function Policies({
   projectSaved,
   update,
   navigate,
+  refreshSaved,
   onWorkspaceChange,
 }: {
   c: EditorController;
@@ -18,6 +19,7 @@ export function Policies({
   projectSaved: boolean;
   update: (fn: (p: Project) => Project) => void;
   navigate: (s: Section) => void;
+  refreshSaved: () => Promise<void>;
   onWorkspaceChange: () => void;
 }) {
   const [tab, setTab] = useState('Editor');
@@ -30,6 +32,8 @@ export function Policies({
     ? versionRecord(c.state.workspace, c.selection.policyIndex, c.selection.versionIndex)
     : undefined;
   const configs = (Array.isArray(version?.configurations) ? version.configurations : []) as Record<string, unknown>[];
+  // Unapplied text of one configuration must never show up in another.
+  const configurationKey = JSON.stringify([c.selection, c.details?.uuid]);
   const fresh = validated === c.state.revision && !c.isDirty && c.state.validation.ok;
   async function validate() {
     setError('');
@@ -57,7 +61,7 @@ export function Policies({
       </div>
       <div className="tabs">
         {['Editor', 'Baselines', 'Recommendations', 'Compliance', 'Workspaces'].map(t => (
-          <button key={t} className={t === tab ? 'active' : ''} onClick={() => setTab(t)}>
+          <button key={t} aria-pressed={t === tab} className={t === tab ? 'active' : ''} onClick={() => setTab(t)}>
             {t}
           </button>
         ))}
@@ -67,6 +71,7 @@ export function Policies({
         <WorkspaceManager
           project={project}
           disabled={c.isDirty || !projectSaved}
+          refreshSaved={refreshSaved}
           onWorkspaceChange={onWorkspaceChange}
         />
       ) : tab !== 'Editor' ? (
@@ -151,7 +156,7 @@ export function Policies({
                 <button
                   disabled={!c.selectedType}
                   onClick={() => {
-                    void c.addConfiguration();
+                    void c.addConfiguration(c.selectedType);
                     setShowAdd(false);
                   }}
                 >
@@ -248,11 +253,11 @@ export function Policies({
                       : 'Native configuration'}
                 </p>
                 <p className="muted">Source: Relution {c.state.bundle.serverVersion} reference</p>
-                <ConfigurationFields c={c} />
+                <ConfigurationFields key={configurationKey} c={c} />
                 <details>
                   <summary>Technical fields</summary>
                   <JsonEditor
-                    key={JSON.stringify(c.selection)}
+                    key={configurationKey}
                     label="Configuration JSON"
                     value={c.configuration}
                     onApply={v => {
@@ -288,8 +293,8 @@ export function Policies({
               <Empty title="Select a configuration">Add a configuration or select one to edit its fields.</Empty>
             )}
             <div className="savebar">
-              <button className="primary" disabled={!c.isDirty} onClick={() => void c.saveWorkspace()}>
-                Save changes
+              <button className="primary" disabled={!c.isDirty || c.isSaving} onClick={() => void c.saveWorkspace()}>
+                {c.isSaving ? 'Saving…' : 'Save changes'}
               </button>
               <button disabled={!c.canUndo} onClick={c.undoWorkspace}>
                 Undo
@@ -301,7 +306,11 @@ export function Policies({
           </section>
           <aside className="inspector">
             <h2>Intent & evidence</h2>
-            {project ? <Mapping project={project} update={update} c={c} /> : <p>Open a project to map intent.</p>}
+            {project ? (
+              <Mapping project={project} projectSaved={projectSaved} update={update} c={c} />
+            ) : (
+              <p>Open a project to map intent.</p>
+            )}
             <h3>Validation</h3>
             <dl className="facts">
               <div>
@@ -361,10 +370,12 @@ function ConfigurationFields({c}: {c: EditorController}) {
 function WorkspaceManager({
   project,
   disabled,
+  refreshSaved,
   onWorkspaceChange,
 }: {
   project?: Project;
   disabled: boolean;
+  refreshSaved: () => Promise<void>;
   onWorkspaceChange: () => void;
 }) {
   const [name, setName] = useState('');
@@ -386,6 +397,16 @@ function WorkspaceManager({
     };
   }, [project?.id]);
   if (!project) return <Empty title="Open a project first" />;
+  /** The host may have changed the project before it failed; adopting that keeps the next autosave from conflicting. */
+  function change(route: string, body: Record<string, unknown>) {
+    setError('');
+    void request('/api/campusweave/workspaces' + route, {projectId: project!.id, ...body})
+      .then(onWorkspaceChange)
+      .catch(async cause => {
+        setError(String(cause));
+        await refreshSaved().catch(() => undefined);
+      });
+  }
   const activeId = (workspaces as {active_workspace_id?: string | null} | undefined)?.active_workspace_id ?? null;
   const activeAttached = project.workspace_refs.some(w => w.id === activeId);
   return (
@@ -412,19 +433,7 @@ function WorkspaceManager({
       </Field>
       <button
         disabled={disabled || !name.trim() || !platform}
-        onClick={() =>
-          void request('/api/campusweave/workspaces', {
-            projectId: project.id,
-            expectedRevision: project.revision,
-            name,
-            platform,
-          })
-            .then(r => {
-              setWorkspaces(r);
-              onWorkspaceChange();
-            })
-            .catch(e => setError(String(e)))
-        }
+        onClick={() => change('', {expectedRevision: project.revision, name, platform})}
       >
         Create workspace
       </button>
@@ -433,7 +442,9 @@ function WorkspaceManager({
           <tr>
             <th>Name</th>
             <th>Workspace</th>
-            <th />
+            <th scope="col">
+              <span className="sr-only">Actions</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -445,14 +456,7 @@ function WorkspaceManager({
               </td>
               <td>{w.id}</td>
               <td>
-                <button
-                  disabled={disabled}
-                  onClick={() =>
-                    void request('/api/campusweave/workspaces/activate', {projectId: project.id, workspaceId: w.id})
-                      .then(() => onWorkspaceChange())
-                      .catch(e => setError(String(e)))
-                  }
-                >
+                <button disabled={disabled} onClick={() => change('/activate', {workspaceId: w.id})}>
                   Open workspace
                 </button>
               </td>
@@ -471,15 +475,7 @@ function WorkspaceManager({
             </p>
             <button
               disabled={disabled}
-              onClick={() =>
-                void request('/api/campusweave/workspaces/recover', {
-                  projectId: project.id,
-                  expectedRevision: project.revision,
-                  operationId: operation.id,
-                })
-                  .then(onWorkspaceChange)
-                  .catch(e => setError(String(e)))
-              }
+              onClick={() => change('/recover', {expectedRevision: project.revision, operationId: operation.id})}
             >
               Recover workspace attachment
             </button>
@@ -488,13 +484,7 @@ function WorkspaceManager({
               onClick={() => {
                 if (!window.confirm('Abandon this workspace operation? The workspace stays unattached to the project.'))
                   return;
-                void request('/api/campusweave/workspaces/abandon', {
-                  projectId: project.id,
-                  expectedRevision: project.revision,
-                  operationId: operation.id,
-                })
-                  .then(onWorkspaceChange)
-                  .catch(e => setError(String(e)));
+                change('/abandon', {expectedRevision: project.revision, operationId: operation.id});
               }}
             >
               Abandon operation

@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "8E416361-7C88-451C-A0A0-1AC9A4D2EA0D": "ANDROID-ENTERPRISE-COPE-WORK-PROFILE-WORK-PERSONAL-BOUNDARY-L3-LAB-v1"
+    "8E416361-7C88-451C-A0A0-1AC9A4D2EA0D": {
+      "errors": [],
+      "policyName": "ANDROID-ENTERPRISE-COPE-WORK-PROFILE-WORK-PERSONAL-BOUNDARY-L3-LAB-v1",
+      "policyUuid": "8E416361-7C88-451C-A0A0-1AC9A4D2EA0D",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "8E416361-7C88-451C-A0A0-1AC9A4D2EA0D"
+  ]
 }

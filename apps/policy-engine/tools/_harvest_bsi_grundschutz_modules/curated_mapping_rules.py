@@ -117,7 +117,7 @@ WINDOWS_PASSCODE_BASELINE = exact_rule(
     relution_mapping(
         "WINDOWS_LOCAL_DEVICE_SECURITY",
         {
-            "inactivityTimeUntilScreenSaver": 900,
+            "inactivityTimeUntilScreenSaver": 15,
             "userInformationOnLockScreenConfiguration": "NO_USER_INFORMATION",
         },
     ),

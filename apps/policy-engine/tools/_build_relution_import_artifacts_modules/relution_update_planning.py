@@ -3,7 +3,6 @@
 from typing import Any
 
 from .artifact_paths import PLATFORM_ORDER
-from .mapping_update_compatibility import classify_mapping_update
 from .mapping_update_confidence import required_action_for_confidence_tier
 
 
@@ -66,10 +65,6 @@ def relution_mapping_confidence_tier(change_row: dict[str, Any]) -> str:
     classification = str(change_row.get("changeClassification", "unchanged"))
     if classification in {"semantic-only", "evidence-only"}:
         return "safe-retain"
-    if classification == "exact-value-changed" and exact_mapping_value_change_is_safe(
-        change_row
-    ):
-        return "safe-mechanical-update"
     if (
         classification == "status-changed"
         and change_row.get("currentMappingStatus") == "parameterized"
@@ -78,24 +73,3 @@ def relution_mapping_confidence_tier(change_row: dict[str, Any]) -> str:
     if classification in {"removed-recommendation", "new-recommendation"}:
         return "gap-or-parser-work"
     return "manual-ledger-needed"
-
-def exact_mapping_value_change_is_safe(change_row: dict[str, Any]) -> bool:
-    """Return whether exact mapping value drift keeps the same target identities."""
-    from .relution_update_identity import exact_mapping_identity
-    previous_mappings = {
-        exact_mapping_identity(mapping): mapping
-        for mapping in change_row.get("previousExactMappings", [])
-        if isinstance(mapping, dict)
-    }
-    current_mappings = {
-        exact_mapping_identity(mapping): mapping
-        for mapping in change_row.get("exactMappings", [])
-        if isinstance(mapping, dict)
-    }
-    if not previous_mappings or set(previous_mappings) != set(current_mappings):
-        return False
-    return all(
-        classify_mapping_update(previous_mappings[key], current_mappings[key])
-        in {"safe-retain", "safe-mechanical-update"}
-        for key in previous_mappings
-    )

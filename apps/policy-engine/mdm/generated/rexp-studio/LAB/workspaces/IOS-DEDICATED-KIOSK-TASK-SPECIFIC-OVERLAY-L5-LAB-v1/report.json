@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "4C489C79-07A5-4D5A-AA8B-6F3BEFBE5B29": "IOS-DEDICATED-KIOSK-TASK-SPECIFIC-OVERLAY-L5-LAB-v1"
+    "4C489C79-07A5-4D5A-AA8B-6F3BEFBE5B29": {
+      "errors": [],
+      "policyName": "IOS-DEDICATED-KIOSK-TASK-SPECIFIC-OVERLAY-L5-LAB-v1",
+      "policyUuid": "4C489C79-07A5-4D5A-AA8B-6F3BEFBE5B29",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "4C489C79-07A5-4D5A-AA8B-6F3BEFBE5B29"
+  ]
 }

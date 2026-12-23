@@ -15,6 +15,9 @@ export type WorkspaceHistoryEntry = {
   readonly workspace: PolicyWorkspace;
   readonly selection: Selection | undefined;
   readonly isDirty: boolean;
+  /** The control that was typed in and when, so that typing does not fill the history. */
+  readonly edit?: Element | undefined;
+  readonly at?: number;
 };
 
 export type EditorControllerActions = Pick<
@@ -97,10 +100,10 @@ export interface EditorControllerWorkspaceSetters {
   readonly setStatus: Dispatch<SetStateAction<string>>;
   readonly setLastActionResult: Dispatch<SetStateAction<EditorActionResult | undefined>>;
   readonly setIsDirty: Dispatch<SetStateAction<boolean>>;
-  readonly setHasFreshBuild: Dispatch<SetStateAction<boolean>>;
   readonly setRulesetReport: Dispatch<SetStateAction<RulesetImportReport | undefined>>;
   readonly setInspectorTab: Dispatch<SetStateAction<InspectorTab>>;
   readonly setIsBuildLoading: Dispatch<SetStateAction<boolean>>;
+  readonly setIsSaving: Dispatch<SetStateAction<boolean>>;
 }
 
 interface EditorControllerHistoryInput {

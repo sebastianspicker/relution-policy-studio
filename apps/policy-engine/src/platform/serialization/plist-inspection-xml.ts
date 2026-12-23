@@ -1,6 +1,6 @@
 /** Produces safe unsigned plist markup without evaluating XML entities. */
 import { isPlistDocument } from "./plist-inspection-xml-structure.js";
-import { standardPlistDoctype } from "./plist-inspection-xml-syntax.js";
+import { withoutPlistDoctype } from "./plist-inspection-xml-syntax.js";
 import { tokenizeXml } from "./plist-inspection-xml-tokens.js";
 
 const XML_COMMENT_PATTERN = new RegExp("<!--[\\s\\S]*?-->", "gu");
@@ -17,5 +17,5 @@ function removeIgnoredXmlMarkup(content: string): string {
     previous = text;
     text = text.replace(XML_COMMENT_PATTERN, "");
   }
-  return text.replace(XML_CDATA_PATTERN, "").replace(standardPlistDoctype(), "");
+  return withoutPlistDoctype(text.replace(XML_CDATA_PATTERN, ""));
 }

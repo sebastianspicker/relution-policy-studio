@@ -13,4 +13,5 @@ export {
   loadStoredProfile,
   storeValidatedProfile,
   clearStoredProfile,
+  isStoredProfileChange,
 } from './model/storage.mjs'

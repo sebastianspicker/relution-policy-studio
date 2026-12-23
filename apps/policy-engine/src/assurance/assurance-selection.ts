@@ -25,10 +25,11 @@ import type {
   AssuranceSelectionRequest,
 } from "./assurance-contracts.js";
 import { assuranceCreationOptions } from "./assurance-deterministic-values.js";
-import { assuranceMappingKey, applyAssuranceMappingValues, currentAssuranceMappingValues } from "./assurance-mapping-target.js";
+import { assuranceMappingKey, applyAssuranceMappingValues, currentAssuranceMappingValues, switchedOffTarget } from "./assurance-mapping-target.js";
 import { assuranceSetValueAtPointer, assuranceValueAtPointer } from "./assurance-json.js";
 import { validateParameterValue } from "./assurance-catalog-validation.js";
 import { selectedPolicyTarget } from "./compliance-policy-target.js";
+import { withinLimit } from "./limit-values.js";
 import { assertAssuranceMappingSchema } from "./assurance-mapping-schema.js";
 
 export interface AssuranceSelectionDependencies {
@@ -317,6 +318,16 @@ function planMappings(
       assuranceSetValueAtPointer(plannedValues, path, compatible.found && compatible.usedExisting ? actual : value);
     }
     const before = structuredClone(configurations);
+    const switchedOff = switchedOffTarget(configurations, mapping, dependencies.appleSchema);
+    if (switchedOff !== undefined) {
+      // Its values protect nothing, and switching it on also activates its other settings: the user decides.
+      const decisionPath = `${key}/enabled`;
+      const recommendationIds = group.map((entry) => entry.recommendation.id);
+      const decision = decisions.find((entry) => entry.path === decisionPath);
+      if (decision !== undefined && !recommendationIds.includes(decision.winnerRecommendationId)) throw new Error(`Assurance conflict winner is not a conflicting recommendation: ${decision.winnerRecommendationId}`);
+      conflicts.push({ path: decisionPath, recommendationIds, values: recommendationIds.map(() => true), ...(decision === undefined ? {} : { resolvedBy: decision }) });
+      switchedOff.enabled = true;
+    }
     assertAssuranceMappingSchema(mapping, plannedValues, platform, dependencies.bundle, dependencies.appleSchema);
     applyAssuranceMappingValues(configurations, mapping, plannedValues, dependencies.bundle, dependencies.appleSchema, assuranceCreationOptions(`${draftDigest}:${key}`, policyDate));
     changes.push(...assuranceConfigurationChanges(before, configurations, mapping, group.map((entry) => entry.recommendation.id)));
@@ -351,7 +362,7 @@ function satisfiesSourceConstraint(constraint: AssuranceConstraint, value: unkno
       && constraint.value.every((required) => value.some((candidate) => isDeepStrictEqual(candidate, required)));
   }
   if (typeof value !== "number" || typeof constraint.value !== "number") return false;
-  return constraint.operator === "atLeast" ? value >= constraint.value : constraint.operator === "atMost" && value <= constraint.value;
+  return (constraint.operator === "atLeast" || constraint.operator === "atMost") && withinLimit(constraint.operator, constraint.path, value, constraint.value);
 }
 
 function satisfiesRequested(requirement: MappingRequirement, value: unknown): boolean {
@@ -364,7 +375,7 @@ function satisfiesRequested(requirement: MappingRequirement, value: unknown): bo
       && desired.every((required) => value.some((candidate) => isDeepStrictEqual(candidate, required)));
   }
   if (typeof value !== "number" || typeof desired !== "number") return false;
-  return constraint.operator === "atLeast" ? value >= desired : value <= desired;
+  return withinLimit(constraint.operator, constraint.path, value, desired);
 }
 
 function strictlyStrongerThanRequested(actual: unknown, requirements: readonly MappingRequirement[]): boolean {

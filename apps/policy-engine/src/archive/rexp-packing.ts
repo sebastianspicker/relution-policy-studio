@@ -8,12 +8,19 @@ import { listPolicyFiles, readProjectFile } from "./rexp-project.js";
 import { verifyRexpEntries } from "./rexp-inspection.js";
 import { writeZip, type ZipEntryInput } from "./zip.js";
 import { assertWorkspaceIntegrity } from "../workspace/workspace-integrity.js";
+import { unlistedPolicyErrors } from "../workspace/workspace-report-integrity.js";
 import { assertPersistableWorkspaceShape } from "../workspace/storage.js";
 import type { PolicyWorkspace } from "../workspace/types.js";
+import { requireRecord } from "../platform/serialization/json-guards.js";
 
 export function packPlainDirectory(inputDir: string, outputFile: string, password: string, options: PackOptions = {}): void {
   const source = readPackSource(inputDir);
   packSource(source, outputFile, password, options, true);
+}
+
+/** Packs a loaded workspace, for example the locked snapshot of one that an editor may be saving. */
+export function packWorkspace(workspace: Readonly<PolicyWorkspace>, outputFile: string, password: string, options: PackOptions = {}): void {
+  packSource(workspacePackSource(workspace), outputFile, password, options, true);
 }
 
 /**
@@ -31,12 +38,19 @@ export function packPlainWorkspaceToStageInternal(
 
 function workspacePackSource(workspace: Readonly<PolicyWorkspace>): PackSource {
   assertPersistableWorkspaceShape(workspace as PolicyWorkspace);
-  assertWorkspaceIntegrity(workspace as PolicyWorkspace);
+  assertPackable(workspace as PolicyWorkspace);
   return {
     metadata: serializeWorkspaceJson(workspace.metadata),
     report: serializeWorkspaceJson(workspace.report),
     policies: workspace.policies.map((policy) => ({ name: policy.path, data: serializeWorkspaceJson(policy.document) })),
   };
+}
+
+/** The report names what the archive exports; a policy it leaves out would be refused by the next import. */
+function assertPackable(workspace: PolicyWorkspace): void {
+  assertWorkspaceIntegrity(workspace);
+  const [unlisted] = unlistedPolicyErrors(workspace);
+  if (unlisted !== undefined) throw new Error(`${unlisted.path}: ${unlisted.message}`);
 }
 
 function packSource(source: PackSource, outputFile: string, password: string, options: PackOptions, selfVerify: boolean): void {
@@ -60,14 +74,16 @@ function serializeWorkspaceJson(value: unknown): Buffer {
 function readPackSource(inputDir: string): PackSource {
   const metadata = readProjectFile(inputDir, METADATA_JSON);
   const report = readProjectFile(inputDir, REPORT_JSON);
-  parseJson(metadata, METADATA_JSON); parseJson(report, REPORT_JSON);
   const paths = listPolicyFiles(inputDir);
   if (paths.length === 0) throw new Error(`No policy files found below ${inputDir}/policies`);
-  return { metadata, report, policies: paths.map((name) => readValidatedPolicy(inputDir, name)) };
-}
-
-function readValidatedPolicy(inputDir: string, name: string): { name: string; data: Buffer } {
-  const data = readProjectFile(inputDir, name); parseJson(data, name); return { name, data };
+  const policies = paths.map((name) => ({ name, data: readProjectFile(inputDir, name) }));
+  const document = (data: Buffer, name: string) => requireRecord(parseJson(data, name), name);
+  assertPackable({
+    metadata: document(metadata, METADATA_JSON),
+    report: document(report, REPORT_JSON),
+    policies: policies.map(({ name, data }) => ({ path: name, document: document(data, name) })),
+  });
+  return { metadata, report, policies };
 }
 
 /** The build route reports this message to the user; other pack errors stay generic. */

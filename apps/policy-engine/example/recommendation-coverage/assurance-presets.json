@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "artifactVersion": "1.0.0",
   "catalogArtifactVersion": "1.0.0",
-  "catalogDigest": "a912ec89a1b868f9d8f2416403a628ca1efe8e5aec03e5a96e675d544149d2b6",
+  "catalogDigest": "a34ae8f092bcd82822d354f8f8118a9cf0a7c044b0d01f1505bd7edea5152cf6",
   "presets": [
     {
       "id": "essential",
@@ -6185,7 +6185,7 @@
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-9-1",
@@ -8269,7 +8269,7 @@
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-9-1",
@@ -10777,47 +10777,47 @@
         },
         {
           "recommendationId": "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0338-blockwin32apicallsfromofficemacros",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: removableDrivesConfigureRecovery: candidate field is absent from checked-in schema evidence."
         },
         {
           "recommendationId": "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0348-cloudblocklevel",
@@ -10885,7 +10885,7 @@
         },
         {
           "recommendationId": "vendor:windows-0364-machineidentityisolation",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0365-requireplatformsecurityfeatures",
@@ -10913,7 +10913,7 @@
         },
         {
           "recommendationId": "vendor:windows-0371-allowwindowsconsumerfeatures",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
@@ -11021,11 +11021,11 @@
         },
         {
           "recommendationId": "vendor:windows-0401-auditclientdoesnotsupportencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0402-auditclientdoesnotsupportsigning",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0403-auditinsecureguestlogon",
@@ -11033,11 +11033,11 @@
         },
         {
           "recommendationId": "vendor:windows-0404-authratelimiterdelayinms",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0405-enableauthratelimiter",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0406-enablemailslots",
@@ -11057,11 +11057,11 @@
         },
         {
           "recommendationId": "vendor:windows-0410-auditserverdoesnotsupportencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0411-auditserverdoesnotsupportsigning",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0412-enableinsecureguestlogons",
@@ -11081,11 +11081,11 @@
         },
         {
           "recommendationId": "vendor:windows-0416-requireencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0417-backupdirectory",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0418-accountslimitlocalaccountuseofblankpasswordstoco",
@@ -11229,7 +11229,7 @@
         },
         {
           "recommendationId": "vendor:windows-0453-enablesudo",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0454-configurexboxaccessorymanagementservicestartupmo",
@@ -11349,7 +11349,7 @@
         },
         {
           "recommendationId": "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         }
       ]
     },
@@ -17481,7 +17481,7 @@
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-9-1",
@@ -19565,7 +19565,7 @@
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-9-1",
@@ -22061,47 +22061,47 @@
         },
         {
           "recommendationId": "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0338-blockwin32apicallsfromofficemacros",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: removableDrivesConfigureRecovery: candidate field is absent from checked-in schema evidence."
         },
         {
           "recommendationId": "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0348-cloudblocklevel",
@@ -22169,7 +22169,7 @@
         },
         {
           "recommendationId": "vendor:windows-0364-machineidentityisolation",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0365-requireplatformsecurityfeatures",
@@ -22197,7 +22197,7 @@
         },
         {
           "recommendationId": "vendor:windows-0371-allowwindowsconsumerfeatures",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
@@ -22305,11 +22305,11 @@
         },
         {
           "recommendationId": "vendor:windows-0401-auditclientdoesnotsupportencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0402-auditclientdoesnotsupportsigning",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0403-auditinsecureguestlogon",
@@ -22317,11 +22317,11 @@
         },
         {
           "recommendationId": "vendor:windows-0404-authratelimiterdelayinms",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0405-enableauthratelimiter",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0406-enablemailslots",
@@ -22341,11 +22341,11 @@
         },
         {
           "recommendationId": "vendor:windows-0410-auditserverdoesnotsupportencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0411-auditserverdoesnotsupportsigning",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0412-enableinsecureguestlogons",
@@ -22365,11 +22365,11 @@
         },
         {
           "recommendationId": "vendor:windows-0416-requireencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0417-backupdirectory",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0418-accountslimitlocalaccountuseofblankpasswordstoco",
@@ -22513,7 +22513,7 @@
         },
         {
           "recommendationId": "vendor:windows-0453-enablesudo",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0454-configurexboxaccessorymanagementservicestartupmo",
@@ -22633,7 +22633,7 @@
         },
         {
           "recommendationId": "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         }
       ]
     },
@@ -28728,7 +28728,7 @@
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-6-9-1",
@@ -30812,7 +30812,7 @@
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
         },
         {
           "recommendationId": "cis:cis-microsoft-windows-11-standalone-5-0-0-18-6-9-1",
@@ -33304,47 +33304,47 @@
         },
         {
           "recommendationId": "vendor:windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0338-blockwin32apicallsfromofficemacros",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0339-blockofficecommunicationapplicationfromcreatingc",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0340-blockallofficeapplicationsfromcreatingchildproce",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: removableDrivesConfigureRecovery: candidate field is absent from checked-in schema evidence."
         },
         {
           "recommendationId": "vendor:windows-0343-blockadobereaderfromcreatingchildprocesses",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0347-blockexecutablecontentfromemailclientandwebmail",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0349-cloudextendedtimeout",
@@ -33408,7 +33408,7 @@
         },
         {
           "recommendationId": "vendor:windows-0364-machineidentityisolation",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0365-requireplatformsecurityfeatures",
@@ -33436,7 +33436,7 @@
         },
         {
           "recommendationId": "vendor:windows-0371-allowwindowsconsumerfeatures",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0372-allowthirdpartysuggestionsinwindowsspotlightuser",
@@ -33544,11 +33544,11 @@
         },
         {
           "recommendationId": "vendor:windows-0401-auditclientdoesnotsupportencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0402-auditclientdoesnotsupportsigning",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0403-auditinsecureguestlogon",
@@ -33556,11 +33556,11 @@
         },
         {
           "recommendationId": "vendor:windows-0404-authratelimiterdelayinms",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0405-enableauthratelimiter",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0406-enablemailslots",
@@ -33580,11 +33580,11 @@
         },
         {
           "recommendationId": "vendor:windows-0410-auditserverdoesnotsupportencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0411-auditserverdoesnotsupportsigning",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0412-enableinsecureguestlogons",
@@ -33604,11 +33604,11 @@
         },
         {
           "recommendationId": "vendor:windows-0416-requireencryption",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0417-backupdirectory",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0418-accountslimitlocalaccountuseofblankpasswordstoco",
@@ -33752,7 +33752,7 @@
         },
         {
           "recommendationId": "vendor:windows-0453-enablesudo",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         },
         {
           "recommendationId": "vendor:windows-0454-configurexboxaccessorymanagementservicestartupmo",
@@ -33872,7 +33872,7 @@
         },
         {
           "recommendationId": "vendor:windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi",
-          "reason": "candidate: Similarity, label, type, or field-existence evidence does not establish semantic equivalence."
+          "reason": "candidate: Candidate mappings are review evidence and are not selectable."
         }
       ]
     }

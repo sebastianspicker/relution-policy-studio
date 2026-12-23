@@ -7,8 +7,8 @@ source-checkout interfaces.
 ## Development setup
 
 Use Python 3.11 or newer and Node.js 22.12 or newer. From the monorepo root,
-`pnpm bootstrap` installs the JavaScript workspace (this package's eslint and
-Node tests included) and syncs this package's locked uv environment
+`pnpm bootstrap` installs the JavaScript workspace (this package's eslint
+included) and syncs this package's locked uv environment
 (`uv sync --locked --extra dev`). The adapters under `scripts/` run through
 `uv run --locked`.
 
@@ -21,7 +21,6 @@ uv run --locked ruff check .
 uv run --locked ruff format --check campusweave scripts tests
 uv run --locked pyright
 uv run --locked python -m unittest discover -s tests -v
-pnpm test
 pnpm lint
 uv run --locked python scripts/validate_machine_docs.py
 zsh -n scripts/relution_curl.zsh

@@ -49,7 +49,7 @@ export interface EditorWorkspaceState extends EditorControllerWorkspaceSetters {
   readonly lastActionResult: EditorActionResult | undefined;
   readonly isDirty: boolean;
   readonly isBuildLoading: boolean;
-  readonly hasFreshBuild: boolean;
+  readonly isSaving: boolean;
   readonly undoStack: readonly WorkspaceHistoryEntry[];
   readonly redoStack: readonly WorkspaceHistoryEntry[];
   readonly ddmSchemaId: string;
@@ -85,7 +85,7 @@ export interface EditorWorkspaceState extends EditorControllerWorkspaceSetters {
 export function useWorkspaceState(): EditorWorkspaceState {
   const mutable = useEditorWorkspaceMutableState();
   useInitialEditorWorkspaceState(mutable);
-  useEditorWorkspaceLiveValidation(mutable.isDirty, mutable.state, mutable.setState, mutable.setStatus);
+  useEditorWorkspaceLiveValidation(mutable.state, mutable.setState, mutable.setStatus);
   useDirtyBeforeUnloadWarning(mutable.isDirty);
 
   const selection = createEditorWorkspaceSelection(mutable.state, mutable.selection);

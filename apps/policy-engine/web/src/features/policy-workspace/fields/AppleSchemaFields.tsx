@@ -3,11 +3,14 @@ import type { JSX } from "react";
 import {
   extractAppleSchemaPayloadBodyJson,
   extractAppleSchemaValues,
+  updateAppleSchemaProfileDetails,
+  updateAppleSchemaProfileDetailsFromPayloadBodyJson,
   type AppleSchemaEntry,
 } from "../../../../../src/browser/apple.js";
 import type { JsonRecord } from "../../../shared/editor-contracts.js";
-import { AppleSchemaEntryDetails } from "./apple-schema-field-entry.js";
-import { AppleSchemaFieldList } from "./apple-schema-field-list.js";
+import { appleSchemaControl, AppleFieldControl, applyAppleEdit } from "./apple-field-control.js";
+import { InfoButton } from "./InfoButton.js";
+import { PayloadJsonEditor } from "./PayloadJsonEditor.js";
 
 export function AppleSchemaFields(props: {
   entry: AppleSchemaEntry;
@@ -15,18 +18,39 @@ export function AppleSchemaFields(props: {
   onChange: (details: JsonRecord) => void;
   onError: (message: string) => void;
 }): JSX.Element {
-  const values = extractAppleSchemaValues(props.details, props.entry);
-  const payloadJson = extractAppleSchemaPayloadBodyJson(props.details, props.entry);
+  const { entry, details } = props;
+  const values = extractAppleSchemaValues(details, entry);
+  const change = (next: () => JsonRecord): boolean => applyAppleEdit(props, next);
   return (
     <div className="field-grid">
-      <AppleSchemaEntryDetails
-        entry={props.entry}
-        details={props.details}
-        payloadJson={payloadJson}
-        onChange={props.onChange}
+      <p className="warning">
+        Generated from Apple's pinned device-management schema. Saved through Relution APPLE_MOBILECONFIG; DDM is handled in the sidecar.
+        <InfoButton label={entry.title} description={entry.description} facts={appleSchemaEntryFacts(entry)} source="Apple device-management schema" />
+      </p>
+      {entry.availability.deprecated ? <p className="warning">This Apple payload is deprecated in the pinned schema.</p> : null}
+      <PayloadJsonEditor
+        payloadJson={extractAppleSchemaPayloadBodyJson(details, entry)}
         onError={props.onError}
+        onApply={(payloadBodyJson) => change(() => updateAppleSchemaProfileDetailsFromPayloadBodyJson(details, entry, payloadBodyJson))}
       />
-      <AppleSchemaFieldList entry={props.entry} details={props.details} values={values} onChange={props.onChange} onError={props.onError} />
+      {entry.fields.map((field) => (
+        <AppleFieldControl
+          key={field.path}
+          field={appleSchemaControl(field)}
+          value={values[field.path]}
+          onChange={(value) => (value !== undefined || !field.required) && change(() => updateAppleSchemaProfileDetails(details, entry, { [field.path]: value }))}
+        />
+      ))}
     </div>
   );
+}
+
+function appleSchemaEntryFacts(entry: AppleSchemaEntry): string[] {
+  return [
+    `Identifier: ${entry.identifier}`,
+    `Schema source: ${entry.sourcePath}`,
+    `Platforms: ${entry.availability.platforms.join(", ")}`,
+    `Allow multiple: ${String(entry.availability.allowMultiple)}`,
+    `Requires MDM: ${String(entry.availability.requiresMdm)}`,
+  ];
 }

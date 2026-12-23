@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Relution Recommendation Achievability Matrix",
-  "generatedAt": "2026-11-16T16:36:06Z",
+  "generatedAt": "2026-12-23T15:49:37Z",
   "rows": [
     {
       "source": "bsi",
@@ -14195,27 +14195,23 @@
       "recommendationId": "cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
       "platform": "WINDOWS",
       "title": "Ensure 'Require Encryption' is set to 'Enabled'",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native",
         "helper"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_BITLOCKER"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
         "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_NETWORK_PROXY",
-        "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_VPN",
-        "WINDOWS_WIFI"
+        "WINDOWS_NETWORK_PROXY"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     },
     {
       "source": "cis",
@@ -26000,27 +25996,23 @@
       "recommendationId": "cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
       "platform": "WINDOWS",
       "title": "Ensure 'Require Encryption' is set to 'Enabled'",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native",
         "helper"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_BITLOCKER"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
         "WINDOWS_CUSTOM_CSP",
-        "WINDOWS_NETWORK_PROXY",
-        "WINDOWS_REMOTE_DESKTOP",
-        "WINDOWS_VPN",
-        "WINDOWS_WIFI"
+        "WINDOWS_NETWORK_PROXY"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
     },
     {
       "source": "cis",
@@ -62243,264 +62235,246 @@
       "recommendationId": "windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
       "platform": "WINDOWS",
       "title": "Block execution of potentially obfuscated scripts",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_APP_CONTROL",
-        "WINDOWS_ANTIVIRUS"
+        "WINDOWS_CUSTOM_CSP"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0338-blockwin32apicallsfromofficemacros",
       "platform": "WINDOWS",
       "title": "Block Win32 API calls from Office macros",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0339-blockofficecommunicationapplicationfromcreatingc",
       "platform": "WINDOWS",
       "title": "Block Office communication application from creating child processes",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0340-blockallofficeapplicationsfromcreatingchildproce",
       "platform": "WINDOWS",
       "title": "Block all Office applications from creating child processes",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
       "platform": "WINDOWS",
       "title": "Block JavaScript or VBScript from launching downloaded executable content",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_SCRIPT",
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_APP_CONTROL",
-        "WINDOWS_ANTIVIRUS"
+        "WINDOWS_CUSTOM_CSP"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
       "platform": "WINDOWS",
       "title": "Block untrusted and unsigned processes that run from USB",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_CERTIFICATE",
         "WINDOWS_BITLOCKER",
-        "WINDOWS_RESTRICTION"
+        "WINDOWS_CUSTOM_CSP"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0343-blockadobereaderfromcreatingchildprocesses",
       "platform": "WINDOWS",
       "title": "Block Adobe Reader from creating child processes",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
       "platform": "WINDOWS",
       "title": "Block credential stealing from the Windows local security authority subsystem",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
       "platform": "WINDOWS",
       "title": "Block Office applications from creating executable content",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
       "platform": "WINDOWS",
       "title": "Block Office applications from injecting code into other processes",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0347-blockexecutablecontentfromemailclientandwebmail",
       "platform": "WINDOWS",
       "title": "Block executable content from email client and webmail",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -62895,24 +62869,25 @@
       "recommendationId": "windows-0364-machineidentityisolation",
       "platform": "WINDOWS",
       "title": "Machine Identity Isolation",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_CERTIFICATE",
+        "WINDOWS_VPN",
         "WINDOWS_COMPANION",
         "WINDOWS_HELLO",
         "WINDOWS_PASSCODE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -63060,23 +63035,22 @@
       "recommendationId": "windows-0371-allowwindowsconsumerfeatures",
       "platform": "WINDOWS",
       "title": "Allow Windows Consumer Features",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -63742,47 +63716,47 @@
       "recommendationId": "windows-0401-auditclientdoesnotsupportencryption",
       "platform": "WINDOWS",
       "title": "Audit Client Does Not Support Encryption",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_BITLOCKER",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0402-auditclientdoesnotsupportsigning",
       "platform": "WINDOWS",
       "title": "Audit Client Does Not Support Signing",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -63813,46 +63787,46 @@
       "recommendationId": "windows-0404-authratelimiterdelayinms",
       "platform": "WINDOWS",
       "title": "Auth Rate Limiter Delay In Ms",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_EMAIL",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0405-enableauthratelimiter",
       "platform": "WINDOWS",
       "title": "Enable Auth Rate Limiter",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_EMAIL",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -63959,47 +63933,45 @@
       "recommendationId": "windows-0410-auditserverdoesnotsupportencryption",
       "platform": "WINDOWS",
       "title": "Audit Server Does Not Support Encryption",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_BITLOCKER",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0411-auditserverdoesnotsupportsigning",
       "platform": "WINDOWS",
       "title": "Audit Server Does Not Support Signing",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
         "WINDOWS_COMPANION",
         "WINDOWS_APP_COMPLIANCE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -64103,48 +64075,45 @@
       "recommendationId": "windows-0416-requireencryption",
       "platform": "WINDOWS",
       "title": "Require Encryption",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
         "WINDOWS_BITLOCKER",
-        "WINDOWS_NETWORK_PROXY",
-        "WINDOWS_REMOTE_DESKTOP"
+        "WINDOWS_FIREWALL",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_NETWORK_PROXY"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
       "recommendationId": "windows-0417-backupdirectory",
       "platform": "WINDOWS",
       "title": "Backup Directory",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_UPDATE",
         "WINDOWS_COMPANION",
         "WINDOWS_HELLO",
         "WINDOWS_PASSCODE"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -64979,23 +64948,23 @@
       "recommendationId": "windows-0453-enablesudo",
       "platform": "WINDOWS",
       "title": "Enable Sudo",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_RESTRICTION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -65673,24 +65642,22 @@
       "recommendationId": "windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi",
       "platform": "WINDOWS",
       "title": "Block process creations originating from PSExec and WMI commands",
-      "category": "relution-achievable",
+      "category": "relution-partial",
       "surfaces": [
         "relution-native"
       ],
-      "importableVia": [
-        "ruleset-import",
-        "apply-json"
-      ],
-      "mappingStatus": "exact",
-      "targetTypes": [
-        "WINDOWS_CUSTOM_CSP"
-      ],
+      "importableVia": [],
+      "mappingStatus": "suggested",
+      "targetTypes": [],
       "candidateTargetTypes": [
+        "WINDOWS_UPDATE",
         "WINDOWS_ANTIVIRUS",
-        "WINDOWS_COMPANION",
-        "WINDOWS_APP_COMPLIANCE"
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
-      "blockingReasons": []
+      "blockingReasons": [
+        "Current repo mappings cover only part of this recommendation."
+      ]
     },
     {
       "source": "vendor",
@@ -66858,8 +66825,8 @@
       "ANDROID": 19
     },
     "byCategory": {
-      "relution-partial": 2008,
-      "relution-achievable": 708,
+      "relution-partial": 2033,
+      "relution-achievable": 683,
       "gap": 9,
       "helper-only": 85
     },

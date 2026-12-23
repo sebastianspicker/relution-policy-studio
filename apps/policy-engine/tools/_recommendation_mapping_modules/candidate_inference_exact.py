@@ -5,7 +5,7 @@ from typing import Any
 from ._mapping_models import FieldEntry
 from .field_matching_boolean import boolean_value_for_field
 from .field_matching_candidates import kind_priority
-from .field_matching_labels import is_exact_label_match
+from .field_matching_labels import is_exact_label_match, label_names_other_scope
 from .field_matching_scoring import score_fields
 from .field_matching_setting_state import extract_setting_state
 from .field_matching_tokens import tokenize
@@ -57,6 +57,7 @@ def best_exact_boolean_match(
         entry
         for entry in scored
         if is_exact_label_match(setting_tokens, entry.field.label_tokens)
+        and not label_names_other_scope(entry.field.label, setting_name)
     ]
     if not exact_matches:
         return None

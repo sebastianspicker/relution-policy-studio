@@ -11,13 +11,15 @@ export function validateWorkspacePolicy(policy: PolicyWorkspace["policies"][numb
   if (platform === undefined || !bundle.platforms.includes(platform)) {
     return [{ path: policy.path, message: invalidWorkspacePolicyPlatformMessage(policy.document.platform) }];
   }
-  const versions = Array.isArray(policy.document.versions) ? policy.document.versions : [];
+  const { versions } = policy.document;
+  if (!Array.isArray(versions)) return [{ path: `${policy.path}.versions`, message: "Policy has no list of versions" }];
   return versions.flatMap((version, index) => validatePolicyVersion(policy.path, platform, version, index, bundle, context));
 }
 
 function validatePolicyVersion(policyPath: string, platform: string, value: unknown, index: number, bundle: RelutionTemplateBundle, context: ValidatorContext): WorkspaceValidationError[] {
   const version = requireRecord(value, `${policyPath}.versions[${index}]`);
-  const configurations = Array.isArray(version.configurations) ? version.configurations : [];
+  const { configurations } = version;
+  if (!Array.isArray(configurations)) return [{ path: `${policyPath}.versions[${index}].configurations`, message: "Policy version has no list of configurations" }];
   const seen = new Set<string>();
   return configurations.flatMap((configuration, configurationIndex) =>
     validateConfiguration(configuration, `${policyPath}.versions[${index}].configurations[${configurationIndex}]`, platform, seen, bundle, context),
@@ -63,6 +65,6 @@ function mobileConfigValidationErrors(details: JsonRecord): string[] {
   const declaredSignatureState = stringValue(details.mobileConfigSignatureState);
   const inspectedSignatureState = inspectMobileConfigText(rawContent).signatureState;
   return declaredSignatureState === "signed-invalid" || inspectedSignatureState === "signed-invalid"
-    ? ["Mobileconfig XML is invalid or incomplete"]
+    ? ["The mobileconfig XML is incomplete, or its header is not one this editor accepts. Accepted: <?xml version=\"1.0\" encoding=\"UTF-8\"?>, also with standalone, and the DOCTYPE of Apple or Apple Computer PLIST 1.0"]
     : [];
 }

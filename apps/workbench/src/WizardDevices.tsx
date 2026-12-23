@@ -6,6 +6,7 @@ import {
   chosenBenchmark,
   createEmptyAnswersFile,
   questionUnits,
+  toggleDeviceKind,
   type ProtectionLevel,
   type ProtectionNeed,
   type QuestionCatalog,
@@ -59,10 +60,7 @@ export function WizardDevices({project, catalog, index, update, setStep}: Props)
         });
         return {...current, wizard: created};
       }
-      const kinds = on
-        ? [...current.wizard.devices.kinds, {kind}]
-        : current.wizard.devices.kinds.filter(choice => choice.kind !== kind);
-      return {...current, wizard: {...current.wizard, devices: {...current.wizard.devices, kinds}}};
+      return {...current, wizard: toggleDeviceKind(current.wizard, kind, on)};
     });
   }
   function change(kind: string, patch: Partial<WizardDeviceChoice>) {
@@ -139,7 +137,8 @@ export function WizardDevices({project, catalog, index, update, setStep}: Props)
     <div className="wizard-devices">
       <p className="muted">
         Tick every kind of device this run covers. One policy archive is built per kind, and one more per department.
-        Changing devices or the mode never deletes an answer.
+        Changing devices or the mode never deletes an answer, and a kind you untick keeps its settings for the next
+        time.
       </p>
       <fieldset className="wizard-box">
         <legend>Device kinds</legend>

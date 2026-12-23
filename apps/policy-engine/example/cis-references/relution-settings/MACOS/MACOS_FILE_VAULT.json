@@ -1,6 +1,9 @@
 {
   "type": "MACOS_FILE_VAULT",
   "enabled": true,
+  "fdeFileVault": {
+    "enable": "ON"
+  },
   "fdeFileVaultOptions": {
     "dontAllowFDEDisable": true
   }

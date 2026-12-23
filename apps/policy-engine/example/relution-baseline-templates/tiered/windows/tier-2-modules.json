@@ -15,7 +15,7 @@
     "securityLevel": "standard-hardening",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "WINDOWS",
@@ -56,19 +56,7 @@
       "cis": 0,
       "vendor": 0
     },
-    "suppressedConflictRules": [
-      {
-        "source": "cis",
-        "ruleId": "cis-windows-windows-passcode-aggregate",
-        "sourceRecommendationId": "cis-windows-windows-passcode-aggregate",
-        "target": "WINDOWS_PASSCODE",
-        "conflictingPaths": [
-          "history",
-          "minLength"
-        ],
-        "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-      }
-    ]
+    "suppressedConflictRules": []
   },
   "policies": [
     {
@@ -144,25 +132,16 @@
           "id": "consolidated-windows-relution-native-merged-windows-bitlocker",
           "title": "Consolidated Relution aggregate: WINDOWS_BITLOCKER",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, cis.",
+          "reason": "Consolidates exact mappings from bsi.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023",
-            "cis-microsoft-windows-11-enterprise-5-1-1",
-            "cis-windows-desktop-family",
-            "cis-microsoft-windows-11-standalone-5-0-0"
+            "it-grundschutz-checklists-2023"
           ],
           "sourceRules": [
             {
               "source": "bsi",
               "ruleId": "bsi-windows-windows-bitlocker-aggregate",
               "sourceRecommendationId": "bsi-windows-windows-bitlocker-aggregate",
-              "title": "Relution aggregate: WINDOWS_BITLOCKER"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-windows-windows-bitlocker-aggregate",
-              "sourceRecommendationId": "cis-windows-windows-bitlocker-aggregate",
               "title": "Relution aggregate: WINDOWS_BITLOCKER"
             }
           ],
@@ -227,7 +206,7 @@
                 "allowRemoteLogonWithoutPassword": false,
                 "elevationPromptForAdmins": "PROMPT_CONSENT_SECURE_DESKTOP",
                 "enabled": true,
-                "inactivityTimeUntilScreenSaver": 900,
+                "inactivityTimeUntilScreenSaver": 15,
                 "runAllAdminsInAdminApprovalMode": true,
                 "smartCardRemovalBehavior": "LOCK_WORKSTATION",
                 "useAdminApprovalModeForAdminAcc": true,
@@ -249,16 +228,25 @@
           "id": "consolidated-windows-relution-native-merged-windows-passcode",
           "title": "Consolidated Relution aggregate: WINDOWS_PASSCODE",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
               "source": "bsi",
               "ruleId": "bsi-windows-windows-passcode-aggregate",
               "sourceRecommendationId": "bsi-windows-windows-passcode-aggregate",
+              "title": "Relution aggregate: WINDOWS_PASSCODE"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-windows-windows-passcode-aggregate",
+              "sourceRecommendationId": "cis-windows-windows-passcode-aggregate",
               "title": "Relution aggregate: WINDOWS_PASSCODE"
             }
           ],
@@ -268,10 +256,10 @@
               "values": {
                 "allowSimplePassword": false,
                 "enabled": true,
-                "history": 5,
+                "history": 24,
                 "maxFailAttempts": 10,
                 "maxInactivityTime": 15,
-                "minLength": 12,
+                "minLength": 14,
                 "quality": "ALPHANUMERIC"
               },
               "type": "WINDOWS_PASSCODE"

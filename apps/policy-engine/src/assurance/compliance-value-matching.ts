@@ -5,6 +5,7 @@ import { deepSubsetMatch } from "./compliance-deep-values.js";
 import { comparableNumber } from "./compliance-number-values.js";
 import { valueAtPath, withoutPaths } from "./compliance-value-paths.js";
 import { validCompliancePredicate } from "./compliance-mapping-validation.js";
+import { withinLimit } from "./limit-values.js";
 
 type ValueConstraint = NonNullable<RecommendationRulesetMapping["constraints"]>[number];
 
@@ -22,9 +23,7 @@ function valueConstraintMatches(constraint: ValueConstraint, actual: unknown): b
   const actualNumber = comparableNumber(actual);
   const expectedNumber = comparableNumber(constraint.value);
   if (actualNumber === undefined || expectedNumber === undefined) return false;
-  if (constraint.operator === "atLeast") return actualNumber >= expectedNumber;
-  if (constraint.operator === "atMost") return actualNumber <= expectedNumber;
-  return false;
+  return (constraint.operator === "atLeast" || constraint.operator === "atMost") && withinLimit(constraint.operator, constraint.path, actualNumber, expectedNumber);
 }
 
 function arrayContainsAll(actual: unknown, expected: unknown): boolean {

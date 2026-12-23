@@ -31,6 +31,8 @@ export interface VerificationResult {
 export interface ExtractOptions {
   force?: boolean;
   pretty?: boolean;
+  /** Top-level entries of the previous directory that belong to its old content and are not carried over. */
+  readonly discard?: readonly string[];
 }
 
 export interface PackOptions {

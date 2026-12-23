@@ -1,4 +1,5 @@
 /** Edits the selected configuration through structured or raw JSON state. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { asRecord } from "../../shared/editor-record-utils.js";
 import { versionRecord } from "../../shared/editor-workspace-utils.js";
 import type { PolicyEditingActionsInput } from "./editor-policy-action-contract.js";
@@ -38,7 +39,7 @@ export function createConfigurationEditingActions(input: PolicyEditingActionsInp
       input.setRawJsonDirty(false);
       input.setActionSuccessStatus("Applied raw JSON");
     } catch (error) {
-      input.setActionErrorStatus(error instanceof Error ? error.message : String(error));
+      input.setActionErrorStatus(errorMessage(error));
     }
   }
 

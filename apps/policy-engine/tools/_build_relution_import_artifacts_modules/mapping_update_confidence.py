@@ -47,8 +47,7 @@ def required_action_for_confidence_tier(confidence_tier: str) -> str:
     """Map update confidence tiers to required review or apply actions."""
 
     return {
-        "safe-retain": "apply-safe",
-        "safe-mechanical-update": "apply-safe",
+        "safe-retain": "none",
         "manual-ledger-needed": "review-manual-ledger",
         "parameter-needed": "supply-local-parameters",
         "gap-or-parser-work": "inspect-parser-or-source",
@@ -61,10 +60,6 @@ def update_plan_reason(change_classification: str, confidence_tier: str) -> str:
         return (
             "Source metadata changed without content hash drift; current mapping artifacts "
             "can be retained."
-        )
-    if confidence_tier == "safe-mechanical-update":
-        return (
-            "Target and field paths are stable and the value change is type-compatible."
         )
     if confidence_tier == "manual-ledger-needed":
         return (

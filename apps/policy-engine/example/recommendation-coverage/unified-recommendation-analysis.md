@@ -1,13 +1,13 @@
 # Unified Recommendation Semantic Analysis
 
-Generated: `2026-11-16T16:36:13Z`
+Generated: `2026-12-23T15:49:50Z`
 
 ## Summary
 
 - Common semantic groups: `106`
 - Hard contradictions: `1`
-- Differences noted: `108`
-- BSI-authoritative differences: `108`
+- Differences noted: `109`
+- BSI-authoritative differences: `109`
 - Source recommendation counts: `{"bsi": 278, "cis": 1998, "vendor": 534}`
 
 ## BSI Precedence
@@ -16,29 +16,29 @@ BSI is authoritative for interpretation. This report annotates conflicts and dif
 
 ## Common Groups
 
-- `WINDOWS` `app_allowlist` - App allowlist and execution control: sources `bsi, cis, vendor`, recommendations `{"bsi": 11, "cis": 75, "vendor": 102}`, shared targets `10`
+- `WINDOWS` `app_allowlist` - App allowlist and execution control: sources `bsi, cis, vendor`, recommendations `{"bsi": 11, "cis": 75, "vendor": 104}`, shared targets `10`
 - `WINDOWS` `browser_restrictions` - Browser and web restrictions: sources `bsi, cis, vendor`, recommendations `{"bsi": 12, "cis": 51, "vendor": 37}`, shared targets `3`
 - `WINDOWS` `camera_microphone` - Camera and microphone: sources `bsi, cis, vendor`, recommendations `{"bsi": 3, "cis": 22, "vendor": 1}`, shared targets `3`
-- `WINDOWS` `certificates` - Certificates and keys: sources `bsi, cis, vendor`, recommendations `{"bsi": 11, "cis": 87, "vendor": 16}`, shared targets `6`
-- `WINDOWS` `cloud_sync` - Cloud and sync functions: sources `bsi, cis, vendor`, recommendations `{"bsi": 12, "cis": 84, "vendor": 111}`, shared targets `5`
+- `WINDOWS` `certificates` - Certificates and keys: sources `bsi, cis, vendor`, recommendations `{"bsi": 11, "cis": 87, "vendor": 18}`, shared targets `6`
+- `WINDOWS` `cloud_sync` - Cloud and sync functions: sources `bsi, cis, vendor`, recommendations `{"bsi": 12, "cis": 84, "vendor": 103}`, shared targets `5`
 - `WINDOWS` `device_attestation_posture` - Device integrity and attestation: sources `bsi, cis, vendor`, recommendations `{"bsi": 2, "cis": 9, "vendor": 1}`, shared targets `2`
 - `WINDOWS` `dns_resolution` - DNS and name resolution: sources `bsi, cis, vendor`, recommendations `{"bsi": 21, "cis": 16, "vendor": 3}`, shared targets `2`
-- `WINDOWS` `encryption` - Encryption: sources `bsi, cis, vendor`, recommendations `{"bsi": 14, "cis": 254, "vendor": 62}`, shared targets `12`
+- `WINDOWS` `encryption` - Encryption: sources `bsi, cis, vendor`, recommendations `{"bsi": 14, "cis": 254, "vendor": 63}`, shared targets `17`
 - `WINDOWS` `exploit_mitigation` - Exploit mitigation and runtime protection: sources `bsi, cis, vendor`, recommendations `{"bsi": 4, "cis": 108, "vendor": 5}`, shared targets `3`
-- `WINDOWS` `external_media` - External media and peripherals: sources `bsi, cis, vendor`, recommendations `{"bsi": 5, "cis": 82, "vendor": 36}`, shared targets `7`
-- `WINDOWS` `firewall` - Firewall and packet filtering: sources `bsi, cis, vendor`, recommendations `{"bsi": 3, "cis": 288, "vendor": 107}`, shared targets `24`
+- `WINDOWS` `external_media` - External media and peripherals: sources `bsi, cis, vendor`, recommendations `{"bsi": 5, "cis": 82, "vendor": 37}`, shared targets `7`
+- `WINDOWS` `firewall` - Firewall and packet filtering: sources `bsi, cis, vendor`, recommendations `{"bsi": 3, "cis": 288, "vendor": 108}`, shared targets `24`
 - `WINDOWS` `kiosk` - Kiosk and app lock: sources `bsi, cis, vendor`, recommendations `{"bsi": 1, "cis": 16, "vendor": 4}`, shared targets `2`
 - `WINDOWS` `lock_idle` - Lock and idle timeout: sources `bsi, cis, vendor`, recommendations `{"bsi": 7, "cis": 21, "vendor": 11}`, shared targets `2`
 - `WINDOWS` `lock_screen_message` - Lock-screen and login messages: sources `bsi, cis, vendor`, recommendations `{"bsi": 2, "cis": 6, "vendor": 2}`, shared targets `2`
 - `WINDOWS` `logging_compliance` - Logging and compliance: sources `bsi, cis, vendor`, recommendations `{"bsi": 14, "cis": 126, "vendor": 41}`, shared targets `7`
-- `WINDOWS` `malware_protection` - Malware protection: sources `bsi, cis, vendor`, recommendations `{"bsi": 4, "cis": 407, "vendor": 127}`, shared targets `27`
-- `WINDOWS` `mdm_compliance` - MDM and compliance: sources `bsi, cis, vendor`, recommendations `{"bsi": 1, "cis": 8, "vendor": 84}`, shared targets `2`
+- `WINDOWS` `malware_protection` - Malware protection: sources `bsi, cis, vendor`, recommendations `{"bsi": 4, "cis": 407, "vendor": 133}`, shared targets `27`
+- `WINDOWS` `mdm_compliance` - MDM and compliance: sources `bsi, cis, vendor`, recommendations `{"bsi": 1, "cis": 8, "vendor": 103}`, shared targets `2`
 - `WINDOWS` `mfa` - Multi-factor authentication: sources `bsi, cis, vendor`, recommendations `{"bsi": 9, "cis": 80, "vendor": 8}`, shared targets `4`
-- `WINDOWS` `network_connectivity` - VPN, Wi-Fi, proxy, and connectivity: sources `bsi, cis, vendor`, recommendations `{"bsi": 30, "cis": 197, "vendor": 44}`, shared targets `15`
-- `WINDOWS` `passcode_authentication` - Authentication and passcode: sources `bsi, cis, vendor`, recommendations `{"bsi": 13, "cis": 274, "vendor": 25}`, shared targets `9`
+- `WINDOWS` `network_connectivity` - VPN, Wi-Fi, proxy, and connectivity: sources `bsi, cis, vendor`, recommendations `{"bsi": 30, "cis": 199, "vendor": 46}`, shared targets `15`
+- `WINDOWS` `passcode_authentication` - Authentication and passcode: sources `bsi, cis, vendor`, recommendations `{"bsi": 13, "cis": 274, "vendor": 27}`, shared targets `11`
 - `WINDOWS` `permissions_privacy` - Permissions and privacy: sources `bsi, cis, vendor`, recommendations `{"bsi": 13, "cis": 91, "vendor": 25}`, shared targets `2`
 - `WINDOWS` `secure_boot_hardware` - Secure boot and hardware protection: sources `bsi, cis, vendor`, recommendations `{"bsi": 10, "cis": 28, "vendor": 2}`, shared targets `2`
-- `WINDOWS` `updates` - Updates and patching: sources `bsi, cis, vendor`, recommendations `{"bsi": 4, "cis": 170, "vendor": 133}`, shared targets `10`
+- `WINDOWS` `updates` - Updates and patching: sources `bsi, cis, vendor`, recommendations `{"bsi": 4, "cis": 170, "vendor": 155}`, shared targets `10`
 - `MACOS` `camera_microphone` - Camera and microphone: sources `bsi, cis, vendor`, recommendations `{"bsi": 4, "cis": 15, "vendor": 2}`, shared targets `3`
 - `MACOS` `certificates` - Certificates and keys: sources `bsi, cis, vendor`, recommendations `{"bsi": 13, "cis": 83, "vendor": 3}`, shared targets `3`
 - `MACOS` `device_attestation_posture` - Device integrity and attestation: sources `bsi, cis, vendor`, recommendations `{"bsi": 6, "cis": 9, "vendor": 1}`, shared targets `2`
@@ -89,7 +89,7 @@ BSI is authoritative for interpretation. This report annotates conflicts and dif
 - `WINDOWS` `camera_microphone` support differs: `{"bsi": "candidate", "cis": "exact", "vendor": "exact"}`. BSI wins for interpretation.
 - `WINDOWS` `certificates` support differs: `{"bsi": "candidate", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
 - `WINDOWS` `device_attestation_posture` support differs: `{"bsi": "candidate", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
+- `WINDOWS` `encryption` support differs: `{"bsi": "exact", "cis": "candidate", "vendor": "candidate"}`. BSI wins for interpretation.
 - `WINDOWS` `exploit_mitigation` support differs: `{"bsi": "candidate", "cis": "exact", "vendor": "exact"}`. BSI wins for interpretation.
 - `WINDOWS` `external_media` support differs: `{"bsi": "candidate", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
 - `WINDOWS` `firewall` support differs: `{"bsi": "candidate", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.
-- `WINDOWS` `lock_idle` support differs: `{"bsi": "candidate", "cis": "candidate", "vendor": "exact"}`. BSI wins for interpretation.

@@ -1,16 +1,12 @@
 import {useEffect, useState} from 'react';
-import type {
-  AssuranceCatalogBundle,
-  AssuranceCatalogLoadResult,
-  AssuranceSnapshotIndex,
-  AssuranceApplicabilityContext,
-} from 'rexp-studio/browser';
+import type {AssuranceCatalogBundle, AssuranceSnapshotIndex, AssuranceApplicabilityContext} from 'rexp-studio/browser';
 import type {EditorController, Project} from './types';
 import {Alert, Field} from './ui';
 import {download, request} from './api';
 import {AssuranceCatalog} from './AssuranceCatalog';
 import {AssuranceCompliance} from './AssuranceCompliance';
 import {AssuranceCompatibility} from './AssuranceCompatibility';
+import {loadAssurance} from './assurance-load';
 import './assurance.css';
 export function Assurance({
   tab,
@@ -35,15 +31,9 @@ export function Assurance({
     setLoading(true);
     setError('');
     setBundle(undefined);
-    void Promise.all([
-      request<AssuranceCatalogLoadResult>(
-        '/api/assurance/catalog' + (snapshot ? '?snapshotDigest=' + encodeURIComponent(snapshot) : ''),
-      ),
-      request<AssuranceSnapshotIndex>('/api/assurance/snapshots'),
-    ])
-      .then(([catalog, index]) => {
+    void loadAssurance(snapshot)
+      .then(({catalog, snapshots: index}) => {
         if (!active) return;
-        if (catalog.status !== 'available') throw new Error(catalog.error);
         setBundle(catalog);
         setSnapshots(index);
       })
@@ -158,8 +148,8 @@ export function Assurance({
       {tab !== 'Compliance' && <AssuranceCompatibility key={tab} tab={tab} c={c} />}
       <div className="assurance-savebar">
         <span>{c.isDirty ? 'Policy draft has unsaved changes.' : 'Policy workspace is saved.'}</span>
-        <button className="primary" disabled={!c.isDirty} onClick={() => void c.saveWorkspace()}>
-          Save changes
+        <button className="primary" disabled={!c.isDirty || c.isSaving} onClick={() => void c.saveWorkspace()}>
+          {c.isSaving ? 'Saving…' : 'Save changes'}
         </button>
         {c.isDirty && (
           <button onClick={() => download(c.state.workspace, 'campusweave-policy-draft.json')}>

@@ -9,6 +9,7 @@ interface MergedEntry { readonly mapping: AssuranceMapping; readonly values: Jso
 export type MergedMap = Map<string, MergedEntry>;
 
 // Relution delivers the restrictions of every assigned policy and applies the stricter value per key; every other type comes whole from the best-ranked policy.
+// Windows custom settings are split by name (each name is a configuration of its own), on the assumption that Relution delivers the entries of all assigned policies.
 const RESTRICTION_TARGETS = new Set(["IOS_RESTRICTION", "MACOS_RESTRICTION"]);
 
 function emptyLike(entry: MergedEntry): { mapping: AssuranceMapping; values: JsonRecord } { return { mapping: entry.mapping, values: {} }; }

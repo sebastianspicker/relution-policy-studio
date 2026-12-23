@@ -13,34 +13,39 @@ import {WizardQuestions} from './WizardQuestions';
 import {WizardBuild} from './WizardBuild';
 import {WizardScoreStep} from './WizardScore';
 import {
+  QUESTION_HEADING_ID,
   buildIndex,
   loadCatalog,
   readStep,
   writeStep,
   wizardSteps,
-  type BuildResult,
+  type BuildState,
   type WizardContext,
   type WizardStep,
 } from './wizard-model';
 import './wizard.css';
+import {mayLeaveAnswer} from './unsaved-answers';
 
 interface Props {
   project: Project;
   update: (change: (project: Project) => Project) => void;
   flush: () => Promise<Project | undefined>;
-  refreshSaved: () => Promise<void>;
+  exclusive: WizardContext['exclusive'];
   reloadWorkspace: (view: Section) => void;
   c?: EditorController;
 }
 
-export function Wizard({project, update, flush, refreshSaved, reloadWorkspace, c}: Props) {
+export function Wizard({project, update, flush, exclusive, reloadWorkspace, c}: Props) {
   const [catalog, setCatalog] = useState<QuestionCatalog>();
   const [error, setError] = useState('');
   const [step, setStepState] = useState<WizardStep>(readStep);
   const [unitId, setUnitId] = useState<string>();
-  const [built, setBuilt] = useState<BuildResult>();
+  // Counts openings, so that opening the same question again moves the focus again.
+  const [opened, setOpened] = useState(0);
+  const [build, setBuildState] = useState<BuildState>({busy: false, error: ''});
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
+  const openedBefore = useRef(0);
 
   function load() {
     setError('');
@@ -53,11 +58,14 @@ export function Wizard({project, update, flush, refreshSaved, reloadWorkspace, c
     return () => window.removeEventListener('popstate', handler);
   }, []);
   useEffect(() => {
-    if (first.current) first.current = false;
-    else heading.current?.focus({preventScroll: true});
-  }, [step]);
+    const question = opened !== openedBefore.current ? document.getElementById(QUESTION_HEADING_ID) : null;
+    openedBefore.current = opened;
+    if (question) question.focus();
+    else if (!first.current) heading.current?.focus({preventScroll: true});
+    first.current = false;
+  }, [step, opened]);
   // A build belongs to one project; do not show it on another.
-  useEffect(() => setBuilt(undefined), [project.id]);
+  useEffect(() => setBuildState({busy: false, error: ''}), [project.id]);
 
   const index = useMemo(() => (catalog ? buildIndex(catalog) : undefined), [catalog]);
   const file = project.wizard;
@@ -69,6 +77,7 @@ export function Wizard({project, update, flush, refreshSaved, reloadWorkspace, c
   );
 
   function setStep(next: WizardStep) {
+    if (next !== step && !mayLeaveAnswer()) return;
     writeStep(next);
     setStepState(next);
   }
@@ -98,9 +107,9 @@ export function Wizard({project, update, flush, refreshSaved, reloadWorkspace, c
     units,
     c,
     edit,
-    answer(given) {
+    answer(unit, response) {
       try {
-        const next = given.reduce((current, entry) => answerUnit(catalog, current, entry.unit, entry.response), file);
+        const next = answerUnit(catalog, file, unit, response);
         edit(() => next);
         return undefined;
       } catch (cause) {
@@ -127,15 +136,22 @@ export function Wizard({project, update, flush, refreshSaved, reloadWorkspace, c
       });
     },
     flush,
-    refreshSaved,
+    exclusive,
     unitId,
-    openUnit(id, to) {
+    openUnit(id, to = step) {
+      if (id !== unitId && !mayLeaveAnswer()) return;
       setUnitId(id);
-      if (to) setStep(to);
+      setOpened(count => count + 1);
+      if (to !== step) setStep(to);
+    },
+    backToList() {
+      // A filter or a closed group can hide the question; the list itself is always there.
+      const question = document.querySelector<HTMLElement>('.wizard-units [aria-current="true"]');
+      (question ?? document.querySelector<HTMLElement>('.wizard-list'))?.focus();
     },
     setStep,
-    built,
-    setBuilt,
+    build,
+    setBuild: change => setBuildState(current => ({...current, ...change})),
     reloadWorkspace,
   };
 

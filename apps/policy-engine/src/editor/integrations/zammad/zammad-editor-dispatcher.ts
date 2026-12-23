@@ -17,8 +17,9 @@ export async function handleZammadApiRequest(
   response: ServerResponse,
   runtime: ZammadEditorRuntime,
   allowLocalServiceHosts = false,
-  workspace?: string,
+  ticketStore?: string,
   transportOptions: HttpServiceTransportOptions = {},
+  earlierTicketStores?: () => readonly string[],
 ): Promise<boolean> {
   if (!isEditorApiNamespace(url.pathname, "zammad")) {
     return false;
@@ -36,7 +37,7 @@ export async function handleZammadApiRequest(
     return true;
   }
   if (url.pathname === "/api/zammad/tickets" && request.method === "POST") {
-    await handleZammadTickets(request, response, runtime, allowLocalServiceHosts, workspace, transportOptions);
+    await handleZammadTickets(request, response, runtime, allowLocalServiceHosts, ticketStore, transportOptions, earlierTicketStores);
     return true;
   }
   sendJson(response, 404, { error: `Unknown Zammad endpoint: ${request.method ?? "GET"} ${url.pathname}` });

@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://campusweave.local/schemas/project.schema.json",
   "title": "CampusWeave Project",
+  "description": "The store counts a maximum length in UTF-16 units, so it accepts fewer characters than maxLength where a text holds characters outside the basic multilingual plane, such as emoji. It also rejects lone surrogates in a profile.",
   "type": "object",
   "required": [
     "schema_version",
@@ -19,7 +20,7 @@
     "schema_version": { "const": 1 },
     "id": { "$ref": "#/$defs/id" },
     "name": { "type": "string", "pattern": "\\S", "maxLength": 160 },
-    "revision": { "type": "integer", "minimum": 1 },
+    "revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
     "profile": { "$ref": "#/$defs/profile" },
     "compiled_plan": { "type": ["object", "null"] },
     "mappings": {
@@ -110,6 +111,7 @@
         "profile_digest": { "$ref": "#/$defs/digest" },
         "policy_revision": { "type": "string", "pattern": "\\S", "maxLength": 256 },
         "artifact_digest": { "$ref": "#/$defs/digest" },
+        "evidence_digest": { "$ref": "#/$defs/digest" },
         "catalog_digest": { "$ref": "#/$defs/digest" },
         "assurance_digest": { "$ref": "#/$defs/digest" }
       },

@@ -1,6 +1,6 @@
 /** Coordinates idempotent Zammad ticket creation, reconciliation, and persistence. */
 import { createZammadTicket, zammadDraftContainsOperationMarker } from "./zammad-api-ticket.js";
-import { ServiceApiStatusError } from "../../platform/network/service-api-request.js";
+import { ServiceApiNetworkError, ServiceApiStatusError, serviceFailureMessage } from "../../platform/network/service-api-request.js";
 import { findZammadTicketByOperationId } from "./zammad-api-reconciliation.js";
 import type { ZammadConnection, ZammadTicketResult } from "../../contracts/zammad.js";
 import type { ZammadTicketDraft } from "../../contracts/zammad.js";
@@ -8,14 +8,21 @@ import type { HttpServiceTransportOptions } from "../../platform/network/http-se
 import { resultFromRecord } from "./zammad-operation-identities.js";
 import { readOperation } from "./zammad-operation-file.js";
 import { claimOperation, persistCompleted, releaseStartedOperation } from "./zammad-operation-store.js";
-import { uncertainZammadOperationOutcome } from "./zammad-operation-error.js";
+import { uncertainZammadOperationOutcome, unconfirmedZammadTicket, unsentZammadTicket } from "./zammad-operation-error.js";
 
-/** A workspace-local idempotency boundary for ticket creation. */
+/**
+ * The idempotency boundary for ticket creation. Its records live below one directory; records an earlier version kept
+ * in workspaces are looked up as well, so a ticket started there is searched for and never sent again.
+ */
 export class ZammadTicketOperations {
   private readonly inFlight = new Map<string, Promise<ZammadTicketResult>>();
   private readonly completed = new Map<string, ZammadTicketResult>();
 
-  constructor(private readonly workspace: string, private readonly transportOptions: HttpServiceTransportOptions = {}) {}
+  constructor(
+    private readonly workspace: string,
+    private readonly transportOptions: HttpServiceTransportOptions = {},
+    private readonly earlierStores: () => readonly string[] = () => [],
+  ) {}
 
   async create(connection: ZammadConnection, draft: ZammadTicketDraft, operationId: string): Promise<ZammadTicketResult> {
     const remembered = this.completed.get(operationId);
@@ -36,9 +43,12 @@ export class ZammadTicketOperations {
     if (zammadDraftContainsOperationMarker(draft)) {
       throw new Error("Ticket draft title and body must not contain reserved Relution operation-marker lines");
     }
+    const earlier = this.earlierStores().map((store) => readOperation(store, operationId)).filter((record) => record !== undefined);
+    const done = earlier.find((record) => record.state === "completed");
+    if (done?.state === "completed") return resultFromRecord(done.result, connection);
     const claim = claimOperation(this.workspace, operationId);
     if (claim.operation.state === "completed") return resultFromRecord(claim.operation.result, connection);
-    if (!claim.created) {
+    if (!claim.created || earlier.length > 0) {
       const latest = readOperation(this.workspace, operationId);
       if (latest?.state === "completed") return resultFromRecord(latest.result, connection);
       const reconciled = await findZammadTicketByOperationId(connection, operationId, this.transportOptions);
@@ -49,14 +59,22 @@ export class ZammadTicketOperations {
     try {
       created = await createZammadTicket(connection, draft, this.transportOptions, operationId);
     } catch (error) {
-      // A 4xx answer means Zammad refused the ticket. Network errors, timeouts (including a proxy's 408 or 499
+      // Nothing was sent when the host was refused or not found, or when no connection came about.
+      if (error instanceof ServiceApiNetworkError && !error.mayHaveArrived) {
+        releaseStartedOperation(this.workspace, operationId);
+        throw unsentZammadTicket(operationId, serviceFailureMessage(error), error);
+      }
+      // A 4xx answer means Zammad refused the ticket. Other network errors, timeouts (including a proxy's 408 or 499
       // after forwarding), 5xx answers and unreadable success bodies keep the claim, because the ticket may exist.
       const refused = error instanceof ServiceApiStatusError && error.status >= 400 && error.status < 500
         && error.status !== 408 && error.status !== 499;
       if (refused) {
         releaseStartedOperation(this.workspace, operationId);
+        throw error;
       }
-      throw error;
+      const reason = error instanceof ServiceApiNetworkError || error instanceof ServiceApiStatusError
+        ? serviceFailureMessage(error) : "Zammad gave an answer that could not be read.";
+      throw unconfirmedZammadTicket(operationId, reason, error);
     }
     return persistCompleted(this.workspace, operationId, created, connection);
   }

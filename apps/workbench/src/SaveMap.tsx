@@ -1,8 +1,9 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {CampusWeaveMapping} from 'rexp-studio/browser';
+import {MAX_PROJECT_LABEL_LENGTH, type CampusWeaveMapping} from 'rexp-studio/browser';
 import type {EditorController, Project} from './types';
 import {planner} from './api';
-import {Stamp} from './ui';
+import {withMappings} from './project-rules';
+import {Stamp, useOnChange} from './ui';
 import './save-artifacts.css';
 
 interface SaveMapProps {
@@ -24,9 +25,6 @@ type CompiledPlan = Record<string, unknown> & {
   valid?: boolean;
   profile_digest?: string;
 };
-
-const mappingKey = (mapping: Record<string, unknown>) =>
-  [mapping.workspace_id, mapping.policy_id, mapping.configuration_id, mapping.field].map(String).join('\u0000');
 
 const asRecord = (value: unknown): Record<string, unknown> | undefined =>
   typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
@@ -151,13 +149,13 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
     }
   }, [project.id, project.profile.intents]);
 
-  useEffect(() => {
+  useOnChange(JSON.stringify([c.state.revision, policyId, configurationId, intentId, applicability]), () => {
     setReviewedFields(new Set());
     setSavedMappings(false);
     setSawProjectUnsaved(false);
     setMappingsPersisted(false);
     setError('');
-  }, [c.state.revision, policyId, configurationId, intentId, applicability]);
+  });
 
   useEffect(() => {
     if (!savedMappings) return;
@@ -204,24 +202,6 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
     if (!applicability.trim()) return setError('Describe where this mapping applies.');
     const selected = fields.filter(field => reviewedFields.has(field.path));
     if (selected.length === 0) return setError('Explicitly review at least one saved field value.');
-
-    const selectedKeys = new Set(
-      selected.map(field =>
-        mappingKey({
-          workspace_id: workspaceId,
-          policy_id: policyId,
-          configuration_id: configurationId,
-          field: field.path,
-        }),
-      ),
-    );
-    for (const key of selectedKeys) {
-      const owners = project.mappings.filter(mapping => mappingKey(mapping) === key);
-      if (owners.some(mapping => mapping.intent_id !== intentId)) {
-        const field = selected.find(candidate => key.endsWith(`\u0000${candidate.path}`))?.path ?? 'selected field';
-        return setError(`${field} is already owned by another intent. Remove or resolve that mapping before saving.`);
-      }
-    }
 
     const stamp = {
       projectId: project.id,
@@ -272,14 +252,13 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
       }
       const profileDigest = compiled.profile_digest;
       const nextMappings: CampusWeaveMapping[] = selected.map(field => {
-        const key = mappingKey({
-          workspace_id: workspaceId,
-          policy_id: policyId,
-          configuration_id: configurationId,
-          field: field.path,
-        });
         const existing = current.project.mappings.find(
-          mapping => mappingKey(mapping) === key && mapping.intent_id === intentId,
+          mapping =>
+            mapping.workspace_id === workspaceId &&
+            mapping.policy_id === policyId &&
+            mapping.configuration_id === configurationId &&
+            mapping.field === field.path &&
+            mapping.intent_id === intentId,
         );
         return {
           ...existing,
@@ -298,10 +277,7 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
           policy_revision: c.state.revision,
         };
       });
-      update(currentProject => {
-        const retained = currentProject.mappings.filter(mapping => !selectedKeys.has(mappingKey(mapping)));
-        return {...currentProject, compiled_plan: compiled, mappings: [...retained, ...nextMappings]};
-      });
+      update(currentProject => withMappings(currentProject, compiled, nextMappings));
       setSavedMappings(true);
       setSawProjectUnsaved(false);
       setMappingsPersisted(false);
@@ -415,7 +391,7 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
                 <h2 id="intent-mapping-heading">Intent mappings</h2>
                 <p>{intent?.outcome || 'Select the intended outcome for these settings.'}</p>
               </div>
-              {currentMappingCount > 0 && <span className="badge">{currentMappingCount} current</span>}
+              {currentMappingCount > 0 && <span className="badge">{currentMappingCount} mapped at this revision</span>}
             </div>
             <details
               className="mapping-setup"
@@ -450,6 +426,7 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
                   <span>Applicability</span>
                   <textarea
                     disabled={savingMappings}
+                    maxLength={MAX_PROJECT_LABEL_LENGTH}
                     value={applicability}
                     onChange={event => setApplicability(event.target.value)}
                     placeholder="Describe the platform, ownership, role or scope where these settings apply."

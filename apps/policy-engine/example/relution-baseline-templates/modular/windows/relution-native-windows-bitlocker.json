@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "modular-target",
     "platform": "WINDOWS",
-    "generatedAt": "2026-11-16T16:36:16Z",
+    "generatedAt": "2026-12-23T15:49:55Z",
     "module": {
       "kind": "relution-native",
       "target": "WINDOWS_BITLOCKER",
@@ -58,25 +58,16 @@
           "id": "consolidated-windows-relution-native-merged-windows-bitlocker",
           "title": "Consolidated Relution aggregate: WINDOWS_BITLOCKER",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, cis.",
+          "reason": "Consolidates exact mappings from bsi.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023",
-            "cis-microsoft-windows-11-enterprise-5-1-1",
-            "cis-windows-desktop-family",
-            "cis-microsoft-windows-11-standalone-5-0-0"
+            "it-grundschutz-checklists-2023"
           ],
           "sourceRules": [
             {
               "source": "bsi",
               "ruleId": "bsi-windows-windows-bitlocker-aggregate",
               "sourceRecommendationId": "bsi-windows-windows-bitlocker-aggregate",
-              "title": "Relution aggregate: WINDOWS_BITLOCKER"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-windows-windows-bitlocker-aggregate",
-              "sourceRecommendationId": "cis-windows-windows-bitlocker-aggregate",
               "title": "Relution aggregate: WINDOWS_BITLOCKER"
             }
           ],

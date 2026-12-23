@@ -25,8 +25,7 @@
     }
   ],
   "controls": [
-    "MDM-APP-001",
-    "MDM-LIFE-001"
+    "MDM-APP-001"
   ],
   "dependencies": [
     "AND-CORP-BASELINE-L1-LAB-v1"

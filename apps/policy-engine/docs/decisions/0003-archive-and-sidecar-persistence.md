@@ -17,12 +17,12 @@ unit of work. Archive publication is a separate staged-and-verified saga because
 the output may be on another filesystem. Editor-only sidecar data remains
 outside the authenticated `.rexp` payload.
 
-Editor archive imports first extract into a private temporary workspace, validate
-the loaded workspace, then replace the destination workspace together with a
-fresh sidecar. Archive builds capture one locked workspace-and-sidecar pair and
-materialize a private packing source, so validation, output bytes, and the
-returned sidecar all refer to the same state even if another process writes the
-live workspace afterwards.
+Editor archive imports decrypt and validate the workspace in memory, then replace
+the destination workspace together with a fresh sidecar. Archive builds capture
+one locked workspace-and-sidecar pair as a frozen copy in memory, so validation,
+output bytes, and the returned sidecar all refer to the same state even if
+another process writes the live workspace afterwards. `rexp pack` uses the same
+snapshot for a directory that an editor has opened.
 
 ## Invariants
 
@@ -45,7 +45,11 @@ live workspace afterwards.
 - Archive builds never reload or republish the captured live workspace. They
   validate and pack only the private snapshot source.
 - Forced extraction journals destination replacement and recovers a killed
-  process before another extraction touches that destination.
+  process before another extraction touches that destination. Over an editor
+  workspace it holds the workspace lock and leaves out the state directory and
+  the sidecar, because both describe the replaced content.
+- A lock of a process that is gone is replaced by one process at a time, which
+  holds a takeover marker and reads the owner again.
 - DDM, MDM command drafts, and other editor sidecar state are not packed into a
   `.rexp` archive.
 
@@ -55,7 +59,7 @@ Repository maintainers own the boundary. The implementation authority is
 `src/archive/rexp-extraction.ts`, `src/archive/rexp-packing.ts`,
 `src/platform/filesystem/atomic-private-file.ts`,
 `src/workspace-state/persistence.ts`,
-`src/editor/editor-archive-import.ts`, and
+`src/editor/editor-archive-import.ts`, `src/editor/editor-archive-files.ts`, and
 `src/editor/editor-server-archive-compliance-routes.ts`.
 
 ## Compatibility

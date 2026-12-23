@@ -15,9 +15,7 @@
       }
     },
     {
-      "control_ids": [
-        "MDM-ENC-001"
-      ],
+      "control_ids": [],
       "type": "MACOS_FILE_VAULT",
       "values": {
         "enabled": true,
@@ -59,7 +57,6 @@
   ],
   "controls": [
     "MDM-AUTH-001",
-    "MDM-ENC-001",
     "MDM-INT-001",
     "MDM-UPD-001"
   ],

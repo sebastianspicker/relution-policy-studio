@@ -219,7 +219,7 @@ def _operation_record(
         "summary": details.get("summary"),
         "deprecated": details.get("deprecated") is True,
         "lineage": operation.lineage,
-        "parameters": catalog_parameters(operation),
+        "parameters": catalog_parameters(operation, spec),
         "request_body": catalog_request_body(operation, spec),
         "responses": catalog_responses(operation, spec),
         "security": {

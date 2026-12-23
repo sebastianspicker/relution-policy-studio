@@ -1,6 +1,6 @@
 # Offline Bilingual Mapping Candidate Review
 
-Generated: `2026-11-16T16:36:15Z`
+Generated: `2026-12-23T15:49:53Z`
 
 ## Scope
 
@@ -8,15 +8,15 @@ This deterministic artifact uses existing exact BSI, CIS, and vendor mappings as
 
 ## Summary
 
-- Exact reference mappings: `714`
-- Reviewed non-exact recommendations: `2102`
-- Exact references by source: `{"bsi": 31, "cis": 475, "vendor": 208}`
-- Exact references by language: `{"de": 31, "en": 541, "unknown": 142}`
-- Review actions: `{"review-near-exact-reference": 1196, "review-partial-candidates": 879, "supply-local-parameters": 27}`
+- Exact reference mappings: `689`
+- Reviewed non-exact recommendations: `2127`
+- Exact references by source: `{"bsi": 31, "cis": 473, "vendor": 185}`
+- Exact references by language: `{"de": 31, "en": 524, "unknown": 134}`
+- Review actions: `{"review-near-exact-reference": 1214, "review-partial-candidates": 886, "supply-local-parameters": 27}`
 
 ## Promotion Rule
 
-Candidate similarity is advisory. Exact mappings require a validated entry in `example/recommendation-coverage/manual-mapping-promotions.json` with explicit evidence and exact-reference links.
+Candidate similarity is advisory. Exact mappings come from the curated rules of the harvesters, from settings in the Relution exports with the same policy name, and from unambiguous label matches. A candidate becomes exact only through a validated entry in `example/recommendation-coverage/manual-mapping-promotions.json` with explicit evidence and exact-reference links.
 
 ## Guideline Drift Artifacts
 
@@ -28,6 +28,6 @@ Candidate similarity is advisory. Exact mappings require a validated entry in `e
 
 ## Top Review Queues
 
-- `review-near-exact-reference`: `1196`
-- `review-partial-candidates`: `879`
+- `review-near-exact-reference`: `1214`
+- `review-partial-candidates`: `886`
 - `supply-local-parameters`: `27`

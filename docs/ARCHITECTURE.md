@@ -240,12 +240,12 @@ sequenceDiagram
   participant out as campusweave.rexp
   participant store as Project store
   U->>ui: Build
-  ui->>host: POST /api/build
+  ui->>host: POST /api/build {expectedRevision}
   host->>host: check archive passphrase is set and strong
-  host->>ws: snapshot workspace + sidecar, validate
+  host->>ws: snapshot workspace + sidecar, 409 on another revision, validate
   host->>out: pack to staging, verify, rename into place
   host->>store: recordArtifact {workspaceId, policyRevision, digests}
-  host-->>ui: 200 {validation, verification, artifact_digest}
+  host-->>ui: 200 {validation, verification, revision, artifact_digest}
 ```
 
 The archive is packed into a staging file and re-read and verified before it
@@ -260,6 +260,21 @@ Where in the code:
 - [apps/policy-engine/src/editor/editor-server-archive-compliance-routes.ts](../apps/policy-engine/src/editor/editor-server-archive-compliance-routes.ts): `handleArchiveBuildRequest`
 - [apps/policy-engine/src/editor/editor-build-publish.ts](../apps/policy-engine/src/editor/editor-build-publish.ts): `buildVerifiedEditorArchive`
 - [apps/policy-engine/src/archive/](../apps/policy-engine/src/archive/): `.rexp` packing and inspection
+
+### Answering the policy wizard
+
+The **Wizard** section turns answers to questions into one policy per kind of
+device and scores the built policies against the security catalogues. The
+answers are part of the project and autosave with it; the archives are written
+to `projects/wizards/<id>/`. `rexp wizard` runs the same code without a
+browser. [WIZARD.md](../apps/policy-engine/docs/WIZARD.md) describes the steps,
+the answers and the score.
+
+Where in the code:
+
+- [apps/workbench/src/Wizard.tsx](../apps/workbench/src/Wizard.tsx): devices, questions, build and score
+- [apps/policy-engine/src/editor/editor-server-wizard-routes.ts](../apps/policy-engine/src/editor/editor-server-wizard-routes.ts): catalogue, evaluation, build and downloads
+- [apps/policy-engine/src/assurance/question-session.ts](../apps/policy-engine/src/assurance/question-session.ts) and [answers-build.ts](../apps/policy-engine/src/assurance/answers-build.ts): which questions are open, and policies from answers
 
 ## Data model
 
@@ -276,6 +291,7 @@ to the repository.
 | `projects/active-workspace.json` | Which project workspace the editor targets after restart | project store |
 | `projects/projects/` | One JSON file per project: profile, intent, mappings, workspace refs, evidence index, `revision` | project store |
 | `projects/workspaces/<id>/` | Project-owned policy workspaces; `state.json` + `journal.json` publish workspace and sidecar as one unit | [persistence.ts](../apps/policy-engine/src/workspace-state/persistence.ts) |
+| `projects/wizards/<id>/` | What the policy wizard built for a project: one `.rexp` per device kind or package, score reports and the answers file | `writeWizardOutputs` |
 | `projects/artifacts/` | Per-workspace build record: policy revision and artifact, catalog and assurance digests | `recordArtifact` |
 
 The three write boundaries (project revision, workspace-plus-sidecar
@@ -295,16 +311,17 @@ flowchart LR
   boot["pnpm bootstrap"] --> deps["pnpm install<br/>+ 2× uv sync"]
   deps --> build["Build engine<br/>+ workbench"]
   build --> verify["pnpm verify"]
-  verify --> gates["boundaries, format, knip,<br/>lint, types, hygiene,<br/>builds, bundle budgets"]
+  verify --> gates["boundaries, file length,<br/>duplicates, format, knip,<br/>lint, types, builds,<br/>bundle budgets"]
   ci["unified.yml (CI)"] -.->|"Dependabot PR or manual"| verify
 ```
 
 `pnpm verify` is the single gate locally and in CI; there is no deploy or
 release workflow. CodeQL and Scorecard run separately on push and schedule.
-The regression test suites are kept outside the public tree.
+The regression test suites are kept outside the public tree; `pnpm verify`
+ends by running them where they are present, and `pnpm test` runs only them.
 `tools/check-boundaries.mjs` and the engine's `check-architecture.mjs` fail
 the gate if one app imports another outside its declared entry points
-(`rexp-studio/host`, `/browser`, `/ui`, `/testing`) or the planner's stdio
+(`rexp-studio/host`, `/browser`, `/ui`) or the planner's stdio
 protocol.
 
 Where in the code:
@@ -333,4 +350,5 @@ In the order a newcomer would read it:
 | [apps/planner/campusweave/commands/stdio.py](../apps/planner/campusweave/commands/stdio.py) | Planner bridge: `reference`, `convert-v1`, `validate`, `compile` |
 | [apps/planner/campusweave/profiles_v2/](../apps/planner/campusweave/profiles_v2/) | v2 profile validation, compilation and v1 conversion |
 | [apps/planner/campusweave/](../apps/planner/campusweave/) (rest) | v1 planner, contracts, OpenAPI catalog, legacy server |
+| [apps/policy-engine/src/assurance/](../apps/policy-engine/src/assurance/) | Recommendation catalogues, baselines, compliance, and the wizard's questions, builds and scores |
 | [contracts/](../contracts/) | Cross-language schemas and golden fixtures |

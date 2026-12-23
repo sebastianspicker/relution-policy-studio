@@ -101,6 +101,20 @@ def resolve_local_ref(spec: Mapping[str, Any], ref: str) -> Any:
     return current
 
 
+def resolve_parameter(parameter: Any, spec: Mapping[str, Any]) -> Any:
+    """Follow local references; what cannot be resolved stays a reference without a name."""
+    seen: set[str] = set()
+    while isinstance(parameter, Mapping) and isinstance(ref := parameter.get("$ref"), str):
+        if ref in seen:
+            return {}
+        seen.add(ref)
+        try:
+            parameter = resolve_local_ref(spec, ref)
+        except ValueError:
+            return {}
+    return parameter
+
+
 def resolve_path_item(
     spec: Mapping[str, Any],
     path_item: Mapping[str, Any],

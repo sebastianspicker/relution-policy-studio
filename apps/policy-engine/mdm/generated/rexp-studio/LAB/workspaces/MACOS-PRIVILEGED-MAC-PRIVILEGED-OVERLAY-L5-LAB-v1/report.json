@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "1C54D0BF-F9C6-44BF-A9EC-81A74EC70E28": "MACOS-PRIVILEGED-MAC-PRIVILEGED-OVERLAY-L5-LAB-v1"
+    "1C54D0BF-F9C6-44BF-A9EC-81A74EC70E28": {
+      "errors": [],
+      "policyName": "MACOS-PRIVILEGED-MAC-PRIVILEGED-OVERLAY-L5-LAB-v1",
+      "policyUuid": "1C54D0BF-F9C6-44BF-A9EC-81A74EC70E28",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "1C54D0BF-F9C6-44BF-A9EC-81A74EC70E28"
+  ]
 }

@@ -21,8 +21,8 @@ def extract_setting_state(title: str, recommended_value: Any) -> tuple[str, str 
         return normalize_setting_name(quoted_match.group("setting")), normalized_state(
             quoted_match.group("state")
         )
-    setting = re.sub(r"^ensure\\s+", "", title, flags=re.IGNORECASE)
+    setting = re.sub(r"^ensure\s+", "", title, flags=re.IGNORECASE)
     setting = re.sub(
-        r"\\s+is\\s+(?:configured|enabled|disabled)$", "", setting, flags=re.IGNORECASE
+        r"\s+is\s+(?:configured|enabled|disabled)$", "", setting, flags=re.IGNORECASE
     )
     return normalize_setting_name(setting), normalized_state(recommended_value)

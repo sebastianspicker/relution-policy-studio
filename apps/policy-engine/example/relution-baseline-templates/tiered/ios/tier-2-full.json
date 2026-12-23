@@ -15,7 +15,7 @@
     "securityLevel": "standard-hardening",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "IOS",
@@ -48,7 +48,7 @@
     },
     "actionableRuleCounts": {
       "bsi": 3,
-      "cis": 1,
+      "cis": 2,
       "vendor": 0
     },
     "informationalRuleCounts": {
@@ -56,18 +56,7 @@
       "cis": 0,
       "vendor": 0
     },
-    "suppressedConflictRules": [
-      {
-        "source": "cis",
-        "ruleId": "cis-ios-ios-passcode-aggregate",
-        "sourceRecommendationId": "cis-ios-ios-passcode-aggregate",
-        "target": "IOS_PASSCODE",
-        "conflictingPaths": [
-          "minLength"
-        ],
-        "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-      }
-    ]
+    "suppressedConflictRules": []
   },
   "policies": [
     {
@@ -79,16 +68,24 @@
           "id": "consolidated-ios-relution-native-merged-ios-passcode",
           "title": "Consolidated Relution aggregate: IOS_PASSCODE",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-apple-ios-17-ipados-17-intune-1-0-0",
+            "cis-apple-ios-family"
           ],
           "sourceRules": [
             {
               "source": "bsi",
               "ruleId": "bsi-ios-ios-passcode-aggregate",
               "sourceRecommendationId": "bsi-ios-ios-passcode-aggregate",
+              "title": "Relution aggregate: IOS_PASSCODE"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-ios-ios-passcode-aggregate",
+              "sourceRecommendationId": "cis-ios-ios-passcode-aggregate",
               "title": "Relution aggregate: IOS_PASSCODE"
             }
           ],
@@ -197,28 +194,6 @@
               "type": "IOS_UPDATE"
             }
           ]
-        },
-        {
-          "id": "suppressed-cis-cis-ios-ios-passcode-aggregate",
-          "title": "Suppressed conflict: Relution aggregate: IOS_PASSCODE",
-          "informational": true,
-          "reason": "Aggregates exact Relution mappings from cis-apple-ios-17-ipados-17-intune-1-0-0-2-7-2, cis-apple-ios-17-ipados-17-intune-1-0-0-2-7-4, cis-apple-ios-17-ipados-17-intune-1-0-0-3-7-2, cis-apple-ios-17-ipados-17-intune-1-0-0-3-7-4.",
-          "sourceIds": [
-            "cis-apple-ios-17-ipados-17-intune-1-0-0",
-            "cis-apple-ios-family"
-          ],
-          "mappings": [],
-          "source": "cis",
-          "conflict": {
-            "source": "cis",
-            "ruleId": "cis-ios-ios-passcode-aggregate",
-            "sourceRecommendationId": "cis-ios-ios-passcode-aggregate",
-            "target": "IOS_PASSCODE",
-            "conflictingPaths": [
-              "minLength"
-            ],
-            "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-          }
         }
       ]
     }

@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "DFC0D18D-5CC1-4A25-A386-1F6115DA8E6B": "WINDOWS-PRIVILEGED-WORKSTATION-PRIVILEGED-OVERLAY-L5-LAB-v1"
+    "DFC0D18D-5CC1-4A25-A386-1F6115DA8E6B": {
+      "errors": [],
+      "policyName": "WINDOWS-PRIVILEGED-WORKSTATION-PRIVILEGED-OVERLAY-L5-LAB-v1",
+      "policyUuid": "DFC0D18D-5CC1-4A25-A386-1F6115DA8E6B",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "DFC0D18D-5CC1-4A25-A386-1F6115DA8E6B"
+  ]
 }

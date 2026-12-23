@@ -9,7 +9,7 @@ purpose: baseline
 status: active
 evidence_status: REFERENCE_VALIDATED
 minimum_os: NOT_EVIDENCED
-controls: [MDM-AUTH-001, MDM-ENC-001, MDM-INT-001, MDM-UPD-001]
+controls: [MDM-AUTH-001, MDM-INT-001, MDM-UPD-001]
 dependencies: []
 environment_placeholders: []
 settings:

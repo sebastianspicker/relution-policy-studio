@@ -1,6 +1,7 @@
 /** Encrypts Relution payloads and strictly decodes archive JSON. */
 import { createCipheriv, createDecipheriv, createHash, pbkdf2Sync, randomBytes } from "node:crypto";
 import { TextDecoder } from "node:util";
+import { parseExactJson } from "../platform/serialization/exact-json.js";
 
 const SALT_LENGTH = 8;
 const IV_LENGTH = 12;
@@ -35,17 +36,27 @@ export function encryptRelutionPayload(plaintext: Buffer, password: string, rand
   return Buffer.concat([Buffer.from([salt.length]), salt, Buffer.from([iv.length]), iv, ciphertext, cipher.getAuthTag()]);
 }
 
+/** Reads a document that is not written again, or whose original bytes are. */
 export function parseJson(buffer: Buffer, label: string): unknown {
+  return parseDocument(buffer, label, JSON.parse);
+}
+
+/** Reads a document that will be serialized again, so every number in it must survive that. */
+export function parseEditableJson(buffer: Buffer, label: string): unknown {
+  return parseDocument(buffer, label, parseExactJson);
+}
+
+function parseDocument(buffer: Buffer, label: string, parse: (text: string) => unknown): unknown {
   try {
-    return JSON.parse(UTF8_DECODER.decode(buffer)) as unknown;
+    return parse(UTF8_DECODER.decode(buffer));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Invalid UTF-8 JSON in ${label}: ${message}`);
+    throw new Error(`Invalid JSON in ${label}: ${message}`, { cause: error });
   }
 }
 
 export function formatJsonBuffer(buffer: Buffer, label: string): Buffer {
-  return Buffer.from(`${JSON.stringify(parseJson(buffer, label), null, 2)}\n`, "utf8");
+  return Buffer.from(`${JSON.stringify(parseEditableJson(buffer, label), null, 2)}\n`, "utf8");
 }
 
 export function sha256Hex(buffer: Buffer): string {

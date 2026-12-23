@@ -1,8 +1,7 @@
 {
   "configurations": [],
   "controls": [
-    "MDM-AUTH-001",
-    "MDM-ENC-001"
+    "MDM-AUTH-001"
   ],
   "dependencies": [
     "AND-CORP-BASELINE-L1-LAB-v1"

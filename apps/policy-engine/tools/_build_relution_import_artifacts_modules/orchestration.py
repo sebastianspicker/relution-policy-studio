@@ -12,13 +12,18 @@ from .artifact_io_settings import (
     write_settings_files,
 )
 from .artifact_paths import (
+    EXACT_MAPPING_REFERENCE_PATH,
     SOURCE_CONFIGS,
 )
 from .artifact_semantic_index import build_semantic_index
 from .assurance_artifacts import build_assurance_artifacts
 from .baseline_template_writer import write_baseline_templates
 from .bsi_mandatory_ledger_reporting import write_bsi_mandatory_mapping_ledger
-from .manual_mapping_promotion_storage import manual_promotions_by_recommendation
+from .manual_mapping_promotion_storage import (
+    load_manual_mapping_promotion_entries,
+    manual_promotions_by_recommendation,
+)
+from .manual_mapping_promotion_validation import validate_manual_mapping_promotions
 from .mapping_review_builders import build_mapping_candidate_review_artifacts
 from .mapping_source_snapshots import previous_source_change_rows
 from .recommendation_normalizer import normalize_recommendations
@@ -56,6 +61,7 @@ def main() -> None:
 def build_artifacts_for_sources(sources: list[str]) -> None:
     """Rebuild selected catalogs before generating cross-source artifacts once."""
 
+    check_manual_promotions()
     previous_source_rows = previous_source_change_rows()
     previous_mapping_rows = previous_relution_mapping_change_rows()
     normalized_by_source = {
@@ -64,6 +70,15 @@ def build_artifacts_for_sources(sources: list[str]) -> None:
     for source in sources:
         build_source_catalog_artifacts(source, normalized_by_source[source])
     build_global_artifacts(previous_source_rows, previous_mapping_rows)
+
+
+def check_manual_promotions() -> None:
+    """Validate the promotion ledger before anything is written, so that a bad entry leaves no half-built tree."""
+
+    if load_manual_mapping_promotion_entries():
+        validate_manual_mapping_promotions(
+            read_json(EXACT_MAPPING_REFERENCE_PATH).get("rows", [])
+        )
 
 
 def normalize_source_recommendations(source: str) -> list[dict[str, object]]:

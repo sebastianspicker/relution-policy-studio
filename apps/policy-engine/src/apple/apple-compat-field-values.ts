@@ -1,6 +1,6 @@
 /** Chooses the correct converter for each Apple compatibility field kind. */
 import type { AppleCompatField, AppleCompatObjectField } from "./apple-compat-types.js";
-import { objectListFieldValueFromPayload, objectListPayloadValue, objectListValue } from "./apple-compat-object-list-values.js";
+import { objectListFieldValueFromPayload, objectListValue } from "./apple-compat-object-list-values.js";
 import { normalizeScalarValue } from "./apple-compat-scalar-values.js";
 import { parseAppleJsonFieldValue, appleScalarValueFromPayload, type AppleProfileScalarValueKind } from "./apple-profile-values.js";
 import { listValue } from "./apple-compat-value-primitives.js";
@@ -10,18 +10,14 @@ export function normalizeFieldValue(field: AppleCompatField | AppleCompatObjectF
   return field.kind === "object-list" ? objectListValue(field, value) : normalizeScalarValue(field, value);
 }
 
-export function payloadValueFromField(field: AppleCompatField | AppleCompatObjectField, value: unknown): unknown {
-  if (field.kind === "object-list") return objectListPayloadValue(field, value, payloadValueFromScalarField);
-  return payloadValueFromScalarField(field, value);
-}
-
 export function fieldValueFromPayload(field: AppleCompatField | AppleCompatObjectField, value: unknown): unknown {
   if (field.kind === "object-list") return objectListFieldValueFromPayload(field, value, scalarFieldValueFromPayload);
   return scalarFieldValueFromPayload(field, value);
 }
 
-function payloadValueFromScalarField(field: AppleCompatField | AppleCompatObjectField, value: unknown): unknown {
-  if (field.kind === "json") return parseAppleJsonFieldValue(value, field.defaultValue);
+export function payloadValueFromField(field: AppleCompatField | AppleCompatObjectField, value: unknown): unknown {
+  // An emptied JSON field takes its key out of the payload.
+  if (field.kind === "json") return typeof value === "string" && value.trim() === "" ? undefined : parseAppleJsonFieldValue(value, field.defaultValue);
   return field.kind === "key-value-list" ? keyValueRecord(value) : normalizeScalarValue(field, value);
 }
 

@@ -153,6 +153,16 @@ def _declared_parameters(write: Mapping[str, Any]) -> dict[str, set[str]]:
     return declared
 
 
+def _unresolved_parameters(write: Mapping[str, Any]) -> bool:
+    parameters = write.get("parameters")
+    return any(
+        isinstance(parameter, Mapping)
+        and parameter.get("kind") == "reference"
+        and not (isinstance(parameter.get("name"), str) and isinstance(parameter.get("in"), str))
+        for parameter in (parameters if isinstance(parameters, list) else [])
+    )
+
+
 def _request_parameters(
     record: Mapping[str, Any],
     write: Mapping[str, Any],
@@ -160,6 +170,15 @@ def _request_parameters(
     path: Path,
     errors: list[str],
 ) -> None:
+    if _unresolved_parameters(write):
+        error(
+            errors,
+            path,
+            "$.request",
+            "cannot be checked: the catalog names a parameter reference without its target; "
+            "bundle the contract and regenerate the catalog",
+        )
+        return
     declared = _declared_parameters(write)
     path_params = record.get("path_parameters")
     if isinstance(path_params, Mapping) and set(path_params) != declared["path"]:

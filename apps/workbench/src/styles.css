@@ -105,7 +105,8 @@ code,
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.sr-only {
+.sr-only,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -420,7 +421,7 @@ tr.selected td:first-child,
 .empty > svg {
   display: none;
 }
-.empty h3 {
+.empty-title {
   font-family: var(--font-title);
   font-size: var(--text-lg);
   margin: 0 0 var(--s-2);
@@ -1220,14 +1221,6 @@ th.numeric {
 }
 .result {
   max-width: 100%;
-}
-.switch-control button[role='switch'] {
-  border-radius: 999px;
-}
-.switch-control button[aria-checked='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--on-ink);
 }
 .editable-heading input:focus {
   border-color: var(--ink);

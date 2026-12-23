@@ -315,22 +315,22 @@
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/ANDROID-ENTERPRISE-BYOD-WORK-PROFILE-WORK-PROFILE-BOUNDARY-L3-LAB-v1.ruleset.json",
-      "sha256": "e27cec94aeb241fb9c5e3d6c7477237c7697b9fd8c83936de0300780670faed7"
+      "sha256": "d14d8305f6ab30540591366f76a42ed82479b0ec5a9fb087c1d3126b6baaf9bc"
     },
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/ANDROID-ENTERPRISE-COPE-WORK-PROFILE-WORK-PERSONAL-BOUNDARY-L3-LAB-v1.ruleset.json",
-      "sha256": "25f743ed31580f07e00f98661459a5f5fe16d34c8ac1994fe63032ffec6c68a8"
+      "sha256": "1aa08f60c0afb11802f8474f519a47a219a3e0ece88e6baffff378a57307e805"
     },
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/ANDROID-ENTERPRISE-DEDICATED-TASK-SPECIFIC-OVERLAY-L5-LAB-v1.ruleset.json",
-      "sha256": "3d142d9c3228c8f575236677d05420042f7e971ba47f622a4c22e038f675e920"
+      "sha256": "4d4710be8ea705ff0e37d796b50457c1d038b8d2cd94d134bd0dee27ca064c79"
     },
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/ANDROID-ENTERPRISE-FULLY-MANAGED-BASELINE-L1-LAB-v1.ruleset.json",
-      "sha256": "e4041d38b0772f8b99104bf9aac0bf6e7dcf3c09c2a84cafbe27ea7b1ebc1af3"
+      "sha256": "85d3e5ebfd08484dbd66ea1e92bca9ff68d5b90b0f65b936e850c2122e1a9dd8"
     },
     {
       "kind": "ruleset",
@@ -340,7 +340,7 @@
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/ANDROID-ENTERPRISE-SHARED-DEVICE-SHARED-DEVICE-BASELINE-L1-LAB-v1.ruleset.json",
-      "sha256": "b7c0f36c556d4ffea6b6f3b545c24c7bc790432d07aaf1511de3e822b2361314"
+      "sha256": "07a76135e930bbfc34d4489198c386e0838d54210541f0e5795cc9d0ad18cd8c"
     },
     {
       "kind": "ruleset",
@@ -350,22 +350,22 @@
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/IOS-DEDICATED-KIOSK-TASK-SPECIFIC-OVERLAY-L5-LAB-v1.ruleset.json",
-      "sha256": "800c5691ef50396b71740861b1469fafbdd5dfb2704ab9a60598c3c09d543a59"
+      "sha256": "d94663aad7690bcaa7a866329c39d3fb5d4ac8c9bac3e38f675599d4dd5082ff"
     },
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/IOS-SHARED-IPAD-BASELINE-L1-LAB-v1.ruleset.json",
-      "sha256": "60e44c028864732e158536ba307ad50dcb9969a9f1b54e947588ea7fa04ec943"
+      "sha256": "ce9cb531df4936b45192e67d65e6095b939fc181c153b65295b70ee74dbbb7c7"
     },
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/IOS-USER-ENROLLMENT-BYOD-MANAGED-DATA-OVERLAY-L3-LAB-v1.ruleset.json",
-      "sha256": "5c74d533339ee74296f0482853ecb1c9ce27b73c4deb41d1be3d19996fdd04bb"
+      "sha256": "3521b089e60573ed9014b9f3c3f755f9717f64d398845133be4cd41de4b2427a"
     },
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/MACOS-CORPORATE-MAC-BASELINE-L1-LAB-v1.ruleset.json",
-      "sha256": "8446d422357dbccb9229734db43a274ae5bc51cb21f0ec2aca5764f5ff9d4cf1"
+      "sha256": "ff4a2a6a47d228537c82fbc1828513123b33ebfa039b9586e67850e14c8ed11d"
     },
     {
       "kind": "ruleset",
@@ -375,7 +375,7 @@
     {
       "kind": "ruleset",
       "path": "mdm/generated/rexp-studio/LAB/WINDOWS-BYOD-MANAGED-DATA-OVERLAY-L3-LAB-v1.ruleset.json",
-      "sha256": "0c64ceaadaa0130798791bc5e71144b43e2a0907f18fb4c745881e3e602c534c"
+      "sha256": "8713d09bff5383938933b410d7b197bbd628a80f5d1685bb38d3a58e20a213d4"
     },
     {
       "kind": "ruleset",
@@ -410,7 +410,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/ANDROID-ENTERPRISE-BYOD-WORK-PROFILE-WORK-PROFILE-BOUNDARY-L3-LAB-v1/report.json",
-      "sha256": "5306a75fed0023aeedd99fb3c3fdeb825084f60a7c4817c16830a04fb0e04a13"
+      "sha256": "e63b351a3d4785547325add17d05da17cc8f605420b96b6500f7252992407a71"
     },
     {
       "kind": "workspace",
@@ -425,7 +425,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/ANDROID-ENTERPRISE-COPE-WORK-PROFILE-WORK-PERSONAL-BOUNDARY-L3-LAB-v1/report.json",
-      "sha256": "3d68a8d7599d34414960f69ce157531d231e4b56ca268dbd379d93ed1f87b1dd"
+      "sha256": "cfaed8ea54d8d48bbff7b0c90dfce431d1c01451192b6d90f5505f2dbf7b9c03"
     },
     {
       "kind": "workspace",
@@ -440,7 +440,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/ANDROID-ENTERPRISE-DEDICATED-TASK-SPECIFIC-OVERLAY-L5-LAB-v1/report.json",
-      "sha256": "5b1c4b398b6b07226a3e237eac447d26003d242c7b38672d85fcd30c40d1b3dc"
+      "sha256": "de33fd726a849b7c292014d967ac8826f2a2166ee5b4d49e720b3c565a7dc33e"
     },
     {
       "kind": "workspace",
@@ -455,7 +455,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/ANDROID-ENTERPRISE-FULLY-MANAGED-BASELINE-L1-LAB-v1/report.json",
-      "sha256": "e1c77df8e3c55c49376679c7d02b4d843a859f53b7f5e2a465e67731c3ba005c"
+      "sha256": "8acec5d895f0935dd172bd3a8e649c68376cc3c665d30230a799e17691e53d9c"
     },
     {
       "kind": "workspace",
@@ -470,7 +470,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/ANDROID-ENTERPRISE-SAMSUNG-SPECIFIC-OEM-OVERLAY-L5-LAB-v1/report.json",
-      "sha256": "ab42d763a9de07af97636c0a819a794e1eedc17884b2c0e8350c3545d51f3fed"
+      "sha256": "574415a8c1afbf6e5f4d88a0d1bd3bf4084f563eb167669089b9939c7a5c9db0"
     },
     {
       "kind": "workspace",
@@ -485,7 +485,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/ANDROID-ENTERPRISE-SHARED-DEVICE-SHARED-DEVICE-BASELINE-L1-LAB-v1/report.json",
-      "sha256": "895a3690a5eceeda579e150e46726d4842baa8bb1c8c9036d3d3f2a06e82e058"
+      "sha256": "0624a0983395ec0deacf26e7316dfa2c12f7001e30e5a8740abb848bb2bfa1a7"
     },
     {
       "kind": "workspace",
@@ -500,7 +500,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/IOS-CORPORATE-IPHONE-IPAD-BASELINE-L1-LAB-v1/report.json",
-      "sha256": "d1710ec12047f166866d845385be71723168c9046a16875ebd751645c464e3dd"
+      "sha256": "cd32d3805827d88fa495dd3e2162140e8b3c8371f8bb504409f6b721fd766743"
     },
     {
       "kind": "workspace",
@@ -515,7 +515,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/IOS-DEDICATED-KIOSK-TASK-SPECIFIC-OVERLAY-L5-LAB-v1/report.json",
-      "sha256": "8028b6c1b4c8d383ec8dba6cd4e942255bb690310676d53ca8902dd0d6010c1a"
+      "sha256": "7894b15e603bdc200b26127343f2c5ba72a3faa4974b313ceb4b422389a36ac2"
     },
     {
       "kind": "workspace",
@@ -530,7 +530,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/IOS-SHARED-IPAD-BASELINE-L1-LAB-v1/report.json",
-      "sha256": "3ae0e65ae480b73760748939a9825409c6e08fddcecdc18d7357ef2a3c3e4783"
+      "sha256": "96d721f5e3eb0e410e3c1337561686e7827a9370b671a78e50e8bd63d688e349"
     },
     {
       "kind": "workspace",
@@ -545,7 +545,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/IOS-USER-ENROLLMENT-BYOD-MANAGED-DATA-OVERLAY-L3-LAB-v1/report.json",
-      "sha256": "8ba12c8e4636906a7b5998b9dbc0fec8253d30d960e560aea5def546d348b69c"
+      "sha256": "5b7c2c1f6cfb8a71a4a84ff015e4ed24a9571d2743d996486604caf24f82fc35"
     },
     {
       "kind": "workspace",
@@ -560,7 +560,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/MACOS-CORPORATE-MAC-BASELINE-L1-LAB-v1/report.json",
-      "sha256": "4f88b5dfd22aa3cb32267c7591fbae485332ef49b4fd8c4f2574e52c74fe4e1d"
+      "sha256": "4a5879024bc33f762ef131f7a7658c1484b3e6a0c80d1d8acc5280d8ddc9d2f0"
     },
     {
       "kind": "workspace",
@@ -575,7 +575,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/MACOS-PRIVILEGED-MAC-PRIVILEGED-OVERLAY-L5-LAB-v1/report.json",
-      "sha256": "27f985bbe2ff4c28e38fa7018c677939484fa82dc61c657ac064963efe734029"
+      "sha256": "65b34fde6988d54c3091fcefc72fa927ed7036ad72395f3fde58ecee94e80b30"
     },
     {
       "kind": "workspace",
@@ -590,7 +590,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/WINDOWS-BYOD-MANAGED-DATA-OVERLAY-L3-LAB-v1/report.json",
-      "sha256": "7ddadd50b89475d9d98072c112888382654c3b014345581167f8cfa9c30e4f19"
+      "sha256": "1dbd0bc06531274cfe9d8d687700b823483f07a51f8c02ded5ea0c78e25a1bc7"
     },
     {
       "kind": "workspace",
@@ -605,7 +605,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/WINDOWS-CORPORATE-WORKSTATION-LAPTOP-BASELINE-L1-LAB-v1/report.json",
-      "sha256": "2cfc9f905a138a24630de9ca1312658222512881edbd7ecc523ad7cb39019ba4"
+      "sha256": "1f24534fd276bbb630b59c226ccc2088799d710250c3c97288cf9ad4243e32d7"
     },
     {
       "kind": "workspace",
@@ -620,7 +620,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/WINDOWS-DEDICATED-KIOSK-TASK-SPECIFIC-OVERLAY-L5-LAB-v1/report.json",
-      "sha256": "83d595f973a3ebb4f69a1601fd1702856695e7f5ce7043d6dd8d8eff759fe01f"
+      "sha256": "5d098a0d67d8df2cc2466c198f089d72af409f9a279f1bb90d98644daaad87a5"
     },
     {
       "kind": "workspace",
@@ -635,7 +635,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/WINDOWS-PRIVILEGED-WORKSTATION-PRIVILEGED-OVERLAY-L5-LAB-v1/report.json",
-      "sha256": "107e498c65b6b90005da2b5af42c77ea6b75db45bb160b3c599b45daf42b2ef0"
+      "sha256": "f9bf51d93ff3b83170bd5d3b5185e6da4c88a5266d1ba0c2cb161c74e094c64e"
     },
     {
       "kind": "workspace",
@@ -650,7 +650,7 @@
     {
       "kind": "workspace",
       "path": "mdm/generated/rexp-studio/LAB/workspaces/WINDOWS-SHARED-WORKSTATION-BASELINE-L1-LAB-v1/report.json",
-      "sha256": "a8b376da37fabd1b58f17ce18c3e9748e78d7cc49bb200b787569c9ee7bfdf5a"
+      "sha256": "0723ea2fb5f1efbcf8bf66ca72a6ccf34a9d9af3dc6027dfcbafbb42b9193a62"
     }
   ],
   "production_ready": false,

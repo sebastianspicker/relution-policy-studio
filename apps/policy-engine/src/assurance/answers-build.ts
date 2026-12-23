@@ -10,7 +10,7 @@ import { assertAssuranceMappingSchema } from "./assurance-mapping-schema.js";
 import { applyAssuranceMappingValues, assuranceMappingKey } from "./assurance-mapping-target.js";
 import type { QuestionCatalog, QuestionRecord, WizardAnswersFile } from "./question-contracts.js";
 import { combineLayers, layerProblems, splitLayers, type MergedMap } from "./answers-layers.js";
-import { answerSets, applicablePairs, effectiveAnswer, leaves, pointerSet, stricterValue } from "./question-session.js";
+import { answerSets, applicablePairs, effectiveAnswer, leaves, pointerSet, strictestValue } from "./question-session.js";
 
 /** One policy file: the only policy of a kind, or the base (no `department`) or a department package of a kind with departments. */
 export interface BuiltPolicy { readonly kind: string; readonly department?: string; readonly name: string; readonly workspace: PolicyWorkspace; readonly configurations: JsonRecord[] }
@@ -31,7 +31,7 @@ function mergeKind(catalog: QuestionCatalog, file: WizardAnswersFile, kindId: st
   const conflicts: BuildConflict[] = [];
   const errors: string[] = [];
   const merged: MergedMap = new Map();
-  const owners = new Map<string, Owner>();
+  const owners = new Map<string, Owner[]>();
 
   for (const { kind, record } of applicablePairs(catalog, file.devices)) {
     const answer = effectiveAnswer(file, kindId, department, record.item);
@@ -49,15 +49,16 @@ function mergeKind(catalog: QuestionCatalog, file: WizardAnswersFile, kindId: st
       for (const [pointer, value] of leaves(set.values)) {
         const incoming: Owner = { item: record.item, value, record };
         const fieldKey = `${key}${pointer}`;
-        const current = owners.get(fieldKey);
-        if (current !== undefined && JSON.stringify(current.value) !== JSON.stringify(value)) {
-          const stricter = stricterValue(current, incoming, pointer);
-          if (stricter === undefined) { conflicts.push({ kind: label, field: `${set.target}${pointer}`, items: [current.item, record.item], values: [current.value, value] }); continue; }
-          owners.set(fieldKey, stricter.winner);
-          pointerSet(target.values, pointer, stricter.value);
+        const earlier = owners.get(fieldKey) ?? [];
+        // Every item that writes the field is asked, so the outcome does not depend on their order.
+        const agreed = strictestValue([...earlier, incoming], pointer);
+        if (agreed === undefined) {
+          const against = earlier.find((owner) => strictestValue([owner, incoming], pointer) === undefined) ?? earlier[0]!;
+          conflicts.push({ kind: label, field: `${set.target}${pointer}`, items: [against.item, record.item], values: [against.value, value] });
           continue;
         }
-        if (current === undefined) { owners.set(fieldKey, incoming); pointerSet(target.values, pointer, value); }
+        owners.set(fieldKey, [...earlier, incoming]);
+        pointerSet(target.values, pointer, agreed.value);
       }
     }
   }

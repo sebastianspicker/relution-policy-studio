@@ -435,40 +435,6 @@
       "mergeStrategy": "deep-merge"
     },
     {
-      "bundleId": "vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--allowscriptscanning-9ef4d428b22b.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": true,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-        "name": "AllowScriptScanning",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
-        "windows-0338-blockwin32apicallsfromofficemacros",
-        "windows-0339-blockofficecommunicationapplicationfromcreatingc",
-        "windows-0340-blockallofficeapplicationsfromcreatingchildproce",
-        "windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
-        "windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
-        "windows-0343-blockadobereaderfromcreatingchildprocesses",
-        "windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
-        "windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
-        "windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
-        "windows-0347-blockexecutablecontentfromemailclientandwebmail",
-        "windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
       "bundleId": "vendor-windows-windows-custom-csp-allowsmartscreen-925bdb08defa",
       "source": "vendor",
       "sourcePlatform": "WINDOWS",
@@ -512,29 +478,6 @@
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings",
         "microsoft-windows-11-24h2-security-baseline-zip"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-allowwindowsconsumerfeatures-disabled-windows-enterprise-policy-f102b539c7a6",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--allowwindowsconsumerfeatures-disabled-windows-enterprise-policy-f102b539c7a6.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Experience/AllowWindowsConsumerFeatures</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Experience/AllowWindowsConsumerFeatures</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-        "name": "AllowWindowsConsumerFeatures (Disabled -> Windows Enterprise Policy)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0371-allowwindowsconsumerfeatures"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
       ],
       "mergeStrategy": "deep-merge"
     },
@@ -583,144 +526,6 @@
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings",
         "microsoft-windows-11-24h2-security-baseline-zip"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-auditclientdoesnotsupportencryption-disabled-min-os-version-6a6176e26191",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--auditclientdoesnotsupportencryption-disabled-min-os-version-6a6176e26191.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-        "name": "AuditClientDoesNotSupportEncryption (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0401-auditclientdoesnotsupportencryption"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-auditclientdoesnotsupportsigning-disabled-min-os-version-1119fa4dd017",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--auditclientdoesnotsupportsigning-disabled-min-os-version-1119fa4dd017.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportSigning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportSigning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-        "name": "AuditClientDoesNotSupportSigning (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0402-auditclientdoesnotsupportsigning"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-auditserverdoesnotsupportencryption-disabled-min-os-version-8a85225fb240",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--auditserverdoesnotsupportencryption-disabled-min-os-version-8a85225fb240.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-        "name": "AuditServerDoesNotSupportEncryption (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0410-auditserverdoesnotsupportencryption"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-auditserverdoesnotsupportsigning-disabled-min-os-version-5575c682ef9c",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--auditserverdoesnotsupportsigning-disabled-min-os-version-5575c682ef9c.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportSigning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportSigning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-        "name": "AuditServerDoesNotSupportSigning (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0411-auditserverdoesnotsupportsigning"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-authratelimiterdelayinms-disabled-min-os-version-0c8b44e7e514",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--authratelimiterdelayinms-disabled-min-os-version-0c8b44e7e514.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuthRateLimiterDelayInMs</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuthRateLimiterDelayInMs</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>2000</Data>\n  </Item>\n</Replace>",
-        "name": "AuthRateLimiterDelayInMs (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0404-authratelimiterdelayinms"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-backupdirectory-disabled-error-66e43e585acc",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--backupdirectory-disabled-error-66e43e585acc.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/LAPS/Policies/BackupDirectory</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/LAPS/Policies/BackupDirectory</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-        "name": "BackupDirectory (Disabled -> Error)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0417-backupdirectory"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
       ],
       "mergeStrategy": "deep-merge"
     },
@@ -1359,29 +1164,6 @@
       "mergeStrategy": "deep-merge"
     },
     {
-      "bundleId": "vendor-windows-windows-custom-csp-enableauthratelimiter-disabled-min-os-version-518d1530581d",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--enableauthratelimiter-disabled-min-os-version-518d1530581d.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/EnableAuthRateLimiter</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/EnableAuthRateLimiter</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-        "name": "EnableAuthRateLimiter (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0405-enableauthratelimiter"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
       "bundleId": "vendor-windows-windows-custom-csp-enableconvertwarntoblock-13dc60ffa59a",
       "source": "vendor",
       "sourcePlatform": "WINDOWS",
@@ -1467,29 +1249,6 @@
       },
       "derivedFromRecommendationIds": [
         "windows-0447-enablesmartscreeninshell"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-enablesudo-disabled-min-os-version-1eb20ccfb9df",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--enablesudo-disabled-min-os-version-1eb20ccfb9df.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-        "name": "EnableSudo (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0453-enablesudo"
       ],
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings"
@@ -1722,29 +1481,6 @@
       },
       "derivedFromRecommendationIds": [
         "windows-0468-loadunloaddevicedrivers"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-machineidentityisolation-disabled-windows-enterprise-policy-5ebacaed8b42",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--machineidentityisolation-disabled-windows-enterprise-policy-5ebacaed8b42.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/DeviceGuard/MachineIdentityIsolation</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/DeviceGuard/MachineIdentityIsolation</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-        "name": "MachineIdentityIsolation (Disabled -> Windows Enterprise Policy)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0364-machineidentityisolation"
       ],
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings"
@@ -2768,30 +2504,6 @@
       ],
       "sourceIds": [
         "microsoft-intune-windows-mdm-baseline-settings"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
-      "bundleId": "vendor-windows-windows-custom-csp-requireencryption-disabled-min-os-version-ed458abc170c",
-      "source": "vendor",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_CUSTOM_CSP",
-      "importFilePath": "example/vendor-references/relution-settings/WINDOWS/WINDOWS_CUSTOM_CSP--requireencryption-disabled-min-os-version-ed458abc170c.json",
-      "details": {
-        "type": "WINDOWS_CUSTOM_CSP",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/RequireEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-        "enabled": false,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/RequireEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-        "name": "RequireEncryption (Disabled -> Min OS Version)",
-        "wrapInAtomic": true
-      },
-      "derivedFromRecommendationIds": [
-        "windows-0416-requireencryption"
-      ],
-      "sourceIds": [
-        "microsoft-intune-windows-mdm-baseline-settings",
-        "microsoft-windows-11-24h2-security-baseline-zip"
       ],
       "mergeStrategy": "deep-merge"
     },
@@ -7022,6 +6734,131 @@
       "notes": []
     },
     {
+      "recommendationId": "windows-0337-blockexecutionofpotentiallyobfuscatedscripts",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_APP_CONTROL",
+        "WINDOWS_CUSTOM_CSP"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0338-blockwin32apicallsfromofficemacros",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0339-blockofficecommunicationapplicationfromcreatingc",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0340-blockallofficeapplicationsfromcreatingchildproce",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0341-blockjavascriptorvbscriptfromlaunchingdownloaded",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_SCRIPT",
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_APP_CONTROL",
+        "WINDOWS_CUSTOM_CSP"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0342-blockuntrustedandunsignedprocessesthatrunfromusb",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CERTIFICATE",
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_CUSTOM_CSP"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0343-blockadobereaderfromcreatingchildprocesses",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0344-blockcredentialstealingfromthewindowslocalsecuri",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0345-blockofficeapplicationsfromcreatingexecutablecon",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0346-blockofficeapplicationsfrominjectingcodeintoothe",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0347-blockexecutablecontentfromemailclientandwebmail",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
       "recommendationId": "windows-0362-credentialguard",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -7035,7 +6872,32 @@
       "notes": []
     },
     {
+      "recommendationId": "windows-0364-machineidentityisolation",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_CERTIFICATE",
+        "WINDOWS_VPN",
+        "WINDOWS_COMPANION",
+        "WINDOWS_HELLO",
+        "WINDOWS_PASSCODE"
+      ],
+      "notes": []
+    },
+    {
       "recommendationId": "windows-0370-allowwindowsspotlightuser",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0371-allowwindowsconsumerfeatures",
       "mappingStatus": "suggested",
       "candidateTargets": [
         "WINDOWS_UPDATE",
@@ -7156,6 +7018,31 @@
       "notes": []
     },
     {
+      "recommendationId": "windows-0401-auditclientdoesnotsupportencryption",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0402-auditclientdoesnotsupportsigning",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
+      ],
+      "notes": []
+    },
+    {
       "recommendationId": "windows-0403-auditinsecureguestlogon",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -7165,6 +7052,30 @@
         "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
         "WINDOWS_RESTRICTION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0404-authratelimiterdelayinms",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_EMAIL",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0405-enableauthratelimiter",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_EMAIL",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
       ],
       "notes": []
     },
@@ -7225,6 +7136,29 @@
       "notes": []
     },
     {
+      "recommendationId": "windows-0410-auditserverdoesnotsupportencryption",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0411-auditserverdoesnotsupportsigning",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE"
+      ],
+      "notes": []
+    },
+    {
       "recommendationId": "windows-0413-enablemailslots",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -7266,6 +7200,29 @@
       "notes": []
     },
     {
+      "recommendationId": "windows-0416-requireencryption",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_FIREWALL",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_NETWORK_PROXY"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0417-backupdirectory",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_UPDATE",
+        "WINDOWS_COMPANION",
+        "WINDOWS_HELLO",
+        "WINDOWS_PASSCODE"
+      ],
+      "notes": []
+    },
+    {
       "recommendationId": "windows-0443-configuremicrosoftdefendersmartscreen",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -7294,6 +7251,18 @@
       "notes": []
     },
     {
+      "recommendationId": "windows-0453-enablesudo",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_COMPANION",
+        "WINDOWS_APP_COMPLIANCE",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_RESTRICTION"
+      ],
+      "notes": []
+    },
+    {
       "recommendationId": "windows-0481-configurewindowsreadyprintdriverranking",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -7316,6 +7285,17 @@
         "WINDOWS_APP_COMPLIANCE",
         "WINDOWS_CUSTOM_CSP",
         "WINDOWS_RESTRICTION"
+      ],
+      "notes": []
+    },
+    {
+      "recommendationId": "windows-0483-blockprocesscreationsoriginatingfrompsexecandwmi",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_UPDATE",
+        "WINDOWS_ANTIVIRUS",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_COMPANION"
       ],
       "notes": []
     }

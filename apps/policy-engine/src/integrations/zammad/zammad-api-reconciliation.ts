@@ -1,6 +1,6 @@
 /** Reconciles uncertain Zammad ticket creation through bounded exact-marker lookups. */
 import type { HttpServiceTransportOptions } from "../../platform/network/http-service-transport.js";
-import { strictResponseJson } from "../../platform/network/strict-response-json.js";
+import { strictResponseJson, UnreadableServiceAnswerError } from "../../platform/network/strict-response-json.js";
 import type { ZammadConnection, ZammadTicketResult } from "../../contracts/zammad.js";
 import { isZammadOperationMarkerLine } from "./zammad-api-ticket.js";
 import { zammadFetch } from "./zammad-api-request.js";
@@ -26,7 +26,7 @@ export async function findZammadTicketByOperationId(
   );
   const rawValue = await strictResponseJson(response, "Zammad ticket search");
   if (!Array.isArray(rawValue) || rawValue.length > MAX_ZAMMAD_RECONCILIATION_RESULTS) {
-    throw new Error("Zammad ticket search returned a non-array response");
+    throw new UnreadableServiceAnswerError("Zammad ticket search", "returned a non-array response");
   }
   const matches: ZammadTicketResult[] = [];
   for (const value of rawValue) {
@@ -61,7 +61,7 @@ async function zammadTicketHasExactOperationMarker(
     transportOptions,
   );
   const rawValue = await strictResponseJson(response, "Zammad ticket article lookup");
-  if (!Array.isArray(rawValue)) throw new Error("Zammad ticket article lookup returned a non-array response");
+  if (!Array.isArray(rawValue)) throw new UnreadableServiceAnswerError("Zammad ticket article lookup", "returned a non-array response");
   const marker = `[relution-operation:${operationId}]`;
   return rawValue.some((value) => articleHasExactMarker(value, marker));
 }

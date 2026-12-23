@@ -20,7 +20,7 @@ export interface CampusWeavePlannerOptions {
 
 interface WorkerResponse {
   readonly version: 1;
-  readonly id: string;
+  readonly id: string | null;
   readonly ok: boolean;
   readonly result?: unknown;
   readonly error?: unknown;
@@ -38,7 +38,9 @@ export async function runCampusWeavePlanner(
   const request = Buffer.from(`${JSON.stringify({ version: 1, id, command, payload })}\n`, "utf8");
   if (request.length > MAX_REQUEST_BYTES) throw new CampusWeavePlannerError("capacity", "CampusWeave planner request exceeds 1 MiB; the profile is too large");
   const { response, stderr } = await exchangeWithWorker(options, request);
-  if (response.version !== 1 || response.id !== id || typeof response.ok !== "boolean") {
+  // A planner that could not read the request does not know its id; it may only say why, never deliver a result.
+  const answersThis = response.id === id || (response.id === null && response.ok === false);
+  if (response.version !== 1 || !answersThis || typeof response.ok !== "boolean") {
     throw new CampusWeavePlannerError("unavailable", "CampusWeave planner returned an invalid response envelope");
   }
   if (!response.ok) throw new CampusWeavePlannerError("rejected", workerErrorMessage(response.error), stderr);
@@ -50,6 +52,7 @@ async function exchangeWithWorker(options: CampusWeavePlannerOptions, request: B
   return await new Promise<{ response: WorkerResponse; stderr: string }>((resolve, reject) => {
     const child = spawn(options.pythonExecutable, ["-m", "campusweave.commands.stdio"], {
       cwd: options.cwd,
+      env: plannerEnvironment(process.env),
       stdio: ["pipe", "pipe", "pipe"],
       windowsHide: true,
     });
@@ -58,6 +61,7 @@ async function exchangeWithWorker(options: CampusWeavePlannerOptions, request: B
     let stdoutBytes = 0;
     let stderrBytes = 0;
     let settled = false;
+    let writeFailure = "";
     const timeout = setTimeout(() => {
       child.kill("SIGKILL");
       finishReject(new CampusWeavePlannerError("timeout", "CampusWeave planner timed out"));
@@ -97,12 +101,20 @@ async function exchangeWithWorker(options: CampusWeavePlannerOptions, request: B
         resolve({ response, stderr: diagnostic });
       } catch {
         // stderr may hold tracebacks with absolute paths: keep it in the host-only diagnostic.
-        reject(new CampusWeavePlannerError("unavailable", diagnostic.length === 0 ? "CampusWeave planner failed" : "CampusWeave planner failed; see the host log", diagnostic));
+        const log = [diagnostic, writeFailure].filter((text) => text.length > 0).join("\n");
+        reject(new CampusWeavePlannerError("unavailable", log.length === 0 ? "CampusWeave planner failed" : "CampusWeave planner failed; see the host log", log));
       }
     });
-    child.stdin.once("error", (error) => finishReject(new CampusWeavePlannerError("unavailable", `Failed to write CampusWeave planner request: ${error.message}`)));
+    // A planner that stops early closes this pipe first; what it wrote before says why, so the close handler decides.
+    child.stdin.once("error", (error) => { writeFailure = `The request could not be written completely: ${error.message}`; });
     child.stdin.end(request);
   });
+}
+
+/** The planner gets what Python needs to start, not the passphrases and tokens a shell may have exported. */
+function plannerEnvironment(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const names = new Set(["PATH", "HOME", "LANG", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "USERPROFILE"]);
+  return Object.fromEntries(Object.entries(environment).filter(([name]) => names.has(name.toUpperCase()) || name.startsWith("LC_")));
 }
 
 function parseWorkerResponse(buffer: Buffer): WorkerResponse {

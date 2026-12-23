@@ -31,8 +31,7 @@
   ],
   "controls": [
     "MDM-AUTH-001",
-    "MDM-DATA-001",
-    "MDM-LIFE-001"
+    "MDM-DATA-001"
   ],
   "dependencies": [],
   "enrollment_model": "ANDROID_ENTERPRISE_PROFILE_OWNER",

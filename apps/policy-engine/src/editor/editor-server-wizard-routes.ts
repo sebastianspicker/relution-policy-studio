@@ -6,6 +6,7 @@ import { newArchiveKeyProblem } from "../archive/rexp-key-policy.js";
 import { buildFromAnswers } from "../assurance/answers-build.js";
 import { DEFAULT_QUESTION_CATALOG_FILE, loadQuestionCatalog } from "../assurance/question-catalog-loader.js";
 import { DEPARTMENT_ID_PATTERN, type QuestionCatalog, type WizardAnswersFile, type WizardScore } from "../assurance/question-contracts.js";
+import { catalogChanged, scopeNotices } from "../assurance/answers-upkeep.js";
 import { applyDefaults, openItems, splitOpenItems, validateAnswersFile } from "../assurance/question-session.js";
 import { computeScore } from "../assurance/score.js";
 import { loadTemplateBundle, packagedTemplateBundlePath } from "../assurance/template-bundle.js";
@@ -76,13 +77,15 @@ interface Evaluation {
   readonly conflicts: string[];
   readonly conflictRecords: ReturnType<typeof buildFromAnswers>["conflicts"];
   readonly errors: string[];
+  /** What the reader of the score has to know: a changed catalogue, or a kind without a matching benchmark. */
+  readonly notices: string[];
   readonly score: WizardScore | null;
   readonly result?: ReturnType<typeof buildFromAnswers>;
 }
 
 /** Defaults applied in memory, then validation, build and score. Nothing is saved. */
 function evaluate(catalog: QuestionCatalog, project: CampusWeaveProject, context: EditorRequestContext): Evaluation {
-  const none = { open: [], problems: [], conflicts: [], conflictRecords: [], errors: [], score: null };
+  const none = { open: [], problems: [], conflicts: [], conflictRecords: [], errors: [], notices: [] as string[], score: null };
   const stored = project.wizard as Partial<WizardAnswersFile> | undefined;
   if (stored === undefined) return none;
   if (stored.schemaVersion !== 1 || typeof stored.devices !== "object" || stored.devices === null || typeof stored.answers !== "object" || stored.answers === null) {
@@ -93,10 +96,11 @@ function evaluate(catalog: QuestionCatalog, project: CampusWeaveProject, context
     const problems = validateAnswersFile(catalog, file);
     if (problems.length > 0) return { ...none, file, problems };
     const open = openItems(catalog, file);
+    const notices = [...(catalogChanged(catalog, file) ? ["The question catalogue changed since these answers were given. Compare this score with earlier ones with care; the next build records the current catalogue."] : []), ...scopeNotices(catalog, file)];
     const result = buildFromAnswers(catalog, file, releaseBundle(file.devices.serverRelease), context.appleSchema, Date.now());
     const conflicts = result.conflicts.map((conflict) => `${conflict.kind} ${conflict.field}: ${conflict.items[0]} and ${conflict.items[1]} ask ${JSON.stringify(conflict.values[0])} and ${JSON.stringify(conflict.values[1])}`);
-    if (conflicts.length > 0 || result.errors.length > 0) return { ...none, file, open, conflicts, conflictRecords: result.conflicts, errors: result.errors };
-    return { ...none, file, open, result, score: computeScore(file, computeVerdicts(catalog, file, result.policies, context.appleSchema, result.departments), catalog) };
+    if (conflicts.length > 0 || result.errors.length > 0) return { ...none, file, open, notices, conflicts, conflictRecords: result.conflicts, errors: result.errors };
+    return { ...none, file, open, notices, result, score: computeScore(file, computeVerdicts(catalog, file, result.policies, context.appleSchema, result.departments), catalog) };
   } catch (error) {
     return { ...none, errors: [errorMessage(error)] };
   }
@@ -105,7 +109,7 @@ function evaluate(catalog: QuestionCatalog, project: CampusWeaveProject, context
 function sendScore(url: URL, response: ServerResponse, context: EditorRequestContext): void {
   const catalog = requireCatalog();
   const evaluation = evaluate(catalog, requireStore(context).get(requireQuery(url, "projectId")), context);
-  sendJson(response, 200, { score: evaluation.score, open: evaluation.open, problems: evaluation.problems, conflicts: evaluation.conflictRecords, errors: evaluation.errors });
+  sendJson(response, 200, { score: evaluation.score, open: evaluation.open, problems: evaluation.problems, conflicts: evaluation.conflictRecords, errors: evaluation.errors, notices: evaluation.notices });
 }
 
 async function build(request: IncomingMessage, response: ServerResponse, context: EditorRequestContext): Promise<void> {
@@ -125,7 +129,9 @@ async function build(request: IncomingMessage, response: ServerResponse, context
   if (deviceOpen.length > 0 && body.draft !== true) throw new HttpError(409, `${String(deviceOpen.length)} open item(s); answer them or build a draft`);
   if (evaluation.conflicts.length > 0) throw new HttpError(409, `Conflicting field values: ${listed(evaluation.conflicts)}`);
   if (evaluation.errors.length > 0) throw new HttpError(409, `Build failed: ${listed(evaluation.errors)}`);
-  const { file, result, score } = evaluation;
+  const { result, score } = evaluation;
+  // The build is made from the current catalogue, so the saved answers name it.
+  const file = evaluation.file === undefined ? undefined : { ...evaluation.file, catalogDigests: catalog.digests };
   if (file === undefined || result === undefined || score === null) throw new HttpError(500, "The wizard build produced no result");
   const key = context.runtimeState.key;
   if (key === "") throw badRequest("Set the archive passphrase first");
@@ -168,7 +174,7 @@ function sendArchive(url: URL, response: ServerResponse, context: EditorRequestC
   response.end(archive);
 }
 
-const OUTPUT_FILES = ["answers.json", "score.json", "tasks.json", "device-checks.json", "import-sheet.md"];
+const OUTPUT_FILES = ["answers.json", "score.json", "tasks.json", "device-checks.json"];
 const FILE_TYPES: Readonly<Record<string, string>> = { ".rexp": "application/octet-stream", ".json": "application/json; charset=utf-8", ".md": "text/markdown; charset=utf-8" };
 
 /** Serves one file of the last build. Only names a build of this project's saved wizard can have written are served. */
@@ -180,6 +186,8 @@ function sendFile(url: URL, response: ServerResponse, context: EditorRequestCont
   const allowed = [
     ...kinds.flatMap((choice) => [wizardArchiveName(choice.kind), ...(choice.departments ?? []).filter((entry) => DEPARTMENT_ID_PATTERN.test(entry.id)).map((entry) => wizardArchiveName(choice.kind, entry.id))]),
     ...OUTPUT_FILES,
+    // Only a run with departments has an import sheet; one from an earlier run is not current.
+    ...(kinds.some((choice) => (choice.departments ?? []).length > 0) ? ["import-sheet.md"] : []),
   ];
   // The path is built from the matched allowlist entry, never from the request value.
   const name = allowed.find((entry) => entry === requested);

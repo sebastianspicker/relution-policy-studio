@@ -18,7 +18,7 @@ export interface ConfigurationPickerModalProps {
   readonly onSelectedTypeChange: (value: string) => void;
   readonly onQueryChange: (value: string) => void;
   readonly onGroupChange: (value: AddGroup) => void;
-  readonly onAdd: () => void;
+  readonly onAdd: (type: string) => void;
   readonly onClose: () => void;
 }
 
@@ -34,6 +34,6 @@ export interface ConfigurationPickerContentProps {
   readonly onQueryChange: (value: string) => void;
   readonly onGroupChange: (value: AddGroup) => void;
   readonly onSelectedTypeChange: (value: string) => void;
-  readonly onAdd: () => void;
+  readonly onAdd: (type: string) => void;
   readonly onClose: () => void;
 }

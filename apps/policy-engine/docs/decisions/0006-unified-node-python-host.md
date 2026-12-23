@@ -63,9 +63,16 @@ workspace files, then attaches the verified workspace in a separate project
 revision. Interrupted operations stay visible in Review and Policies.
 `/api/campusweave/workspaces/recover` can finish an attachment after verifying
 the durable workspace. A missing or invalid workspace keeps the operation
-unresolved. Automatic stale writer-lock deletion is deliberately absent:
-stop the host and verify the recorded process is gone before removing a stale
-lock, so concurrent launchers cannot steal each other's ownership.
+unresolved.
+
+The writer lock records the process that holds it. A lock whose process is gone
+was left by a crash or a closed terminal, and the next host replaces it. While
+it does so it holds a takeover marker next to the lock and reads the owner
+again, so of two hosts that start together only one can replace the lock and
+the other finds the new owner. A lock of a running process, or one that names
+no process, is never removed: the host then names the process and the file.
+Process ids are reused, so a lock can look held by an unrelated program; delete
+the named file after checking that no studio is running.
 
 The legacy UI build retains its size limits and deferred-panel checks. Its
 classic JSX transform and Oxc/Terser compression share initial and expert code

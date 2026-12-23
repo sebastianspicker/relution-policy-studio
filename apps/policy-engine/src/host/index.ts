@@ -55,6 +55,7 @@ export async function startStudioHost(options: StudioHostOptions): Promise<Studi
     host: "127.0.0.1",
     port: options.port,
     staticRoot: options.staticRoot,
+    ticketStoreDir: dataDir,
     campusweave: {
       projectRoot: join(dataDir, "projects"),
       planner: { pythonExecutable: options.planner.pythonExecutable, cwd: options.planner.cwd },

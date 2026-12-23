@@ -4,8 +4,10 @@ from typing import Any
 
 from _tooling_text_io import slugify
 
-from .artifact_io_values import path_to_string
+from .artifact_io_values import flatten_values, path_to_string
+from .assurance_schema_validation import MappingSchema, load_mapping_schemas
 from .baseline_template_constants import (
+    IMPORT_CONFLICT_FIELD_NAMES,
     IOS_IMPORT_CONFLICT_PREFERENCES,
     MACOS_IMPORT_CONFLICT_PREFERENCES,
     NON_IMPORTABLE_CONSOLIDATED_TARGETS,
@@ -13,13 +15,15 @@ from .baseline_template_constants import (
     SuppressionResult,
 )
 from .baseline_template_support import source_informational_rule
+from .mapping_exact_targets import mapping_with_target
+from .ruleset_bundle_helpers import inflate_values
 
 
 def suppress_import_conflicting_entries(
     platform: str,
     grouped: GroupedEntries,
 ) -> SuppressionResult:
-    """Suppress known Relution singleton conflicts before template import."""
+    """Write settings of a competing singleton into the preferred one; suppress only what has no field there."""
     preferences = ()
     if platform == "MACOS":
         preferences = MACOS_IMPORT_CONFLICT_PREFERENCES
@@ -29,18 +33,50 @@ def suppress_import_conflicting_entries(
         return grouped, [], []
 
     filtered, suppressed_rules, suppressed_metadata = suppression_result(grouped)
+    schemas = load_mapping_schemas()
     for preference in preferences:
         preferred_key = preference["preferred"]
         suppressed_key = preference["suppressed"]
         if preferred_key not in filtered or suppressed_key not in filtered:
             continue
         for entry in filtered.pop(suppressed_key):
+            moved, remaining = split_by_preferred_target(
+                entry, suppressed_key, preferred_key, schemas[preferred_key]
+            )
+            if moved is not None:
+                filtered[preferred_key] = [*filtered[preferred_key], moved]
+            if not remaining:
+                continue
             suppressed_rule = suppressed_import_conflict_rule(
                 entry, suppressed_key, preferred_key, preference["reason"]
             )
+            suppressed_rule["conflict"]["conflictingPaths"] = remaining
             suppressed_rules.append(suppressed_rule)
             suppressed_metadata.append(suppressed_rule["conflict"])
     return filtered, suppressed_rules, suppressed_metadata
+
+
+def split_by_preferred_target(
+    entry: dict[str, Any],
+    suppressed_key: tuple[str, str],
+    preferred_key: tuple[str, str],
+    preferred_schema: MappingSchema,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Return the entry rewritten for the preferred target and the fields that do not exist there."""
+    names = IMPORT_CONFLICT_FIELD_NAMES.get((suppressed_key[1], preferred_key[1]), {})
+    moved: dict[tuple[str, ...], Any] = {}
+    remaining = []
+    for path, value in flatten_values(entry["mapping"].get("values", {})).items():
+        name = path_to_string(path)
+        target = names.get(name, name)
+        if target in preferred_schema.fields:
+            moved[tuple(target.split("."))] = value
+        else:
+            remaining.append(name)
+    if not moved:
+        return None, remaining
+    mapping = mapping_with_target(*preferred_key, inflate_values(moved))
+    return {**entry, "mapping": mapping}, remaining
 
 
 def suppress_non_importable_entries(

@@ -36,12 +36,12 @@ export function useEditorWorkspaceMutableState() {
   const [status, setStatus] = useState("");
   const [lastActionResult, setLastActionResult] = useState<EditorActionResult | undefined>();
   const [isDirty, setIsDirty] = useState(false);
-  const [hasFreshBuild, setHasFreshBuild] = useState(false);
   const [undoStack, setUndoStack] = useState<readonly WorkspaceHistoryEntry[]>([]);
   const [redoStack, setRedoStack] = useState<readonly WorkspaceHistoryEntry[]>([]);
   const [ddmSchemaId, setDdmSchemaId] = useState("");
   const [mdmCommandSchemaId, setMdmCommandSchemaId] = useState("");
   const [isBuildLoading, setIsBuildLoading] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   const workspaceSetters: EditorControllerWorkspaceSetters = {
     setState,
@@ -53,10 +53,10 @@ export function useEditorWorkspaceMutableState() {
     setStatus,
     setLastActionResult,
     setIsDirty,
-    setHasFreshBuild,
     setRulesetReport,
     setInspectorTab,
     setIsBuildLoading,
+    setIsSaving,
   };
 
   return {
@@ -80,7 +80,7 @@ export function useEditorWorkspaceMutableState() {
     lastActionResult,
     isDirty,
     isBuildLoading,
-    hasFreshBuild,
+    isSaving,
     undoStack,
     redoStack,
     ddmSchemaId,

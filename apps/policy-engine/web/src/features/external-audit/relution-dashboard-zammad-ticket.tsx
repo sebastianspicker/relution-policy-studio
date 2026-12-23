@@ -11,7 +11,7 @@ export function ZammadTicketDraftSection(props: ZammadTicketDraftProps): JSX.Ele
       <pre>{props.draft.body}</pre>
       {props.confirming ? (
         <div className="ticket-confirmation" role="group" aria-label="Confirm Zammad ticket creation">
-          <p>Create one ticket in {destination || "the configured Zammad instance"}, group {props.group}, for {props.customer}?</p>
+          <p>Create one ticket in {destination || "the configured Zammad instance"}, group {props.session.group}, for {props.session.customer}?</p>
           <button type="button" disabled={props.loading || props.result !== undefined} onClick={props.onCreate}>Confirm and create ticket</button>
           <button type="button" disabled={props.loading} onClick={props.onCancel}>Cancel</button>
         </div>

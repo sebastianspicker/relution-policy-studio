@@ -24,6 +24,5 @@ export function publishRemediatedWorkspace(
   input.setComplianceReportForWorkspace(report, workspace);
   input.setIsDirty(false);
   clearWorkspaceHistory(input.historyInput);
-  input.setHasFreshBuild(false);
   input.setActionSuccessStatus(`Applied compliance remediation ${remediationId}`);
 }

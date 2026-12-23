@@ -25,6 +25,7 @@ from .helpers import (
     add,
     array,
     exact_keys,
+    is_one_of,
     mapping,
     records,
     require_reference,
@@ -280,7 +281,7 @@ def validate_policy_identity(
 
 
 def validate_policy_platform(platform: Any, layer: Any, path: str, errors: list[str]) -> None:
-    if platform not in PLATFORMS:
+    if not is_one_of(platform, PLATFORMS):
         add(errors, f"{path}.platform", "is unknown")
     if platform == "cross_platform_outcome" and (
         not isinstance(layer, Mapping) or layer.get("order") != 6
@@ -306,7 +307,7 @@ def collect_policy_coverage(
 ) -> None:
     if isinstance(layer, Mapping) and isinstance(layer.get("order"), int):
         state.covered_layers.add(layer["order"])
-    if platform in CONCRETE_PLATFORMS:
+    if is_one_of(platform, CONCRETE_PLATFORMS):
         collect_platform_coverage(str(platform), models, layer, state)
 
 
@@ -330,8 +331,8 @@ def validate_policy_cohorts(
 ) -> None:
     for cohort_id in cohorts:
         eligible = cohort_index.get(cohort_id, {}).get("eligible_models")
-        eligible_models = set(eligible) if isinstance(eligible, list) else set()
-        if not set(models).issubset(eligible_models):
+        eligible_models = eligible if isinstance(eligible, list) else []
+        if not all(model in eligible_models for model in models):
             add(
                 errors,
                 f"{path}.cohort_ids",

@@ -1,12 +1,12 @@
 /** Implements Relution connection, inventory, and assessment CLI actions. */
-import { assessmentCompleteness, assessRelutionDevices } from "../../application/relution-assessment-report.js";
+import { assessmentCompleteness, assessmentScope, createRelutionAssessmentReport, validateRelutionAssessmentOptions } from "../../application/relution-assessment-report.js";
 import { queryRelutionDevices, testRelutionConnection } from "../../integrations/relution/relution-device-query.js";
 import type { HttpServiceTransportOptions } from "../../platform/network/http-service-transport.js";
 import { writeRelutionReport } from "../../integrations/relution/relution-reports.js";
 import { connectionFromArgs } from "./relution-cli-connection.js";
 import type { RelutionCliArgs } from "./relution-cli-options.js";
 import { absoluteReportPaths, printJson, printReportPaths, printResult, warnIfDeviceQueryIncomplete } from "./relution-cli-output.js";
-import { queryFromArgs } from "./relution-cli-query.js";
+import { assessmentOptionsFromArgs, queryFromArgs } from "./relution-cli-query.js";
 
 export async function runRelutionTestCommand(args: RelutionCliArgs, transportOptions: HttpServiceTransportOptions): Promise<void> {
   const result = await testRelutionConnection(connectionFromArgs(args), transportOptions);
@@ -21,9 +21,12 @@ export async function runRelutionDevicesCommand(args: RelutionCliArgs, transport
 
 export async function runRelutionAssessCommand(args: RelutionCliArgs, transportOptions: HttpServiceTransportOptions): Promise<void> {
   const connection = connectionFromArgs(args);
-  const devices = await queryRelutionDevices(connection, queryFromArgs(args), transportOptions);
+  const options = assessmentOptionsFromArgs(args);
+  validateRelutionAssessmentOptions(options);
+  const query = queryFromArgs(args);
+  const devices = await queryRelutionDevices(connection, query, transportOptions);
   warnIfDeviceQueryIncomplete(devices);
-  const report = assessRelutionDevices(connection.baseUrl, devices.devices, assessmentCompleteness(devices));
+  const report = createRelutionAssessmentReport(connection.baseUrl, devices.devices, options, assessmentCompleteness(devices), assessmentScope(query));
   const workspace = typeof args.options.workspace === "string" && args.options.workspace.length > 0 ? args.options.workspace : undefined;
   const files = workspace === undefined ? undefined : writeRelutionReport(workspace, report);
   if (args.options.json === true) {

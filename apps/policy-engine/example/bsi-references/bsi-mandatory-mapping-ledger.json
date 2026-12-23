@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "BSI Mandatory Basis Relution Mapping Ledger",
-  "generatedAt": "2026-11-16T16:36:05Z",
+  "generatedAt": "2026-12-23T15:49:37Z",
   "scope": {
     "source": "BSI IT-Grundschutz Kompendium Edition 2023",
     "requirements": "Active Basis requirements containing mandatory modal verbs.",
@@ -1988,7 +1988,7 @@
           "target": "WINDOWS_LOCAL_DEVICE_SECURITY",
           "values": {
             "enabled": true,
-            "inactivityTimeUntilScreenSaver": 900,
+            "inactivityTimeUntilScreenSaver": 15,
             "userInformationOnLockScreenConfiguration": "NO_USER_INFORMATION"
           }
         }

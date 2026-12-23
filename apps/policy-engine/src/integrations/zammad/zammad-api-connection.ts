@@ -1,17 +1,14 @@
 /** Normalizes Zammad credentials and exposes its deliberately token-free session view. */
-import { HttpConnectionInputError, normalizeHttpConnectionInput } from "../../platform/network/connection-normalization.js";
+import { HttpConnectionInputError, normalizeHttpConnectionInput, requiredServiceToken } from "../../platform/network/connection-normalization.js";
 import type { ZammadConnection, ZammadConnectionInput, ZammadPublicSession } from "../../contracts/zammad.js";
 
 export function normalizeZammadConnection(input: ZammadConnectionInput): ZammadConnection {
-  const apiToken = requiredZammadText(input.apiToken, "Zammad API token");
-  if (/[\u0000-\u001f\u007f]/u.test(apiToken)) {
-    throw new HttpConnectionInputError("Zammad API token must not contain control characters");
-  }
+  const apiToken = requiredServiceToken(input.apiToken, "Zammad");
   const group = requiredZammadText(input.group, "Zammad group");
   const customer = requiredZammadText(input.customer, "Zammad customer");
   const connection = normalizeHttpConnectionInput({ ...input, serviceName: "Zammad" });
   if (connection.protocol === "http" && !connection.allowLocalServiceHosts) {
-    throw new HttpConnectionInputError("Zammad HTTP connections require --allow-local-service-hosts; use HTTPS for remote services");
+    throw new HttpConnectionInputError("Zammad needs HTTPS. Plain HTTP is only possible on the rexp command line with --allow-local-service-hosts, for local lab targets");
   }
   return { ...connection, apiToken, group, customer };
 }

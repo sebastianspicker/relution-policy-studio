@@ -1,24 +1,24 @@
 """Generated settings bundles and source documentation writers."""
 
-import shutil
 from pathlib import Path
 from typing import Any
+
+from _generated_trees import replacing_repository_tree
 
 from .artifact_io_json import write_json
 from .artifact_io_paths import relative_path, resolve_relative
 from .artifact_io_rule_text import SOURCE_CONFIG
-from .artifact_paths import SourceConfig
+from .artifact_paths import REPO_ROOT, SourceConfig
 
 
 def write_settings_files(config: SourceConfig, settings_catalog: dict[str, Any]) -> None:
     """Write import-ready setting bundle JSON files under the source root."""
     settings_root = config.root / "relution-settings"
     bundle_paths = setting_bundle_paths(settings_catalog, settings_root)
-    if settings_root.exists():
-        shutil.rmtree(settings_root)
-    for bundle, path in bundle_paths:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        write_json(path, bundle["details"])
+    with replacing_repository_tree(settings_root, REPO_ROOT):
+        for bundle, path in bundle_paths:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            write_json(path, bundle["details"])
 
 
 def setting_bundle_paths(settings_catalog: dict[str, Any], settings_root: Path) -> list[tuple[dict[str, Any], Path]]:

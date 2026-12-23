@@ -18,6 +18,9 @@ def tokenize(value: str) -> set[str]:
     }
 
 
+VENDOR_PATH = Path("example/vendor-references")
+
+
 def compact_slug(value: str) -> str:
     """Build a compact alphanumeric id suffix from a title."""
 
@@ -31,9 +34,9 @@ def normalize_text(value: str) -> str:
 
 
 def relative_output_path(path: Path, output_vendor_dir: Path) -> str:
-    """Return a path relative to the generated example root."""
+    """Return the final repository path, also while the file still lies in a staging directory."""
 
-    return path.relative_to(output_vendor_dir.parents[1]).as_posix()
+    return (VENDOR_PATH / path.relative_to(output_vendor_dir)).as_posix()
 
 
 def write_json(path: Path, payload: Any) -> None:

@@ -14,6 +14,7 @@ from .constants import (
 )
 from .helpers import (
     add,
+    is_one_of,
     records,
     require_reference,
     require_references,
@@ -51,7 +52,7 @@ def validate_locations(locations: list[Mapping[str, Any]], errors: list[str]) ->
     allowed_roles = {"primary", "campus", "administrative", "service"}
     for index, location in enumerate(locations):
         path = f"$.locations[{index}]"
-        if location.get("role") not in allowed_roles:
+        if not is_one_of(location.get("role"), allowed_roles):
             add(errors, f"{path}.role", "is not an allowed location role")
         if location.get("network_overlay_target_local") is not True:
             add(errors, f"{path}.network_overlay_target_local", "must be true")
@@ -122,9 +123,9 @@ def validate_organization_unit_values(
         "privileged",
         "mixed",
     }
-    if unit.get("kind") not in kinds:
+    if not is_one_of(unit.get("kind"), kinds):
         add(errors, f"{path}.kind", "is not an allowed institutional unit kind")
-    if unit.get("data_risk") not in risks:
+    if not is_one_of(unit.get("data_risk"), risks):
         add(errors, f"{path}.data_risk", "is not an allowed data-risk class")
     if not isinstance(unit.get("assignment_eligible"), bool):
         add(errors, f"{path}.assignment_eligible", "must be Boolean")
@@ -183,10 +184,13 @@ def validate_cohort_membership(
 def validate_cohort_membership_fields(
     cohort: Mapping[str, Any], path: str, errors: list[str]
 ) -> None:
-    if cohort.get("membership_authority") not in {
-        "asset_purpose_register",
-        "approved_service_register",
-    }:
+    if not is_one_of(
+        cohort.get("membership_authority"),
+        {
+            "asset_purpose_register",
+            "approved_service_register",
+        },
+    ):
         add(errors, f"{path}.membership_authority", "must be an approved purpose/service register")
     for field in ("privileged", "expiry_required"):
         if not isinstance(cohort.get(field), bool):

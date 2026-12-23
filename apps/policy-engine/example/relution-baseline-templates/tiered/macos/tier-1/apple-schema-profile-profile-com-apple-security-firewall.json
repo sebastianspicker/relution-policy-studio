@@ -21,7 +21,7 @@
       "slug": "apple-schema-profile-profile-com-apple-security-firewall",
       "label": "Apple Security Firewall"
     },
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "MACOS",
@@ -85,6 +85,12 @@
               "ruleId": "apple-schema-profile-profile-com-apple-security-firewall-aggregate",
               "sourceRecommendationId": "apple-schema-profile-profile-com-apple-security-firewall-aggregate",
               "title": "Relution aggregate: profile:com.apple.security.firewall"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-macos-macos-firewall-aggregate",
+              "sourceRecommendationId": "cis-macos-macos-firewall-aggregate",
+              "title": "Relution aggregate: MACOS_FIREWALL"
             }
           ],
           "mappings": [

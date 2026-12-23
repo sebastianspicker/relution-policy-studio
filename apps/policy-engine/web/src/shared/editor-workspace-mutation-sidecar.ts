@@ -10,7 +10,6 @@ export function createReconcileSidecarAction(input: WorkspaceMutationInput): () 
   return async (): Promise<void> => {
     await runExclusiveWorkspaceMutation(input, async (request) => {
       const saved = await input.ensureSavedWorkspace(request);
-      if (saved === undefined) return;
       const response = await postJson("/api/roundtrip/reconcile", { expectedRevision: saved.revision });
       const result = await readJsonResponse<{ workspace?: PolicyWorkspace; validation?: WorkspaceValidationResult; sidecar?: AppState["sidecar"]; revision?: unknown } & JsonRecord>(response);
       if (!response.ok || result.workspace === undefined || result.validation === undefined || !isEditorSidecarState(result.sidecar) || typeof result.revision !== "string") {
@@ -22,7 +21,6 @@ export function createReconcileSidecarAction(input: WorkspaceMutationInput): () 
       input.setState((current) => current === undefined ? current : { ...current, workspace, validation, sidecar, revision });
       input.setIsDirty(false);
       clearWorkspaceHistory(input.historyInput);
-      input.setHasFreshBuild(false);
       input.setActionSuccessStatus("Reconciled sidecar restore snapshots");
     }, "Sidecar reconcile failed");
   };

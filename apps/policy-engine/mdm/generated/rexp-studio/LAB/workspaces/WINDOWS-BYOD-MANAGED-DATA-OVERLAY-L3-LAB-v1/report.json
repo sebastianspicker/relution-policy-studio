@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "462F7CC3-0A81-452C-A1F0-C23960EF123D": "WINDOWS-BYOD-MANAGED-DATA-OVERLAY-L3-LAB-v1"
+    "462F7CC3-0A81-452C-A1F0-C23960EF123D": {
+      "errors": [],
+      "policyName": "WINDOWS-BYOD-MANAGED-DATA-OVERLAY-L3-LAB-v1",
+      "policyUuid": "462F7CC3-0A81-452C-A1F0-C23960EF123D",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "462F7CC3-0A81-452C-A1F0-C23960EF123D"
+  ]
 }

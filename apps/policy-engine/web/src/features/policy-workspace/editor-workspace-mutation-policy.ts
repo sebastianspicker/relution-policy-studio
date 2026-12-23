@@ -14,7 +14,6 @@ export function createAddPolicyAction(input: WorkspaceMutationInput): () => Prom
     }
     await runExclusiveWorkspaceMutation(input, async (request) => {
       const saved = await input.ensureSavedWorkspace(request);
-      if (saved === undefined) return;
       const response = await postJson("/api/add-policy", { platform: input.newPolicyPlatform, name, expectedRevision: saved.revision });
       const result = await readJsonResponse<AddPolicyResponse | JsonRecord>(response);
       if (!response.ok) {
@@ -27,7 +26,6 @@ export function createAddPolicyAction(input: WorkspaceMutationInput): () => Prom
       input.setState((current) => current === undefined ? current : { ...current, workspace: added.workspace, validation: added.validation, revision: added.revision });
       input.setIsDirty(false);
       clearWorkspaceHistory(input.historyInput);
-      input.setHasFreshBuild(false);
       input.setSelection({ policyIndex: policyIndex >= 0 ? policyIndex : added.workspace.policies.length - 1, versionIndex: 0 });
       input.setSelectedType("");
       input.setNewPolicyName("");

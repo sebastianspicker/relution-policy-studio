@@ -28,10 +28,14 @@ export async function refreshAppleSchemaCatalog(options: RefreshAppleSchemaOptio
   const revision = options.revision ?? DEFAULT_APPLE_SCHEMA_REVISION;
   const out = options.out ?? DEFAULT_APPLE_SCHEMA_CATALOG_PATH;
   assertAppleSchemaRevisionMatchesOutputPath(revision, out);
-  const documents = options.source === undefined || options.source.startsWith("http")
+  if (options.source !== undefined && /^[a-z]+:\/\//iu.test(options.source)) {
+    throw new Error("The source must be a local checkout of the Apple device-management repository; without a source it is downloaded from GitHub");
+  }
+  const documents = options.source === undefined
     ? await readRemoteAppleSchemaDocuments(revision)
     : readLocalAppleSchemaDocuments(options.source);
   const entries = createCatalogEntries(documents);
+  if (entries.length === 0) throw new Error(`No Apple schema files found in ${options.source ?? "the download"}; the catalog was not changed`);
   const catalog: AppleSchemaCatalog = {
     version: 1,
     source: {

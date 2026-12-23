@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Guideline Ruleset Update Plan",
-  "generatedAt": "2026-11-16T16:36:15Z",
+  "generatedAt": "2026-12-23T15:49:53Z",
   "mode": "offline-safe-update-plan",
   "description": "Machine-readable review plan for source changes. Candidate similarity does not promote exact mappings.",
   "inputs": {

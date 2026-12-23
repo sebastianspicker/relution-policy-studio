@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "F710001F-81BB-4097-A7A9-80E93582C1B6": "MACOS-CORPORATE-MAC-BASELINE-L1-LAB-v1"
+    "F710001F-81BB-4097-A7A9-80E93582C1B6": {
+      "errors": [],
+      "policyName": "MACOS-CORPORATE-MAC-BASELINE-L1-LAB-v1",
+      "policyUuid": "F710001F-81BB-4097-A7A9-80E93582C1B6",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "F710001F-81BB-4097-A7A9-80E93582C1B6"
+  ]
 }

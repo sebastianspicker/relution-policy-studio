@@ -2,7 +2,6 @@ import {useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import type {
   AssuranceApplicabilityContext,
   AssuranceCatalogBundle,
-  AssuranceCatalogLoadResult,
   AssuranceSelection,
   AssuranceSnapshotIndex,
 } from 'rexp-studio/browser';
@@ -12,6 +11,7 @@ import {RecommendationDetail} from './AssuranceDetail';
 import {presetRows} from './assurance-model';
 import {Alert, Field} from './ui';
 import {download, request} from './api';
+import {loadAssurance} from './assurance-load';
 import './assurance.css';
 import './review-changes.css';
 
@@ -36,6 +36,7 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
     }
   });
   const [query, setQuery] = useState('');
+  const [otherPlatforms, setOtherPlatforms] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [retry, setRetry] = useState(0);
@@ -70,6 +71,12 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
     }
   }, []);
 
+  // With one policy there is nothing to choose.
+  const onlyPolicy = c.selection === undefined && c.state.workspace.policies.length === 1;
+  useEffect(() => {
+    if (onlyPolicy) c.setSelection({policyIndex: 0, versionIndex: 0});
+  }, [onlyPolicy]);
+
   useEffect(() => {
     const loadKey = JSON.stringify([snapshot, retry]);
     if (loadedCatalogKey.current === loadKey) return;
@@ -78,15 +85,9 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
     setLoading(true);
     setError('');
     setBundle(undefined);
-    void Promise.all([
-      request<AssuranceCatalogLoadResult>(
-        '/api/assurance/catalog' + (snapshot ? '?snapshotDigest=' + encodeURIComponent(snapshot) : ''),
-      ),
-      request<AssuranceSnapshotIndex>('/api/assurance/snapshots'),
-    ])
-      .then(([catalog, index]) => {
+    void loadAssurance(snapshot)
+      .then(({catalog, snapshots: index}) => {
         if (!active) return;
-        if (catalog.status !== 'available') throw new Error(catalog.error);
         loadedCatalogKey.current = loadKey;
         setBundle(catalog);
         setSnapshots(index);
@@ -107,6 +108,7 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
       active = false;
     };
   }, [snapshot, retry]);
+  const targetPlatform = String(c.policy?.document.platform ?? '');
   const recommendation = bundle?.catalog.recommendations.find(row => choice === 'recommendation:' + row.id);
   const preset = bundle?.presets.presets.find(row => choice === 'preset:' + row.id);
   const selection: AssuranceSelection | undefined = recommendation?.selectable
@@ -223,6 +225,10 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
                 .filter(
                   row =>
                     row.selectable &&
+                    (otherPlatforms ||
+                      !targetPlatform ||
+                      row.platform === targetPlatform ||
+                      choice === 'recommendation:' + row.id) &&
                     (!query ||
                       (row.title + ' ' + row.id).toLowerCase().includes(query.toLowerCase()) ||
                       choice === 'recommendation:' + row.id),
@@ -249,6 +255,16 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
             </optgroup>
           </select>
         </Field>
+        {targetPlatform && (
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={otherPlatforms}
+              onChange={event => setOtherPlatforms(event.target.checked)}
+            />
+            Show recommendations for other platforms than {targetPlatform}
+          </label>
+        )}
       </details>
       <details open={!c.policy && c.state.workspace.policies.length > 0}>
         <summary>Source snapshot &amp; target</summary>

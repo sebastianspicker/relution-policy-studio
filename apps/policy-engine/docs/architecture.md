@@ -85,7 +85,7 @@ independent of the workbench.
 | `src/archive/` | `.rexp` and ZIP format handling, cryptography, and verification |
 | `src/workspace/` | Lossless workspace document model, validation, and policy mutations |
 | `src/workspace-state/` | Durable workspace plus editor-sidecar unit of work |
-| `src/assurance/` | Recommendations, baselines, templates, compliance, and audits |
+| `src/assurance/` | Recommendations, baselines, templates, compliance, audits, and the policy wizard (see [WIZARD.md](WIZARD.md)) |
 | `src/apple/` | Apple schema, compatibility, profile, and plist behavior |
 | `src/editor/` | Loopback HTTP runtime, authority, routes, and HTTP-facing integration adapters |
 | `src/integrations/` | Relution and Zammad protocol clients, the planner stdio client, and durable operation behavior |
@@ -177,7 +177,7 @@ mutator's input once, and reload the canonical published state before returning.
 
 Archive output is deliberately outside that transaction because it may be on a
 different filesystem. Building captures one locked workspace-and-sidecar pair
-into a private packing source, validates and stages that exact source, then
+into a frozen copy in memory, validates and stages that exact copy, then
 publishes the archive atomically with the captured sidecar as its associated
 response. A concurrent live-workspace mutation cannot change that build. The
 build never republishes source state, and a crash cannot be described as atomic
@@ -187,7 +187,8 @@ verification of the written staging file remains mandatory before publication.
 
 Forced archive extraction has its own private phase journal. It recovers an
 interrupted destination replacement before the next extraction and retains the
-prior directory until the new directory and parent entry are durable.
+prior directory until the new directory and parent entry are durable. Over an
+editor workspace it holds the workspace lock, so no editor can save meanwhile.
 
 Relution remains read-only. Zammad ticket creation is the only supported remote
 write and remains a separate idempotent operation aggregate with durable
@@ -213,8 +214,9 @@ and imports between sibling feature packages.
 
 `pnpm check:architecture -- --self-test` exercises the editor-persistence and
 frontend isolation rules against allowed and forbidden imports.
-`pnpm verify:ci` combines the architecture check with type checking, builds, bundle budgets, Node contract tests, Ruff, and Python pipeline
-tests. Dead-code analysis (`knip`) runs from the monorepo root in workspace
+`pnpm verify:ci` combines the architecture check with type checking, builds,
+bundle budgets, the question catalogue check and Ruff. It runs no tests; see
+`pnpm test` in the repository root. Dead-code analysis (`knip`) runs from the monorepo root in workspace
 mode together with the workbench.
 
 The active safety and structural rationale is recorded in

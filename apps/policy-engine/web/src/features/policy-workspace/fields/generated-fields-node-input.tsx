@@ -8,14 +8,14 @@ import { buildFieldTree, type FieldTreeNode } from "./generated-fields-tree.js";
 const scalarArrayItemKinds = new Set(["string", "integer", "number"]);
 
 export function GeneratedFieldInput(props: FieldControlProps & {
-  renderRowField: (node: FieldTreeNode, row: JsonRecord, rowIndex: number, onChange: (nextRow: JsonRecord) => void) => JSX.Element | null;
+  renderRowField: (node: FieldTreeNode, row: JsonRecord, onChange: (nextRow: JsonRecord) => void) => JSX.Element | null;
 }): JSX.Element {
   if (props.field.kind === "array" && props.field.itemKind === "object" && (props.field.itemFields?.length ?? 0) > 0) {
     return (
       <ObjectListFieldInput
         {...props}
         itemTree={buildFieldTree(props.field.itemFields ?? [])}
-        renderRowField={(node, row, rowIndex) => props.renderRowField(node, row, rowIndex, (nextRow) => replaceRow(props.value, rowIndex, nextRow, props.onChange))}
+        renderRowField={(node, row, rowIndex) => props.renderRowField(node, row, (nextRow) => replaceRow(props.value, rowIndex, nextRow, props.onChange))}
       />
     );
   }

@@ -8,16 +8,15 @@ import { runExclusiveWorkspaceMutation, type WorkspaceMutationInput } from "../.
 import { mergeWorkspaceServerUpdate, type WorkspaceServerUpdate } from "../../shared/editor-workspace-response.js";
 import { clearWorkspaceHistory } from "../../shared/workspace-history.js";
 
-export function createAddConfigurationAction(input: WorkspaceMutationInput): () => Promise<void> {
-  return async (): Promise<void> => {
+export function createAddConfigurationAction(input: WorkspaceMutationInput): (type: string) => Promise<void> {
+  return async (type): Promise<void> => {
     const selection = input.selection;
-    if (selection === undefined || input.selectedType.length === 0) return;
+    if (selection === undefined || type.length === 0) return;
     await runExclusiveWorkspaceMutation(input, async (request) => {
       const saved = await input.ensureSavedWorkspace(request);
-      if (saved === undefined) return;
       const policyPath = saved.workspace.policies[selection.policyIndex]?.path;
       if (policyPath === undefined) return;
-      const addSelection = parseAddSelection(input.selectedType);
+      const addSelection = parseAddSelection(type);
       const response = await postAddConfiguration(addSelection, policyPath, selection.versionIndex, saved.revision);
       const updated = await readJsonResponse<WorkspaceServerUpdate>(response);
       if (!response.ok) {
@@ -28,7 +27,6 @@ export function createAddConfigurationAction(input: WorkspaceMutationInput): () 
       input.setState((current) => mergeWorkspaceServerUpdate(current, updated));
       input.setIsDirty(false);
       clearWorkspaceHistory(input.historyInput);
-      input.setHasFreshBuild(false);
       const count = configurationCount(updated.workspace, selection.policyIndex, selection.versionIndex);
       input.setSelection({ policyIndex: selection.policyIndex, versionIndex: selection.versionIndex, configurationIndex: count - 1 });
       input.setSelectedType("");

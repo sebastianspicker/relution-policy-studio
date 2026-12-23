@@ -16,7 +16,7 @@ function normalizeAppleSchemaField(value: unknown): AppleSchemaField | undefined
     kind,
     required: definition.presence === "required",
     description: stringValue(definition.content) ?? "",
-    defaultValue: definition.default ?? appleSchemaFieldDefault(kind),
+    defaultValue: definition.default ?? appleSchemaFieldDefault(kind, stringValue(definition.type)),
     enumValues: appleSchemaStringArray(definition.rangelist),
     variableSafe: isAppleSchemaVariableSafe(kind),
   };

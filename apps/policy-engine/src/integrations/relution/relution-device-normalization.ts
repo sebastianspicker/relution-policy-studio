@@ -8,7 +8,7 @@ export function normalizeRelutionDeviceSummary(value: unknown): RelutionDeviceSu
   const platform = firstString(raw, ["platform", "osPlatform"]);
   const status = firstString(raw, ["status", "complianceStatus"]);
   const policyStatus = firstString(raw, ["policyStatus", "policyState"]);
-  const lastConnectionDate = firstString(raw, ["lastConnectionDate", "lastSeen", "lastContact"]);
+  const lastConnectionDate = firstDate(raw, ["lastConnectionDate", "lastSeen", "lastContact"]);
   const ownership = firstString(raw, ["ownership", "ownerShip"]);
   const serialNumber = firstString(raw, ["serialNumber", "serial", "imei", "udid"]);
   const userName = firstString(raw, ["userName", "username", "ownerName"]);
@@ -43,6 +43,20 @@ function firstString(record: Record<string, unknown>, keys: string[], trim = fal
     if (typeof value !== "string") continue;
     const candidate = trim ? value.trim() : value;
     if (candidate.length > 0) return candidate;
+  }
+  return undefined;
+}
+
+/** A date as text. Epoch numbers become ISO dates; below 1e11 they can only be seconds. Unreadable text stays as it is. */
+function firstDate(record: Record<string, unknown>, keys: string[]): string | undefined {
+  for (const key of keys) {
+    const value = record[key];
+    const epoch = typeof value === "string" && /^\d{9,}$/u.test(value.trim()) ? Number(value) : value;
+    if (typeof epoch === "number" && Number.isFinite(epoch)) {
+      const date = new Date(Math.abs(epoch) < 1e11 ? epoch * 1000 : epoch);
+      if (Number.isFinite(date.getTime())) return date.toISOString();
+    }
+    if (typeof value === "string" && value.length > 0) return value;
   }
   return undefined;
 }

@@ -21,10 +21,10 @@ export function decryptHashMap(entries: ZipEntry[], password: string): Record<st
   return parsed;
 }
 
-export function validateArchiveJson(entries: ZipEntry[], password?: string): void {
+/** Checks the two readable documents; policies are checked where they are decrypted. */
+export function validateArchiveJson(entries: ZipEntry[]): void {
   parseJson(getRequiredEntry(entries, METADATA_JSON).data, METADATA_JSON);
   parseJson(getRequiredEntry(entries, REPORT_JSON).data, REPORT_JSON);
-  if (password !== undefined) for (const entry of policyEntries(entries)) parseJson(decryptRelutionPayload(entry.data, password), entry.name);
 }
 
 function isStringRecord(value: unknown): value is Record<string, string> {

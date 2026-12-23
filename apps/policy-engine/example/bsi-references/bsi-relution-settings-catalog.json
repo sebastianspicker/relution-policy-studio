@@ -81,7 +81,7 @@
       "details": {
         "type": "WINDOWS_LOCAL_DEVICE_SECURITY",
         "enabled": true,
-        "inactivityTimeUntilScreenSaver": 900,
+        "inactivityTimeUntilScreenSaver": 15,
         "userInformationOnLockScreenConfiguration": "NO_USER_INFORMATION"
       },
       "derivedFromRecommendationIds": [

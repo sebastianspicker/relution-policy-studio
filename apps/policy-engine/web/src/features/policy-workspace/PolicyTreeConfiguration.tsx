@@ -2,6 +2,7 @@
 import type { JSX } from "react";
 import { findAppleCompatSettingForDetails } from "../../../../src/browser/apple.js";
 import type { ConfigurationTemplate } from "../../../../src/browser/workspace.js";
+import { getPath } from "../../shared/editor-object-path.js";
 import { asRecord } from "../../shared/editor-record-utils.js";
 import type { Selection } from "../../shared/editor-contracts.js";
 
@@ -114,7 +115,7 @@ function configurationControlCount(
   if (template === undefined || template.fields.length === 0) return undefined;
   const total = template.fields.length;
   const configured = template.fields.filter((field) => {
-    const value = details?.[field.path];
+    const value = getPath(details ?? {}, field.path);
     return value !== undefined && value !== null && value !== "";
   }).length;
   return { configured, total };

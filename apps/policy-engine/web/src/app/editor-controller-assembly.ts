@@ -1,4 +1,5 @@
 /** Assembles action dependencies and projects ready editor controller state without invoking hooks. */
+import { isBuildCurrent } from "../shared/key-validation.js";
 import type { AppState, EditorController } from "../shared/editor-contracts.js";
 import type { EditorComplianceState } from "../features/assurance/useEditorComplianceState.js";
 import type { EditorControllerActions, UseEditorControllerActionsInput } from "../shared/editor-controller-action-contracts.js";
@@ -47,10 +48,10 @@ export function createEditorControllerActionInput(
       setStatus: workspace.setStatus,
       setLastActionResult: workspace.setLastActionResult,
       setIsDirty: workspace.setIsDirty,
-      setHasFreshBuild: workspace.setHasFreshBuild,
       setRulesetReport: workspace.setRulesetReport,
       setInspectorTab: workspace.setInspectorTab,
       setIsBuildLoading: workspace.setIsBuildLoading,
+      setIsSaving: workspace.setIsSaving,
     },
     history: {
       undoStack: workspace.undoStack,
@@ -105,7 +106,8 @@ export function projectReadyEditorController(
     lastActionResult: workspace.lastActionResult,
     isDirty: workspace.isDirty,
     isBuildLoading: workspace.isBuildLoading,
-    hasFreshBuild: workspace.hasFreshBuild,
+    isSaving: workspace.isSaving,
+    hasCurrentBuild: isBuildCurrent(currentState, workspace.isDirty),
     canUndo: workspace.undoStack.length > 0,
     canRedo: workspace.redoStack.length > 0,
     rulesetReport: workspace.rulesetReport,

@@ -3,15 +3,16 @@
  "generatedBy": "tools/build_question_catalog.py",
  "serverRelease": "27.0.4",
  "digests": {
+  "data/relution-27.0.4/template-bundle.json": "71752572b1ad6074873462cb741382737e0b2560630f0257876e50719833e985",
   "example/bsi-references/bsi-grundschutz-plusplus-relution-coverage.json": "86d97758e6e85c2d160f22918c5297b9772c5b58a35e251f8b306e0304d9462d",
-  "example/cis-references/cis-recommendations.json": "380cc87d52aae7de02e29a2e1422f08137dbc5d478c6347ba24ebe2866661e33",
-  "example/recommendation-coverage/assurance-catalog.json": "64109357c271716e437ead21a0e06e60549806d8c97f08e085779ad510e996f3",
-  "example/recommendation-coverage/assurance-presets.json": "ab93c8cca6cc26dd96190f47cf3d2625e43af961ed2a549ea4ec9bd3efb4fa77",
+  "example/cis-references/cis-recommendations.json": "8ace92acc18d2287e23385bcb913bbc6688ddc9ee63336cb9811ee7d65dbb389",
+  "example/recommendation-coverage/assurance-catalog.json": "c48aa033c42e1d68460e4567196870edda6ae1f49c6b14dee689e59c067da000",
+  "example/recommendation-coverage/assurance-presets.json": "7a9bae5aef912d44b2ddda04558061fa404f5761ef0032e56a1b1c7294b32db2",
   "example/recommendation-coverage/question-overrides/android.json": "18bdea20efafc65e621596d90035f35c884417ef27164bbc2aedf064a749aa3a",
-  "example/recommendation-coverage/question-overrides/gspp.json": "989f471834a6d1f158298d82bf60a8c6046f404d465d97f8283d352969174316",
-  "example/recommendation-coverage/question-overrides/ipados.json": "bd79b619ae631e38a0635568e3523b88e86a437ca63cd78b8daa01838dcd39b1",
+  "example/recommendation-coverage/question-overrides/gspp.json": "7caecdeb047a3e0721023fcb49a5e315453a0fe28e26e2eef7c2207d4199b8cc",
+  "example/recommendation-coverage/question-overrides/ipados.json": "2ad67994dff1d3ddbe2a7e572179e757ec69798eda09a743148705f81f6e31ac",
   "example/recommendation-coverage/question-overrides/macos.json": "86b27eacade51ec576e8b17e880dc8c3b8085bfad90dd1c653134937736f043c",
-  "example/recommendation-coverage/question-overrides/windows.json": "94b705bcb57da75765618f4c9923b5c0e9c76056a1b510aeaa908eef94b7ef2a"
+  "example/recommendation-coverage/question-overrides/windows.json": "351a1a90cb149635d769945709f7361094ee48c9eded2f7075ed656f2772e9ca"
  },
  "catalogues": [
   {
@@ -2046,7 +2047,7 @@
     "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-5",
     "cis:cis-google-android-1-6-0-1-10",
     "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-77-2-1#part",
-    "gspp:6bb8fed8-6745-4b58-81cb-ddff66da28d9#part",
+    "gspp:6bb8fed8-6745-4b58-81cb-ddff66da28d9",
     "gspp:7356791e-0f8c-4f3a-82f9-37f55a2d66b2#part",
     "vendor:android-002-blockinstallationfromunknownsourcesbydefault",
     "vendor:macos-006-keepgatekeeperassessmentenabled#part",
@@ -8543,7 +8544,7 @@
    "asks": "Cloud storage and sync services are restricted",
    "why": "Company files copied to private storage leave your control.",
    "effect": {
-    "comply": "Cloud document sync and extra accounts are blocked.",
+    "comply": "iPad and Mac do not sync documents to iCloud; on Android nobody can add an account. No Windows setting is mapped yet.",
     "deviate": "People can sync files to online storage."
    },
    "sourceText": "Architektur für Externe Netzanschlüsse SOLLTE Speicherdienste einschränken.",
@@ -8575,14 +8576,6 @@
        "values": {
         "modifyAccountsDisabled": true
        }
-      },
-      {
-       "platform": "WINDOWS",
-       "family": "relution-native",
-       "target": "WINDOWS_RESTRICTION",
-       "values": {
-        "allowSyncMySettings": false
-       }
       }
      ]
     },
@@ -8601,9 +8594,6 @@
     "bsi:ios-sys-3-2-1-a6#part",
     "bsi:ios-sys-3-2-3-a2#part",
     "bsi:macos-sys-2-1-a42#part",
-    "bsi:windows-sys-2-1-a42#part",
-    "bsi:windows-sys-2-2-3-a4#part",
-    "bsi:windows-sys-2-2-3-a6#part",
     "cis:cis-apple-ios-17-ipados-17-intune-1-0-0-3-3-10",
     "cis:cis-apple-ipados-18-2-0-0-3-2-1-5",
     "cis:cis-apple-ipados-26-1-0-0-3-2-1-5",
@@ -8630,15 +8620,6 @@
      "path": "/modifyAccountsDisabled",
      "operator": "equals",
      "value": true,
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/allowSyncMySettings",
-     "operator": "equals",
-     "value": false,
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -19754,7 +19735,7 @@
    "asks": "Removable media are blocked or read-only",
    "why": "Drives and cards carry malware and take data away.",
    "effect": {
-    "comply": "External storage is blocked or read-only.",
+    "comply": "Macs open external storage read-only and Android blocks it. On Windows nothing starts by itself from a drive; the drive stays usable.",
     "deviate": "Removable media can be used freely."
    },
    "sourceText": "Konfiguration für IT-Systeme SOLLTE das automatische Einbinden von Wechselmedien einschränken.",
@@ -24448,7 +24429,7 @@
    "asks": "Apps install only from trusted sources",
    "why": "Apps from unknown sources bypass your checks.",
    "effect": {
-    "comply": "Sideloading and untrusted sources are blocked.",
+    "comply": "On iPad, Mac and Android, apps from untrusted sources cannot be installed. No Windows setting is mapped yet.",
     "deviate": "People can install from other sources."
    },
    "sourceText": "Konfiguration für IT-Systeme SOLLTE die Installation von Anwendungen einschränken.",
@@ -24483,17 +24464,6 @@
        "values": {
         "untrustedAppsPolicy": "DISALLOW_INSTALL"
        }
-      },
-      {
-       "platform": "WINDOWS",
-       "family": "relution-native",
-       "target": "WINDOWS_CUSTOM_CSP",
-       "values": {
-        "name": "ApplicationManagement MSIAlwaysInstallWithElevatedPrivileges",
-        "wrapInAtomic": true,
-        "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-        "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n  </Item>\n</Delete>"
-       }
       }
      ]
     },
@@ -24514,8 +24484,7 @@
     "cis:cis-apple-ipados-26-1-0-0-3-2-1-14#part",
     "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-5",
     "cis:cis-google-android-1-6-0-1-10",
-    "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-82-2",
-    "gspp:02df7412-74de-45a2-abfd-aa8cf94ff93d#part",
+    "gspp:02df7412-74de-45a2-abfd-aa8cf94ff93d",
     "gspp:7356791e-0f8c-4f3a-82f9-37f55a2d66b2#part",
     "vendor:android-002-blockinstallationfromunknownsourcesbydefault",
     "vendor:macos-006-keepgatekeeperassessmentenabled#part",
@@ -24578,42 +24547,6 @@
      "path": "/untrustedAppsPolicy",
      "operator": "equals",
      "value": "DISALLOW_INSTALL",
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/name",
-     "operator": "equals",
-     "value": "ApplicationManagement MSIAlwaysInstallWithElevatedPrivileges",
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/wrapInAtomic",
-     "operator": "equals",
-     "value": true,
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/installSyncML",
-     "operator": "equals",
-     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/deleteSyncML",
-     "operator": "equals",
-     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n  </Item>\n</Delete>",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -31438,6 +31371,8 @@
    },
    "sameAs": [
     "bsi:macos-sys-2-1-a8#part",
+    "cis:cis-apple-macos-15-sequoia-2-0-0-2-6-6#part",
+    "cis:cis-apple-macos-26-tahoe-1-0-0-2-6-6#part",
     "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-6#part",
     "gspp:e760f62d-1c68-4665-b07b-5b2846550d59",
     "vendor:macos-001-enablefilevaultonmanagedmacs"
@@ -35301,7 +35236,7 @@
        "family": "relution-native",
        "target": "WINDOWS_UPDATE",
        "values": {
-        "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+        "autoUpdateType": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME"
        }
       }
      ]
@@ -35357,7 +35292,7 @@
     {
      "path": "/autoUpdateType",
      "operator": "equals",
-     "value": "AUTO_INSTALL_AND_RESTART",
+     "value": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -39152,7 +39087,8 @@
     "path": "/minLength",
     "valueType": "integer",
     "minimum": 15,
-    "defaultValue": 15
+    "defaultValue": 15,
+    "maximum": 25
    }
   },
   {
@@ -40163,7 +40099,7 @@
        "family": "relution-native",
        "target": "WINDOWS_UPDATE",
        "values": {
-        "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+        "autoUpdateType": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME"
        }
       }
      ]
@@ -40219,7 +40155,7 @@
     {
      "path": "/autoUpdateType",
      "operator": "equals",
-     "value": "AUTO_INSTALL_AND_RESTART",
+     "value": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -43295,7 +43231,8 @@
     "path": "/maxFailedAttempts",
     "valueType": "integer",
     "maximum": 5,
-    "defaultValue": 5
+    "defaultValue": 5,
+    "minimum": 2
    }
   },
   {
@@ -51317,6 +51254,8 @@
    "sameAs": [
     "bsi:macos-sys-2-1-a8#part",
     "bsi:windows-sys-2-1-a8#part",
+    "cis:cis-apple-macos-15-sequoia-2-0-0-2-6-6#part",
+    "cis:cis-apple-macos-26-tahoe-1-0-0-2-6-6#part",
     "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-6#part",
     "gspp:89f6db4b-b55b-4218-aad6-6f5c33a49ee6",
     "vendor:macos-001-enablefilevaultonmanagedmacs"
@@ -61724,11 +61663,11 @@
     },
     {
      "path": "/maxGracePeriodMinutes",
-     "operator": "equals",
+     "operator": "atMost",
      "value": 0,
      "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
+      "comparison": "ordered",
+      "strongerDirection": "lower"
      }
     },
     {
@@ -61751,11 +61690,11 @@
     },
     {
      "path": "/pinHistory",
-     "operator": "equals",
+     "operator": "atLeast",
      "value": 5,
      "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
+      "comparison": "ordered",
+      "strongerDirection": "higher"
      }
     },
     {
@@ -68904,7 +68843,7 @@
    ],
    "strength": "should",
    "kind": "setting",
-   "askIn": "quick",
+   "askIn": "detailed",
    "question": "Do these devices meet windows-sys-2-1-a3 \"Aktivieren von Autoupdate-Mechanismen\"?",
    "asks": "Aktivieren von Autoupdate-Mechanismen",
    "why": "Conservative BSI Basis default: enable Windows Update with automatic install and daily checks.",
@@ -69034,7 +68973,7 @@
     "digest": "263dc4fc502244ff9071ac71ede381f354102930b1a07701593949a2814bc9dc",
     "version": "2025-03-11"
    },
-   "linkState": "contradict"
+   "linkState": "agree"
   },
   {
    "item": "bsi:windows-sys-2-1-a30",
@@ -69689,7 +69628,6 @@
    "sameAs": [
     "bsi:windows-sys-2-2-3-a4",
     "bsi:windows-sys-2-2-3-a6",
-    "gspp:205d7828-80e7-4f02-963c-582a8a38eb4d#part",
     "gspp:35875b35-0c23-473e-b1d6-1741c315dc88#part"
    ],
    "needs": [],
@@ -70149,7 +70087,8 @@
     "path": "/signatureUpdateInterval",
     "valueType": "integer",
     "maximum": 4,
-    "defaultValue": 4
+    "defaultValue": 4,
+    "minimum": 1
    }
   },
   {
@@ -71427,7 +71366,6 @@
    "sameAs": [
     "bsi:windows-sys-2-1-a42",
     "bsi:windows-sys-2-2-3-a6",
-    "gspp:205d7828-80e7-4f02-963c-582a8a38eb4d#part",
     "gspp:35875b35-0c23-473e-b1d6-1741c315dc88#part"
    ],
    "needs": [],
@@ -71702,7 +71640,8 @@
     "path": "/signatureUpdateInterval",
     "valueType": "integer",
     "maximum": 4,
-    "defaultValue": 4
+    "defaultValue": 4,
+    "minimum": 1
    }
   },
   {
@@ -71759,7 +71698,6 @@
    "sameAs": [
     "bsi:windows-sys-2-1-a42",
     "bsi:windows-sys-2-2-3-a4",
-    "gspp:205d7828-80e7-4f02-963c-582a8a38eb4d#part",
     "gspp:35875b35-0c23-473e-b1d6-1741c315dc88#part"
    ],
    "needs": [],
@@ -73798,7 +73736,8 @@
     "path": "/minLength",
     "valueType": "integer",
     "minimum": 6,
-    "defaultValue": 6
+    "defaultValue": 6,
+    "maximum": 25
    }
   },
   {
@@ -73928,7 +73867,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -76888,7 +76828,8 @@
     "path": "/minLength",
     "valueType": "integer",
     "minimum": 6,
-    "defaultValue": 6
+    "defaultValue": 6,
+    "maximum": 25
    }
   },
   {
@@ -77022,7 +76963,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -78892,7 +78834,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -81892,7 +81835,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -84114,7 +84058,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -87114,7 +87059,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -89445,7 +89391,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -92611,7 +92558,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -94942,7 +94890,8 @@
     "path": "/maxInactivity",
     "valueType": "integer",
     "maximum": 2,
-    "defaultValue": 2
+    "defaultValue": 2,
+    "minimum": 1
    }
   },
   {
@@ -96512,7 +96461,7 @@
        "family": "relution-native",
        "target": "IOS_RESTRICTION",
        "values": {
-        "allowUSBRestrictedMode": false
+        "allowUSBRestrictedMode": true
        }
       }
      ]
@@ -96540,7 +96489,7 @@
     {
      "path": "/allowUSBRestrictedMode",
      "operator": "equals",
-     "value": false,
+     "value": true,
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -98316,7 +98265,8 @@
     "path": "/minLength",
     "valueType": "integer",
     "minimum": 6,
-    "defaultValue": 6
+    "defaultValue": 6,
+    "maximum": 25
    }
   },
   {
@@ -98461,7 +98411,7 @@
     "digest": "eeb43d64d90cbea35880564e9b6f4ff8fa662e2d61df6f718dd6ff7bc455e78c",
     "version": "1.0.0"
    },
-   "linkState": "agree"
+   "linkState": "differ"
   },
   {
    "item": "cis:cis-apple-ipados-26-1-0-0-3-4-6",
@@ -98533,7 +98483,8 @@
     "path": "/maxFailedAttempts",
     "valueType": "integer",
     "maximum": 6,
-    "defaultValue": 6
+    "defaultValue": 6,
+    "minimum": 2
    }
   },
   {
@@ -100449,7 +100400,8 @@
     "path": "/idleTime",
     "valueType": "integer",
     "maximum": 900,
-    "defaultValue": 900
+    "defaultValue": 900,
+    "minimum": 1
    }
   },
   {
@@ -103102,7 +103054,10 @@
        "family": "relution-native",
        "target": "MACOS_FILE_VAULT",
        "values": {
-        "enabled": true
+        "enabled": true,
+        "fdeFileVault": {
+         "enable": "ON"
+        }
        }
       }
      ]
@@ -103119,7 +103074,10 @@
     "high": "comply"
    },
    "sameAs": [
-    "bsi:macos-sys-2-1-a8#part"
+    "bsi:macos-sys-2-1-a8#part",
+    "gspp:89f6db4b-b55b-4218-aad6-6f5c33a49ee6#part",
+    "gspp:e760f62d-1c68-4665-b07b-5b2846550d59#part",
+    "vendor:macos-001-enablefilevaultonmanagedmacs#part"
    ],
    "needs": [],
    "mapping": "exact",
@@ -103128,6 +103086,15 @@
      "path": "/enabled",
      "operator": "equals",
      "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/fdeFileVault/enable",
+     "operator": "equals",
+     "value": "ON",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -104575,7 +104542,8 @@
     "path": "/pinHistory",
     "valueType": "integer",
     "minimum": 24,
-    "defaultValue": 24
+    "defaultValue": 24,
+    "maximum": 50
    }
   },
   {
@@ -106503,7 +106471,8 @@
     "path": "/idleTime",
     "valueType": "integer",
     "maximum": 900,
-    "defaultValue": 900
+    "defaultValue": 900,
+    "minimum": 1
    }
   },
   {
@@ -109156,7 +109125,10 @@
        "family": "relution-native",
        "target": "MACOS_FILE_VAULT",
        "values": {
-        "enabled": true
+        "enabled": true,
+        "fdeFileVault": {
+         "enable": "ON"
+        }
        }
       }
      ]
@@ -109173,7 +109145,10 @@
     "high": "comply"
    },
    "sameAs": [
-    "bsi:macos-sys-2-1-a8#part"
+    "bsi:macos-sys-2-1-a8#part",
+    "gspp:89f6db4b-b55b-4218-aad6-6f5c33a49ee6#part",
+    "gspp:e760f62d-1c68-4665-b07b-5b2846550d59#part",
+    "vendor:macos-001-enablefilevaultonmanagedmacs#part"
    ],
    "needs": [],
    "mapping": "exact",
@@ -109182,6 +109157,15 @@
      "path": "/enabled",
      "operator": "equals",
      "value": true,
+     "strength": {
+      "comparison": "exact",
+      "strongerDirection": "not-defined"
+     }
+    },
+    {
+     "path": "/fdeFileVault/enable",
+     "operator": "equals",
+     "value": "ON",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -110629,7 +110613,8 @@
     "path": "/pinHistory",
     "valueType": "integer",
     "minimum": 24,
-    "defaultValue": 24
+    "defaultValue": 24,
+    "maximum": 50
    }
   },
   {
@@ -112438,7 +112423,8 @@
     "path": "/maxInactivityMinutes",
     "valueType": "integer",
     "maximum": 15,
-    "defaultValue": 15
+    "defaultValue": 15,
+    "minimum": 1
    }
   },
   {
@@ -112518,7 +112504,8 @@
     "path": "/askForPasswordDelay",
     "valueType": "integer",
     "maximum": 5,
-    "defaultValue": 5
+    "defaultValue": 5,
+    "minimum": 0
    }
   },
   {
@@ -117042,7 +117029,8 @@
     "path": "/maxFailedAttempts",
     "valueType": "integer",
     "maximum": 5,
-    "defaultValue": 5
+    "defaultValue": 5,
+    "minimum": 2
    }
   },
   {
@@ -117115,7 +117103,8 @@
     "path": "/minLength",
     "valueType": "integer",
     "minimum": 15,
-    "defaultValue": 15
+    "defaultValue": 15,
+    "maximum": 25
    }
   },
   {
@@ -117326,7 +117315,8 @@
     "path": "/minComplexChars",
     "valueType": "integer",
     "minimum": 1,
-    "defaultValue": 1
+    "defaultValue": 1,
+    "maximum": 4
    }
   },
   {
@@ -117449,7 +117439,8 @@
     "path": "/maxPINAgeInDays",
     "valueType": "integer",
     "maximum": 365,
-    "defaultValue": 365
+    "defaultValue": 365,
+    "minimum": 1
    }
   },
   {
@@ -117522,7 +117513,8 @@
     "path": "/pinHistory",
     "valueType": "integer",
     "minimum": 24,
-    "defaultValue": 24
+    "defaultValue": 24,
+    "maximum": 50
    }
   },
   {
@@ -119471,7 +119463,8 @@
     "path": "/screenTimeout",
     "valueType": "integer",
     "maximum": 120000,
-    "defaultValue": 120000
+    "defaultValue": 120000,
+    "minimum": 1
    }
   },
   {
@@ -122847,7 +122840,8 @@
     "path": "/signatureUpdateInterval",
     "valueType": "integer",
     "maximum": 4,
-    "defaultValue": 4
+    "defaultValue": 4,
+    "minimum": 1
    }
   },
   {
@@ -125395,7 +125389,8 @@
     "path": "/history",
     "valueType": "integer",
     "minimum": 24,
-    "defaultValue": 24
+    "defaultValue": 24,
+    "maximum": 24
    }
   },
   {
@@ -125465,7 +125460,8 @@
     "path": "/expiration",
     "valueType": "integer",
     "maximum": 365,
-    "defaultValue": 365
+    "defaultValue": 365,
+    "minimum": 1
    }
   },
   {
@@ -125535,7 +125531,8 @@
     "path": "/minPasswordAge",
     "valueType": "integer",
     "minimum": 1,
-    "defaultValue": 1
+    "defaultValue": 1,
+    "maximum": 41
    }
   },
   {
@@ -125605,7 +125602,8 @@
     "path": "/minLength",
     "valueType": "integer",
     "minimum": 14,
-    "defaultValue": 14
+    "defaultValue": 14,
+    "maximum": 16
    }
   },
   {
@@ -125894,7 +125892,8 @@
     "path": "/maxFailAttempts",
     "valueType": "integer",
     "maximum": 5,
-    "defaultValue": 5
+    "defaultValue": 5,
+    "minimum": 1
    }
   },
   {
@@ -138326,7 +138325,7 @@
    "benchmark": "cis-microsoft-windows-11-enterprise-5-1-1",
    "strength": "level-1",
    "kind": "setting",
-   "askIn": "normal",
+   "askIn": "detailed",
    "question": "Stop installers from running with elevated rights?",
    "asks": "Installers do not run with elevated privileges for everybody",
    "why": "This setting lets any standard user install with system rights.",
@@ -138362,9 +138361,7 @@
     "managed": "comply",
     "high": "comply"
    },
-   "sameAs": [
-    "gspp:6bb8fed8-6745-4b58-81cb-ddff66da28d9"
-   ],
+   "sameAs": [],
    "needs": [],
    "mapping": "verified",
    "draft": false,
@@ -138409,8 +138406,7 @@
       "strongerDirection": "not-defined"
      }
     }
-   ],
-   "linkState": "agree"
+   ]
   },
   {
    "item": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-82-3",
@@ -139679,7 +139675,7 @@
    "benchmark": "cis-microsoft-windows-11-enterprise-5-1-1",
    "strength": "level-1",
    "kind": "setting",
-   "askIn": "quick",
+   "askIn": "normal",
    "question": "Install Windows updates automatically?",
    "asks": "Windows updates install automatically",
    "why": "Unpatched Windows is the most common way in for attackers.",
@@ -139696,7 +139692,7 @@
        "family": "relution-native",
        "target": "WINDOWS_UPDATE",
        "values": {
-        "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+        "autoUpdateType": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME"
        }
       }
      ]
@@ -139728,14 +139724,14 @@
     {
      "path": "/autoUpdateType",
      "operator": "equals",
-     "value": "AUTO_INSTALL_AND_RESTART",
+     "value": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
      }
     }
    ],
-   "linkState": "contradict"
+   "linkState": "agree"
   },
   {
    "item": "cis:cis-microsoft-windows-11-enterprise-5-1-1-18-10-94-2-2",
@@ -155646,7 +155642,8 @@
     "path": "/inactivityTimeUntilScreenSaver",
     "valueType": "integer",
     "maximum": 15,
-    "defaultValue": 15
+    "defaultValue": 15,
+    "minimum": 1
    }
   },
   {
@@ -160654,7 +160651,8 @@
     "path": "/history",
     "valueType": "integer",
     "minimum": 24,
-    "defaultValue": 24
+    "defaultValue": 24,
+    "maximum": 24
    }
   },
   {
@@ -160806,7 +160804,8 @@
     "path": "/minLength",
     "valueType": "integer",
     "minimum": 14,
-    "defaultValue": 14
+    "defaultValue": 14,
+    "maximum": 16
    }
   },
   {
@@ -185410,6 +185409,8 @@
    },
    "sameAs": [
     "bsi:macos-sys-2-1-a8#part",
+    "cis:cis-apple-macos-15-sequoia-2-0-0-2-6-6#part",
+    "cis:cis-apple-macos-26-tahoe-1-0-0-2-6-6#part",
     "cis:cis-apple-macos-27-golden-gate-1-0-0-2-6-6#part",
     "gspp:89f6db4b-b55b-4218-aad6-6f5c33a49ee6",
     "gspp:e760f62d-1c68-4665-b07b-5b2846550d59"
@@ -185715,7 +185716,8 @@
     "path": "/fdeFileVault/deferForceAtUserLoginMaxBypassAttempts",
     "valueType": "integer",
     "maximum": 0,
-    "defaultValue": 0
+    "defaultValue": 0,
+    "minimum": -1
    }
   },
   {
@@ -186604,7 +186606,8 @@
     "path": "/minComplexChars",
     "valueType": "integer",
     "minimum": 1,
-    "defaultValue": 1
+    "defaultValue": 1,
+    "maximum": 4
    }
   },
   {

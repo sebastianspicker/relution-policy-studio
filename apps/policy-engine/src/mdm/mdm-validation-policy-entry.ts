@@ -15,21 +15,48 @@ export function validatePolicySources(
 ): void {
   const policyIds = new Set<string>();
   const generatedNames = new Set<string>();
-  for (const entry of policies) validatePolicyEntry(entry, templates, controlIds, validateSchema, policyIds, generatedNames, issues);
-  validateDependencies(policies, policyIds, issues);
-  validatePolicyComposition(policies, issues);
+  // A source that breaks the schema gets only its schema errors: the other checks rely on its fields.
+  const wellFormed = policies.filter((entry) => {
+    if (validateSchema(entry.source)) return true;
+    issues.push(...schemaIssues(entry.path, validateSchema.errors ?? []));
+    const id = (entry.source as Partial<MdmPolicySource> | null)?.policy_id;
+    if (typeof id === "string") policyIds.add(id);
+    return false;
+  });
+  for (const entry of wellFormed) validatePolicyEntry(entry, templates, controlIds, policyIds, generatedNames, issues);
+  validateDependencies(wellFormed, policyIds, issues);
+  validatePolicyComposition(wellFormed, issues);
+  reportUnprovenControls(wellFormed, issues);
+}
+
+/** A control is claimed when it is listed, and proven only when a setting of the policy or of its dependencies names it. */
+function reportUnprovenControls(policies: MdmPolicyEntry[], issues: MdmValidationIssue[]): void {
+  const byId = new Map(policies.map(({ source }) => [source.policy_id, source]));
+  const configured = (source: MdmPolicySource, seen: Set<string>): string[] => {
+    if (seen.has(source.policy_id)) return [];
+    seen.add(source.policy_id);
+    const inherited = source.dependencies.flatMap((id) => {
+      const dependency = byId.get(id);
+      return dependency === undefined ? [] : configured(dependency, seen);
+    });
+    return [...source.settings.flatMap((setting) => setting.control_ids), ...inherited];
+  };
+  for (const { path, source } of policies) {
+    const proven = new Set(configured(source, new Set()));
+    for (const control of source.controls) {
+      if (!proven.has(control)) issues.push(error(path, `lists ${control}, but no setting of this policy or its dependencies configures it`));
+    }
+  }
 }
 
 function validatePolicyEntry(
   { path, source }: MdmPolicyEntry,
   templates: Map<string, ConfigurationTemplate>,
   controlIds: Set<string>,
-  validateSchema: ValidateFunction,
   policyIds: Set<string>,
   generatedNames: Set<string>,
   issues: MdmValidationIssue[],
 ): void {
-  if (!validateSchema(source)) issues.push(...schemaIssues(path, validateSchema.errors ?? []));
   reportDuplicatePolicy(path, source.policy_id, policyIds, issues);
   validateControlReferences(path, source, controlIds, issues);
   validatePolicyLifecycle(path, source, issues);

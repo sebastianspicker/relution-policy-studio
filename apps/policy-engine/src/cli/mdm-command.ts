@@ -1,5 +1,6 @@
 /** Implements CLI commands for deterministic MDM artifact generation. */
 import { diffMdm, generateMdm, readGeneratedManifest } from "../mdm/mdm-generator.js";
+import type { MdmValidationIssue } from "../mdm/mdm-types.js";
 import { validateMdm, verifyMdmSources } from "../mdm/mdm-validation.js";
 
 interface MdmCliArgs { positionals: string[]; options: Record<string, string | boolean> }
@@ -38,7 +39,13 @@ export function runMdmCliCommand(args: MdmCliArgs): void {
 }
 
 function emit(value: unknown, json: boolean): void {
-  if (json) console.log(JSON.stringify(value, null, 2));
-  else if (typeof value === "object" && value !== null && "ok" in value) console.log(`MDM verdict: ${(value as { ok: boolean }).ok ? "PASS" : "FAIL"}`);
-  else console.log(JSON.stringify(value, null, 2));
+  if (json || typeof value !== "object" || value === null || !("ok" in value)) {
+    console.log(JSON.stringify(value, null, 2));
+    return;
+  }
+  const { ok, issues, ...rest } = value as { ok: boolean; issues?: readonly MdmValidationIssue[] };
+  for (const issue of issues ?? []) console.log(`${issue.severity} ${issue.path}: ${issue.message}`);
+  // The lists of `diff`: missing, changed, unexpected and outdated files.
+  for (const [reason, paths] of Object.entries(rest)) if (Array.isArray(paths)) for (const path of paths) console.log(`${reason} ${String(path)}`);
+  console.log(`MDM verdict: ${ok ? "PASS" : "FAIL"}`);
 }

@@ -1,15 +1,18 @@
 /** Renders Apple compatibility settings with their platform constraints and descriptions. */
 import type { JSX } from "react";
 import {
+  appleCompatHiddenContent,
   extractAppleCompatPayloadBodyJson,
+  extractAppleCompatValues,
+  hiddenContentMessage,
+  updateAppleCompatDetails,
   updateAppleCompatDetailsFromPayloadBodyJson,
+  type AppleCompatField,
+  type AppleCompatSetting,
 } from "../../../../../src/browser/apple.js";
-import { updateAppleCompatDetails } from "../../../../../src/browser/apple.js";
-import type { AppleCompatField, AppleCompatSetting } from "../../../../../src/browser/apple.js";
-import { extractAppleCompatValues } from "../../../../../src/browser/apple.js";
 import type { JsonRecord } from "../../../shared/editor-contracts.js";
 import { AppleCompatObjectListInput } from "./apple-compat-field-collections.js";
-import { AppleCompatScalarFieldInput } from "./apple-compat-field-scalar.js";
+import { appleCompatControl, AppleFieldControl, applyAppleEdit } from "./apple-field-control.js";
 import { InfoButton } from "./InfoButton.js";
 import { PayloadJsonEditor } from "./PayloadJsonEditor.js";
 
@@ -28,40 +31,14 @@ type AppleCompatFieldInputProps = {
 
 export function AppleCompatFields(props: AppleCompatFieldsProps): JSX.Element {
   const values = extractAppleCompatValues(props.details, props.setting);
-  const payloadJson = extractAppleCompatPayloadBodyJson(props.details, props.setting);
+  const hiddenContent = appleCompatHiddenContent(props.details, props.setting);
   const settingFacts = [
     `Apple payload type: ${props.setting.payloadType}`,
     `Jamf feature: ${props.setting.jamfFeature}`,
     `Platforms: ${props.setting.platforms.join(", ")}`,
     `Sources: ${props.setting.sourceUrls.join(", ")}`,
   ];
-
-  function reportError(error: unknown): void {
-    props.onError(error instanceof Error ? error.message : String(error));
-  }
-
-  function applyPayloadJson(payloadBodyJson: string): void {
-    try {
-      props.onChange(updateAppleCompatDetailsFromPayloadBodyJson(props.details, props.setting.id, payloadBodyJson));
-    } catch (error) {
-      reportError(error);
-    }
-  }
-
-  function changeField(field: AppleCompatField, value: unknown): void {
-    try {
-      const nextValues = { ...values };
-      if (value === undefined) {
-        delete nextValues[field.id];
-      } else {
-        nextValues[field.id] = value;
-      }
-      props.onChange(updateAppleCompatDetails(props.details, props.setting.id, nextValues));
-    } catch (error) {
-      reportError(error);
-    }
-  }
-
+  const change = (next: () => JsonRecord): boolean => applyAppleEdit(props, next);
   return (
     <div className="field-grid">
       <p className="warning">
@@ -69,14 +46,15 @@ export function AppleCompatFields(props: AppleCompatFieldsProps): JSX.Element {
         <InfoButton label={props.setting.label} description={props.setting.description} facts={settingFacts} />
       </p>
       <PayloadJsonEditor
-        draftKey={typeof props.details.uuid === "string" ? props.details.uuid : props.setting.id}
-        payloadJson={payloadJson}
+        payloadJson={extractAppleCompatPayloadBodyJson(props.details, props.setting)}
         onError={props.onError}
-        onApply={applyPayloadJson}
+        onApply={(payloadBodyJson) => change(() => updateAppleCompatDetailsFromPayloadBodyJson(props.details, props.setting.id, payloadBodyJson))}
       />
-      {props.setting.fields.filter((field) => field.id !== "payloadKeysJson").map((field) => (
-        <AppleCompatFieldInput key={field.id} field={field} value={values[field.id]} onChange={(value) => changeField(field, value)} />
-      ))}
+      {hiddenContent !== undefined
+        ? <p className="warning">{hiddenContentMessage(hiddenContent)}</p>
+        : props.setting.fields.filter((field) => field.id !== "payloadKeysJson").map((field) => (
+          <AppleCompatFieldInput key={field.id} field={field} value={values[field.id]} onChange={(value) => change(() => updateAppleCompatDetails(props.details, props.setting.id, { [field.id]: value }))} />
+        ))}
     </div>
   );
 }
@@ -85,5 +63,5 @@ function AppleCompatFieldInput(props: AppleCompatFieldInputProps): JSX.Element {
   if (props.field.kind === "object-list") {
     return <AppleCompatObjectListInput field={props.field} value={props.value} onChange={props.onChange} />;
   }
-  return <AppleCompatScalarFieldInput field={props.field} value={props.value} onChange={props.onChange} />;
+  return <AppleFieldControl field={appleCompatControl(props.field)} value={props.value} onChange={props.onChange} />;
 }

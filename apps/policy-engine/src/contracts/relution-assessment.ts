@@ -49,6 +49,7 @@ type RelutionAssessmentIssueId =
   | "policy-status-not-applied"
   | "missing-policy"
   | "policy-assignment-unknown"
+  | "last-connection-missing"
   | "inactive-warning"
   | "inactive-problem";
 
@@ -72,10 +73,21 @@ export interface RelutionAssessmentCompleteness {
   status: "complete" | "partial" | "unknown";
 }
 
+/** Which devices the query asked for. A search is only noted, because its text may name a person. */
+export interface RelutionAssessmentScope {
+  platforms?: string[];
+  statuses?: string[];
+  ownerships?: string[];
+  search?: true;
+  offset?: number;
+}
+
 export interface RelutionAssessmentReport {
   generatedAt: string;
   baseUrl: string;
   completeness: RelutionAssessmentCompleteness;
+  /** Present when the query was filtered; "complete" then means complete for these filters. */
+  scope?: RelutionAssessmentScope;
   summary: {
     totalDevices: number;
     compliant: number;

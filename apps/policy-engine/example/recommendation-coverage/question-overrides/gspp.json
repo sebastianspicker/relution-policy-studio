@@ -362,14 +362,6 @@
      "values": {
       "modifyAccountsDisabled": true
      }
-    },
-    {
-     "platform": "WINDOWS",
-     "family": "relution-native",
-     "target": "WINDOWS_RESTRICTION",
-     "values": {
-      "allowSyncMySettings": false
-     }
     }
    ],
    "mapping": "verified",
@@ -391,22 +383,13 @@
       "comparison": "exact",
       "strongerDirection": "not-defined"
      }
-    },
-    {
-     "path": "/allowSyncMySettings",
-     "operator": "equals",
-     "value": false,
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
     }
    ],
    "question": "Limit online storage and sync services?",
    "asks": "Cloud storage and sync services are restricted",
    "why": "Company files copied to private storage leave your control.",
    "effect": {
-    "comply": "Cloud document sync and extra accounts are blocked.",
+    "comply": "iPad and Mac do not sync documents to iCloud; on Android nobody can add an account. No Windows setting is mapped yet.",
     "deviate": "People can sync files to online storage."
    },
    "answers": [
@@ -1173,7 +1156,7 @@
    "asks": "Removable media are blocked or read-only",
    "why": "Drives and cards carry malware and take data away.",
    "effect": {
-    "comply": "External storage is blocked or read-only.",
+    "comply": "Macs open external storage read-only and Android blocks it. On Windows nothing starts by itself from a drive; the drive stays usable.",
     "deviate": "Removable media can be used freely."
    },
    "pin": "ba9f1e749e67043c0707e6f1adb048efb45c2fc068848ed4ff97f61508e11f3c"
@@ -1406,17 +1389,6 @@
      "values": {
       "untrustedAppsPolicy": "DISALLOW_INSTALL"
      }
-    },
-    {
-     "platform": "WINDOWS",
-     "family": "relution-native",
-     "target": "WINDOWS_CUSTOM_CSP",
-     "values": {
-      "name": "ApplicationManagement MSIAlwaysInstallWithElevatedPrivileges",
-      "wrapInAtomic": true,
-      "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-      "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n  </Item>\n</Delete>"
-     }
     }
    ],
    "mapping": "verified",
@@ -1474,49 +1446,13 @@
       "comparison": "exact",
       "strongerDirection": "not-defined"
      }
-    },
-    {
-     "path": "/name",
-     "operator": "equals",
-     "value": "ApplicationManagement MSIAlwaysInstallWithElevatedPrivileges",
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/wrapInAtomic",
-     "operator": "equals",
-     "value": true,
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/installSyncML",
-     "operator": "equals",
-     "value": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
-    },
-    {
-     "path": "/deleteSyncML",
-     "operator": "equals",
-     "value": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/MSIAlwaysInstallWithElevatedPrivileges</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-     "strength": {
-      "comparison": "exact",
-      "strongerDirection": "not-defined"
-     }
     }
    ],
    "question": "Limit where apps can be installed from?",
    "asks": "Apps install only from trusted sources",
    "why": "Apps from unknown sources bypass your checks.",
    "effect": {
-    "comply": "Sideloading and untrusted sources are blocked.",
+    "comply": "On iPad, Mac and Android, apps from untrusted sources cannot be installed. No Windows setting is mapped yet.",
     "deviate": "People can install from other sources."
    },
    "answers": [
@@ -2327,7 +2263,7 @@
      "family": "relution-native",
      "target": "WINDOWS_UPDATE",
      "values": {
-      "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+      "autoUpdateType": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME"
      }
     }
    ],
@@ -2354,7 +2290,7 @@
     {
      "path": "/autoUpdateType",
      "operator": "equals",
-     "value": "AUTO_INSTALL_AND_RESTART",
+     "value": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"
@@ -2742,7 +2678,7 @@
      "family": "relution-native",
      "target": "WINDOWS_UPDATE",
      "values": {
-      "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+      "autoUpdateType": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME"
      }
     }
    ],
@@ -2769,7 +2705,7 @@
     {
      "path": "/autoUpdateType",
      "operator": "equals",
-     "value": "AUTO_INSTALL_AND_RESTART",
+     "value": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME",
      "strength": {
       "comparison": "exact",
       "strongerDirection": "not-defined"

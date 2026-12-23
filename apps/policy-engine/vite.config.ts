@@ -46,12 +46,26 @@ function editorDependencyGraph(demo: boolean): Plugin {
   };
 }
 
+/**
+ * Loads deferred chunks directly. Vite's own helper would first preload their modules and styles; module preloading is
+ * off here and `cssCodeSplit: false` keeps every style in the one file of the page, so it would have nothing to do.
+ */
+function directChunkLoading(): Plugin {
+  const helper = "\0vite/preload-helper.js";
+  return {
+    name: "direct-chunk-loading",
+    enforce: "pre",
+    apply: "build",
+    load: (id) => (id === helper ? "export const __vitePreload = (load) => load();" : undefined),
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const demo = mode === "demo";
   return {
     root: "web",
     base: demo ? "/relution-policy-studio/" : "/",
-    plugins: [react({ jsxRuntime: "classic" }), editorDependencyGraph(demo)],
+    plugins: [directChunkLoading(), react({ jsxRuntime: "classic" }), editorDependencyGraph(demo)],
     oxc: {
       jsx: { runtime: "classic", pragma: "__cwElement", pragmaFrag: "__cwFragment" },
       jsxInject: 'import {createElement as __cwElement, Fragment as __cwFragment} from "react";',
@@ -61,9 +75,11 @@ export default defineConfig(({ mode }) => {
       emptyOutDir: true,
       // Native module loading is sufficient for the authenticated loopback application.
       modulePreload: false,
+      cssCodeSplit: false,
       minify: "terser",
       terserOptions: {
-        compress: { passes: 3, toplevel: true },
+        // Rewriting conditionals saves characters but repeats less, so gzip gets a larger file out of it.
+        compress: { passes: 3, toplevel: true, conditionals: false },
         mangle: { toplevel: true },
         format: { semicolons: false, quote_style: 1 },
       },

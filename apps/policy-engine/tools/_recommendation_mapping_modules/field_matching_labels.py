@@ -20,3 +20,13 @@ def is_exact_label_match(
     ):
         return True
     return False
+
+
+def label_names_other_scope(label: str, setting_name: str) -> bool:
+    """Return true when a label is about the device but the setting is not.
+
+    The tokenizer drops "device" as a filler word, which made the SMB setting "Require Encryption" equal to
+    BitLocker's "Require Device Encryption".
+    """
+
+    return "device" in label.lower() and "device" not in setting_name.lower()

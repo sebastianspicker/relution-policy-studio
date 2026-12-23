@@ -6,13 +6,12 @@ import sys
 from collections import Counter
 
 from .devices import DEVICE_KINDS
-from .inputs import ENGINE, OUTPUT, load_inputs
-from .links import add_value_parameters, detect_links, normalize_limits, set_ask_in
+from .inputs import ENGINE, OUTPUT, SERVER_RELEASE, load_inputs, schema_limits
+from .links import add_value_parameters, detect_links, limit_parameters, normalize_limits, set_ask_in
 from .overrides import apply_mapping_overrides, apply_overrides, check_bundles, check_records
 from .records import build_records
 from .selftest import self_test
 
-SERVER_RELEASE = "27.0.4"
 CATALOGUE_TITLES = {
     "gspp": "Grundschutz++", "itgs": "IT-Grundschutz checklists and change documents", "cis": "CIS Benchmarks", "vendor": "Vendor guidance",
 }
@@ -33,6 +32,7 @@ def build(data, digests):
     add_value_parameters(records)
     set_ask_in(records)
     by_id = apply_overrides(records, data["overrides"], problems)
+    limit_parameters(records, schema_limits(data["schema"]))
     bundles = sorted(data["overrides"].get("bundles", []), key=lambda b: b["id"])
     check_bundles(bundles, by_id, problems)
     check_records(records, problems)

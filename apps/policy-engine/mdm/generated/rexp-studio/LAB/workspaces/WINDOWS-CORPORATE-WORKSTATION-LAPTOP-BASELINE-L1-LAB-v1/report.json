@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "1AEC1DB3-C513-4572-A08E-FCC9DB360AD3": "WINDOWS-CORPORATE-WORKSTATION-LAPTOP-BASELINE-L1-LAB-v1"
+    "1AEC1DB3-C513-4572-A08E-FCC9DB360AD3": {
+      "errors": [],
+      "policyName": "WINDOWS-CORPORATE-WORKSTATION-LAPTOP-BASELINE-L1-LAB-v1",
+      "policyUuid": "1AEC1DB3-C513-4572-A08E-FCC9DB360AD3",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "1AEC1DB3-C513-4572-A08E-FCC9DB360AD3"
+  ]
 }

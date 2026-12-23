@@ -1,8 +1,9 @@
 import {useDeferredValue, useMemo, useState} from 'react';
-import {INSTITUTION_KIND, pickChoices} from 'rexp-studio/browser';
-import type {QuestionUnit, UnitResponse} from 'rexp-studio/browser';
+import {INSTITUTION_KIND} from 'rexp-studio/browser';
+import type {QuestionUnit} from 'rexp-studio/browser';
 import {Alert, Field, Stamp} from './ui';
 import {UnitPanel} from './WizardUnit';
+import {answerAsRecommended, itemCount, unansweredMembers} from './wizard-answers';
 import {
   answerLabel,
   catalogueTitle,
@@ -10,14 +11,13 @@ import {
   groupOf,
   hasDepartmentDifference,
   isDeviating,
-  linkStateOf,
   recommendedAnswer,
-  stricterValue,
   unitQuestion,
   unitRecords,
   type WizardContext,
   type WizardIndex,
 } from './wizard-model';
+import {hasUnsavedAnswer} from './unsaved-answers';
 
 const CHUNK = 150;
 const FILTERS = [
@@ -38,30 +38,19 @@ function searchText(index: WizardIndex, unit: QuestionUnit): string {
   return parts.join('\n').toLowerCase();
 }
 
-/** The recommended answer as a response; linked items whose sources differ without an order are left to the user. */
-function recommendedResponse(ctx: WizardContext, unit: QuestionUnit): UnitResponse | undefined {
-  const level = ctx.file.devices.protectionLevel;
-  const records = unitRecords(ctx.index, unit);
-  if (unit.type === 'bundle') {
-    const answer = recommendedAnswer(ctx, unit);
-    return answer === undefined ? undefined : {answer};
-  }
-  const first = records[0];
-  if (!first) return undefined;
-  if (unit.type === 'group') {
-    const state = linkStateOf(records);
-    if (state === 'contradict') {
-      const pick = pickChoices(ctx.catalog, ctx.file, unit)[0]?.pick;
-      return pick === undefined ? undefined : {pick};
-    }
-    if (state === 'differ') {
-      const value = stricterValue(records);
-      return value === undefined ? undefined : {value};
-    }
-  }
-  const answer = first.recommended[level];
-  const needsReason = first.answers.find(option => option.id === answer)?.needsReason === true;
-  return {answer, ...(needsReason ? {reason: `Recommended for protection level ${level}`} : {})};
+function UnitStamp({ctx, unit}: {ctx: WizardContext; unit: QuestionUnit}) {
+  const {file, index} = ctx;
+  if (unit.state === 'open') return <Stamp>{unit.asked ? 'Open' : 'Later'}</Stamp>;
+  if (unit.state === 'answered') return <Stamp tone="ok">Answered</Stamp>;
+  const current = currentAnswer(file, unit);
+  const answer = current?.answer ?? recommendedAnswer(ctx, unit);
+  const own = current?.by === 'user';
+  if (answer === undefined) return <Stamp>Default</Stamp>;
+  return (
+    <Stamp
+      tone={own ? 'ok' : undefined}
+    >{`${own ? 'Your answer' : 'Default'}: ${answerLabel(index, unit, answer)}`}</Stamp>
+  );
 }
 
 function UnitButtons({ctx, units}: {ctx: WizardContext; units: QuestionUnit[]}) {
@@ -70,22 +59,13 @@ function UnitButtons({ctx, units}: {ctx: WizardContext; units: QuestionUnit[]}) 
     <ul className="wizard-units">
       {units.map(unit => {
         const records = unitRecords(index, unit);
-        const given = currentAnswer(file, unit)?.answer ?? recommendedAnswer(ctx, unit);
         return (
           <li key={unit.id}>
             <button aria-current={ctx.unitId === unit.id ? 'true' : undefined} onClick={() => ctx.openUnit(unit.id)}>
               <span className="wizard-unit-ref">{records[0]?.ref ?? 'Bundle'}</span>
               <span className="wizard-unit-question">{unitQuestion(index, unit)}</span>
               <span className="wizard-unit-stamps">
-                {unit.asked ? (
-                  unit.state === 'answered' ? (
-                    <Stamp tone="ok">Answered</Stamp>
-                  ) : (
-                    <Stamp>Open</Stamp>
-                  )
-                ) : (
-                  <Stamp>{given ? 'Default: ' + answerLabel(index, unit, given) : 'Default'}</Stamp>
-                )}
+                <UnitStamp ctx={ctx} unit={unit} />
                 {hasDepartmentDifference(file, unit) && <Stamp tone="caution">Departments differ</Stamp>}
               </span>
             </button>
@@ -102,7 +82,7 @@ function DefaultsGroup({ctx, title, units}: {ctx: WizardContext; title: string; 
   return (
     <details onToggle={event => setOpen(event.currentTarget.open)}>
       <summary>
-        {title}: {units.length} items
+        {title}: {itemCount(units)} items
       </summary>
       {open && (
         <>
@@ -130,6 +110,8 @@ export function WizardQuestions({ctx}: {ctx: WizardContext}) {
   const [only, setOnly] = useState('');
   const [budget, setBudget] = useState(CHUNK);
   const [notice, setNotice] = useState<{text: string; failed: boolean}>();
+  // An open question shows the answer a bulk run gave it.
+  const [bulkRuns, setBulkRuns] = useState(0);
   const query = useDeferredValue(search.trim().toLowerCase());
 
   const asked = useMemo(() => units.filter(unit => unit.asked), [units]);
@@ -165,26 +147,24 @@ export function WizardQuestions({ctx}: {ctx: WizardContext}) {
     (query === '' || text.get(unit.id)?.includes(query) === true);
 
   function answerSection(section: QuestionUnit[]) {
-    const open = section.filter(unit => unit.state !== 'answered');
-    const given = open.flatMap(unit => {
-      const response = recommendedResponse(ctx, unit);
-      return response ? [{unit, response}] : [];
-    });
-    const problem = ctx.answer(given);
-    setNotice(
-      problem
-        ? {text: problem, failed: true}
-        : {
-            text:
-              `Answered ${given.length} questions as recommended.` +
-              (open.length > given.length ? ` ${open.length - given.length} need your choice of a value.` : ''),
-            failed: false,
-          },
-    );
+    try {
+      const {file: next, answered, left} = answerAsRecommended(ctx, section);
+      ctx.edit(() => next);
+      if (!hasUnsavedAnswer()) setBulkRuns(count => count + 1);
+      const rest = left > 0 ? ` ${left} need your choice of a value.` : '';
+      setNotice({text: `Answered ${answered} questions as recommended. Your own answers stay.${rest}`, failed: false});
+    } catch (cause) {
+      setNotice({text: cause instanceof Error ? cause.message : String(cause), failed: true});
+    }
   }
 
+  // A bundle belongs to one mode; in another mode its first item leads to the question.
+  const wanted = ctx.unitId === undefined ? [] : [ctx.unitId, ...(index.bundles.get(ctx.unitId)?.items ?? [])];
   const selected =
-    units.find(unit => unit.id === ctx.unitId) ?? units.find(unit => unit.members.some(m => m.item === ctx.unitId));
+    units.find(unit => unit.id === ctx.unitId) ??
+    units.find(unit => unit.members.some(member => wanted.includes(member.item)));
+  // The panel can show the group or bundle that holds the wanted item, so the list marks that one.
+  const listed = {...ctx, unitId: selected?.id};
   let left = budget;
   let hidden = 0;
   const rendered = [...groups]
@@ -207,7 +187,7 @@ export function WizardQuestions({ctx}: {ctx: WizardContext}) {
             left -= slice.length;
             hidden += shown.length - slice.length;
             if (shown.length === 0) return null;
-            const openCount = section.filter(unit => unit.state !== 'answered').length;
+            const openCount = section.filter(unit => unansweredMembers(file, unit).length > 0).length;
             return (
               <div key={name} className="wizard-section">
                 <div className="wizard-section-head">
@@ -216,7 +196,7 @@ export function WizardQuestions({ctx}: {ctx: WizardContext}) {
                     Answer all open items in this section as recommended ({openCount})
                   </button>
                 </div>
-                <UnitButtons ctx={ctx} units={slice} />
+                <UnitButtons ctx={listed} units={slice} />
               </div>
             );
           })}
@@ -226,9 +206,9 @@ export function WizardQuestions({ctx}: {ctx: WizardContext}) {
 
   return (
     <div className="wizard-questions">
-      <div className="wizard-list">
+      <div className="wizard-list" tabIndex={-1}>
         <p className="muted">
-          {asked.length} questions in {file.mode} mode. {unasked.length} items take the recommended answer.
+          {asked.length} questions in {file.mode} mode. {itemCount(unasked)} items take the recommended answer.
         </p>
         <div className="wizard-filters">
           <Field label="Search question, setting or item id">
@@ -275,24 +255,26 @@ export function WizardQuestions({ctx}: {ctx: WizardContext}) {
         {hidden > 0 && (
           <button onClick={() => setBudget(count => count + CHUNK)}>Show more ({hidden} not shown)</button>
         )}
-        {unasked.length > 0 && file.mode !== 'detailed' && (
+        {unasked.length > 0 && (
           <section className="wizard-defaults">
             <h3>Answers given by default</h3>
             <p className="muted">
-              {file.mode === 'quick' ? 'Quick' : 'Normal'} mode does not ask these. Each takes the recommended answer
-              for the protection level; open one to answer it yourself.
+              The chosen mode does not ask these. Each takes the recommended answer for the protection level; open one
+              to answer it yourself. Search and filters apply here too.
             </p>
             {[...defaultsByCatalogue]
               .filter(([id]) => only === '' || only === id)
-              .map(([id, list]) => (
-                <DefaultsGroup key={id} ctx={ctx} title={catalogueTitle(index, id)} units={list} />
+              .map(([id, list]) => ({id, list: list.filter(visible)}))
+              .filter(({list}) => list.length > 0)
+              .map(({id, list}) => (
+                <DefaultsGroup key={id} ctx={listed} title={catalogueTitle(index, id)} units={list} />
               ))}
           </section>
         )}
       </div>
       <aside className="wizard-detail" aria-label="Question">
         {selected ? (
-          <UnitPanel key={selected.id} ctx={ctx} unit={selected} />
+          <UnitPanel key={`${selected.id} ${bulkRuns}`} ctx={ctx} unit={selected} />
         ) : (
           <p className="muted">Choose a question from the list.</p>
         )}

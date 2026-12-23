@@ -1,4 +1,5 @@
 /** Runs a cancellable recommendation request and publishes only current results. */
+import { errorMessage } from "./editor-action-failure.js";
 import type { Dispatch, SetStateAction } from "react";
 import { networkEditorAuthHeaders } from "./editor-api-client.js";
 import { readJsonResponse } from "./editor-record-utils.js";
@@ -27,7 +28,7 @@ async function executeRecommendationRequest<T>(
     const result = await loadRecommendationData<T>(url);
     if (!isCancelled()) onSuccess(result);
   } catch (error) {
-    if (!isCancelled()) setError(error instanceof Error ? error.message : String(error));
+    if (!isCancelled()) setError(errorMessage(error));
   } finally {
     if (!isCancelled()) setLoading(false);
   }

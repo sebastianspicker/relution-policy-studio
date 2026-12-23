@@ -1,6 +1,8 @@
 /** Converts route failures into one safe editor HTTP response. */
 import type { ServerResponse } from "node:http";
 import { SidecarInputError } from "../workspace-state/sidecar-types.js";
+import { UnreadableServiceAnswerError } from "../platform/network/strict-response-json.js";
+import { ServiceApiNetworkError, ServiceApiStatusError, serviceFailureMessage } from "../platform/network/service-api-request.js";
 import { isZammadOperationError } from "../integrations/zammad/zammad-operation-error.js";
 import { HttpError } from "./editor-http-error.js";
 import { isEditorMutationCancellation } from "./editor-mutation-routing.js";
@@ -27,11 +29,18 @@ export function describeEditorServerError(error: unknown): EditorServerErrorDesc
     switch (error.context.kind) {
       case "uncertain-outcome":
         return { status: 409, message: error.message };
+      case "unconfirmed":
+      case "not-sent":
+        return { status: 502, message: error.message };
       case "store-capacity":
       case "store-busy":
         return { status: 503, message: error.message };
     }
   }
+  if (error instanceof ServiceApiStatusError || error instanceof ServiceApiNetworkError) {
+    return { status: 502, message: serviceFailureMessage(error) };
+  }
+  if (error instanceof UnreadableServiceAnswerError) return { status: 502, message: error.explanation };
   if (error instanceof HttpError) {
     return {
       status: error.status,

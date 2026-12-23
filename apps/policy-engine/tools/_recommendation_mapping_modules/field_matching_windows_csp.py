@@ -66,23 +66,25 @@ def windows_custom_csp_mapping_for(
         recommended_value, state
     ):
         return None
-    search_terms = [setting_name, title]
-    if parent_title:
-        search_terms.append(parent_title)
-    for term in search_terms:
-        signature = windows_policy_signature(term)
+    for term in (setting_name, title, parent_title):
+        signature = windows_policy_signature(term) if term else None
         if not signature:
             continue
         matches = evidence_index.get(signature, [])
         if len(matches) != 1:
             continue
         evidence = matches[0]
+        # A parent stands for its row only when it carries option values of its own. "Allow Script Scanning" has none,
+        # yet the source page nests twelve unrelated attack surface reduction rules below it.
+        if term is parent_title and not evidence.get("dataValues"):
+            continue
         if require_simple_state_match and not windows_csp_state_matches(
             state, evidence.get("state")
         ):
             continue
         values = evidence.get("values")
-        if not isinstance(values, dict):
+        # The export switches some settings off on purpose (edition or minimum OS version); they stay a review item.
+        if not isinstance(values, dict) or values.get("enabled") is False:
             continue
         return {
             "kind": "relution-native",

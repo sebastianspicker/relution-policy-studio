@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Mapping
 
+from .contract import resolve_parameter
 from .machine_schema import schema_catalog_summary
 from .markdown import (
     contract_servers,
@@ -36,13 +37,15 @@ def _catalog_media_entry(media_type: Any, media: Any, context: str) -> dict[str,
     }
 
 
-def catalog_parameter(parameter: Any, *, context: str, source: str) -> dict[str, Any]:
+def catalog_parameter(
+    parameter: Any, *, context: str, source: str, spec: Mapping[str, Any]
+) -> dict[str, Any]:
     """Summarize one parameter while excluding examples and arbitrary extensions."""
     if not isinstance(parameter, Mapping):
         raise ValueError(f"{context} must be an object")
     output: dict[str, Any] = {"source": source}
     if "$ref" in parameter:
-        return _catalog_parameter_reference(parameter, output, context)
+        return _catalog_parameter_reference(parameter, output, context, spec)
     _catalog_parameter_fields(parameter, output, context)
     output["schema"] = schema_catalog_summary(
         _parameter_schema(parameter), context=f"{context}.schema"
@@ -55,12 +58,16 @@ def catalog_parameter(parameter: Any, *, context: str, source: str) -> dict[str,
 
 
 def _catalog_parameter_reference(
-    parameter: Mapping[str, Any], output: dict[str, Any], context: str
+    parameter: Mapping[str, Any], output: dict[str, Any], context: str, spec: Mapping[str, Any]
 ) -> dict[str, Any]:
     ref = parameter["$ref"]
     if not isinstance(ref, str) or not ref:
         raise ValueError(f"{context} $ref must be a non-empty string")
     output.update({"kind": "reference", "ref": ref})
+    resolved = resolve_parameter(parameter, spec)
+    if isinstance(resolved, Mapping):
+        # Without the name and place, a change plan could not be checked against this parameter.
+        output.update({key: resolved[key] for key in ("name", "in") if key in resolved})
     return output
 
 
@@ -124,19 +131,19 @@ def _parameter_schema(parameter: Mapping[str, Any]) -> Any:
     }
 
 
-def catalog_parameters(operation: Operation) -> list[dict[str, Any]]:
+def catalog_parameters(operation: Operation, spec: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Return path-item and operation parameters with explicit provenance."""
     output: list[dict[str, Any]] = []
     for owner, source in (
         (operation.path_item, "path_item"),
         (operation.operation, "operation"),
     ):
-        output.extend(_catalog_owner_parameters(owner, operation, source))
+        output.extend(_catalog_owner_parameters(owner, operation, source, spec))
     return output
 
 
 def _catalog_owner_parameters(
-    owner: Mapping[str, Any], operation: Operation, source: str
+    owner: Mapping[str, Any], operation: Operation, source: str, spec: Mapping[str, Any]
 ) -> list[dict[str, Any]]:
     parameters = owner.get("parameters") or []
     if not isinstance(parameters, list):
@@ -146,6 +153,7 @@ def _catalog_owner_parameters(
             parameter,
             context=f"{operation.location}.{source}.parameters[{index}]",
             source=source,
+            spec=spec,
         )
         for index, parameter in enumerate(parameters)
     ]
@@ -184,7 +192,7 @@ def _catalog_request_body_reference(
 
 
 def _catalog_swagger_request_body(operation: Operation, spec: Mapping[str, Any]) -> dict[str, Any]:
-    body, form = _swagger_parameter_summaries(operation)
+    body, form = _swagger_parameter_summaries(operation, spec)
     if not body and not form:
         return {"kind": "none"}
     consumes = _swagger_media_types(operation, spec, "consumes")
@@ -197,18 +205,19 @@ def _catalog_swagger_request_body(operation: Operation, spec: Mapping[str, Any])
 
 
 def _swagger_parameter_summaries(
-    operation: Operation,
+    operation: Operation, spec: Mapping[str, Any]
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     body: list[dict[str, Any]] = []
     form: list[dict[str, Any]] = []
     for index, parameter in enumerate(operation_parameters(operation)):
-        location = _parameter_location(parameter, operation, index)
+        location = _parameter_location(resolve_parameter(parameter, spec), operation, index)
         if location not in {"body", "formData"}:
             continue
         record = catalog_parameter(
             parameter,
             context=f"{operation.location}.parameters[{index}]",
             source="effective",
+            spec=spec,
         )
         (body if location == "body" else form).append(record)
     return body, form

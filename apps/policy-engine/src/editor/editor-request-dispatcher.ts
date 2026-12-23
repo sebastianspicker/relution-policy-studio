@@ -13,7 +13,6 @@ export interface EditorPostRoute {
   readonly readsBody: boolean;
 }
 
-const BODYLESS_WORKSPACE_POST_ROUTES = new Set(["/api/build"]);
 const BODYLESS_RELUTION_POST_ROUTES = new Set(["/api/relution/test"]);
 const BODYLESS_ZAMMAD_POST_ROUTES = new Set(["/api/zammad/test"]);
 const CAMPUSWEAVE_PROJECT_POST_ROUTES = new Set(["/api/campusweave/projects", "/api/campusweave/project"]);
@@ -32,6 +31,7 @@ const WORKSPACE_POST_ROUTES = new Set([
   "/api/add-policy",
   "/api/apple-compat/add",
   "/api/apple-profile/add",
+  "/api/build",
   "/api/compliance/apply",
   "/api/compliance/check",
   "/api/configuration/move",
@@ -68,9 +68,6 @@ const ZAMMAD_POST_ROUTES = new Set([
 
 /** Unknown paths remain outside intake so their existing namespace errors retain precedence. */
 export function classifyEditorPostRoute(pathname: string): EditorPostRoute | undefined {
-  if (BODYLESS_WORKSPACE_POST_ROUTES.has(pathname)) {
-    return { domain: "workspace", bodyLimitBytes: 0, readsBody: false };
-  }
   if (BODYLESS_RELUTION_POST_ROUTES.has(pathname)) {
     return { domain: "relution", bodyLimitBytes: 0, readsBody: false };
   }

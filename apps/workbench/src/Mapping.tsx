@@ -1,14 +1,18 @@
 import {useState} from 'react';
-import type {CampusWeaveMapping} from 'rexp-studio/browser';
+import {MAX_PROJECT_LABEL_LENGTH, type CampusWeaveMapping} from 'rexp-studio/browser';
 import type {EditorController, Project} from './types';
 import {digest, request, planner} from './api';
+import {orphanedMappings, withMappings} from './project-rules';
 import {Field, Alert, JsonView} from './ui';
+
 export function Mapping({
   project,
+  projectSaved,
   update,
   c,
 }: {
   project: Project;
+  projectSaved: boolean;
   update: (fn: (p: Project) => Project) => void;
   c: EditorController;
 }) {
@@ -16,9 +20,35 @@ export function Mapping({
   const [field, setField] = useState('');
   const [value, setValue] = useState('');
   const [applicability, setApplicability] = useState('');
-  const [reviewed, setReviewed] = useState(false);
+  // The review counts for the configuration and revision it was made for.
+  const reviewKey = JSON.stringify([c.selection, c.state.revision]);
+  const [reviewedFor, setReviewedFor] = useState('');
+  const reviewed = reviewedFor === reviewKey;
+  const setReviewed = (value: boolean) => setReviewedFor(value ? reviewKey : '');
+  const [projecting, setProjecting] = useState(false);
   const [error, setError] = useState('');
+  async function projectValue(mappingId: unknown) {
+    setProjecting(true);
+    setError('');
+    try {
+      const result = await request<{mapping_restamped?: boolean}>('/api/campusweave/projection', {
+        projectId: project.id,
+        expectedRevision: project.revision,
+        mappingId,
+        expectedWorkspaceRevision: c.state.revision,
+      });
+      if (result.mapping_restamped === false)
+        window.alert(
+          'The value was projected, but the project changed at the same time, so this mapping is marked stale. Review and save it again.',
+        );
+      window.location.reload();
+    } catch (e) {
+      setError(String(e));
+      setProjecting(false);
+    }
+  }
   async function save() {
+    setError('');
     try {
       if (!reviewed || !c.policy || !c.configuration || !c.details || c.isDirty)
         throw new Error('Review the saved policy, platform, field value and applicability first.');
@@ -45,29 +75,39 @@ export function Mapping({
       const compiled = await planner<Record<string, unknown>>('compile', {profile: project.profile});
       if (compiled.valid !== true)
         throw new Error('Resolve the planning diagnostics before saving a mapping. Nothing was saved.');
-      // One mapping per setting: a new review by the same intent replaces the earlier one; another intent's is a conflict (as in SaveMap).
-      const sameSetting = (m: CampusWeaveMapping) =>
-        m.workspace_id === mapping.workspace_id &&
-        m.policy_id === mapping.policy_id &&
-        m.configuration_id === mapping.configuration_id &&
-        m.field === mapping.field;
-      let refused = '';
-      // update() runs the change synchronously on the live project, so `refused` is set before it is read.
       update(p => {
         if (JSON.stringify(p.profile) !== profileKey)
-          refused = 'The profile changed during compilation. Nothing was saved; save the mapping again.';
-        else if (p.mappings.some(m => sameSetting(m) && m.intent_id !== mapping.intent_id))
-          refused = `${field} is already owned by another intent. Remove or resolve that mapping before saving.`;
-        if (refused) return p;
-        return {...p, compiled_plan: compiled, mappings: [...p.mappings.filter(m => !sameSetting(m)), mapping]};
+          throw new Error('The profile changed during compilation. Nothing was saved; save the mapping again.');
+        return withMappings(p, compiled, [mapping]);
       });
-      if (refused) throw new Error(refused);
-      setError('');
       setReviewed(false);
     } catch (e) {
       setError(String(e));
     }
   }
+  const orphans = orphanedMappings(project);
+  const mappingRow = (m: CampusWeaveMapping, projectable: boolean) => (
+    <details key={String(m.id)}>
+      <summary>
+        {m.field} · {projectable ? 'reviewed mapping' : 'intent deleted'}
+      </summary>
+      <JsonView value={m} />
+      {projectable && (
+        <>
+          <button
+            disabled={c.isDirty || !projectSaved || projecting}
+            title={c.isDirty || !projectSaved ? 'Save the policy draft and the project first' : undefined}
+            onClick={() => void projectValue(m.id)}
+          >
+            Project reviewed value
+          </button>{' '}
+        </>
+      )}
+      <button className="danger" onClick={() => update(p => ({...p, mappings: p.mappings.filter(x => x.id !== m.id)}))}>
+        Remove mapping
+      </button>
+    </details>
+  );
   return (
     <>
       <Field label="Policy intent">
@@ -115,6 +155,7 @@ export function Mapping({
         </Field>
         <Field label="Applicability">
           <textarea
+            maxLength={MAX_PROJECT_LABEL_LENGTH}
             value={applicability}
             onChange={e => {
               setApplicability(e.target.value);
@@ -136,40 +177,14 @@ export function Mapping({
         </button>
       </details>
       {error && <Alert>{error}</Alert>}
-      {project.mappings
-        .filter(m => m.intent_id === intent)
-        .map(m => (
-          <details key={m.id}>
-            <summary>{String(m.field)} · reviewed mapping</summary>
-            <JsonView value={m} />
-            <button
-              onClick={() =>
-                void request<{mapping_restamped?: boolean}>('/api/campusweave/projection', {
-                  projectId: project.id,
-                  expectedRevision: project.revision,
-                  mappingId: m.id,
-                  expectedWorkspaceRevision: c.state.revision,
-                })
-                  .then(result => {
-                    if (result.mapping_restamped === false)
-                      window.alert(
-                        'The value was projected, but the project changed at the same time, so this mapping is marked stale. Review and save it again.',
-                      );
-                    window.location.reload();
-                  })
-                  .catch(e => setError(String(e)))
-              }
-            >
-              Project reviewed value
-            </button>
-            <button
-              className="danger"
-              onClick={() => update(p => ({...p, mappings: p.mappings.filter(x => x.id !== m.id)}))}
-            >
-              Remove mapping
-            </button>
-          </details>
-        ))}
+      {project.mappings.filter(m => m.intent_id === intent).map(m => mappingRow(m, true))}
+      {orphans.length > 0 && (
+        <section>
+          <h3>Mappings of deleted intents</h3>
+          <p className="muted">Their settings stay blocked for other intents until the mapping is removed.</p>
+          {orphans.map(m => mappingRow(m, false))}
+        </section>
+      )}
     </>
   );
 }

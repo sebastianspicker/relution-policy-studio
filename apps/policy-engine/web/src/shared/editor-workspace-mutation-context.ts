@@ -20,7 +20,7 @@ export type WorkspaceMutationInput = {
   readonly newPolicyPlatform: string;
   readonly newPolicyName: string;
   readonly requestGuard: WorkspaceRequestGuard;
-  readonly ensureSavedWorkspace: (request: WorkspaceRequest) => Promise<{ readonly workspace: PolicyWorkspace; readonly revision: string } | undefined>;
+  readonly ensureSavedWorkspace: (request: WorkspaceRequest) => Promise<{ readonly workspace: PolicyWorkspace; readonly revision: string }>;
   readonly historyInput: WorkspaceHistoryInput;
   readonly markWorkspaceDirty: (workspace: PolicyWorkspace, selection: Selection | undefined, message: string) => boolean;
   readonly setState: (state: SetStateAction<AppState | undefined>) => void;
@@ -28,11 +28,10 @@ export type WorkspaceMutationInput = {
   readonly setSelectedType: (value: string) => void;
   readonly setNewPolicyName: (value: string) => void;
   readonly setIsDirty: (value: boolean) => void;
-  readonly setHasFreshBuild: (value: boolean) => void;
 } & EditorActionStatus;
 
 export type WorkspaceMutationActions = {
-  readonly addConfiguration: () => Promise<void>;
+  readonly addConfiguration: (type: string) => Promise<void>;
   readonly addPolicy: () => Promise<void>;
   readonly removeConfiguration: (selection: Selection) => Promise<void>;
   readonly moveConfiguration: (selection: Selection, direction: "up" | "down") => Promise<void>;

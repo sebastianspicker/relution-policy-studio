@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "209586E4-5D61-44C8-ACD2-AEA398ADE41A": "WINDOWS-SHARED-WORKSTATION-BASELINE-L1-LAB-v1"
+    "209586E4-5D61-44C8-ACD2-AEA398ADE41A": {
+      "errors": [],
+      "policyName": "WINDOWS-SHARED-WORKSTATION-BASELINE-L1-LAB-v1",
+      "policyUuid": "209586E4-5D61-44C8-ACD2-AEA398ADE41A",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "209586E4-5D61-44C8-ACD2-AEA398ADE41A"
+  ]
 }

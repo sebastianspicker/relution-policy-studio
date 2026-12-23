@@ -4,7 +4,9 @@ export function httpServiceRequestDeadline(parentSignal: AbortSignal | null | un
   dispose: () => void;
 } {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error(`HTTP service request exceeded ${String(timeoutMs)}ms`)), timeoutMs);
+  const timer = setTimeout(() => controller.abort(
+    Object.assign(new Error(`HTTP service request exceeded ${String(timeoutMs)}ms`), { code: "ETIMEDOUT" }),
+  ), timeoutMs);
   const forwardAbort = (): void => controller.abort(parentSignal?.reason);
   if (parentSignal?.aborted === true) forwardAbort();
   else parentSignal?.addEventListener("abort", forwardAbort, { once: true });

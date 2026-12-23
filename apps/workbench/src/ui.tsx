@@ -1,4 +1,15 @@
-import {Children, cloneElement, isValidElement, useId, useState, type ReactNode, type ReactElement} from 'react';
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type ReactElement,
+} from 'react';
+import {sameJson, STALE_DRAFT_MESSAGE, useTextDraft} from 'rexp-studio/ui';
 export function Icon({name, size = 22}: {name: string; size?: number}) {
   const paths: Record<string, ReactNode> = {
     Overview: (
@@ -104,7 +115,7 @@ export function Empty({title, children}: {title: string; children?: ReactNode}) 
   return (
     <div className="empty">
       <Icon name="info" />
-      <h3>{title}</h3>
+      <p className="empty-title">{title}</p>
       {children}
     </div>
   );
@@ -118,17 +129,17 @@ export function JsonEditor({
   value: unknown;
   onApply: (value: unknown) => void;
 }) {
-  const [text, setText] = useState(() => JSON.stringify(value, null, 2));
+  const {draft, type, reset} = useTextDraft(JSON.stringify(value, null, 2) ?? '', sameJson, true);
   const [error, setError] = useState('');
   return (
     <div className="json-editor">
       <Field label={label}>
-        <textarea spellCheck={false} className="code" value={text} onChange={e => setText(e.target.value)} />
+        <textarea spellCheck={false} className="code" value={draft.text} onChange={e => type(e.target.value)} />
       </Field>
       <button
         onClick={() => {
           try {
-            onApply(JSON.parse(text));
+            onApply(JSON.parse(draft.text));
             setError('');
           } catch (e) {
             setError(String(e));
@@ -137,6 +148,12 @@ export function JsonEditor({
       >
         Apply {label.toLowerCase()}
       </button>
+      {draft.stale && (
+        <>
+          <button onClick={reset}>Reset</button>
+          <p role="alert">{STALE_DRAFT_MESSAGE}</p>
+        </>
+      )}
       {error && <p role="alert">{error}</p>}
     </div>
   );
@@ -240,5 +257,22 @@ export function StringList({
       {error && <p role="alert">{error}</p>}
       {invalid && <p role="alert">This imported list contains non-text values. Review advanced JSON before editing.</p>}
     </fieldset>
+  );
+}
+
+/** Runs when the key changes. A plain effect would also run each time a hidden screen is shown again. */
+export function useOnChange(key: string, change: () => void) {
+  const seen = useRef(key);
+  useEffect(() => {
+    if (seen.current === key) return;
+    seen.current = key;
+    change();
+  });
+}
+
+/** After a deletion the control that had the focus is gone, so the title of the page takes it. */
+export function focusPageTitle() {
+  requestAnimationFrame(() =>
+    [...document.querySelectorAll<HTMLElement>('main h1')].find(node => node.getClientRects().length > 0)?.focus(),
   );
 }

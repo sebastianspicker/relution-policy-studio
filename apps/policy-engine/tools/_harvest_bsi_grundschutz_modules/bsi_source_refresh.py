@@ -91,7 +91,7 @@ def refresh_bsi_sources() -> dict[str, Any]:
             target.replace(backup)
         try:
             staged.replace(target)
-        except Exception:
+        except BaseException:  # Ctrl-C must restore too, the temporary directory holds the backup
             if backup.exists() and not target.exists():
                 backup.replace(target)
             raise
@@ -145,9 +145,9 @@ def download_source(
         "scope": source["scope"],
         "documentDate": source.get("document_date"),
         "verifiedAsOf": source.get("verified_as_of"),
-        "localPath": relative_path(raw_path),
-        "headersPath": relative_path(headers_path),
-        "textPath": relative_path(text_path),
+        "localPath": final_path(raw_path, downloads),
+        "headersPath": final_path(headers_path, downloads),
+        "textPath": final_path(text_path, downloads),
         "contentType": headers.get("Content-Type", "application/octet-stream"),
         "sizeBytes": len(body),
         "sha256": hashlib.sha256(body).hexdigest(),
@@ -190,8 +190,11 @@ class _ValidatedRedirects(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def relative_path(path: Path) -> str:
-    return path.resolve().relative_to(REPO_ROOT).as_posix()
+def final_path(path: Path, staged_downloads: Path) -> str:
+    """Return the repository path a staged download has after the refresh moved it into place."""
+
+    target = BSI_DIR.relative_to(REPO_ROOT) / "downloads"
+    return (target / path.relative_to(staged_downloads)).as_posix()
 
 
 def write_refresh_status(status: dict[str, Any]) -> None:

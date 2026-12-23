@@ -43,7 +43,6 @@ const allowedEntryPoints = {
   'rexp-studio': {
     'apps/workbench': ['browser', 'ui'],
     tools: ['host'],
-    tests: ['host', 'testing'],
   },
 };
 
@@ -56,7 +55,7 @@ function configFiles(directory) {
 
 function scannedFiles() {
   const appRoots = apps.flatMap(app => ['src', 'web', 'tests', 'tools'].map(part => join(appsDir, app, part)));
-  const roots = [...appRoots, join(root, 'tests'), join(root, 'tools')];
+  const roots = [...appRoots, join(root, 'tools')];
   const configs = [root, ...apps.map(app => join(appsDir, app))].flatMap(configFiles);
   return [...roots.flatMap(sourceFiles), ...configs];
 }

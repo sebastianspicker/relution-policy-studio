@@ -14,14 +14,14 @@
     "tierLabel": "Tier 1 - most restrictive Grundschutz baseline",
     "securityLevel": "grundschutz",
     "tierSourcePolicy": "bsi-cis-vendor",
-    "tierCoverage": "inherited",
+    "tierCoverage": "distinct",
     "module": {
       "kind": "relution-native",
       "target": "IOS_PASSCODE",
       "slug": "relution-native-ios-passcode",
       "label": "iOS Passcode"
     },
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "IOS",
@@ -63,16 +63,34 @@
           "id": "consolidated-ios-relution-native-merged-ios-passcode",
           "title": "Consolidated Relution aggregate: IOS_PASSCODE",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-3-2-1-smartphones-tablets",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-apple-ios-17-ipados-17-intune-1-0-0",
+            "cis-apple-ios-family",
+            "cis-apple-ios-18-2-0-0",
+            "cis-apple-ios-26-1-0-0",
+            "cis-apple-ipados-18-2-0-0",
+            "cis-apple-ipados-26-1-0-0"
           ],
           "sourceRules": [
             {
               "source": "bsi",
               "ruleId": "bsi-ios-ios-passcode-aggregate",
               "sourceRecommendationId": "bsi-ios-ios-passcode-aggregate",
+              "title": "Relution aggregate: IOS_PASSCODE"
+            },
+            {
+              "source": "cis",
+              "ruleId": "apple-schema-profile-profile-com-apple-mobiledevice-passwordpolicy-aggregate",
+              "sourceRecommendationId": "apple-schema-profile-profile-com-apple-mobiledevice-passwordpolicy-aggregate",
+              "title": "Relution aggregate: profile:com.apple.mobiledevice.passwordpolicy"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-ios-ios-passcode-aggregate",
+              "sourceRecommendationId": "cis-ios-ios-passcode-aggregate",
               "title": "Relution aggregate: IOS_PASSCODE"
             }
           ],
@@ -83,9 +101,9 @@
                 "allowSimple": false,
                 "enabled": true,
                 "forcePIN": true,
-                "maxFailedAttempts": 10,
+                "maxFailedAttempts": 6,
                 "maxGracePeriodMinutes": 0,
-                "maxInactivityMinutes": 5,
+                "maxInactivityMinutes": 2,
                 "minLength": 8,
                 "pinHistory": 5,
                 "requireAlphanumeric": true

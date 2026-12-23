@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import type {EditorController} from './types';
-import {Alert, Field, JsonEditor, JsonView} from './ui';
+import {Alert, Field, JsonView} from './ui';
 import {download, request} from './api';
 export function Settings({c, theme, setTheme}: {c: EditorController; theme: string; setTheme: (t: string) => void}) {
   return (
@@ -47,6 +47,7 @@ function ServiceConnection({service}: {service: 'relution' | 'zammad'}) {
   const [result, setResult] = useState<unknown>();
   const [error, setError] = useState('');
   async function connect() {
+    setError('');
     try {
       setResult(
         await request('/api/' + service + '/session', {
@@ -56,7 +57,6 @@ function ServiceConnection({service}: {service: 'relution' | 'zammad'}) {
         }),
       );
       setToken('');
-      setError('');
     } catch (e) {
       setError(String(e));
     }
@@ -84,11 +84,12 @@ function ServiceConnection({service}: {service: 'relution' | 'zammad'}) {
         Configure session
       </button>
       <button
-        onClick={() =>
+        onClick={() => {
+          setError('');
           void request('/api/' + service + '/test', {})
             .then(setResult)
-            .catch(e => setError(String(e)))
-        }
+            .catch(e => setError(String(e)));
+        }}
       >
         Test connection
       </button>
@@ -98,15 +99,15 @@ function ServiceConnection({service}: {service: 'relution' | 'zammad'}) {
   );
 }
 export function DeviceAssessment() {
-  const [query, setQuery] = useState<unknown>({});
+  const [query, setQuery] = useState('{}');
   const [result, setResult] = useState<unknown>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   async function run(route: string) {
     setBusy(true);
+    setError('');
     try {
-      setResult(await request(route, query));
-      setError('');
+      setResult(await request(route, JSON.parse(query)));
     } catch (e) {
       setError(String(e));
     } finally {
@@ -120,7 +121,11 @@ export function DeviceAssessment() {
         Configure a read-only Relution session in Settings, then inspect the intended scope. No device policy writes are
         supported.
       </p>
-      <JsonEditor label="Device query" value={{}} onApply={setQuery} />
+      <div className="json-editor">
+        <Field label="Device query (JSON)">
+          <textarea spellCheck={false} className="code" value={query} onChange={e => setQuery(e.target.value)} />
+        </Field>
+      </div>
       <div className="inline-actions">
         <button disabled={busy} onClick={() => void run('/api/relution/devices/query')}>
           Query devices
@@ -144,38 +149,46 @@ export function DeviceAssessment() {
     </div>
   );
 }
+const emptyTicket = {kind: 'non-compliant-device', title: '', body: '', issueId: ''};
+
 function Ticket() {
-  const [draft, setDraft] = useState<unknown>({kind: 'non-compliant-device', title: '', body: '', issueId: ''});
+  const [draft, setDraft] = useState(() => JSON.stringify(emptyTicket, null, 2));
   const [reviewed, setReviewed] = useState(false);
   const [result, setResult] = useState<unknown>();
   const [error, setError] = useState('');
+  async function create() {
+    setReviewed(false);
+    setError('');
+    try {
+      setResult(await request('/api/zammad/tickets', {draft: JSON.parse(draft)}));
+    } catch (e) {
+      setError(String(e));
+    }
+  }
   return (
     <section className="ticket">
       <h2>Zammad ticket</h2>
       <p>
         Review the exact ticket draft. Creation sends a remote message and uses the existing reconciliation boundary.
       </p>
-      <JsonEditor
-        label="Ticket draft"
-        value={draft}
-        onApply={v => {
-          setDraft(v);
-          setReviewed(false);
-        }}
-      />
+      <div className="json-editor">
+        <Field label="Ticket draft (JSON)">
+          <textarea
+            spellCheck={false}
+            className="code"
+            value={draft}
+            onChange={e => {
+              setDraft(e.target.value);
+              setReviewed(false);
+            }}
+          />
+        </Field>
+      </div>
       <label className="checkbox">
         <input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)} />I intend to create
         this reviewed ticket in Zammad.
       </label>
-      <button
-        disabled={!reviewed}
-        onClick={() => {
-          setReviewed(false);
-          void request('/api/zammad/tickets', {draft})
-            .then(setResult)
-            .catch(e => setError(String(e)));
-        }}
-      >
+      <button disabled={!reviewed} onClick={() => void create()}>
         Create reviewed ticket
       </button>
       {error && <Alert>{error}</Alert>}

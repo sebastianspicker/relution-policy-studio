@@ -5,6 +5,7 @@ import { collectMobileConfigRestoreEntries } from "./sidecar-mobileconfig-restor
 import { reconcileMobileConfigRestoreEntries } from "./sidecar-mobileconfig-reconcile.js";
 import type { EditorSidecarState } from "./sidecar-types.js";
 import { emptyEditorSidecar } from "./sidecar-types.js";
+import { readEditorSidecarBytes } from "./sidecar-path.js";
 import { parseEditorSidecar } from "./sidecar-validation.js";
 import {
   captureWorkspaceStateArchiveSnapshot,
@@ -14,7 +15,10 @@ import {
   workspaceStateRevision,
   type WorkspaceState,
 } from "./persistence.js";
-export { WorkspaceStateBusyError, WorkspaceStateRevisionConflictError } from "./persistence.js";
+export {
+  captureWorkspaceStateArchiveSnapshot, EDITOR_STATE_ENTRIES, isEditorWorkspace, replaceEditorWorkspaceDirectory,
+  WorkspaceStateBusyError, WorkspaceStateRevisionConflictError,
+} from "./persistence.js";
 
 /** The editor supplies only state ownership inputs; this module never depends on HTTP context. */
 export interface EditorWorkspaceStateInput {
@@ -53,6 +57,18 @@ export function createEditorWorkspaceStatePort(context: EditorWorkspaceStateInpu
   };
 }
 
+/** Counts the Apple drafts that live only in the sidecar; an unreadable sidecar holds none that could be kept. */
+export function editorDraftCount(workspaceDir: string): number {
+  try {
+    const contents = readEditorSidecarBytes(workspaceDir);
+    if (contents === undefined) return 0;
+    const { ddmArtifacts, mdmCommandArtifacts, customManifests } = parseEditorSidecar(contents.toString("utf8"));
+    return ddmArtifacts.length + mdmCommandArtifacts.length + customManifests.length;
+  } catch {
+    return 0;
+  }
+}
+
 /** Captures a frozen validation view and an opaque source for archive packing. */
 export function captureEditorArchiveSnapshot<T>(
   context: EditorWorkspaceStateInput,
@@ -62,7 +78,6 @@ export function captureEditorArchiveSnapshot<T>(
   readonly sidecar: Readonly<EditorSidecarState>;
   readonly revision: string;
   buildVerifiedArchive(key: string): T;
-  dispose(): void;
 } {
   const snapshot = captureWorkspaceStateArchiveSnapshot(context.workspaceDir);
   const sidecar = freezeSnapshotProjection(sidecarFromSerializedState(snapshot.sidecar));
@@ -71,7 +86,6 @@ export function captureEditorArchiveSnapshot<T>(
     sidecar,
     revision: snapshot.revision,
     buildVerifiedArchive: (key) => snapshot.pack((workspace) => buildArchive(key, workspace)),
-    dispose: snapshot.dispose,
   };
 }
 

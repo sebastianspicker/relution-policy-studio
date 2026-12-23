@@ -18,6 +18,7 @@ from .artifact_io_values import (
 )
 from .artifact_paths import SourceConfig
 from .ruleset_bundle_helpers import (
+    add_merged_values,
     find_conflicting_paths,
     inflate_values,
     merged_non_conflicting_paths,
@@ -136,8 +137,7 @@ def make_bundle(context: dict[str, Any]) -> dict[str, Any]:
     file_suffix, bundle_suffix = bundle_suffixes(instance_id, variant_id)
     merged_paths = dict(context["basePaths"])
     for entry in entries:
-        for path, value in sorted(entry["flattenedValues"].items()):
-            merged_paths[path] = value
+        add_merged_values(merged_paths, entry["flattenedValues"])
     return {
         "bundleId": slugify(
             f"{config.source}-{policy_platform}-{target_type}{bundle_suffix}"

@@ -32,28 +32,6 @@
       "mergeStrategy": "deep-merge"
     },
     {
-      "bundleId": "cis-windows-windows-bitlocker",
-      "source": "cis",
-      "sourcePlatform": "WINDOWS",
-      "policyPlatform": "WINDOWS",
-      "targetType": "WINDOWS_BITLOCKER",
-      "importFilePath": "example/cis-references/relution-settings/WINDOWS/WINDOWS_BITLOCKER.json",
-      "details": {
-        "type": "WINDOWS_BITLOCKER",
-        "requireDeviceEncryption": true
-      },
-      "derivedFromRecommendationIds": [
-        "cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
-        "cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7"
-      ],
-      "sourceIds": [
-        "cis-microsoft-windows-11-enterprise-5-1-1",
-        "cis-windows-desktop-family",
-        "cis-microsoft-windows-11-standalone-5-0-0"
-      ],
-      "mergeStrategy": "deep-merge"
-    },
-    {
       "bundleId": "cis-windows-windows-custom-csp-allowmicrosoftaccountstobeoptional-46c4b966c61b",
       "source": "cis",
       "sourcePlatform": "WINDOWS",
@@ -528,6 +506,9 @@
       "details": {
         "type": "MACOS_FILE_VAULT",
         "enabled": true,
+        "fdeFileVault": {
+          "enable": "ON"
+        },
         "fdeFileVaultOptions": {
           "dontAllowFDEDisable": true
         }
@@ -753,50 +734,28 @@
       "mergeStrategy": "deep-merge"
     },
     {
-      "bundleId": "cis-android-enterprise-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-notifications",
+      "bundleId": "cis-android-enterprise-android-enterprise-keyguard-feature-management",
       "source": "cis",
       "sourcePlatform": "ANDROID_ENTERPRISE",
       "policyPlatform": "ANDROID_ENTERPRISE",
       "targetType": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
-      "variantId": "keyguarddisabledfeatures-notifications",
-      "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT--keyguarddisabledfeatures-notifications.json",
+      "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT.json",
       "details": {
         "type": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
         "keyguardDisabledFeatures": [
-          "NOTIFICATIONS"
+          "NOTIFICATIONS",
+          "TRUST_AGENTS"
         ]
       },
       "derivedFromRecommendationIds": [
+        "cis-google-android-1-6-0-1-12",
         "cis-google-android-1-6-0-2-1"
       ],
       "sourceIds": [
         "cis-google-android-1-6-0",
         "cis-google-android-family"
       ],
-      "mergeStrategy": "deep-merge-with-explicit-variants"
-    },
-    {
-      "bundleId": "cis-android-enterprise-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-trust-agents",
-      "source": "cis",
-      "sourcePlatform": "ANDROID_ENTERPRISE",
-      "policyPlatform": "ANDROID_ENTERPRISE",
-      "targetType": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
-      "variantId": "keyguarddisabledfeatures-trust-agents",
-      "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT--keyguarddisabledfeatures-trust-agents.json",
-      "details": {
-        "type": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
-        "keyguardDisabledFeatures": [
-          "TRUST_AGENTS"
-        ]
-      },
-      "derivedFromRecommendationIds": [
-        "cis-google-android-1-6-0-1-12"
-      ],
-      "sourceIds": [
-        "cis-google-android-1-6-0",
-        "cis-google-android-family"
-      ],
-      "mergeStrategy": "deep-merge-with-explicit-variants"
+      "mergeStrategy": "deep-merge"
     },
     {
       "bundleId": "cis-android-enterprise-android-enterprise-restriction",
@@ -819,28 +778,7 @@
       "mergeStrategy": "deep-merge"
     }
   ],
-  "variantGroups": [
-    {
-      "groupId": "cis-android-enterprise-android-enterprise-keyguard-feature-management-variants",
-      "policyPlatform": "ANDROID_ENTERPRISE",
-      "targetType": "ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT",
-      "conflictingPaths": [
-        "keyguardDisabledFeatures"
-      ],
-      "variants": [
-        {
-          "bundleId": "cis-android-enterprise-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-notifications",
-          "variantId": "keyguarddisabledfeatures-notifications",
-          "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT--keyguarddisabledfeatures-notifications.json"
-        },
-        {
-          "bundleId": "cis-android-enterprise-android-enterprise-keyguard-feature-management-keyguarddisabledfeatures-trust-agents",
-          "variantId": "keyguarddisabledfeatures-trust-agents",
-          "importFilePath": "example/cis-references/relution-settings/ANDROID_ENTERPRISE/ANDROID_ENTERPRISE_KEYGUARD_FEATURE_MANAGEMENT--keyguarddisabledfeatures-trust-agents.json"
-        }
-      ]
-    }
-  ],
+  "variantGroups": [],
   "nonImportableRecommendations": [
     {
       "recommendationId": "cis-apple-ios-17-ipados-17-intune-1-0-0-2-1-1",
@@ -16316,6 +16254,19 @@
       ]
     },
     {
+      "recommendationId": "cis-microsoft-windows-11-enterprise-5-1-1-18-6-8-7",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_NETWORK_PROXY"
+      ],
+      "notes": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
+    },
+    {
       "recommendationId": "cis-microsoft-windows-11-enterprise-5-1-1-18-6-9-1",
       "mappingStatus": "suggested",
       "candidateTargets": [
@@ -22576,6 +22527,19 @@
         "WINDOWS_NETWORK_PROXY",
         "WINDOWS_REMOTE_DESKTOP",
         "WINDOWS_VPN"
+      ],
+      "notes": [
+        "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."
+      ]
+    },
+    {
+      "recommendationId": "cis-microsoft-windows-11-standalone-5-0-0-18-6-8-7",
+      "mappingStatus": "suggested",
+      "candidateTargets": [
+        "WINDOWS_BITLOCKER",
+        "WINDOWS_LOCAL_DEVICE_SECURITY",
+        "WINDOWS_CUSTOM_CSP",
+        "WINDOWS_NETWORK_PROXY"
       ],
       "notes": [
         "Bilingual/type-aware setting matching found related Relution/Apple settings, but this recommendation is not exact without a verified value/polarity match."

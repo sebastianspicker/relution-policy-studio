@@ -1,5 +1,6 @@
 /** Browser-safe package entry point for bundler consumers such as the workbench. */
 export type { CampusWeaveEvidence, CampusWeaveMapping, CampusWeaveProfile, CampusWeaveProject } from "./campusweave.js";
+export { MAX_PROJECT_LABEL_LENGTH } from "../contracts/campusweave.js";
 export type {
   AssuranceApplicabilityContext,
   AssuranceCatalogBundle,
@@ -62,3 +63,4 @@ export {
   splitOpenItems,
   validateAnswersFile,
 } from "../assurance/question-session.js";
+export { setAsideUnknownAnswers, toggleDeviceKind } from "../assurance/answers-upkeep.js";

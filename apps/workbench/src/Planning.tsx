@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
-import {Empty, Field, Icon, JsonEditor, Stamp, StringList} from './ui';
+import {Empty, Field, Icon, JsonEditor, Stamp, StringList, focusPageTitle} from './ui';
+import {deleteIntentQuestion, deleteRecordQuestion, withoutIntent} from './project-rules';
 import {
   blankIntent,
   type Intent,
@@ -9,7 +10,6 @@ import {
   type Row,
   type Section,
 } from './types';
-import {planner, download} from './api';
 import {platformOptions} from './scope-model';
 export function Overview({
   project,
@@ -145,6 +145,7 @@ export function Overview({
             onSubmit={e => {
               e.preventDefault();
               setBusy(true);
+              setError('');
               void create(name, reference)
                 .catch(e => setError(String(e)))
                 .finally(() => setBusy(false));
@@ -344,7 +345,9 @@ export function Institution({project, update}: {project: Project; update: (fn: (
               <tr>
                 <th scope="col">Name</th>
                 <th scope="col">Identifier</th>
-                <th aria-label="Details" />
+                <th scope="col">
+                  <span className="sr-only">Details</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -450,7 +453,7 @@ export function Institution({project, update}: {project: Project; update: (fn: (
               <details>
                 <summary>Advanced record fields</summary>
                 <JsonEditor
-                  key={JSON.stringify(row)}
+                  key={row.id}
                   label="Record fields"
                   value={row}
                   onApply={v => {
@@ -463,8 +466,10 @@ export function Institution({project, update}: {project: Project; update: (fn: (
               <button
                 className="danger"
                 onClick={() => {
+                  if (!window.confirm(deleteRecordQuestion(project.profile, row))) return;
                   setRows(rows.filter(r => r.id !== row.id));
-                  back();
+                  setSelected(undefined);
+                  focusPageTitle();
                 }}
               >
                 Delete record
@@ -550,7 +555,9 @@ export function IntentScreen({
                 <th>Scope</th>
                 <th>Policy mapping</th>
                 <th>Evidence</th>
-                <th />
+                <th scope="col">
+                  <span className="sr-only">Details</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -628,7 +635,7 @@ export function IntentScreen({
                     )}
                   </select>
                 </Field>
-                <Field label="Ownership">
+                <Field label="Device ownership">
                   <input
                     value={intent.ownership ?? ''}
                     placeholder="Unresolved"
@@ -666,6 +673,7 @@ export function IntentScreen({
                 <summary>Scope and dependencies</summary>
                 {intent.requirements.some(v => typeof v !== 'string') && (
                   <JsonEditor
+                    key={intent.id}
                     label="Imported requirements"
                     value={intent.requirements}
                     onApply={v => {
@@ -716,12 +724,11 @@ export function IntentScreen({
               <button
                 className="danger"
                 onClick={() => {
-                  update(p => ({
-                    ...p,
-                    profile: {...p.profile, intents: p.profile.intents.filter(i => i.id !== intent.id)},
-                    compiled_plan: null,
-                  }));
+                  if (!window.confirm(deleteIntentQuestion(project, intent.id))) return;
+                  update(p => withoutIntent(p, intent.id));
                   setSelected(undefined);
+                  setOpened(false);
+                  focusPageTitle();
                 }}
               >
                 Delete intent
@@ -733,80 +740,5 @@ export function IntentScreen({
         </aside>
       </div>
     </>
-  );
-}
-export function ProfileTools({project, update}: {project: Project; update: (fn: (p: Project) => Project) => void}) {
-  const [result, setResult] = useState<unknown>();
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  async function compile() {
-    setBusy(true);
-    setError('');
-    try {
-      const profileKey = JSON.stringify(project.profile);
-      const output = await planner<Record<string, unknown>>('compile', {profile: project.profile});
-      let changed = false;
-      // update() runs the change synchronously, so `changed` is set before it is read.
-      update(p => ((changed = JSON.stringify(p.profile) !== profileKey) ? p : {...p, compiled_plan: output}));
-      if (changed) throw new Error('The profile changed during compilation. Compile the current profile again.');
-      setResult(output);
-      setError('');
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-  return (
-    <div className="profile-tools">
-      <button disabled={busy} onClick={() => void compile()}>
-        {busy ? 'Compiling intent…' : 'Validate and compile intent'}
-      </button>
-      <button onClick={() => download(project.profile, 'profile-v2.json')}>Export profile</button>
-      <Field label="Convert v1 profile">
-        <input
-          type="file"
-          accept="application/json,.json"
-          onChange={e => {
-            const input = e.target;
-            const file = input.files?.[0];
-            input.value = '';
-            if (!file) return;
-            setError('');
-            void file
-              .text()
-              .then(text =>
-                planner<{profile: Profile; diagnostics: unknown[]; valid: boolean}>('convert-v1', {
-                  profile: JSON.parse(text),
-                }),
-              )
-              .then(v => {
-                if (!v.profile.id || !v.profile.name)
-                  throw new Error(
-                    'This file is not a usable v1 profile: the conversion produced no profile id or name. The open profile was not changed.',
-                  );
-                if (
-                  !window.confirm(
-                    `Replace the open project's profile with the converted v1 profile?\n\n` +
-                      `${project.mappings.length} existing mapping(s) and ${project.evidence.length} evidence entr${project.evidence.length === 1 ? 'y' : 'ies'} ` +
-                      'refer to the old intents and will no longer match the converted profile. They are not deleted.',
-                  )
-                )
-                  return;
-                setResult({valid: v.valid, diagnostics: v.diagnostics});
-                update(p => ({...p, profile: v.profile, compiled_plan: null}));
-              })
-              .catch(e => setError(String(e)));
-          }}
-        />
-      </Field>
-      {error && <p role="alert">{error}</p>}
-      {result !== undefined && (
-        <details open>
-          <summary>Planning diagnostics</summary>
-          <pre className="result">{JSON.stringify(result, null, 2)}</pre>
-        </details>
-      )}
-    </div>
   );
 }

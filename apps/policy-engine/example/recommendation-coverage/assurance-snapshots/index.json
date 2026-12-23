@@ -1,7 +1,19 @@
 {
   "schemaVersion": 1,
-  "currentSnapshotDigest": "cab62f5db24fbae27d52d2799909d107e076f57ca5918c0da1656afd16b9a620",
+  "currentSnapshotDigest": "1d7743869bf0dab543f142b35f4241bf53c92119027245e3da88a866f82bdf6d",
   "entries": [
+    {
+      "snapshotDigest": "1d7743869bf0dab543f142b35f4241bf53c92119027245e3da88a866f82bdf6d",
+      "artifactVersion": "1.0.0",
+      "corpusDigest": "16b8263e1b4455a9699815bf393a8e265be4a48e0fcf34c01a7e319f8aa13213",
+      "catalogDigest": "a34ae8f092bcd82822d354f8f8118a9cf0a7c044b0d01f1505bd7edea5152cf6",
+      "catalogPath": "example/recommendation-coverage/assurance-snapshots/1d7743869bf0dab543f142b35f4241bf53c92119027245e3da88a866f82bdf6d/assurance-catalog.json",
+      "presetsPath": "example/recommendation-coverage/assurance-snapshots/1d7743869bf0dab543f142b35f4241bf53c92119027245e3da88a866f82bdf6d/assurance-presets.json",
+      "detailsPath": "example/recommendation-coverage/assurance-snapshots/1d7743869bf0dab543f142b35f4241bf53c92119027245e3da88a866f82bdf6d/assurance-details.json",
+      "detailsDigest": "2bd9fbd587bf2bfc4930d683f013abf52646677a587d3834b1f512f8e30c3e2c",
+      "sourceCheckedAt": "2026-09-07",
+      "status": "retained"
+    },
     {
       "snapshotDigest": "1f920f4cfb353d9f601b2b920c4e47f83735517e058d69b8b426b08c972d75c4",
       "artifactVersion": "1.0.0",

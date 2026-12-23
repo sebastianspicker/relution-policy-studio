@@ -1,5 +1,5 @@
 ---
-# Codacy reads only this root file; apps/policy-engine/.codacy.yaml is ignored in the monorepo.
+# Codacy reads only this root file.
 exclude_paths:
   - "pnpm-lock.yaml"
   - "**/pnpm-lock.yaml"

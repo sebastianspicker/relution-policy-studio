@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "87B48977-E420-41C3-AFE1-D8C869BA659A": "ANDROID-ENTERPRISE-SHARED-DEVICE-SHARED-DEVICE-BASELINE-L1-LAB-v1"
+    "87B48977-E420-41C3-AFE1-D8C869BA659A": {
+      "errors": [],
+      "policyName": "ANDROID-ENTERPRISE-SHARED-DEVICE-SHARED-DEVICE-BASELINE-L1-LAB-v1",
+      "policyUuid": "87B48977-E420-41C3-AFE1-D8C869BA659A",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "87B48977-E420-41C3-AFE1-D8C869BA659A"
+  ]
 }

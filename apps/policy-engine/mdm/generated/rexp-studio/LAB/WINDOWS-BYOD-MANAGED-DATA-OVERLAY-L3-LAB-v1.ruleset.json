@@ -1,9 +1,6 @@
 {
   "configurations": [],
-  "controls": [
-    "MDM-DATA-001",
-    "MDM-LIFE-001"
-  ],
+  "controls": [],
   "dependencies": [],
   "enrollment_model": "WINDOWS",
   "generated_name": "WINDOWS-BYOD-MANAGED-DATA-OVERLAY-L3-LAB-v1",

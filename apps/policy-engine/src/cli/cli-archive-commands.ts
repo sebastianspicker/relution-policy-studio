@@ -4,9 +4,8 @@ import { resolve } from "node:path";
 import type { ParsedArgs } from "./contracts.js";
 import { optionalString, requirePositional, requireString } from "./cli-arg-values.js";
 import { optionalEnvRexpKey, printJson, requireKey, requireNewArchiveKey } from "./cli-runtime.js";
-import { extractRexp } from "../archive/rexp-extraction.js";
 import { inspectRexp, verifyRexp } from "../archive/rexp-inspection.js";
-import { packPlainDirectory } from "../archive/rexp-packing.js";
+import { extractArchiveToDirectory, packDirectory } from "../editor/editor-archive-files.js";
 
 export function inspectCommand(args: ParsedArgs): void {
   const file = requirePositional(args, 0, "inspect requires a .rexp file");
@@ -47,7 +46,8 @@ export function verifyCommand(args: ParsedArgs): void {
 export function extractCommand(args: ParsedArgs): void {
   const file = requirePositional(args, 0, "extract requires a .rexp file");
   const out = requireString(args, "out", "extract requires --out <dir>");
-  extractRexp(file, out, requireKey(args), { force: args.options.force === true, pretty: args.options.pretty === true });
+  const drafts = extractArchiveToDirectory(file, out, requireKey(args), { force: args.options.force === true, pretty: args.options.pretty === true });
+  if (drafts > 0) console.error(`Warning: removed ${String(drafts)} Apple draft(s) of the previous workspace; an archive does not contain them.`);
   console.log(`Extracted ${file} to ${out}`);
 }
 
@@ -55,6 +55,6 @@ export function packCommand(args: ParsedArgs): void {
   const inputDir = requirePositional(args, 0, "pack requires an extracted directory");
   const out = requireString(args, "out", "pack requires --out <file.rexp>");
   if (!existsSync(inputDir)) throw new Error(`Input directory does not exist: ${inputDir}`);
-  packPlainDirectory(inputDir, out, requireNewArchiveKey(args), { force: args.options.force === true });
+  packDirectory(inputDir, out, requireNewArchiveKey(args), { force: args.options.force === true });
   console.log(`Wrote ${resolve(out)}`);
 }

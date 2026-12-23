@@ -20,11 +20,12 @@ printf '%s' '{"version":1,"id":"reference-1","command":"reference","payload":{}}
 The bridge accepts `validate`, `compile`, `reference`, and `convert-v1`.
 Validation and compilation payloads contain exactly one `profile` object;
 `reference` uses an empty payload. Input is strict UTF-8 JSON, duplicate keys
-and non-finite numbers are rejected. Requests and responses are limited to
-1,048,576 bytes; oversized results return `response_too_large`.
+and non-finite numbers are rejected. Requests are limited to 1,048,576 bytes and
+responses to 4,194,304 bytes; oversized results return `response_too_large`.
 Each process writes exactly one JSON response line. A successful response is
 `{version,id,ok:true,result}`. A protocol failure is
-`{version,id,ok:false,error:{code,message,details}}` and exits with status 2.
+`{version,id,ok:false,error:{code,message,details}}` and exits with status 2; an
+`internal_error` exits with status 1.
 
 Profile v2 has schema version 2, an editable project identity, and eight record
 arrays: organizations, locations, cohorts, intents, scope blueprints,
@@ -33,10 +34,20 @@ definitions and descriptions are in
 [`profile-v2.schema.json`](../../../contracts/schemas/profile-v2.schema.json);
 the envelopes are in
 [`planner-bridge.schema.json`](../../../contracts/schemas/planner-bridge.schema.json).
-Incomplete drafts receive diagnostics instead of a transport error. Legacy
-conversion retains ambiguous writer ownership and unsupported group dimensions
-as explicit unresolved decisions; the result remains invalid for compilation
-until those decisions are resolved. Compilation
+Incomplete drafts receive diagnostics instead of a transport error. In the
+compiled plan, `steps` are sorted by id, not by `depends_on`.
+
+Legacy conversion records what profile v2 cannot hold as unresolved decisions:
+ambiguous writer ownership, unsupported group dimensions, assignments that are
+narrower than their policy, policy limits, prohibited capabilities, department
+rules, organization data risk and default locations, group filters, the
+conditions and missing order of rollout rings, and activation gates. API
+workflows, provenance, control and concept ids, baseline tiers and the commit
+boundary are not carried over and not recorded. `convert-v1` itself always
+answers `valid: false`, and names fields of the input whose type is not the one
+of a v1 profile with `conversion.input_invalid`. Unresolved decisions do not block compiling the
+converted profile. They stay in the plan and in the review package, which is
+incomplete until they are resolved. Compilation
 always remains offline and emits `execution_authorized`, `network_capable`, and
 `mutation_capable` as false. Profiles cannot contain target, tenant, authority,
 or credential fields.

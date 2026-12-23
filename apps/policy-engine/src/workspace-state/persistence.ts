@@ -7,13 +7,14 @@ import { decodeStrictUtf8 } from "../platform/serialization/strict-utf8.js";
 import { assertWorkspaceIntegrity } from "../workspace/workspace-integrity.js";
 import { MAX_WORKSPACE_TOTAL_JSON_BYTES, assertPersistableWorkspaceShape, loadPersistedWorkspace, savePersistedWorkspace } from "../workspace/storage.js";
 import type { PolicyWorkspace } from "../workspace/types.js";
-import { MAX_EDITOR_SIDECAR_JSON_BYTES } from "./sidecar-types.js";
+import { EDITOR_SIDECAR_FILE, MAX_EDITOR_SIDECAR_JSON_BYTES } from "./sidecar-types.js";
 import { deleteEditorSidecarFile, readEditorSidecarBytes, writeEditorSidecarBytes } from "./sidecar-path.js";
 import { parseEditorSidecar, validateSidecarInput } from "./sidecar-validation.js";
 import { writePrivateFileAtomic, createPrivateDirectoryExclusive, fsyncDirectory, removeAbandonedPrivateFileTemporaries, removeEmptyPrivateDirectoryDurably } from "../platform/filesystem/atomic-private-file.js";
 import { readBoundedRegularFileNoFollow } from "../platform/filesystem/bounded-file-read.js";
 import { hasErrorCode } from "../platform/filesystem/error-code.js";
-import { isProcessAlive, lstatIfPresent } from "../platform/filesystem/filesystem.js";
+import { isMissingPathError, isProcessAlive, lstatIfPresent } from "../platform/filesystem/filesystem.js";
+import { withStaleLockTakeover } from "../platform/filesystem/stale-lock.js";
 import { assertNoSymlinkPath, resolveSymlinkFreePath } from "../platform/filesystem/path-safety.js";
 import { prepareNewWorkspaceDirectory } from "../workspace/workspace-creation.js";
 
@@ -61,15 +62,15 @@ export interface MutateWorkspaceStateOptions {
   readonly expectedRevision?: string;
 }
 
-/** Thrown only after the live state is read while the workspace lock is held. */
 /** Another live process holds the workspace state lock; the request can be retried. */
 export class WorkspaceStateBusyError extends Error {
-  constructor(options?: ErrorOptions) {
-    super("Workspace state is busy; retry after the other editor finishes.", options);
+  constructor(lock: string, pid: number | undefined) {
+    super(`Workspace state is busy${pid === undefined ? "" : ` (process ${String(pid)})`}; retry after the other editor finishes. If no editor is running, delete ${lock}`);
     this.name = "WorkspaceStateBusyError";
   }
 }
 
+/** Thrown only after the live state is read while the workspace lock is held. */
 export class WorkspaceStateRevisionConflictError extends Error {
   readonly expectedRevision: string;
   readonly actualRevision: string;
@@ -95,7 +96,30 @@ export interface WorkspaceStateArchiveSnapshot {
   readonly revision: string;
   /** Packs the exact frozen workspace representation used for validation. */
   pack<T>(build: (workspace: Readonly<PolicyWorkspace>) => T): T;
-  dispose(): void;
+}
+
+/** True for a directory the editor has opened: it can hold a lock, an interrupted save and drafts. */
+export function isEditorWorkspace(workspaceDir: string): boolean {
+  return lstatIfPresent(join(workspaceDir, STATE_DIRECTORY))?.isDirectory() === true;
+}
+
+/** What describes the current content of a workspace and must not survive its replacement: lock, interrupted save, drafts. */
+export const EDITOR_STATE_ENTRIES: readonly string[] = [STATE_DIRECTORY, EDITOR_SIDECAR_FILE];
+
+/**
+ * Runs an action that replaces the whole directory with other content, while no editor can use it. The replacement
+ * leaves out `EDITOR_STATE_ENTRIES`; the lock goes with the old directory.
+ */
+export function replaceEditorWorkspaceDirectory(workspaceDir: string, replace: () => void): void {
+  const root = resolveWorkspaceRoot(workspaceDir);
+  const lock = statePath(root, LOCK_DIRECTORY);
+  const owner = acquireWorkspaceStateLock(root, lock);
+  try {
+    replace();
+  } finally {
+    // After a failed replacement the old directory is back, with the lock in it.
+    if (lstatIfPresent(join(lock, LOCK_OWNER_FILE)) !== undefined) releaseWorkspaceStateLock(root, lock, owner);
+  }
 }
 
 /** Options for creating a missing workspace or replacing an existing workspace-and-sidecar pair. */
@@ -130,7 +154,6 @@ export function captureWorkspaceStateArchiveSnapshot(workspaceDir: string): Work
       validationWorkspace: workspace,
       revision: workspaceStateRevision(state),
       pack: (build) => build(workspace),
-      dispose: () => undefined,
     };
   });
 }
@@ -231,6 +254,8 @@ function rollbackAfterFailedSave(root: string, journal: Journal, previous: Works
 }
 
 function recoverWorkspaceStateLocked(root: string): void {
+  // A kill while the sidecar is written leaves its temporary file next to it.
+  removeAbandonedPrivateFileTemporaries(root, EDITOR_SIDECAR_FILE);
   const journalPath = statePath(root, JOURNAL_FILE);
   if (lstatIfPresent(journalPath) === undefined) return;
   assertPrivateRegularFile(root, JOURNAL_FILE, "Workspace state journal");
@@ -463,15 +488,33 @@ function acquireWorkspaceStateLock(root: string, lock: string): LockOwner {
     const owner: LockOwner = { version: 1, pid: process.pid, nonce: randomUUID() };
     try {
       createPrivateDirectoryExclusive(lock, "Workspace state lock");
+    } catch (error) {
+      // A full disk or a missing permission is not another editor.
+      if (!hasErrorCode(error, "EEXIST")) throw error;
+      if (!withStaleLockTakeover(lock, () => reclaimStaleWorkspaceStateLock(root, lock))) throw new WorkspaceStateBusyError(lock, lockHolder(lock));
+      continue;
+    }
+    try {
       writePrivateFileAtomic(join(lock, LOCK_OWNER_FILE), Buffer.from(`${JSON.stringify(owner)}\n`, "utf8"), { force: false, label: "Workspace state lock owner" });
       return owner;
     } catch (error) {
-      if (!hasErrorCode(error, "EEXIST") || !reclaimStaleWorkspaceStateLock(root, lock)) throw new WorkspaceStateBusyError({ cause: error });
+      // Without an owner the directory would block everybody until it counts as abandoned.
+      removeEmptyPrivateDirectoryDurably(lock, "Workspace state lock");
+      throw error;
     }
   }
-  throw new WorkspaceStateBusyError();
+  throw new WorkspaceStateBusyError(lock, lockHolder(lock));
 }
 
+function lockHolder(lock: string): number | undefined {
+  try {
+    return parseLockOwner(readBoundedRegularFileNoFollow(join(lock, LOCK_OWNER_FILE), { label: "Workspace state lock owner", maxBytes: 4 * 1024 })).pid;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Called only while the takeover marker is held, so the owner read here cannot be replaced before the lock is removed. */
 function reclaimStaleWorkspaceStateLock(root: string, lock: string): boolean {
   assertNoSymlinkPath(root, `${STATE_DIRECTORY}/${LOCK_DIRECTORY}`, "Workspace state lock");
   const lockStats = lstatIfPresent(lock);
@@ -486,8 +529,15 @@ function reclaimStaleWorkspaceStateLock(root: string, lock: string): boolean {
     return true;
   }
   if (!ownerStats.isFile()) throw new Error(`Workspace state lock owner must be a regular file: ${ownerPath}`);
-  const owner = parseLockOwner(readBoundedRegularFileNoFollow(ownerPath, { label: "Workspace state lock owner", maxBytes: 4 * 1024 }));
-  if (isProcessAlive(owner.pid)) return false;
+  let contents: Buffer;
+  try {
+    contents = readBoundedRegularFileNoFollow(ownerPath, { label: "Workspace state lock owner", maxBytes: 4 * 1024 });
+  } catch (error) {
+    // The owner released the lock since the check above; the next attempt can take it.
+    if (isMissingPathError(error)) return true;
+    throw error;
+  }
+  if (isProcessAlive(parseLockOwner(contents).pid)) return false;
   unlinkSync(ownerPath);
   removeAbandonedPrivateFileTemporaries(lock, LOCK_OWNER_FILE);
   fsyncDirectory(lock);

@@ -10,7 +10,7 @@
     "version": 1,
     "kind": "modular-target",
     "platform": "ANDROID_ENTERPRISE",
-    "generatedAt": "2026-11-16T16:36:16Z",
+    "generatedAt": "2026-12-23T15:49:55Z",
     "module": {
       "kind": "relution-native",
       "target": "ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES",
@@ -77,13 +77,7 @@
             },
             {
               "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate--policy-948562bc28e8",
-              "sourceRecommendationId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate",
-              "title": "Relution aggregate: ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate--policy-b41919c3152a",
+              "ruleId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate",
               "sourceRecommendationId": "cis-android-enterprise-android-enterprise-advanced-security-overrides-aggregate",
               "title": "Relution aggregate: ANDROID_ENTERPRISE_ADVANCED_SECURITY_OVERRIDES"
             },

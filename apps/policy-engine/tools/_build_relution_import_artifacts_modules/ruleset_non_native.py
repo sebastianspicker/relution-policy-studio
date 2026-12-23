@@ -17,8 +17,10 @@ from .artifact_io_values import (
 from .artifact_paths import SourceConfig
 from .mapping_exact_targets import exact_mappings, mapping_target, mapping_with_target
 from .ruleset_bundle_helpers import (
+    add_merged_values,
     find_conflicting_paths,
     inflate_values,
+    merged_non_conflicting_paths,
     variant_entries_by_signature,
 )
 
@@ -68,9 +70,10 @@ def non_native_aggregate_rules_for_group(
     if not conflicts:
         return [
             build_non_native_aggregate_rule(
-                mapping_kind, target, entries, variant_id=None
+                mapping_kind, target, entries, {}, variant_id=None
             )
         ]
+    base_paths = merged_non_conflicting_paths(entries, conflicts)
     rules: list[dict[str, Any]] = []
     for signature, signature_entries in sorted(
         variant_entries_by_signature(entries, conflicts).items()
@@ -80,6 +83,7 @@ def non_native_aggregate_rules_for_group(
                 mapping_kind,
                 target,
                 signature_entries,
+                base_paths,
                 variant_id=variant_id_from_signature(signature),
             )
         )
@@ -90,14 +94,14 @@ def build_non_native_aggregate_rule(
     mapping_kind: str,
     target: str,
     entries: list[dict[str, Any]],
+    base_paths: dict[tuple[str, ...], Any],
     variant_id: str | None,
 ) -> dict[str, Any]:
     """Render one non-native aggregate rule, preserving variant identity."""
 
-    merged_paths: dict[tuple[str, ...], Any] = {}
+    merged_paths = dict(base_paths)
     for entry in entries:
-        for path, value in sorted(entry["flattenedValues"].items()):
-            merged_paths[path] = value
+        add_merged_values(merged_paths, entry["flattenedValues"])
     values = inflate_values(merged_paths)
     mapping = mapping_with_target(mapping_kind, target, values)
     if mapping is None:

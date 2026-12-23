@@ -9,7 +9,7 @@ purpose: task_specific_overlay
 status: active
 evidence_status: NOT_EVIDENCED
 minimum_os: NOT_EVIDENCED
-controls: [MDM-APP-001, MDM-LIFE-001]
+controls: [MDM-APP-001]
 dependencies: [AND-CORP-BASELINE-L1-LAB-v1]
 environment_placeholders: ['${ENV:ANDROID_KIOSK_PACKAGE}']
 settings:

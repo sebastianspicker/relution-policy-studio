@@ -16,6 +16,7 @@ from .constants import (
 from .helpers import (
     add,
     exact_keys,
+    is_one_of,
     mapping,
     records,
     require_reference,
@@ -65,7 +66,7 @@ def validate_assignment(
     policy_id, scope_id = assignment.get("policy_id"), assignment.get("scope_blueprint_id")
     require_reference(policy_id, context.policy_index, context.errors, f"{path}.policy_id")
     require_reference(scope_id, context.group_index, context.errors, f"{path}.scope_blueprint_id")
-    if scope_id not in context.assignable_groups:
+    if not is_one_of(scope_id, context.assignable_groups):
         add(
             context.errors,
             f"{path}.scope_blueprint_id",
@@ -119,7 +120,7 @@ def validate_assignment_invariants(
         add(
             errors, f"{path}.impact_tier_floor", "assignment intent must be impact Tier 2 through 4"
         )
-    if assignment.get("model") not in MODELS:
+    if not is_one_of(assignment.get("model"), MODELS):
         add(errors, f"{path}.model", "is not an allowed device model")
 
 
@@ -138,10 +139,10 @@ def validate_assignment_scope(
                 f"{path}.cohort_ids",
                 f"{cohort_id!r} is not eligible for the assignment model",
             )
-    if assignment.get("platform") not in PLATFORMS:
+    if not is_one_of(assignment.get("platform"), PLATFORMS):
         add(errors, f"{path}.platform", "is not an allowed platform")
     string_list(assignment.get("notes"), errors, f"{path}.notes")
-    if assignment.get("model") in {"shared", "kiosk"}:
+    if is_one_of(assignment.get("model"), {"shared", "kiosk"}):
         add(
             errors,
             f"{path}.model",
@@ -169,7 +170,7 @@ def validate_policy_assignment_compatibility(
     ):
         add(context.errors, f"{path}.model", "is not eligible for the policy")
     policy_cohorts = policy.get("cohort_ids") if isinstance(policy.get("cohort_ids"), list) else []
-    if policy_cohorts and not set(cohorts).issubset(set(policy_cohorts)):
+    if policy_cohorts and any(cohort not in policy_cohorts for cohort in cohorts):
         add(context.errors, f"{path}.cohort_ids", "contains a cohort not eligible for the policy")
     collect_baseline_assignment_platform(
         assignment, policy, context.layer_index, baseline_platforms
@@ -206,7 +207,7 @@ def collect_baseline_assignment_platform(
         assignment.get("model") == "corp"
         and isinstance(layer, Mapping)
         and layer.get("order") == 1
-        and assignment.get("platform") in CONCRETE_PLATFORMS
+        and is_one_of(assignment.get("platform"), CONCRETE_PLATFORMS)
     ):
         baseline_platforms.add(str(assignment.get("platform")))
 
@@ -267,7 +268,7 @@ def validate_gate(gate: Mapping[str, Any], index: int, errors: list[str]) -> Non
             f"{path}.status",
             "gate results are target-local evidence and cannot be pre-passed",
         )
-    elif gate.get("status") not in {"defined", "blocked"}:
+    elif not is_one_of(gate.get("status"), {"defined", "blocked"}):
         add(errors, f"{path}.status", "must be defined or blocked")
     string_list(gate.get("required_evidence"), errors, f"{path}.required_evidence", nonempty=True)
     string_list(gate.get("blocks"), errors, f"{path}.blocks")

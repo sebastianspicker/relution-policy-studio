@@ -60,6 +60,8 @@ Current capabilities include:
 - Apple configuration profile, DDM, and MDM command authoring
 - baseline selection, ruleset import, compliance evaluation, and local
   remediation
+- a [policy wizard](docs/WIZARD.md) that builds and scores policies from answers
+  to questions, in the workbench and as `rexp wizard`
 - deterministic MDM source validation, output construction, and drift checks
 - read-only Relution device queries and assessments
 - local JSON and Markdown audit reports
@@ -81,9 +83,9 @@ Current limitations:
   layouts preserve access but are not optimized for sustained phone use.
 - Repository checks do not establish assistive-technology, live-service, or
   physical-device support.
-- CI exercises the filesystem safety and recovery paths on Ubuntu. Equivalent
-  durability and no-follow behavior has not been established on native Windows
-  or macOS.
+- The filesystem safety and recovery tests run locally on macOS and are not part
+  of CI. Equivalent durability and no-follow behavior has not been established
+  on Linux or native Windows.
 
 ## Requirements
 
@@ -273,7 +275,8 @@ pnpm rexp relution audit --host relution.example.org --expected-policy IOS="iOS 
 Reports are written only below the selected workspace's `reports/` directory.
 Persisted reports redact the server URL, raw device records, serial numbers,
 and user identity fields. The report records whether the query was complete,
-partial, or of unknown completeness.
+partial, or of unknown completeness, and which filters it used: a filtered
+report is complete only for the devices its filters let through.
 
 ### Offline MDM commands
 
@@ -365,13 +368,13 @@ pnpm check:bundle:web
 pnpm python:lint
 ```
 
-Unused-code analysis (`pnpm knip`) and the cross-app boundary check run from
-the repository root, because they cover the workbench as well. `pnpm knip` is
-included in the root `pnpm verify`.
+Unused-code analysis (`pnpm knip`), the cross-app boundary check, the file-length
+limit (`pnpm check:loc`) and the search for duplicate code
+(`pnpm check:duplicates`) run from the repository root, because they cover all
+applications. The root `pnpm verify` includes them.
 
-`pnpm verify:ci` runs the architecture and hygiene checks, both builds, web
-bundle budgets, Ruff, and the offline Python
-pipeline contracts. Knip is not part of it.
+`pnpm verify:ci` runs the architecture check, both builds, the question
+catalogue check, web bundle budgets and Ruff.
 
 The strict Node.js build checks the complete TypeScript project and emits no
 output on type errors; `pnpm typecheck` remains available for a check without
@@ -384,12 +387,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for change and pull request guidance.
 
 ## Testing
 
-Run the full local gate:
+Run the static checks and builds of this package:
 
 ```sh
 pnpm verify:ci
 git diff --check
 ```
+
+The regression suites are not part of the public tree. Where they are present,
+`pnpm test` in the repository root builds the engine and runs all of them;
+`pnpm verify` ends with the same run and reports absent suites.
 
 ## Deployment and operation
 

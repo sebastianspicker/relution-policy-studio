@@ -26,6 +26,8 @@ export interface EditorServerOptions {
   assuranceRootDir?: string;
   /** Optional alternate web build served by this same authenticated loopback host. */
   staticRoot?: string;
+  /** Keeps the records of created tickets here instead of in the active workspace, so that switching workspaces cannot send one twice. */
+  ticketStoreDir?: string;
   /** Enables revisioned projects and the bounded offline Python planner bridge. */
   campusweave?: CampusWeaveServerOptions;
   host?: string;
@@ -55,6 +57,8 @@ export interface EditorRuntimeState {
   networkApiToken: string;
   mutationQueues: EditorMutationQueues;
   campusweave?: CampusWeaveRuntime;
+  /** The archive this process built last; a workspace outside a project has no stored build record. */
+  lastBuild?: { readonly workspaceDir: string; readonly revision: string; readonly artifactDigest: string };
 }
 
 export interface EditorRequestContext {
@@ -70,6 +74,13 @@ export function editorWorkspaceStateInput(context: EditorRequestContext): Editor
 
 export function editorWorkspacePath(context: EditorRequestContext): string {
   return context.runtimeState.campusweave?.activeWorkspaceDir ?? context.options.workspace;
+}
+
+/** Every workspace of the studio: the scratch workspace and those attached to a project. */
+export function studioWorkspacePaths(context: EditorRequestContext): string[] {
+  const store = context.runtimeState.campusweave?.store;
+  const attached = store?.list().flatMap((project) => store.get(project.id).workspace_refs.map((ref) => store.workspacePath(ref.id))) ?? [];
+  return [context.options.workspace, ...attached];
 }
 
 export type EditorApiHandler = (

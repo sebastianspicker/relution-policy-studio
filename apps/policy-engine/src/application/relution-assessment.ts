@@ -1,6 +1,6 @@
 /** Typed application use cases for Relution assessment and report publication. */
-import { assessRelutionDevices } from "./relution-assessment-report.js";
-import type { RelutionAssessmentCompleteness, RelutionAssessmentReport, RelutionDeviceSummary, RelutionReportPaths } from "../contracts/relution-assessment.js";
+import { createRelutionAssessmentReport } from "./relution-assessment-report.js";
+import type { RelutionAssessmentCompleteness, RelutionAssessmentOptions, RelutionAssessmentReport, RelutionAssessmentScope, RelutionDeviceSummary, RelutionReportPaths } from "../contracts/relution-assessment.js";
 
 export interface RelutionAssessmentStore {
   remember(report: RelutionAssessmentReport): string;
@@ -19,10 +19,16 @@ export class RelutionAssessmentUnavailableError extends Error {
 }
 
 export function runRelutionAssessment(
-  input: { readonly baseUrl: string; readonly devices: readonly RelutionDeviceSummary[]; readonly completeness: RelutionAssessmentCompleteness },
+  input: {
+    readonly baseUrl: string;
+    readonly devices: readonly RelutionDeviceSummary[];
+    readonly options: RelutionAssessmentOptions;
+    readonly completeness: RelutionAssessmentCompleteness;
+    readonly scope?: RelutionAssessmentScope | undefined;
+  },
   assessments: RelutionAssessmentStore,
 ): { readonly report: RelutionAssessmentReport; readonly assessmentId: string } {
-  const report = assessRelutionDevices(input.baseUrl, [...input.devices], input.completeness);
+  const report = createRelutionAssessmentReport(input.baseUrl, [...input.devices], input.options, input.completeness, input.scope);
   return { report, assessmentId: assessments.remember(report) };
 }
 

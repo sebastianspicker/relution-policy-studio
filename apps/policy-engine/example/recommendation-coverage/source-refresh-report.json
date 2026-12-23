@@ -445,7 +445,7 @@
       "sourceId": "vendor:apple-activation-lock",
       "digest": "3715cf93553121b7aa27ff9307664c88f0a22224ba8a010657b554dc9708973d",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-activation-lock.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-activation-lock.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -461,7 +461,7 @@
       "sourceId": "vendor:apple-device-management-deploy-software-updates",
       "digest": "73aa431beef27545e62591ec9b4789afced476fb4cc8c22ede43cd335dc1d88b",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-device-management-deploy-software-updates.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-device-management-deploy-software-updates.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -469,7 +469,7 @@
       "sourceId": "vendor:apple-enforce-password-policies",
       "digest": "b16daeeb4cb097a70b74ac4fe90abba7a6e08e1c4276bfa4e42e319b73e09760",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-enforce-password-policies.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-enforce-password-policies.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -477,7 +477,7 @@
       "sourceId": "vendor:apple-gatekeeper-runtime-protection-macos",
       "digest": "cbd5f324c806377f332d0a367fa7e745d37cdadf310c5c93c653020e6cba71ab",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-gatekeeper-runtime-protection-macos.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-gatekeeper-runtime-protection-macos.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -485,7 +485,7 @@
       "sourceId": "vendor:apple-install-enforce-software-updates",
       "digest": "d09721e1f0e4dd9b0e79ffa924d7a139248e47aee56111881dd1ff989f0116e2",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-install-enforce-software-updates.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-install-enforce-software-updates.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -501,7 +501,7 @@
       "sourceId": "vendor:apple-manage-filevault-device-management",
       "digest": "0c529429c34b72a4a8b829766c7c132a3ae55b6bb55daf511e75d48468dc4e6b",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-manage-filevault-device-management.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-manage-filevault-device-management.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -509,7 +509,7 @@
       "sourceId": "vendor:apple-managed-device-attestation",
       "digest": "8c56ce71ae49fd59aabda499ec3945128b0cb204217afa4e7cf853d8ca2d5b06",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-managed-device-attestation.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-managed-device-attestation.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -517,7 +517,7 @@
       "sourceId": "vendor:apple-managing-filevault-macos",
       "digest": "81620f63557fe96ea83eb5af1f71717c565fabf930da3d45fb363999eea506d1",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-managing-filevault-macos.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-managing-filevault-macos.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -533,7 +533,7 @@
       "sourceId": "vendor:apple-platform-deployment",
       "digest": "73aa431beef27545e62591ec9b4789afced476fb4cc8c22ede43cd335dc1d88b",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-platform-deployment.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-platform-deployment.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -541,7 +541,7 @@
       "sourceId": "vendor:apple-platform-deployment-whats-new",
       "digest": "73aa431beef27545e62591ec9b4789afced476fb4cc8c22ede43cd335dc1d88b",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-platform-deployment-whats-new.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-platform-deployment-whats-new.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -549,7 +549,7 @@
       "sourceId": "vendor:apple-platform-security",
       "digest": "43d1113b3b4a83cb6148a19a1f03b1fee8e169bea8abac5e979414d7c24a314c",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-platform-security.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-platform-security.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -565,7 +565,7 @@
       "sourceId": "vendor:apple-startup-security-macos",
       "digest": "f2700e456e812dcb7b449d9d66ee987839864da110f9030902f1a6a206da8285",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/apple-startup-security-macos.html",
+      "localPath": "example/vendor-references/downloads/raw/apple-startup-security-macos.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -573,7 +573,7 @@
       "sourceId": "vendor:google-android-enterprise-feature-drop-2025",
       "digest": "8134269173da8c3762155d9887cd92a761b5209b7ac8477209d6d5e681358682",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/google-android-enterprise-feature-drop-2025.html",
+      "localPath": "example/vendor-references/downloads/raw/google-android-enterprise-feature-drop-2025.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -581,7 +581,7 @@
       "sourceId": "vendor:google-android-enterprise-feature-list",
       "digest": "7ad38135a28720d0c5653b8d9757c7fe7426018b504e02bfafb5a13350dd9656",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/google-android-enterprise-feature-list.html",
+      "localPath": "example/vendor-references/downloads/raw/google-android-enterprise-feature-list.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -589,7 +589,7 @@
       "sourceId": "vendor:google-android-enterprise-system-updates",
       "digest": "865fa4806474ef2f845d2a23dee9ec0b0c7f2259e221d40d328ba9f5b0a1bfec",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/google-android-enterprise-system-updates.html",
+      "localPath": "example/vendor-references/downloads/raw/google-android-enterprise-system-updates.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -597,7 +597,7 @@
       "sourceId": "vendor:google-android-management-security-posture",
       "digest": "dfcf47e0d72f10631b575ff8e7dc7606f03480ad31fb78ce43734f21de55fe5b",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/google-android-management-security-posture.html",
+      "localPath": "example/vendor-references/downloads/raw/google-android-management-security-posture.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -605,7 +605,7 @@
       "sourceId": "vendor:google-android-security-best-practices",
       "digest": "c3781bd7bee6ec12ebaa327e4d86559fa7fe7d06eb6c99e32cea5833a37fcd4a",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/google-android-security-best-practices.html",
+      "localPath": "example/vendor-references/downloads/raw/google-android-security-best-practices.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -613,7 +613,7 @@
       "sourceId": "vendor:google-play-protect-managed-devices",
       "digest": "006d4e5b3e7e24f5cc7937b66a7d2434553cca94b6ecb5039e2be06fa1671c8d",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/google-play-protect-managed-devices.html",
+      "localPath": "example/vendor-references/downloads/raw/google-play-protect-managed-devices.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -621,7 +621,7 @@
       "sourceId": "vendor:microsoft-intune-windows-mdm-baseline-settings",
       "digest": "616bbdded4954149c2e517ff670d368907cd56c8d400fbd3b8bd7b30d79a5022",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-intune-windows-mdm-baseline-settings.html",
+      "localPath": "example/vendor-references/downloads/raw/microsoft-intune-windows-mdm-baseline-settings.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -629,7 +629,7 @@
       "sourceId": "vendor:microsoft-security-baselines-support-matrix",
       "digest": "c78b803d48c47681b9e2d5715db9504a0a25ce927c92823dd2625f99e3636450",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-security-baselines-support-matrix.html",
+      "localPath": "example/vendor-references/downloads/raw/microsoft-security-baselines-support-matrix.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -637,7 +637,7 @@
       "sourceId": "vendor:microsoft-security-compliance-toolkit-guide",
       "digest": "f087e8c40671ce66c9a5d6bc2b4c62a2741e8f32fe5aed68e3c77c6075737390",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-security-compliance-toolkit-guide.html",
+      "localPath": "example/vendor-references/downloads/raw/microsoft-security-compliance-toolkit-guide.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -645,7 +645,7 @@
       "sourceId": "vendor:microsoft-windows-11-24h2-security-baseline-zip",
       "digest": "b75439a231c64edaccaad16a16268d199f56ce78273104e117d893f82cf174a5",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-windows-11-24h2-security-baseline-zip.zip",
+      "localPath": "example/vendor-references/downloads/raw/microsoft-windows-11-24h2-security-baseline-zip.zip",
       "retrievedAt": null,
       "retained": true
     },
@@ -653,7 +653,7 @@
       "sourceId": "vendor:microsoft-windows-11-25h2-security-baseline",
       "digest": "7b19d3be96a14751f4cae24e0700773ba37736ee9129d7247ce2491ec4ba6b5e",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-windows-11-25h2-security-baseline.html",
+      "localPath": "example/vendor-references/downloads/raw/microsoft-windows-11-25h2-security-baseline.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -685,7 +685,7 @@
       "sourceId": "vendor:microsoft-windows-11-release-information",
       "digest": "64a2da50a232e87ab36c8f4e14f861c794d1085d435b5cb242bf60fbebafec86",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-windows-11-release-information.html",
+      "localPath": "example/vendor-references/downloads/raw/microsoft-windows-11-release-information.html",
       "retrievedAt": null,
       "retained": true
     },
@@ -693,7 +693,7 @@
       "sourceId": "vendor:microsoft-windows-security-baselines-guide",
       "digest": "cfb2454dfdb9c70941e74b1bc76f05508287dea93b9ba4828ff12518eff25826",
       "digestKind": "sha256-body",
-      "localPath": "vendor-refresh-p6b0b41o/vendor-references/downloads/raw/microsoft-windows-security-baselines-guide.html",
+      "localPath": "example/vendor-references/downloads/raw/microsoft-windows-security-baselines-guide.html",
       "retrievedAt": null,
       "retained": true
     }

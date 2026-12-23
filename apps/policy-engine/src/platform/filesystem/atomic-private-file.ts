@@ -97,11 +97,14 @@ export function createPrivateDirectoryExclusive(path: string, label: string): st
   return resolved;
 }
 
-/** Removes temporary files that a crash inside `writePrivateFileAtomic` left for `finalName`; nothing else is touched. */
-export function removeAbandonedPrivateFileTemporaries(directory: string, finalName: string): void {
-  const prefix = temporaryPrefix(finalName);
+/**
+ * Removes temporary files that a crash inside `writePrivateFileAtomic` left for `finalName`, or for every JSON file of
+ * the directory without a name; nothing else is touched. Only the process that may write there can call it.
+ */
+export function removeAbandonedPrivateFileTemporaries(directory: string, finalName?: string): void {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (entry.isFile() && entry.name.startsWith(prefix) && /^[0-9a-f-]{36}\.tmp$/u.test(entry.name.slice(prefix.length))) {
+    const target = /^\.(.+\.json)\.[0-9a-f-]{36}\.tmp$/u.exec(entry.name)?.[1];
+    if (entry.isFile() && target !== undefined && target === (finalName ?? target)) {
       unlinkSync(join(directory, entry.name));
     }
   }

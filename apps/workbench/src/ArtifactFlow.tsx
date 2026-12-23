@@ -1,7 +1,7 @@
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import type {EditorController, Project, Section} from './types';
 import {download, downloadArchive, request} from './api';
-import {Stamp} from './ui';
+import {Stamp, useOnChange} from './ui';
 import './save-artifacts.css';
 
 interface ArtifactFlowProps {
@@ -27,7 +27,7 @@ interface ReviewPackage extends Record<string, unknown> {
   deployment_authorized: false;
   assurance_digest: string | null;
   assurance_reviews: Record<string, unknown>[];
-  mappings: Array<Record<string, unknown> & {current?: boolean; reviewed?: boolean; projectable?: boolean}>;
+  mappings: Array<Record<string, unknown> & {current?: boolean; reviewed?: boolean}>;
   unresolved: ReviewItem[];
   evidence: ReviewEvidence[];
   artifact_manifest: Array<Record<string, unknown> & {available?: boolean; artifact?: unknown}>;
@@ -90,15 +90,10 @@ function FileIcon() {
   );
 }
 
-/** A build is current when made in this page, or when the host reports the output on disk was built from this revision. */
-export const hasCurrentBuild = (c: EditorController) =>
-  c.hasFreshBuild ||
-  (!c.isDirty && !!c.state.output_built_revision && c.state.output_built_revision === c.state.revision);
-
 export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowProps) {
   // A workspace another project has open must not be validated, built or reported as this project's.
   const ownWorkspace = c.state.active_project_id === project.id;
-  const hasBuild = ownWorkspace && hasCurrentBuild(c);
+  const hasBuild = ownWorkspace && c.hasCurrentBuild;
   const [validatedRevision, setValidatedRevision] = useState('');
   const [validationBusy, setValidationBusy] = useState(false);
   const [validationError, setValidationError] = useState('');
@@ -108,22 +103,21 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
   const [error, setError] = useState('');
 
   const validationCurrent = validatedRevision === c.state.revision && !c.isDirty && c.state.validation.ok;
-  const currentStamp = `${project.revision}:${c.state.revision}`;
+  const currentStamp = [project.revision, c.state.revision, c.state.output_artifact_digest].join(':');
   const reviewCurrent =
     reviewResponse !== undefined && reviewStamp === currentStamp && hasBuild && !c.isDirty && projectSaved;
   const review = reviewCurrent ? reviewResponse.review : undefined;
   const packagePrepared = review !== undefined && hasBuild;
 
-  useEffect(() => {
+  useOnChange(`${c.state.revision}:${c.isDirty}`, () => {
     setValidatedRevision('');
     setValidationError('');
-  }, [c.state.revision, c.isDirty]);
-
-  useEffect(() => {
+  });
+  useOnChange(`${currentStamp}:${c.isDirty}:${hasBuild}`, () => {
     setReviewResponse(undefined);
     setReviewStamp('');
     setError('');
-  }, [project.revision, c.state.revision, c.isDirty, hasBuild]);
+  });
 
   async function validateSavedWorkspace() {
     if (c.isDirty) return setValidationError('Save policy changes before validating the workspace.');
@@ -177,7 +171,7 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
   async function getArchive() {
     setError('');
     try {
-      await downloadArchive();
+      await downloadArchive(c.state.revision);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : String(reason));
     }
@@ -189,9 +183,7 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
   const mappingsCurrent =
     !!review &&
     review.mappings.length > 0 &&
-    review.mappings.every(
-      mapping => mapping.current === true && mapping.reviewed === true && mapping.projectable === true,
-    );
+    review.mappings.every(mapping => mapping.current === true && mapping.reviewed === true);
   const sourceRecorded = !!review?.assurance_reviews.length;
   const snapshotBound = review?.assurance_digest !== null && review?.assurance_digest !== undefined;
   const artifactReferencesCurrent =

@@ -6,6 +6,7 @@ import { buildFromAnswers } from "../assurance/answers-build.js";
 import { checkQuestionCatalog, loadQuestionCatalog } from "../assurance/question-catalog-loader.js";
 import type { ProtectionLevel, ProtectionNeed, WizardAnswersFile, WizardDepartment, WizardMode, WizardScore } from "../assurance/question-contracts.js";
 import { INSTITUTION_KIND, MANDATORY_UNMET_CAP, scoreGap, WIZARD_MODES } from "../assurance/question-contracts.js";
+import { catalogChanged, scopeNotices, setAsideUnknownAnswers } from "../assurance/answers-upkeep.js";
 import { applyDefaults, createEmptyAnswersFile, splitOpenItems, validateAnswersFile } from "../assurance/question-session.js";
 import { loadTemplateBundle, packagedTemplateBundlePath } from "../assurance/template-bundle.js";
 import { computeScore } from "../assurance/score.js";
@@ -124,21 +125,26 @@ function runCommand(args: ParsedArgs): void {
   const out = scoreOnly ? undefined : requireString(args, "out", "wizard requires --out <dir> unless --score-only");
   const key = scoreOnly ? undefined : requireNewArchiveKey(args);
   const catalog = loadQuestionCatalog(optionalString(args, "catalog"));
-  const loaded = readAnswersFile(answersPath);
+  const read = readAnswersFile(answersPath);
+  const unknown = setAsideUnknownAnswers(catalog, read);
+  const setAside = args.options["set-aside-unknown"] === true;
+  const loaded = setAside ? unknown.file : read;
+  if (setAside && unknown.moved.length > 0) console.error(`Set aside ${String(unknown.moved.length)} answer(s) the catalogue or the devices no longer know: ${listed(unknown.moved.map((entry) => `${entry.kind} ${entry.item}`))}`);
   const file = applyDefaults(catalog, { ...loaded, mode: choice(args, "mode", WIZARD_MODES as readonly WizardMode[], loaded.mode) });
   const problems = validateAnswersFile(catalog, file);
-  if (problems.length > 0) cliError(`Answers file has ${String(problems.length)} problem(s): ${listed(problems)}`);
+  if (problems.length > 0) cliError(`Answers file has ${String(problems.length)} problem(s): ${listed(problems)}${!setAside && unknown.moved.length > 0 ? `. ${String(unknown.moved.length)} of the answers are unknown to this catalogue or its devices; --set-aside-unknown keeps them in the file and builds without them` : ""}`);
   const { device: open, institution } = splitOpenItems(catalog, file);
   if (open.length > 0 && !draft && !scoreOnly) cliError(`${String(open.length)} open item(s): ${listed(open.map((entry) => `${entry.kind} ${entry.item}`))}. Answer them, or use --draft or --score-only.`);
   const bundle = loadBundle(args, file.devices.serverRelease);
   const appleSchema = loadAppleSchemaCatalog();
   // A score against other catalogue digests than the answers were given for is not comparable with an earlier one.
-  if (JSON.stringify(loaded.catalogDigests) !== JSON.stringify(catalog.digests)) console.error("Warning: the question catalogue changed since these answers were given; compare this score with earlier ones with care.");
+  if (catalogChanged(catalog, loaded)) console.error("Warning: the question catalogue changed since these answers were given; compare this score with earlier ones with care.");
+  for (const notice of scopeNotices(catalog, file)) console.error(`Warning: ${notice}`);
   const result = buildFromAnswers(catalog, file, bundle, appleSchema, Date.now());
   if (result.conflicts.length > 0) cliError(`Conflicting field values: ${listed(result.conflicts.map((conflict) => `${conflict.kind} ${conflict.field}: ${conflict.items[0]} and ${conflict.items[1]} ask ${JSON.stringify(conflict.values[0])} and ${JSON.stringify(conflict.values[1])}`))}`);
   if (result.errors.length > 0) cliError(`Build failed: ${listed(result.errors)}`);
   const score = computeScore(file, computeVerdicts(catalog, file, result.policies, appleSchema, result.departments), catalog);
-  if (out !== undefined && key !== undefined) writeWizardOutputs(out, key, catalog, file, result, score);
+  if (out !== undefined && key !== undefined) writeWizardOutputs(out, key, catalog, { ...file, catalogDigests: catalog.digests }, result, score);
   if (args.options.json === true) printJson(score); else printScore(score, file, open.length, institution.length);
 }
 

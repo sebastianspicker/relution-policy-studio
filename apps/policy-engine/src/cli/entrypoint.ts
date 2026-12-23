@@ -22,8 +22,8 @@ const COMMAND_HANDLERS: Record<string, CommandHandler> = {
 };
 
 export async function main(argv: string[]): Promise<void> {
-  const args = parseArgs(argv);
   try {
+    const args = parseArgs(argv);
     const handler = args.command === undefined ? serveCommand : COMMAND_HANDLERS[args.command];
     if (handler === undefined) throw new Error(`Unknown command: ${args.command}`);
     await handler(args);

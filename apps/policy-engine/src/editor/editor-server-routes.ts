@@ -13,7 +13,7 @@ import { sendJson } from "./editor-routes-utils.js";
 import { handleZammadApiRequest } from "./integrations/zammad/zammad-editor-dispatcher.js";
 import { validateEditorKeyForOutput } from "./editor-key-validation.js";
 import { handleCampusWeaveApiRequest } from "./campusweave/routes.js";
-import { editorWorkspacePath } from "./editor-server-contract.js";
+import { editorWorkspacePath, studioWorkspacePaths } from "./editor-server-contract.js";
 import { handleAssuranceApiRequest } from "./editor-server-assurance-routes.js";
 import { handleWizardApiRequest } from "./editor-server-wizard-routes.js";
 
@@ -53,7 +53,8 @@ const EDITOR_API_HANDLERS: readonly EditorApiHandler[] = [
   ),
   async (url, request, response, context) => await handleZammadApiRequest(
     url, request, response, context.runtimeState.zammad, context.options.allowLocalServiceHosts === true,
-    editorWorkspacePath(context), context.options.serviceTransport,
+    context.options.ticketStoreDir ?? editorWorkspacePath(context), context.options.serviceTransport,
+    context.options.ticketStoreDir === undefined ? undefined : () => studioWorkspacePaths(context),
   ),
   handleArchiveApiRequest,
   handleWorkspaceApiRequest,

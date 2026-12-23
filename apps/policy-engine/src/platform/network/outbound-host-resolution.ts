@@ -75,5 +75,5 @@ function errorMessage(error: unknown): string {
 }
 
 function resolutionError(serviceName: string, hostname: string, detail: string): Error {
-  return new Error(`Unable to resolve ${serviceName} host "${hostname}": ${detail}`);
+  return Object.assign(new Error(`Unable to resolve ${serviceName} host "${hostname}": ${detail}`), { code: "ENOTFOUND" });
 }

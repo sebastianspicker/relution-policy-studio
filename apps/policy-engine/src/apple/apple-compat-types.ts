@@ -65,7 +65,7 @@ export interface AppleCompatReportEntry {
   sourceUrls: string[];
 }
 
-type AppleCompatBuilder = "pppc" | "managed-preferences" | "associated-domains" | "managed-login-items" | "generic-json";
+type AppleCompatBuilder = "pppc" | "managed-preferences" | "associated-domains" | "managed-login-items" | "system-migration" | "generic-json";
 export type { JsonRecord };
 
 export const PROFILE_IDENTIFIER_PREFIX = "io.rexp-studio.apple-gap";

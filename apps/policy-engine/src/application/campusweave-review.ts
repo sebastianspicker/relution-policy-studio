@@ -19,6 +19,8 @@ export interface CampusWeaveReviewCurrentState {
   readonly catalogDigest?: string;
   readonly assuranceDigest?: string;
   readonly mappingReasons?: ReadonlyMap<number, string>;
+  /** Mappings whose reviewed value the policy does not hold. */
+  readonly unappliedMappings?: ReadonlySet<number>;
   readonly workspaces?: ReadonlyMap<string, CampusWeaveReviewWorkspaceState>;
   /** Result freshly compiled by the trusted Python worker, never supplied by the client. */
   readonly trustedCompilation?: JsonRecord;
@@ -61,6 +63,10 @@ export function reviewCampusWeaveProject(
     ...mappings.flatMap((mapping) => mapping.reasons.map((message) => ({
       code: "mapping_not_projectable", mapping_index: mapping.mapping_index, intent_id: mapping.intent_id, message,
     }))),
+    ...mappings.filter((mapping) => !mapping.applied).map((mapping) => ({
+      code: "mapping_not_applied", mapping_index: mapping.mapping_index, intent_id: mapping.intent_id,
+      message: "The policy does not hold the reviewed value. Project it into the policy, or review the value the policy has",
+    })),
     ...conflicts.map((conflict) => ({ code: "conflicting_setting_ownership", ...conflict })),
     ...missingEvidence(project, evidence, intents),
     ...OPERATIONAL_REQUIREMENTS.filter((requirement) => !evidence.some((entry) =>
@@ -117,8 +123,9 @@ function reviewMapping(
   if (workspace?.available !== true || workspace.policyRevision === undefined) reasons.push("Authoritative workspace is unavailable");
   else if (mapping.policy_revision !== workspace.policyRevision) reasons.push("Mapping policy revision is stale: the policy changed after this mapping was reviewed; review and save this mapping again");
   if (conflictingKeys.has(mappingSettingKey(mapping))) reasons.push("Setting ownership conflicts with another intent");
-  return { mapping_index: index, intent_id: mapping.intent_id, current: reasons.length === 0,
-    reviewed: mapping.reviewed, projectable: reasons.length === 0, reasons };
+  const applied = current.unappliedMappings?.has(index) !== true;
+  return { mapping_index: index, intent_id: mapping.intent_id, current: applied && reasons.length === 0,
+    reviewed: mapping.reviewed, projectable: reasons.length === 0, applied, reasons };
 }
 
 function evidenceReasons(entry: JsonRecord, project: CampusWeaveProject, profileDigest: string, current: CampusWeaveReviewCurrentState): string[] {

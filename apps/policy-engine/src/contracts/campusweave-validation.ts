@@ -1,12 +1,13 @@
 /** Validates persisted CampusWeave project documents at their trust boundary. */
 import type { JsonRecord } from "../platform/serialization/json-guards.js";
 import { canonicalJsonSha256 } from "../platform/serialization/canonical-json.js";
-import type {
-  CampusWeaveEvidence,
-  CampusWeaveMapping,
-  CampusWeaveProfile,
-  CampusWeaveProject,
-  CampusWeaveWorkspaceRef,
+import {
+  MAX_PROJECT_LABEL_LENGTH,
+  type CampusWeaveEvidence,
+  type CampusWeaveMapping,
+  type CampusWeaveProfile,
+  type CampusWeaveProject,
+  type CampusWeaveWorkspaceRef,
 } from "./campusweave.js";
 import { CampusWeaveInputError } from "./campusweave-errors.js";
 
@@ -108,18 +109,18 @@ function parseMapping(value: unknown, index: number): CampusWeaveMapping {
   return {
     ...mapping,
     ...(mapping.id === undefined ? {} : { id: identifier(mapping.id, `${label}.id`) }),
-    intent_id: nonEmptyString(mapping.intent_id, `${label}.intent_id`, 256),
+    intent_id: nonEmptyString(mapping.intent_id, `${label}.intent_id`, MAX_PROJECT_LABEL_LENGTH),
     workspace_id: identifier(mapping.workspace_id, `${label}.workspace_id`),
-    policy_id: nonEmptyString(mapping.policy_id, `${label}.policy_id`, 256),
-    configuration_id: nonEmptyString(mapping.configuration_id, `${label}.configuration_id`, 256),
+    policy_id: nonEmptyString(mapping.policy_id, `${label}.policy_id`, MAX_PROJECT_LABEL_LENGTH),
+    configuration_id: nonEmptyString(mapping.configuration_id, `${label}.configuration_id`, MAX_PROJECT_LABEL_LENGTH),
     field: nonEmptyString(mapping.field, `${label}.field`, 512),
     value: mapping.value,
     platform: nonEmptyString(mapping.platform, `${label}.platform`, 64),
-    configuration_type: nonEmptyString(mapping.configuration_type, `${label}.configuration_type`, 256),
-    applicability: nonEmptyString(mapping.applicability, `${label}.applicability`, 256),
+    configuration_type: nonEmptyString(mapping.configuration_type, `${label}.configuration_type`, MAX_PROJECT_LABEL_LENGTH),
+    applicability: nonEmptyString(mapping.applicability, `${label}.applicability`, MAX_PROJECT_LABEL_LENGTH),
     reviewed: mapping.reviewed,
     profile_digest: digest(mapping.profile_digest, `${label}.profile_digest`),
-    policy_revision: nonEmptyString(mapping.policy_revision, `${label}.policy_revision`, 256),
+    policy_revision: nonEmptyString(mapping.policy_revision, `${label}.policy_revision`, MAX_PROJECT_LABEL_LENGTH),
   };
 }
 
@@ -132,12 +133,12 @@ function parseEvidence(value: unknown, index: number): CampusWeaveEvidence {
   }
   return {
     ...evidence,
-    intent_id: nonEmptyString(evidence.intent_id, `${label}.intent_id`, 256),
+    intent_id: nonEmptyString(evidence.intent_id, `${label}.intent_id`, MAX_PROJECT_LABEL_LENGTH),
     workspace_id: identifier(evidence.workspace_id, `${label}.workspace_id`),
-    requirement_id: nonEmptyString(evidence.requirement_id, `${label}.requirement_id`, 256),
+    requirement_id: nonEmptyString(evidence.requirement_id, `${label}.requirement_id`, MAX_PROJECT_LABEL_LENGTH),
     kind,
     profile_digest: digest(evidence.profile_digest, `${label}.profile_digest`),
-    policy_revision: nonEmptyString(evidence.policy_revision, `${label}.policy_revision`, 256),
+    policy_revision: nonEmptyString(evidence.policy_revision, `${label}.policy_revision`, MAX_PROJECT_LABEL_LENGTH),
     artifact_digest: digest(evidence.artifact_digest, `${label}.artifact_digest`),
     ...(evidence.evidence_digest === undefined ? {} : {
       evidence_digest: digest(evidence.evidence_digest, `${label}.evidence_digest`),

@@ -60,6 +60,14 @@ pnpm rexp:built mdm diff
 pnpm rexp:built mdm manifest
 ```
 
+`mdm validate` refuses a policy that lists a control which no setting of the
+policy or of its dependencies configures.
+
+`mdm diff` compares three things: the files with the manifest, the folder with
+the manifest, and the manifest with what the current sources would generate
+(`outdated`). It needs no source documents. After a change to a policy source it
+fails until `mdm generate` has run, and that needs the complete source corpus.
+
 Private source verification:
 
 ```sh
@@ -72,8 +80,10 @@ Rebuild LAB outputs:
 pnpm rexp:built mdm generate
 ```
 
-Generation validates the complete private source corpus, then replaces
-`generated/rexp-studio/LAB/`. Commit or preserve intended source changes before
+Generation validates the complete private source corpus and builds every output
+before it writes `generated/rexp-studio/LAB/` and the manifest. It deletes
+nothing: files of a policy that is no longer active are named and stay until
+somebody deletes them. Commit or preserve intended source changes before
 running it, and review the resulting manifest and diff before accepting the
 output.
 
@@ -107,7 +117,9 @@ hashes are excluded from the deterministic manifest.
 - [`evidence/source-manifest.json`](evidence/source-manifest.json): source
   hashes and private cache locators
 - [`evidence/recommendation-reconciliation.json`](evidence/recommendation-reconciliation.json):
-  normalized recommendation decisions
+  normalized recommendation decisions; a snapshot of 2026-09-07 with 1,614
+  records, older than the current catalogues under `example/`. Generating it
+  again needs the private source documents
 - [`audit/compliance-matrix.md`](audit/compliance-matrix.md): control
   traceability
 - [`policies/`](policies/): LAB policy source records

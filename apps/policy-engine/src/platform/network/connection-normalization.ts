@@ -17,6 +17,16 @@ export class HttpConnectionInputError extends Error {
   }
 }
 
+/** Accepts a token only if it fits into a request header; otherwise the header code would quote it in its error. */
+export function requiredServiceToken(value: string, serviceName: string): string {
+  const token = value.trim();
+  if (token.length === 0) throw new HttpConnectionInputError(`${serviceName} API token is required`);
+  if (!/^[\u0020-\u007e\u0080-\u00ff]+$/u.test(token)) {
+    throw new HttpConnectionInputError(`${serviceName} API token contains a line break or another character that no token has; copy it again`);
+  }
+  return token;
+}
+
 /** Accepts either host fields or URL-like input, then produces one canonical authority. */
 export function normalizeHttpConnectionInput(input: {
   readonly protocol?: HttpProtocol;

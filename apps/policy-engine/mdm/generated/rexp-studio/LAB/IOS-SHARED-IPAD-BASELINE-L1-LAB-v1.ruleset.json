@@ -18,7 +18,6 @@
   ],
   "controls": [
     "MDM-AUTH-001",
-    "MDM-ENC-001",
     "MDM-LIFE-001"
   ],
   "dependencies": [

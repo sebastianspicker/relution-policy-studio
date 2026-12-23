@@ -4,6 +4,8 @@ import json
 from collections import defaultdict
 from itertools import combinations
 
+from _build_relution_import_artifacts_modules.limit_directions import ZERO_IS_STRICTEST
+
 from .devices import DEVICE_KINDS
 
 KIND_PLATFORM = {kind: platform for kind, _label, platform, _benchmarks in DEVICE_KINDS}
@@ -49,7 +51,8 @@ def _satisfies(c, value):
     if c["operator"] == "atLeast" and number:
         return value >= c["value"]
     if c["operator"] == "atMost" and number:
-        return value <= c["value"]
+        # 0 switches most upper limits off; only for delays it is the strictest value (see limit-values.ts).
+        return value <= c["value"] and (value > 0 or c["value"] == 0 or c["path"].rsplit("/", 1)[-1] in ZERO_IS_STRICTEST)
     return json.dumps(value, sort_keys=True) == json.dumps(c["value"], sort_keys=True)
 
 
@@ -104,6 +107,22 @@ def add_value_parameters(records):
         c = ordered[0]
         bound = "minimum" if c["operator"] == "atLeast" else "maximum"
         rec["parameter"] = {"path": c["path"], "valueType": _scalar_type(c["value"]), bound: c["value"], "defaultValue": c["value"]}
+        if bound == "maximum" and c["value"] > 0 and c["path"].rsplit("/", 1)[-1] not in ZERO_IS_STRICTEST:
+            rec["parameter"]["minimum"] = 1
+
+
+def limit_parameters(records, limits):
+    """Cut every range to the values Relution accepts; the server's limits are not part of the guidance."""
+    for rec in records:
+        param = rec.get("parameter")
+        if param is None or "allowedValues" in param or param["valueType"] not in ("integer", "number"):
+            continue
+        targets = {s["target"] for a in rec["answers"] for s in a.get("sets", []) if s["family"] == "relution-native"}
+        for target in sorted(targets):
+            for bound, stricter in (("minimum", max), ("maximum", min)):
+                known = limits(target, param["path"]).get(bound)
+                if known is not None:
+                    param[bound] = stricter(param.get(bound, known), known)
 
 
 def detect_links(records):

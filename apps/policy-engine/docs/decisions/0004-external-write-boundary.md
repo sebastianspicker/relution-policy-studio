@@ -26,6 +26,9 @@ ambiguous result.
 - Zammad creation requires explicit editor intent and records an idempotent
   operation identity before accepting a completion result.
 - Ambiguous Zammad writes are reconciled and are never blindly retried.
+- The studio keeps one set of operation records per data directory, so changing
+  the workspace cannot send a draft a second time. Records an earlier version
+  kept in workspaces still count. `rexp serve` keeps them in its workspace.
 
 ## Ownership and source of truth
 

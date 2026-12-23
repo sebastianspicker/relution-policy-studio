@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from .artifact_io_values import flatten_values, stable_json
+from .artifact_io_values import flatten_values
 from .baseline_template_constants import (
     MULTI_INSTANCE_CONSOLIDATED_TARGETS,
     SOURCE_PRECEDENCE,
@@ -14,7 +14,9 @@ from .baseline_template_suppressions import (
     suppress_non_importable_entries,
     suppressed_conflict_rule,
 )
+from .limit_directions import combined_value
 from .mapping_exact_targets import mapping_target
+from .ruleset_bundle_helpers import inflate_values
 
 
 def consolidate_actionable_entries(
@@ -88,22 +90,50 @@ def consolidated_actionable_group(
     key: tuple[str, str],
     group_entries: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Merge compatible target entries and suppress conflicting value paths."""
+    """Merge same-target entries field by field.
+
+    Limits take the stricter value and sets of names are united. Only a field whose values cannot be combined is
+    suppressed for the lower-precedence source; its other fields are kept.
+    """
     accepted = []
     suppressed = []
     merged_paths: dict[tuple[str, ...], Any] = {}
     for entry in sorted(group_entries, key=actionable_entry_sort_key):
-        flattened = flatten_values(entry["mapping"].get("values", {}))
-        conflicts = [
-            path
-            for path, value in flattened.items()
-            if path in merged_paths
-            and stable_json(merged_paths[path]) != stable_json(value)
-        ]
+        kept: dict[tuple[str, ...], Any] = {}
+        conflicts = []
+        for path, value in flatten_values(entry["mapping"].get("values", {})).items():
+            combined = (
+                combined_value(path, merged_paths[path], value)
+                if path in merged_paths
+                else value
+            )
+            if combined is None and value is not None:
+                conflicts.append(path)
+            else:
+                kept[path] = combined
+        merged_paths.update(kept)
         if conflicts:
             suppressed.append(suppressed_conflict_rule(entry, key, conflicts))
-            continue
-        accepted.append(entry)
-        for path, value in flattened.items():
-            merged_paths[path] = value
-    return accepted, suppressed
+        if any(path != ("enabled",) for path in kept):
+            accepted.append(entry_with_values(entry, kept))
+    # Every accepted entry states the final value, so the order in which they are written does not matter.
+    return [
+        entry_with_values(
+            entry,
+            {
+                path: merged_paths[path]
+                for path in flatten_values(entry["mapping"]["values"])
+            },
+        )
+        for entry in accepted
+    ], suppressed
+
+
+def entry_with_values(
+    entry: dict[str, Any], flattened: dict[tuple[str, ...], Any]
+) -> dict[str, Any]:
+    """Copy an entry with other mapping values."""
+    return {
+        **entry,
+        "mapping": {**entry["mapping"], "values": inflate_values(flattened)},
+    }

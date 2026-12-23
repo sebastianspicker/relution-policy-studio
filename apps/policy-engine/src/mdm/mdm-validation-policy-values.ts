@@ -24,4 +24,5 @@ export function validateMdmFieldValue(path: string, type: string, field: Templat
   if (field.enumValues.length > 0 && !field.enumValues.includes(value)) issues.push(error(path, `${type}.${field.path} has unsupported enumeration ${String(value)}`));
   const expected = field.kind === "integer" ? "number" : field.kind;
   if (["string", "number", "boolean"].includes(expected) && typeof value !== expected) issues.push(error(path, `${type}.${field.path} must be ${expected}`));
+  else if (field.kind === "integer" && !Number.isInteger(value)) issues.push(error(path, `${type}.${field.path} must be a whole number`));
 }

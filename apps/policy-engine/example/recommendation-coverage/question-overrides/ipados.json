@@ -330,7 +330,7 @@
      "family": "relution-native",
      "target": "IOS_RESTRICTION",
      "values": {
-      "allowUSBRestrictedMode": false
+      "allowUSBRestrictedMode": true
      }
     }
    ],

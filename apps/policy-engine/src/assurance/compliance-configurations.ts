@@ -20,6 +20,11 @@ export function configurationCandidates(
   });
 }
 
+/** Relution does not deploy a configuration that is switched off, so its values never count as set. */
+export function isSwitchedOn(candidate: ComplianceConfigurationCandidate): boolean {
+  return candidate.details.enabled !== false;
+}
+
 /** Narrows Windows CSP candidates to the independently addressable CSP name. */
 export function candidatesWithSameNativeIdentity(
   type: string,

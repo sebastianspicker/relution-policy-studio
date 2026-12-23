@@ -5,6 +5,28 @@ from typing import Any
 from .mapping_exact_targets import mapping_with_target
 
 
+MANUAL_COMPATIBILITY = "manual-reviewed"
+PROMOTION_NOTE = "Exact mapping promoted by validated manual mapping ledger."
+
+
+def without_promotions(raw_mapping: dict[str, Any]) -> dict[str, Any]:
+    """Return the mapping as it was before an earlier run merged the ledger into the catalogue."""
+
+    if "statusBeforePromotion" not in raw_mapping:
+        return raw_mapping
+    restored = {**raw_mapping, "status": raw_mapping["statusBeforePromotion"]}
+    del restored["statusBeforePromotion"]
+    restored["rulesetMappings"] = [
+        mapping
+        for mapping in raw_mapping.get("rulesetMappings", [])
+        if mapping.get("match", {}).get("valueCompatibility") != MANUAL_COMPATIBILITY
+    ]
+    restored["notes"] = [
+        note for note in raw_mapping.get("notes", []) if note != PROMOTION_NOTE
+    ]
+    return restored
+
+
 def manual_promotion_ruleset_mapping(entry: dict[str, Any]) -> dict[str, Any] | None:
     """Convert one validated manual promotion entry to a ruleset mapping."""
 
@@ -30,7 +52,7 @@ def manual_promotion_ruleset_mapping(entry: dict[str, Any]) -> dict[str, Any] | 
             for value in entry.get("evidenceRefs", [])
             if isinstance(value, str)
         ],
-        "valueCompatibility": "manual-reviewed",
+        "valueCompatibility": MANUAL_COMPATIBILITY,
         "reason": str(entry.get("reviewerNote", "Manual mapping promotion.")),
     }
     if isinstance(raw_mapping.get("constraints"), list):

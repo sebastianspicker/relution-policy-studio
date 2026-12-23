@@ -2,8 +2,11 @@ import {useState} from 'react';
 import {INSTITUTION_KIND} from 'rexp-studio/browser';
 import type {QuestionParameter, QuestionRecord, QuestionUnit, WizardDepartment} from 'rexp-studio/browser';
 import {Alert, Field} from './ui';
-import {isRange, parseParameter, ParameterInput, startValue, type Choice} from './WizardParameter';
-import {departmentKinds, kindLabel, unitKinds, type WizardContext} from './wizard-model';
+import {ParameterInput} from './WizardParameter';
+import {checkAnswer, toResponse, type Choice} from './wizard-answers';
+import {departmentKinds, kindLabel, today, unitKinds, type WizardContext} from './wizard-model';
+import {isRange, parameterText, startValue} from './wizard-parameter';
+import {useUnsavedAnswer} from './unsaved-answers';
 
 type Message = {text: string; failed: boolean} | undefined;
 
@@ -30,34 +33,32 @@ function DepartmentRow({
   heading: string;
 }) {
   const own = ctx.file.departmentAnswers?.[kind]?.[department.id]?.[record.item];
-  const [choice, setChoice] = useState(own?.answer ?? '');
-  const [reason, setReason] = useState(own?.reason ?? '');
-  const [valueText, setValueText] = useState(own?.value === undefined ? '' : JSON.stringify(own.value));
+  const [stored, setStored] = useState(() => ({
+    choice: own?.answer ?? '',
+    reason: own?.reason ?? '',
+    valueText: parameterText(parameter, own?.value),
+  }));
+  const [choice, setChoice] = useState(stored.choice);
+  const [reason, setReason] = useState(stored.reason);
+  const [valueText, setValueText] = useState(stored.valueText);
   const [message, setMessage] = useState<Message>();
   const chosen = choices.find(entry => entry.key === choice);
-  const withValue = parameter !== undefined && (choice === 'comply' || choice === 'stricter');
-  let parsed: {value?: unknown; error?: string} = {};
-  try {
-    if (withValue) parsed = parseParameter(parameter, valueText);
-  } catch {
-    parsed = {error: 'The value is not valid.'};
-  }
-  const missingReason = chosen?.needsReason === true && reason.trim() === '';
+  const {asked, parsed, missingReason} = checkAnswer(chosen, parameter, reason, valueText);
+  useUnsavedAnswer(
+    choice !== stored.choice ||
+      (chosen?.needsReason === true && reason !== stored.reason) ||
+      (asked !== undefined && valueText !== stored.valueText),
+  );
 
   function save() {
-    const text = reason.trim();
+    const {answer, ...given} = chosen ? toResponse(chosen, reason, parsed.value) : {};
     const problem = ctx.answerDepartment(
       kind,
       department.id,
       record.item,
-      choice === ''
-        ? undefined
-        : {
-            answer: choice,
-            ...(parsed.value === undefined ? {} : {value: parsed.value}),
-            ...(chosen?.needsReason && text ? {reason: text} : {}),
-          },
+      answer === undefined ? undefined : {answer, ...given},
     );
+    if (!problem) setStored({choice, reason, valueText});
     setMessage(problem ? {text: problem, failed: true} : {text: 'Department answer saved.', failed: false});
   }
 
@@ -69,12 +70,7 @@ function DepartmentRow({
           value={choice}
           onChange={event => {
             setChoice(event.target.value);
-            if (
-              parameter &&
-              isRange(parameter) &&
-              valueText === '' &&
-              ['comply', 'stricter'].includes(event.target.value)
-            )
+            if (parameter && isRange(parameter) && valueText === '' && event.target.value === 'comply')
               setValueText(startValue(parameter));
             setMessage(undefined);
           }}
@@ -87,7 +83,7 @@ function DepartmentRow({
           ))}
         </select>
       </Field>
-      {withValue && <ParameterInput parameter={parameter} value={valueText} onChange={setValueText} />}
+      {asked && <ParameterInput parameter={asked} value={valueText} onChange={setValueText} />}
       {parsed.error && <Alert>{parsed.error}</Alert>}
       {chosen?.needsReason && (
         <Field label={`Reason for ${heading} (required for this answer)`}>
@@ -149,11 +145,27 @@ const RESULTS = [
 function VerifiedRow({ctx, kind, record}: {ctx: WizardContext; kind: string; record: QuestionRecord}) {
   const mark = ctx.file.verified?.[kind]?.[record.item];
   const [result, setResult] = useState<string>(mark?.result ?? '');
-  const [at, setAt] = useState(mark?.at ?? new Date().toISOString().slice(0, 10));
+  const [at, setAt] = useState(mark?.at ?? today());
   const [device, setDevice] = useState(mark?.device ?? '');
   const [note, setNote] = useState(mark?.note ?? '');
   const [message, setMessage] = useState<Message>();
   const label = kindLabel(ctx, kind);
+  const stored = JSON.stringify(mark ?? null);
+  const [shown, setShown] = useState(stored);
+  if (stored !== shown) {
+    setShown(stored);
+    setResult(mark?.result ?? '');
+    setAt(mark?.at ?? today());
+    setDevice(mark?.device ?? '');
+    setNote(mark?.note ?? '');
+    if (!mark && result !== '')
+      setMessage({text: 'The answer changed, so its check no longer counts. Check the device again.', failed: false});
+  }
+  useUnsavedAnswer(
+    result !== (mark?.result ?? '') ||
+      (mark !== undefined &&
+        (at !== mark.at || device.trim() !== (mark.device ?? '') || note.trim() !== (mark.note ?? ''))),
+  );
 
   function save() {
     ctx.verify(
@@ -212,11 +224,19 @@ function VerifiedRow({ctx, kind, record}: {ctx: WizardContext; kind: string; rec
   );
 }
 
-/** Device-check marks of one answered item, per device kind of the unit. */
-export function VerifiedBlock({ctx, unit, record}: {ctx: WizardContext; unit: QuestionUnit; record: QuestionRecord}) {
-  const kinds = unitKinds(unit).filter(
+function verifiableKinds(ctx: WizardContext, unit: QuestionUnit, record: QuestionRecord): string[] {
+  return unitKinds(unit).filter(
     kind => kind !== INSTITUTION_KIND && ctx.file.answers[kind]?.[record.item] !== undefined,
   );
+}
+
+export function canVerify(ctx: WizardContext, unit: QuestionUnit, record: QuestionRecord): boolean {
+  return verifiableKinds(ctx, unit, record).length > 0;
+}
+
+/** Device-check marks of one answered item, per device kind of the unit. */
+export function VerifiedBlock({ctx, unit, record}: {ctx: WizardContext; unit: QuestionUnit; record: QuestionRecord}) {
+  const kinds = verifiableKinds(ctx, unit, record);
   if (kinds.length === 0) return null;
   return (
     <section className="wizard-departments">

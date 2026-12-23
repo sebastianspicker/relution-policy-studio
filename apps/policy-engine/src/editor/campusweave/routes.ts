@@ -1,6 +1,7 @@
 /** Authenticated route handlers for unified CampusWeave projects and planner work. */
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { canonicalJson } from "../../platform/serialization/canonical-json-text.js";
 import { badRequest } from "../editor-http-error.js";
 import { optionalRecord, requireNumber, requireString } from "../editor-api-request-input.js";
 import { readJsonBody } from "../editor-json-body.js";
@@ -148,11 +149,12 @@ async function projectMapping(request: IncomingMessage, response: ServerResponse
       currentReviewState(context, project, trustedCompilation),
     );
     // The projected value is now in the workspace, so this mapping stays current at the new revision.
-    // Re-read: an autosave may have landed while the planner compiled.
+    // Re-read: an autosave may have landed while the planner compiled. A mapping it changed was not projected.
     let restamped: CampusWeaveProject | undefined;
     const latest = context.runtimeState.campusweave!.store.get(project.id);
     const mappingId = requireString(body, "mappingId");
-    if (latest.mappings.some((mapping) => mapping.id === mappingId)) {
+    const projected = project.mappings.find((mapping) => mapping.id === mappingId);
+    if (latest.mappings.some((mapping) => mapping.id === mappingId && canonicalJson(mapping) === canonicalJson(projected))) {
       try {
         restamped = context.runtimeState.campusweave!.store.save({
           ...latest,
@@ -178,6 +180,7 @@ function currentReviewState(
 ): CampusWeaveReviewCurrentState {
   const runtime = context.runtimeState.campusweave!;
   const mappingReasons = new Map<number, string>();
+  const unappliedMappings = new Set<number>();
   const workspaces = new Map<string, {
     available: boolean;
     policyRevision?: string;
@@ -190,10 +193,13 @@ function currentReviewState(
         appleSchemaRevision: context.appleSchema.source.revision,
       });
       const policyRevision = snapshot.revision;
+      const held = canonicalJson(snapshot.workspace);
       for (const [index, mapping] of project.mappings.entries()) {
         if (mapping.workspace_id !== workspace.id) continue;
-        try { applyCampusWeaveMapping(structuredClone(snapshot.workspace), mapping, context.bundle); }
-        catch (error) { mappingReasons.set(index, error instanceof Error ? error.message : "Mapped configuration is invalid"); }
+        try {
+          const projected = applyCampusWeaveMapping(structuredClone(snapshot.workspace), mapping, context.bundle);
+          if (canonicalJson(projected) !== held) unappliedMappings.add(index);
+        } catch (error) { mappingReasons.set(index, error instanceof Error ? error.message : "Mapped configuration is invalid"); }
       }
       const artifact = runtime.store.artifact(workspace.id);
       workspaces.set(workspace.id, {
@@ -219,6 +225,7 @@ function currentReviewState(
     ...(assuranceDigest === undefined ? {} : { assuranceDigest }),
     workspaces,
     mappingReasons,
+    unappliedMappings,
     ...(trusted === undefined ? {} : { trustedCompilation: trusted }),
   };
 }

@@ -1,6 +1,11 @@
 {
   "exportedPolicies": {
-    "B66F6A70-50C0-4CE5-A4E9-67C496C39100": "IOS-SHARED-IPAD-BASELINE-L1-LAB-v1"
+    "B66F6A70-50C0-4CE5-A4E9-67C496C39100": {
+      "errors": [],
+      "policyName": "IOS-SHARED-IPAD-BASELINE-L1-LAB-v1",
+      "policyUuid": "B66F6A70-50C0-4CE5-A4E9-67C496C39100",
+      "result": "SUCCESS"
+    }
   },
   "exportFile": {
     "contentType": null,
@@ -13,5 +18,7 @@
     "uuid": null
   },
   "failedPolicies": {},
-  "policiesToExport": []
+  "policiesToExport": [
+    "B66F6A70-50C0-4CE5-A4E9-67C496C39100"
+  ]
 }

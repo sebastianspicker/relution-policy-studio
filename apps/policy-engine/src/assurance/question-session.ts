@@ -15,11 +15,14 @@ import {
   type QuestionUnit,
   type WizardAnswer,
   type WizardAnswersFile,
+  type WizardDepartment,
   type WizardDeviceChoice,
   type WizardDeviceKind,
   type WizardDevices,
   type WizardMode,
 } from "./question-contracts.js";
+import { withoutOutdatedMarks } from "./answers-marks.js";
+import { withinLimit } from "./limit-values.js";
 
 export interface QuestionPair { readonly kind: string; readonly record: QuestionRecord }
 /** `answer` is an option id (item, group, bundle); `value` the chosen value of a group; `pick` the item a contradicting group follows, with every item that agrees with it. */
@@ -73,20 +76,19 @@ function orderedConstraint(record: QuestionRecord, pointer: string): "atLeast" |
 /** Whether a value meets one item's constraint for the field: its order for atLeast and atMost, equality otherwise. */
 function meetsValue(record: QuestionRecord, pointer: string, asked: unknown, value: unknown): boolean {
   const operator = orderedConstraint(record, pointer);
-  if ((operator === "atLeast" || operator === "atMost") && typeof value === "number" && typeof asked === "number") return operator === "atLeast" ? value >= asked : value <= asked;
+  if ((operator === "atLeast" || operator === "atMost") && typeof value === "number" && typeof asked === "number") return withinLimit(operator, pointer, value, asked);
   return sameValue(value, asked);
 }
 
-/** The value that satisfies both items when both constrain the field in the same direction; undefined when none does. */
-export function stricterValue<T extends { readonly value: unknown; readonly record: QuestionRecord }>(current: T, incoming: T, pointer: string): { readonly value: unknown; readonly winner: T } | undefined {
-  if (orderedConstraint(current.record, pointer) === "containsAll" && orderedConstraint(incoming.record, pointer) === "containsAll") {
-    if (!Array.isArray(current.value) || !Array.isArray(incoming.value)) return undefined;
-    const union = [...current.value, ...incoming.value.filter((entry) => !(current.value as unknown[]).some((have) => sameValue(have, entry)))];
-    return { value: union, winner: { ...current, value: union } };
+interface FieldOwner { readonly value: unknown; readonly record: QuestionRecord }
+
+/** The value that satisfies every item writing a field: the union where all ask for contained entries, otherwise the value of one item that also meets the others (8 where one asks at least 6 and another exactly 8). */
+export function strictestValue(owners: readonly FieldOwner[], pointer: string): { readonly value: unknown } | undefined {
+  if (owners.every((owner) => sameValue(owner.value, owners[0]!.value))) return { value: owners[0]!.value };
+  if (owners.every((owner) => orderedConstraint(owner.record, pointer) === "containsAll" && Array.isArray(owner.value))) {
+    return { value: owners.flatMap((owner) => owner.value as unknown[]).filter((entry, index, all) => all.findIndex((other) => sameValue(other, entry)) === index) };
   }
-  // Otherwise the value of either item wins when it also meets the other item's constraint (8 where one asks at least 6 and the other exactly 8).
-  const winner = [current, incoming].find((candidate) => meetsValue(current.record, pointer, current.value, candidate.value) && meetsValue(incoming.record, pointer, incoming.value, candidate.value));
-  return winner === undefined ? undefined : { value: winner.value, winner };
+  return owners.find((candidate) => owners.every((owner) => meetsValue(owner.record, pointer, owner.value, candidate.value)));
 }
 
 function fieldKey(set: QuestionSet, pointer: string): string {
@@ -100,12 +102,13 @@ function compatible(left: QuestionRecord, right: QuestionRecord, platforms: read
     const asked = new Map(answerSets(left, "comply", platform).flatMap((set) => leaves(set.values).map(([pointer, value]) => [fieldKey(set, pointer), value] as const)));
     return answerSets(right, "comply", platform).every((set) => leaves(set.values).every(([pointer, value]) => {
       const other = asked.get(fieldKey(set, pointer));
-      return other === undefined || stricterValue({ record: left, value: other }, { record: right, value }, pointer) !== undefined;
+      return other === undefined || strictestValue([{ record: left, value: other }, { record: right, value }], pointer) !== undefined;
     }));
   });
 }
 
-function versionNumber(version: string): number { const parsed = parseFloat(version); return Number.isNaN(parsed) ? 0 : parsed; }
+/** The first number of a version text: "18.2", "iOS 18", "macOS 26 Tahoe". */
+function versionNumber(version: string): number { return Number(/\d+(?:\.\d+)?/u.exec(version)?.[0] ?? 0); }
 
 /** Newest benchmark whose osVersion is not above the fleet's newest version; without a version the newest. */
 export function chosenBenchmark(kind: WizardDeviceKind, choice: WizardDeviceChoice): string | undefined {
@@ -140,9 +143,16 @@ function shortestMode(modes: readonly WizardMode[]): WizardMode {
 
 interface Analysis { readonly units: QuestionUnit[]; readonly covered: Set<string>; readonly pairs: QuestionPair[] }
 
-function memberState(answers: WizardAnswersFile["answers"], member: { readonly kind: string; readonly item: string }): "answered" | "open" | "default" {
-  const answer = answers[member.kind]?.[member.item];
-  if (answer === undefined || answer.answer === "later") return "open";
+/** "Later" was chosen for the kind or for one of its departments. */
+function isPostponed(file: WizardAnswersFile, member: { readonly kind: string; readonly item: string }): boolean {
+  const own = file.departmentAnswers?.[member.kind];
+  return file.answers[member.kind]?.[member.item]?.answer === "later"
+    || (own !== undefined && (file.devices.kinds.find((choice) => choice.kind === member.kind)?.departments ?? []).some((department) => own[department.id]?.[member.item]?.answer === "later"));
+}
+
+function memberState(file: WizardAnswersFile, member: { readonly kind: string; readonly item: string }): "answered" | "open" | "default" {
+  const answer = file.answers[member.kind]?.[member.item];
+  if (answer === undefined || isPostponed(file, member)) return "open";
   return answer.by === "default" ? "default" : "answered";
 }
 
@@ -174,8 +184,8 @@ function analyze(catalog: QuestionCatalog, file: WizardAnswersFile, mode: Wizard
       || memberPairs.some((pair) => pair.kind !== INSTITUTION_KIND && pair.record.strength === "must" && pair.record.recommended[level] !== "comply");
     const first = memberPairs[0]!;
     const members = memberPairs.map((pair) => ({ kind: pair.kind, item: pair.record.item }));
-    const states = members.map((member) => memberState(file.answers, member));
-    const state = !asked ? "default" : states.every((entry) => entry === "answered") ? "answered" : "open";
+    const states = members.map((member) => memberState(file, member));
+    const state = !asked ? (members.some((member) => isPostponed(file, member)) ? "open" : "default") : states.every((entry) => entry === "answered") ? "answered" : "open";
     const type = new Set(members.map((member) => member.item)).size > 1 ? "group" : "item";
     draft.push({ unit: { id: first.record.item, type, catalogue: first.record.catalogue, section: first.record.section, askIn, members, asked, state }, memberPairs });
     if (!asked) unasked.push(...memberPairs);
@@ -190,7 +200,7 @@ function analyze(catalog: QuestionCatalog, file: WizardAnswersFile, mode: Wizard
     const members = memberPairs.map((pair) => ({ kind: pair.kind, item: pair.record.item }));
     for (const member of members) { bundleCovered.add(pairKey(member.kind, member.item)); covered.add(pairKey(member.kind, member.item)); }
     const first = memberPairs[0]!;
-    const state = members.every((member) => memberState(file.answers, member) === "answered") ? "answered" : "open";
+    const state = members.every((member) => memberState(file, member) === "answered") ? "answered" : "open";
     draft.push({ unit: { id: bundle.id, type: "bundle", catalogue: first.record.catalogue, section: first.record.section, askIn: bundle.askIn, members, asked: true, state }, memberPairs });
   }
   // A unit whose members all moved into a bundle is shown once, as the bundle.
@@ -214,9 +224,11 @@ export function questionUnits(catalog: QuestionCatalog, file: WizardAnswersFile,
   return analyze(catalog, file, mode).units;
 }
 
-/** Members of asked units with no user answer yet: no answer, "later", or a default from a shorter mode. */
+/** Members of asked units with no user answer yet (no answer, or a default from a shorter mode), and everything put off to "later", also by a department or on an item this mode does not ask. */
 export function openItems(catalog: QuestionCatalog, file: WizardAnswersFile): { readonly kind: string; readonly item: string }[] {
-  return questionUnits(catalog, file).filter((unit) => unit.asked).flatMap((unit) => unit.members.filter((member) => memberState(file.answers, member) !== "answered"));
+  const open = questionUnits(catalog, file).flatMap((unit) => unit.members.filter((member) => (unit.asked ? memberState(file, member) !== "answered" : isPostponed(file, member))));
+  // A unit that is only partly in a bundle shares members with it.
+  return [...new Map(open.map((member) => [pairKey(member.kind, member.item), member])).values()];
 }
 
 /** Open items split by what they block: device items stop a build, institution items are only reported. */
@@ -238,19 +250,24 @@ function optionOf(record: QuestionRecord, answer: string): { readonly needsReaso
   return record.answers.find((option) => option.id === answer) ?? ((UNIVERSAL_ANSWERS as readonly string[]).includes(answer) ? {} : answer === ATTESTED_ELSEWHERE ? { needsReason: true } : undefined);
 }
 
-/** Gives every applicable item that no asked unit covers its recommended answer; existing answers (except "later") stay. */
+/** Whether an item offers an answer id, its own or a universal one. */
+export function offersAnswer(record: QuestionRecord, answer: string): boolean { return optionOf(record, answer) !== undefined; }
+
+/** Gives every applicable item that no asked unit covers its recommended answer. The user's own answers stay; earlier defaults are derived again, so a changed level or mode leaves none behind. Those of a kind or catalogue that is not chosen now stay with their device checks until it is chosen again. */
 export function applyDefaults(catalog: QuestionCatalog, file: WizardAnswersFile): WizardAnswersFile {
   const { covered, pairs } = analyze(catalog, file, file.mode);
   const level = file.devices.protectionLevel;
+  const chosen = new Set(pairs.map(({ kind, record }) => pairKey(kind, record.item)));
+  const own: Record<string, Record<string, WizardAnswer>> = Object.fromEntries(Object.entries(file.answers).map(([kind, items]) =>
+    [kind, Object.fromEntries(Object.entries(items).filter(([item, answer]) => answer.by !== "default" || !chosen.has(pairKey(kind, item))))]));
   const entries: Entry[] = [];
   for (const { kind, record } of pairs) {
-    const existing = file.answers[kind]?.[record.item];
-    if (covered.has(pairKey(kind, record.item)) || (existing !== undefined && existing.answer !== "later")) continue;
+    if (covered.has(pairKey(kind, record.item)) || own[kind]?.[record.item] !== undefined) continue;
     const answer = record.recommended[level];
     const reason = answer === "deviate" || optionOf(record, answer)?.needsReason === true ? { reason: `Default for protection level ${level}` } : {};
     entries.push({ kind, item: record.item, answer: { answer, by: "default", mode: file.devices.kinds.find((choice) => choice.kind === kind)?.mode ?? file.mode, ...reason } });
   }
-  return withAnswers(file, entries);
+  return withoutOutdatedMarks(file, withAnswers({ ...file, answers: own }, entries));
 }
 
 /** The sets an answer writes on a platform; a chosen value replaces the parameter path of the first set. */
@@ -284,7 +301,7 @@ function valueSatisfies(record: QuestionRecord, value: unknown): boolean {
   const asked = askedValue(record);
   const ordered = record.constraints?.find((entry) => entry.path === path && (entry.operator === "atLeast" || entry.operator === "atMost"));
   if (ordered === undefined || typeof value !== "number" || typeof asked !== "number") return sameValue(asked, value);
-  return ordered.operator === "atLeast" ? value >= asked : value <= asked;
+  return withinLimit(ordered.operator === "atLeast" ? "atLeast" : "atMost", path, value, asked);
 }
 
 /** The items of `items` that comply when `pick` is chosen: the item itself and every item compatible with it. */
@@ -309,16 +326,25 @@ export function pickChoices(catalog: QuestionCatalog, file: WizardAnswersFile, u
   return choices;
 }
 
-/** Writes one answer per member of a unit. Throws when a member does not offer the answer. */
-export function answerUnit(catalog: QuestionCatalog, file: WizardAnswersFile, unit: QuestionUnit, response: UnitResponse): WizardAnswersFile {
+/** Writes one answer per member of a unit, or only for `targets` among them. Throws when a member does not offer the answer. */
+export function answerUnit(catalog: QuestionCatalog, file: WizardAnswersFile, unit: QuestionUnit, response: UnitResponse, targets: QuestionUnit["members"] = unit.members): WizardAnswersFile {
   const records = new Map(catalog.items.map((record) => [record.item, record]));
   const bundle: QuestionBundle | undefined = unit.type === "bundle" ? catalog.bundles.find((entry) => entry.id === unit.id) : undefined;
   if (unit.type === "bundle" && bundle === undefined) throw new Error(`Unknown bundle: ${unit.id}`);
   const option = bundle?.answers.find((entry) => entry.id === response.answer);
   if (bundle !== undefined && option === undefined) throw new Error(`Bundle ${bundle.id} does not offer answer ${String(response.answer)}`);
   const reasonText = response.reason?.trim();
+  // A group can span platforms whose fields count in different units (minutes, milliseconds), so a value goes only to the field it was offered for.
+  const valuePaths = new Set(unit.type === "group" && response.value !== undefined ? unit.members.flatMap((member) => {
+    const parameter = records.get(member.item)?.parameter;
+    return parameter?.allowedValues?.some((allowed) => sameValue(allowed, response.value)) === true ? [parameter.path] : [];
+  }) : []);
+  // The fields the shared value is written to; an item without a parameter of its own is compared on them.
+  const sharedPaths = valuePaths.size > 0 ? valuePaths : new Set(unit.members.flatMap((member) => records.get(member.item)?.parameter?.path ?? []));
+  const satisfied = (record: QuestionRecord): boolean => (record.parameter !== undefined ? valueSatisfies(record, response.value)
+    : (record.answers.find((entry) => entry.id === "comply")?.sets ?? []).flatMap((set) => leaves(set.values)).every(([pointer, asked]) => !sharedPaths.has(pointer) || meetsValue(record, pointer, asked, response.value)));
   const agrees = response.pick === undefined ? undefined : agreeing(catalog, unit, [...new Set(unit.members.map((member) => member.item))], response.pick);
-  const entries = unit.members.map((member): Entry => {
+  const entries = targets.map((member): Entry => {
     const record = records.get(member.item);
     if (record === undefined) throw new Error(`Unknown item: ${member.item}`);
     let given: Omit<WizardAnswer, "by">;
@@ -326,19 +352,24 @@ export function answerUnit(catalog: QuestionCatalog, file: WizardAnswersFile, un
     if (option !== undefined) given = { answer: option.applyPer?.[member.item] ?? option.apply };
     else if (response.pick !== undefined) {
       given = agrees!.includes(member.item) ? { answer: "comply" } : { answer: "deviate", reason: `Contradicts ${response.pick}, whose value was chosen` };
+    } else if (response.value !== undefined && unit.type === "group" && valuePaths.size > 0 && record.parameter !== undefined && !valuePaths.has(record.parameter.path)) {
+      given = { answer: "comply" };
     } else if (response.value !== undefined && unit.type === "group") {
-      given = valueSatisfies(record, response.value)
-        ? { answer: "comply", value: response.value }
-        : { answer: "deviate", value: response.value, reason: `Asks ${JSON.stringify(askedValue(record))}; ${JSON.stringify(response.value)} was chosen` };
+      const value = record.parameter === undefined ? {} : { value: response.value };
+      given = satisfied(record)
+        ? { answer: "comply", ...value }
+        : { answer: "deviate", ...value, reason: `Asks ${JSON.stringify(askedValue(record))}; ${JSON.stringify(response.value)} was chosen` };
     } else {
       if (response.answer === undefined) throw new Error(`No answer given for ${unit.id}`);
       given = { answer: response.answer, ...(response.value === undefined ? {} : { value: response.value }) };
     }
     if (optionOf(record, given.answer) === undefined) throw new Error(`${member.item} does not offer answer ${given.answer}`);
-    const reason = given.reason ?? (reasonText === undefined || reasonText.length === 0 ? undefined : reasonText);
+    // One reason explains the whole unit; items that comply with a bundle need none.
+    const wanted = bundle === undefined || given.answer === "na" || optionOf(record, given.answer)?.needsReason === true;
+    const reason = given.reason ?? (!wanted || reasonText === undefined || reasonText.length === 0 ? undefined : reasonText);
     return { kind: member.kind, item: member.item, answer: { ...given, ...(reason === undefined ? {} : { reason }), by: "user", ...(via === undefined ? {} : { via }) } };
   });
-  return withAnswers(file, entries);
+  return withoutOutdatedMarks(file, withAnswers(file, entries));
 }
 
 function parameterProblem(record: QuestionRecord, value: unknown): string | undefined {
@@ -369,6 +400,11 @@ function answerProblems(records: ReadonlyMap<string, QuestionRecord>, label: str
   return problems;
 }
 
+/** The departments of a kind, also while the kind is not chosen: its answers wait for it. */
+export function knownDepartments(file: WizardAnswersFile, kind: string): readonly WizardDepartment[] {
+  return [...file.devices.kinds, ...(file.devices.removedKinds ?? [])].find((choice) => choice.kind === kind)?.departments ?? [];
+}
+
 /** Unknown kind, item or answer id; reasons and values that a record requires. */
 export function validateAnswersFile(catalog: QuestionCatalog, file: WizardAnswersFile): string[] {
   const problems: string[] = [];
@@ -377,6 +413,7 @@ export function validateAnswersFile(catalog: QuestionCatalog, file: WizardAnswer
   if (!LEVELS.includes(file.devices.protectionLevel)) problems.push(`Unknown protection level: ${String(file.devices.protectionLevel)}`);
   if (!NEEDS.includes(file.devices.protectionNeed)) problems.push(`Unknown protection need: ${String(file.devices.protectionNeed)}`);
   for (const id of file.devices.catalogues) if (!WIZARD_CATALOGUES.includes(id) || !catalog.catalogues.some((entry) => entry.id === id)) problems.push(`Unknown catalogue: ${String(id)}`);
+  if (new Set(file.devices.catalogues).size !== file.devices.catalogues.length) problems.push("A catalogue is listed twice");
   for (const choice of file.devices.kinds) {
     if (!catalog.deviceKinds.some((kind) => kind.id === choice.kind)) problems.push(`Unknown device kind: ${choice.kind}`);
     if (choice.mode !== undefined && !WIZARD_MODES.includes(choice.mode)) problems.push(`Unknown mode for ${choice.kind}: ${String(choice.mode)}`);
@@ -396,7 +433,7 @@ export function validateAnswersFile(catalog: QuestionCatalog, file: WizardAnswer
     if (new Set(departments.map((department) => department.id)).size !== departments.length) problems.push(`${choice.kind}: department ids are not unique`);
   }
   for (const [kind, byDepartment] of Object.entries(file.departmentAnswers ?? {})) {
-    const known = file.devices.kinds.find((choice) => choice.kind === kind)?.departments ?? [];
+    const known = knownDepartments(file, kind);
     for (const [department, items] of Object.entries(byDepartment)) {
       if (!known.some((entry) => entry.id === department)) { problems.push(`Unknown department in answers: ${kind}/${department}`); continue; }
       for (const [item, answer] of Object.entries(items)) problems.push(...answerProblems(records, `${kind}/${department}`, item, answer));
@@ -432,8 +469,11 @@ export function answerForDepartment(catalog: QuestionCatalog, file: WizardAnswer
   if (Object.keys(items).length === 0) delete all[kind]![department];
   if (Object.keys(all[kind]!).length === 0) delete all[kind];
   const { departmentAnswers: _previous, ...rest } = file;
-  return Object.keys(all).length === 0 ? rest : { ...rest, departmentAnswers: all };
+  return withoutOutdatedMarks(file, Object.keys(all).length === 0 ? rest : { ...rest, departmentAnswers: all });
 }
+
+/** A newly chosen device kind. The institution questionnaire is asked in detail unless it is given another mode. */
+export function newDeviceChoice(kind: string): WizardDeviceChoice { return kind === INSTITUTION_KIND ? { kind, mode: "detailed" } : { kind }; }
 
 /** An answers file without answers, for the given device kinds. */
 export function createEmptyAnswersFile(
@@ -446,7 +486,7 @@ export function createEmptyAnswersFile(
   return {
     schemaVersion: 1,
     devices: {
-      kinds: [...new Set(kinds)].map((kind) => (kind === INSTITUTION_KIND ? { kind, mode: "detailed" as const } : { kind })),
+      kinds: [...new Set(kinds)].map(newDeviceChoice),
       serverRelease: options.serverRelease,
       protectionNeed: options.need,
       protectionLevel: options.level,

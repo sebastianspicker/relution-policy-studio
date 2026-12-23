@@ -1,4 +1,5 @@
 /** Updates mobileconfig XML and clears derived payload state when parsing fails. */
+import { errorMessage } from "../../../shared/editor-action-failure.js";
 import type { ChangeEvent, JSX } from "react";
 import { invalidateMobileConfigDetails, updateMobileConfigDetails } from "../../../shared/mobileconfig-editor.js";
 import type { JsonRecord } from "../../../shared/editor-contracts.js";
@@ -16,7 +17,7 @@ export function MobileConfigPayloadEditor(props: {
     try {
       props.onChange(updateMobileConfigDetails(props.details, text));
     } catch (error) {
-      props.onError(error instanceof Error ? error.message : String(error));
+      props.onError(errorMessage(error));
       props.onChange(invalidateMobileConfigDetails(props.details, text));
     }
   };

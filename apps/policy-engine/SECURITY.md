@@ -89,9 +89,10 @@ Template refresh executes classes from the selected Relution image or JAR in a
 restricted Docker container and currently selects its JDK image by tag. Treat
 both inputs and the Docker daemon as trusted code-execution boundaries.
 
-The repository's filesystem containment, publication, and crash-recovery tests
-run on Ubuntu CI. Native Windows and macOS behavior is not established by that
-lane, and package scripts require a POSIX-compatible shell.
+The filesystem containment, publication, and crash-recovery tests are kept
+outside the public tree and run only locally, on macOS. CI does not run them, so
+it establishes nothing about these paths on Ubuntu or native Windows. Package
+scripts require a POSIX-compatible shell.
 
 ## Response
 

@@ -7,11 +7,13 @@ from .text import sha256_text
 
 ENGINE = Path(__file__).resolve().parents[2]
 COVERAGE = "example/recommendation-coverage"
+SERVER_RELEASE = "27.0.4"
 INPUTS = {
     "catalog": f"{COVERAGE}/assurance-catalog.json",
     "cis": "example/cis-references/cis-recommendations.json",
     "gspp": "example/bsi-references/bsi-grundschutz-plusplus-relution-coverage.json",
     "presets": f"{COVERAGE}/assurance-presets.json",
+    "schema": f"data/relution-{SERVER_RELEASE}/template-bundle.json",
 }
 OVERRIDES = f"{COVERAGE}/question-overrides"
 OUTPUT = f"{COVERAGE}/question-catalog.json"
@@ -37,3 +39,27 @@ def load_inputs(root=ENGINE):
         merged["bundles"] += part.get("bundles", [])
     data["overrides"] = merged
     return data, dict(sorted(digests.items()))
+
+
+def schema_limits(bundle):
+    """Return a lookup (configuration type, JSON pointer) -> {"minimum": …, "maximum": …} in the Relution schema."""
+    schemas = bundle["schemas"]
+    names = {t["type"]: t["schemaName"] for t in bundle["configurationTypes"]}
+
+    def resolved(node):
+        return schemas[node["$ref"].rsplit("/", 1)[-1]] if "$ref" in node else node
+
+    def child(node, key):
+        node = resolved(node)
+        found = node.get("properties", {}).get(key)
+        for part in [] if found else node.get("allOf", []):
+            found = found or child(part, key)
+        return found
+
+    def limits(target, path):
+        node = schemas.get(names.get(target))
+        for key in path.strip("/").split("/"):
+            node = None if node is None else resolved(node).get("items") if key.isdigit() else child(node, key)
+        return {k: v for k, v in resolved(node).items() if k in ("minimum", "maximum")} if node else {}
+
+    return limits

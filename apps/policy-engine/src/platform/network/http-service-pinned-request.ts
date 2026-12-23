@@ -7,6 +7,7 @@ import { preparePinnedHttpServiceRequest } from "./http-service-node-adapter.js"
 import { incomingMessageToResponse } from "./http-service-incoming-response.js";
 import { normalizeHttpHostname } from "./connection-host-input.js";
 import { approvedAddressLookup } from "./http-service-pinned-lookup.js";
+import { markRequestUnsent } from "./http-service-unsent.js";
 
 export async function requestPinnedHttpServiceUrl(
   url: URL,
@@ -34,7 +35,13 @@ export async function requestPinnedHttpServiceUrl(
     const request = url.protocol === "https:"
       ? httpsRequest({ ...requestOptions, ...(tlsServerName(url.hostname) === undefined ? {} : { servername: tlsServerName(url.hostname) }) }, onResponse)
       : httpRequest(requestOptions, onResponse);
-    request.once("error", rejectResponse);
+    // Node holds the request back until the connection stands; with HTTPS, until the certificate was accepted.
+    let connected = false;
+    request.once("socket", (socket) => {
+      if (!socket.connecting) connected = true;
+      else socket.once(url.protocol === "https:" ? "secureConnect" : "connect", () => { connected = true; });
+    });
+    request.once("error", (error) => rejectResponse(connected ? error : markRequestUnsent(error)));
     request.end(body);
   });
 }

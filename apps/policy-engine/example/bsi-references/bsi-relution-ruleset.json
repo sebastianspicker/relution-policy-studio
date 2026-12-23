@@ -30712,7 +30712,7 @@
               "type": "WINDOWS_LOCAL_DEVICE_SECURITY",
               "values": {
                 "enabled": true,
-                "inactivityTimeUntilScreenSaver": 900,
+                "inactivityTimeUntilScreenSaver": 15,
                 "userInformationOnLockScreenConfiguration": "NO_USER_INFORMATION"
               }
             }

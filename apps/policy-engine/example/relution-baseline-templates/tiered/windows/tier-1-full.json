@@ -15,7 +15,7 @@
     "securityLevel": "grundschutz",
     "tierSourcePolicy": "bsi-cis-vendor",
     "tierCoverage": "distinct",
-    "generatedAt": "2026-11-16T16:36:16Z"
+    "generatedAt": "2026-12-23T15:49:55Z"
   },
   "consolidation": {
     "platform": "WINDOWS",
@@ -49,26 +49,14 @@
     "actionableRuleCounts": {
       "bsi": 6,
       "cis": 18,
-      "vendor": 142
+      "vendor": 130
     },
     "informationalRuleCounts": {
       "bsi": 0,
       "cis": 0,
       "vendor": 0
     },
-    "suppressedConflictRules": [
-      {
-        "source": "cis",
-        "ruleId": "cis-windows-windows-passcode-aggregate",
-        "sourceRecommendationId": "cis-windows-windows-passcode-aggregate",
-        "target": "WINDOWS_PASSCODE",
-        "conflictingPaths": [
-          "history",
-          "minLength"
-        ],
-        "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-      }
-    ]
+    "suppressedConflictRules": []
   },
   "policies": [
     {
@@ -616,25 +604,16 @@
           "id": "consolidated-windows-relution-native-merged-windows-bitlocker",
           "title": "Consolidated Relution aggregate: WINDOWS_BITLOCKER",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi, cis.",
+          "reason": "Consolidates exact mappings from bsi.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023",
-            "cis-microsoft-windows-11-enterprise-5-1-1",
-            "cis-windows-desktop-family",
-            "cis-microsoft-windows-11-standalone-5-0-0"
+            "it-grundschutz-checklists-2023"
           ],
           "sourceRules": [
             {
               "source": "bsi",
               "ruleId": "bsi-windows-windows-bitlocker-aggregate",
               "sourceRecommendationId": "bsi-windows-windows-bitlocker-aggregate",
-              "title": "Relution aggregate: WINDOWS_BITLOCKER"
-            },
-            {
-              "source": "cis",
-              "ruleId": "cis-windows-windows-bitlocker-aggregate",
-              "sourceRecommendationId": "cis-windows-windows-bitlocker-aggregate",
               "title": "Relution aggregate: WINDOWS_BITLOCKER"
             }
           ],
@@ -741,7 +720,7 @@
                 "allowRemoteLogonWithoutPassword": false,
                 "elevationPromptForAdmins": "PROMPT_CONSENT_SECURE_DESKTOP",
                 "enabled": true,
-                "inactivityTimeUntilScreenSaver": 900,
+                "inactivityTimeUntilScreenSaver": 15,
                 "runAllAdminsInAdminApprovalMode": true,
                 "smartCardRemovalBehavior": "LOCK_WORKSTATION",
                 "useAdminApprovalModeForAdminAcc": true,
@@ -756,16 +735,25 @@
           "id": "consolidated-windows-relution-native-merged-windows-passcode",
           "title": "Consolidated Relution aggregate: WINDOWS_PASSCODE",
           "informational": false,
-          "reason": "Consolidates exact mappings from bsi.",
+          "reason": "Consolidates exact mappings from bsi, cis.",
           "sourceIds": [
             "sys-2-1-general-client",
-            "it-grundschutz-checklists-2023"
+            "it-grundschutz-checklists-2023",
+            "cis-microsoft-windows-11-enterprise-5-1-1",
+            "cis-windows-desktop-family",
+            "cis-microsoft-windows-11-standalone-5-0-0"
           ],
           "sourceRules": [
             {
               "source": "bsi",
               "ruleId": "bsi-windows-windows-passcode-aggregate",
               "sourceRecommendationId": "bsi-windows-windows-passcode-aggregate",
+              "title": "Relution aggregate: WINDOWS_PASSCODE"
+            },
+            {
+              "source": "cis",
+              "ruleId": "cis-windows-windows-passcode-aggregate",
+              "sourceRecommendationId": "cis-windows-windows-passcode-aggregate",
               "title": "Relution aggregate: WINDOWS_PASSCODE"
             }
           ],
@@ -775,10 +763,10 @@
               "values": {
                 "allowSimplePassword": false,
                 "enabled": true,
-                "history": 5,
+                "history": 24,
                 "maxFailAttempts": 10,
                 "maxInactivityTime": 15,
-                "minLength": 12,
+                "minLength": 14,
                 "quality": "ALPHANUMERIC"
               },
               "type": "WINDOWS_PASSCODE"
@@ -1388,36 +1376,6 @@
           ]
         },
         {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-allowscriptscanning-9ef4d428b22b-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": true,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Defender/AllowScriptScanning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "name": "AllowScriptScanning",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
           "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-allowsmartscreen-925bdb08defa-aggregate",
           "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
@@ -1472,36 +1430,6 @@
                 "enabled": true,
                 "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Power/AllowStandbyStatesWhenSleepingOnBattery</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<disabled/>]]></Data>\n  </Item>\n</Replace>",
                 "name": "AllowStandbyStatesWhenSleepingOnBattery",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-allowwindowsconsumerfeatures-disabled-windows-enterprise-policy-f102b539c7a6-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-allowwindowsconsumerfeatures-disabled-windows-enterprise-policy-f102b539c7a6-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-allowwindowsconsumerfeatures-disabled-windows-enterprise-policy-f102b539c7a6-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Experience/AllowWindowsConsumerFeatures</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Experience/AllowWindowsConsumerFeatures</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "name": "AllowWindowsConsumerFeatures (Disabled -> Windows Enterprise Policy)",
                 "wrapInAtomic": true
               },
               "type": "WINDOWS_CUSTOM_CSP"
@@ -1564,186 +1492,6 @@
                 "enabled": true,
                 "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/MSSecurityGuide/ApplyUACRestrictionsToLocalAccountsOnNetworkLogon</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data><![CDATA[<enabled/>]]></Data>\n  </Item>\n</Replace>",
                 "name": "ApplyUACRestrictionsToLocalAccountsOnNetworkLogon",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-auditclientdoesnotsupportencryption-disabled-min-os-version-6a6176e26191-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-auditclientdoesnotsupportencryption-disabled-min-os-version-6a6176e26191-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-auditclientdoesnotsupportencryption-disabled-min-os-version-6a6176e26191-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "name": "AuditClientDoesNotSupportEncryption (Disabled -> Min OS Version)",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-auditclientdoesnotsupportsigning-disabled-min-os-version-1119fa4dd017-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-auditclientdoesnotsupportsigning-disabled-min-os-version-1119fa4dd017-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-auditclientdoesnotsupportsigning-disabled-min-os-version-1119fa4dd017-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportSigning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuditClientDoesNotSupportSigning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "name": "AuditClientDoesNotSupportSigning (Disabled -> Min OS Version)",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-auditserverdoesnotsupportencryption-disabled-min-os-version-8a85225fb240-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-auditserverdoesnotsupportencryption-disabled-min-os-version-8a85225fb240-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-auditserverdoesnotsupportencryption-disabled-min-os-version-8a85225fb240-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "name": "AuditServerDoesNotSupportEncryption (Disabled -> Min OS Version)",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-auditserverdoesnotsupportsigning-disabled-min-os-version-5575c682ef9c-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-auditserverdoesnotsupportsigning-disabled-min-os-version-5575c682ef9c-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-auditserverdoesnotsupportsigning-disabled-min-os-version-5575c682ef9c-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportSigning</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/AuditServerDoesNotSupportSigning</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "name": "AuditServerDoesNotSupportSigning (Disabled -> Min OS Version)",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-authratelimiterdelayinms-disabled-min-os-version-0c8b44e7e514-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-authratelimiterdelayinms-disabled-min-os-version-0c8b44e7e514-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-authratelimiterdelayinms-disabled-min-os-version-0c8b44e7e514-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuthRateLimiterDelayInMs</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/AuthRateLimiterDelayInMs</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>2000</Data>\n  </Item>\n</Replace>",
-                "name": "AuthRateLimiterDelayInMs (Disabled -> Min OS Version)",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-backupdirectory-disabled-error-66e43e585acc-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-backupdirectory-disabled-error-66e43e585acc-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-backupdirectory-disabled-error-66e43e585acc-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/LAPS/Policies/BackupDirectory</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/LAPS/Policies/BackupDirectory</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "name": "BackupDirectory (Disabled -> Error)",
                 "wrapInAtomic": true
               },
               "type": "WINDOWS_CUSTOM_CSP"
@@ -2569,36 +2317,6 @@
           ]
         },
         {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-enableauthratelimiter-disabled-min-os-version-518d1530581d-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-enableauthratelimiter-disabled-min-os-version-518d1530581d-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-enableauthratelimiter-disabled-min-os-version-518d1530581d-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/EnableAuthRateLimiter</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanServer/EnableAuthRateLimiter</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
-                "name": "EnableAuthRateLimiter (Disabled -> Min OS Version)",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
           "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-enableconvertwarntoblock-13dc60ffa59a-aggregate",
           "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
@@ -2712,36 +2430,6 @@
                 "enabled": true,
                 "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/SmartScreen/EnableSmartScreenInShell</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>1</Data>\n  </Item>\n</Replace>",
                 "name": "EnableSmartScreenInShell",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-enablesudo-disabled-min-os-version-1eb20ccfb9df-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-enablesudo-disabled-min-os-version-1eb20ccfb9df-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-enablesudo-disabled-min-os-version-1eb20ccfb9df-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "name": "EnableSudo (Disabled -> Min OS Version)",
                 "wrapInAtomic": true
               },
               "type": "WINDOWS_CUSTOM_CSP"
@@ -3043,36 +2731,6 @@
                 "enabled": true,
                 "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/UserRights/LoadUnloadDeviceDrivers</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">chr</Format>\n      <Type xmlns=\"syncml:metinf\">text/plain</Type>\n    </Meta>\n    <Data>*S-1-5-32-544</Data>\n  </Item>\n</Replace>",
                 "name": "LoadUnloadDeviceDrivers",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-machineidentityisolation-disabled-windows-enterprise-policy-5ebacaed8b42-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-machineidentityisolation-disabled-windows-enterprise-policy-5ebacaed8b42-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-machineidentityisolation-disabled-windows-enterprise-policy-5ebacaed8b42-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/DeviceGuard/MachineIdentityIsolation</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/DeviceGuard/MachineIdentityIsolation</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "name": "MachineIdentityIsolation (Disabled -> Windows Enterprise Policy)",
                 "wrapInAtomic": true
               },
               "type": "WINDOWS_CUSTOM_CSP"
@@ -4407,37 +4065,6 @@
           ]
         },
         {
-          "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-requireencryption-disabled-min-os-version-ed458abc170c-aggregate",
-          "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
-          "informational": false,
-          "reason": "Consolidates exact mappings from vendor.",
-          "sourceIds": [
-            "microsoft-intune-windows-mdm-baseline-settings",
-            "microsoft-windows-11-24h2-security-baseline-zip"
-          ],
-          "sourceRules": [
-            {
-              "source": "vendor",
-              "ruleId": "vendor-windows-windows-custom-csp-requireencryption-disabled-min-os-version-ed458abc170c-aggregate",
-              "sourceRecommendationId": "vendor-windows-windows-custom-csp-requireencryption-disabled-min-os-version-ed458abc170c-aggregate",
-              "title": "Relution aggregate: WINDOWS_CUSTOM_CSP"
-            }
-          ],
-          "mappings": [
-            {
-              "kind": "relution-native",
-              "values": {
-                "deleteSyncML": "<Delete>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/RequireEncryption</LocURI>\n    </Target>\n  </Item>\n</Delete>",
-                "enabled": false,
-                "installSyncML": "<Replace>\n  <CmdID>1</CmdID>\n  <Item>\n    <Target>\n      <LocURI>./Device/Vendor/MSFT/Policy/Config/LanmanWorkstation/RequireEncryption</LocURI>\n    </Target>\n    <Meta>\n      <Format xmlns=\"syncml:metinf\">int</Format>\n    </Meta>\n    <Data>0</Data>\n  </Item>\n</Replace>",
-                "name": "RequireEncryption (Disabled -> Min OS Version)",
-                "wrapInAtomic": true
-              },
-              "type": "WINDOWS_CUSTOM_CSP"
-            }
-          ]
-        },
-        {
           "id": "consolidated-windows-relution-native-vendor-vendor-windows-windows-custom-csp-requirepasswordwhencomputerwakesonbattery-694342c313f9-aggregate",
           "title": "Consolidated Relution aggregate: WINDOWS_CUSTOM_CSP",
           "informational": false,
@@ -5045,30 +4672,6 @@
               "type": "WINDOWS_CUSTOM_CSP"
             }
           ]
-        },
-        {
-          "id": "suppressed-cis-cis-windows-windows-passcode-aggregate",
-          "title": "Suppressed conflict: Relution aggregate: WINDOWS_PASSCODE",
-          "informational": true,
-          "reason": "Aggregates exact Relution mappings from cis-microsoft-windows-11-enterprise-5-1-1-1-1-1, cis-microsoft-windows-11-enterprise-5-1-1-1-1-4, cis-microsoft-windows-11-standalone-5-0-0-1-1-1, cis-microsoft-windows-11-standalone-5-0-0-1-1-4.",
-          "sourceIds": [
-            "cis-microsoft-windows-11-enterprise-5-1-1",
-            "cis-windows-desktop-family",
-            "cis-microsoft-windows-11-standalone-5-0-0"
-          ],
-          "mappings": [],
-          "source": "cis",
-          "conflict": {
-            "source": "cis",
-            "ruleId": "cis-windows-windows-passcode-aggregate",
-            "sourceRecommendationId": "cis-windows-windows-passcode-aggregate",
-            "target": "WINDOWS_PASSCODE",
-            "conflictingPaths": [
-              "history",
-              "minLength"
-            ],
-            "reason": "Suppressed from consolidated import because a higher-precedence exact mapping already set a different value."
-          }
         }
       ]
     }

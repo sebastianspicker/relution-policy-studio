@@ -15,7 +15,7 @@ export async function importArchive(input: ImportBuildActionInput): Promise<void
     input.setActionErrorStatus("Choose a .rexp file first");
     return;
   }
-  if (input.isDirty && !window.confirm("Importing replaces the current workspace. Continue?")) return;
+  if (input.currentState.workspace.policies.length > 0 && !window.confirm(`Importing ${file.name} replaces every policy in the open workspace. Continue?`)) return;
   const request = input.requestGuard.beginExclusiveMutation();
   if (request === undefined) {
     input.setActionErrorStatus("A server workspace mutation is already in progress");
@@ -42,7 +42,6 @@ export async function importArchive(input: ImportBuildActionInput): Promise<void
       sidecar: imported.sidecar ?? current.sidecar,
     });
     input.setIsDirty(false);
-    input.setHasFreshBuild(false);
     clearWorkspaceHistory(input.historyInput);
     input.setSelection(firstConfigurationSelection(imported.workspace));
     input.setSelectedType("");

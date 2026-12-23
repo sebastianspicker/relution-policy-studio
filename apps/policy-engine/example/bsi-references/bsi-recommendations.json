@@ -19614,7 +19614,24 @@
             "minLength": 8,
             "passcodeHistory": 5,
             "maxFailedPasswordsForWipe": 10
-          }
+          },
+          "constraints": [
+            {
+              "path": "maxFailedPasswordsForWipe",
+              "operator": "atMost",
+              "value": 10
+            },
+            {
+              "path": "minLength",
+              "operator": "atLeast",
+              "value": 8
+            },
+            {
+              "path": "passcodeHistory",
+              "operator": "atLeast",
+              "value": 5
+            }
+          ]
         },
         {
           "kind": "relution-native",
@@ -19623,7 +19640,14 @@
             "enabled": true,
             "screenTimeoutMode": "SCREEN_TIMEOUT_ENFORCED",
             "screenTimeout": 300000
-          }
+          },
+          "constraints": [
+            {
+              "path": "screenTimeout",
+              "operator": "atMost",
+              "value": 300000
+            }
+          ]
         }
       ],
       "notes": [
@@ -60028,7 +60052,34 @@
             "maxGracePeriodMinutes": 0,
             "maxFailedAttempts": 10,
             "pinHistory": 5
-          }
+          },
+          "constraints": [
+            {
+              "path": "maxFailedAttempts",
+              "operator": "atMost",
+              "value": 10
+            },
+            {
+              "path": "maxGracePeriodMinutes",
+              "operator": "atMost",
+              "value": 0
+            },
+            {
+              "path": "maxInactivityMinutes",
+              "operator": "atMost",
+              "value": 5
+            },
+            {
+              "path": "minLength",
+              "operator": "atLeast",
+              "value": 8
+            },
+            {
+              "path": "pinHistory",
+              "operator": "atLeast",
+              "value": 5
+            }
+          ]
         }
       ],
       "notes": [
@@ -93501,7 +93552,34 @@
             "maxGracePeriod": 0,
             "maxFailedAttempts": 10,
             "pinHistory": 5
-          }
+          },
+          "constraints": [
+            {
+              "path": "maxFailedAttempts",
+              "operator": "atMost",
+              "value": 10
+            },
+            {
+              "path": "maxGracePeriod",
+              "operator": "atMost",
+              "value": 0
+            },
+            {
+              "path": "maxInactivity",
+              "operator": "atMost",
+              "value": 5
+            },
+            {
+              "path": "minLength",
+              "operator": "atLeast",
+              "value": 8
+            },
+            {
+              "path": "pinHistory",
+              "operator": "atLeast",
+              "value": 5
+            }
+          ]
         },
         {
           "kind": "relution-native",
@@ -93511,7 +93589,19 @@
             "askForPassword": true,
             "askForPasswordDelay": 0,
             "loginWindowIdleTime": 900
-          }
+          },
+          "constraints": [
+            {
+              "path": "askForPasswordDelay",
+              "operator": "atMost",
+              "value": 0
+            },
+            {
+              "path": "loginWindowIdleTime",
+              "operator": "atMost",
+              "value": 900
+            }
+          ]
         }
       ],
       "notes": [
@@ -131297,16 +131387,45 @@
             "history": 5,
             "maxFailAttempts": 10,
             "maxInactivityTime": 15
-          }
+          },
+          "constraints": [
+            {
+              "path": "history",
+              "operator": "atLeast",
+              "value": 5
+            },
+            {
+              "path": "maxFailAttempts",
+              "operator": "atMost",
+              "value": 10
+            },
+            {
+              "path": "maxInactivityTime",
+              "operator": "atMost",
+              "value": 15
+            },
+            {
+              "path": "minLength",
+              "operator": "atLeast",
+              "value": 12
+            }
+          ]
         },
         {
           "kind": "relution-native",
           "type": "WINDOWS_LOCAL_DEVICE_SECURITY",
           "values": {
             "enabled": true,
-            "inactivityTimeUntilScreenSaver": 900,
+            "inactivityTimeUntilScreenSaver": 15,
             "userInformationOnLockScreenConfiguration": "NO_USER_INFORMATION"
-          }
+          },
+          "constraints": [
+            {
+              "path": "inactivityTimeUntilScreenSaver",
+              "operator": "atMost",
+              "value": 15
+            }
+          ]
         }
       ],
       "notes": [
@@ -159177,7 +159296,14 @@
             "puaProtection": "ON",
             "signatureUpdateInterval": 4,
             "realTimeScanDirection": "ALL"
-          }
+          },
+          "constraints": [
+            {
+              "path": "signatureUpdateInterval",
+              "operator": "atMost",
+              "value": 4
+            }
+          ]
         }
       ],
       "notes": [
@@ -177153,7 +177279,14 @@
             "puaProtection": "ON",
             "signatureUpdateInterval": 4,
             "realTimeScanDirection": "ALL"
-          }
+          },
+          "constraints": [
+            {
+              "path": "signatureUpdateInterval",
+              "operator": "atMost",
+              "value": 4
+            }
+          ]
         }
       ],
       "notes": [

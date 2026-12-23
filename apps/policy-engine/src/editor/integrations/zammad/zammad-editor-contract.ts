@@ -4,6 +4,6 @@ import type { ZammadTicketOperations } from "../../../integrations/zammad/zammad
 
 export interface ZammadEditorRuntime {
   connection?: ZammadConnection;
-  /** One store per workspace: idempotency records live in the workspace that created the ticket. */
+  /** One store per record directory: the data directory of the studio, or the workspace of `rexp serve`. */
   ticketOperations?: Map<string, ZammadTicketOperations>;
 }

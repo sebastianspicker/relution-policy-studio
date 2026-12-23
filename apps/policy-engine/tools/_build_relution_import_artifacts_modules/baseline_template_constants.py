@@ -75,6 +75,24 @@ IOS_IMPORT_CONFLICT_PREFERENCES = (
         ),
     },
 )
+PASSCODE_FIELD_NAMES = {
+    "maxGracePeriod": "maxGracePeriodMinutes",
+    "maxInactivity": "maxInactivityMinutes",
+}
+# (suppressed target, preferred target) -> fields that carry another name there. Every other field moves only when the
+# preferred target declares the same name.
+IMPORT_CONFLICT_FIELD_NAMES = {
+    (
+        "profile:com.apple.mobiledevice.passwordpolicy",
+        "IOS_PASSCODE",
+    ): PASSCODE_FIELD_NAMES,
+    ("IOS_PASSCODE", "profile:com.apple.mobiledevice.passwordpolicy"): {
+        native: profile for profile, native in PASSCODE_FIELD_NAMES.items()
+    },
+    ("MACOS_FIREWALL", "profile:com.apple.security.firewall"): {
+        "enableFirewall": "EnableFirewall"
+    },
+}
 NON_IMPORTABLE_CONSOLIDATED_TARGETS = {
     (
         "IOS",

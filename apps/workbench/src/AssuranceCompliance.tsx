@@ -38,7 +38,13 @@ export function AssuranceCompliance({
     checkedScope === currentScope && !c.isDirty && !c.complianceLoading && !c.complianceError
       ? c.complianceReport
       : undefined;
-  const result = report?.results.find(r => r.id === selected);
+  const current = report?.results.find(r => r.id === selected);
+  // Applying a selection changes the draft and so outdates the report. The opened result stays, with its confirmation.
+  const place = JSON.stringify([context, c.policy?.path, c.selection?.versionIndex, c.complianceSources, snapshot]);
+  const opened = useRef<{result: typeof current; place: string}>(undefined);
+  if (current) opened.current = {result: current, place};
+  const kept = opened.current?.place === place ? opened.current.result : undefined;
+  const result = current ?? (kept?.id === selected ? kept : undefined);
   const recommendation = result
     ? bundle.catalog.recommendations.find(
         r => r.sourceFamily === result.source && r.sourceRecommendationId === result.recommendationId,
@@ -179,6 +185,7 @@ export function AssuranceCompliance({
               {result.recommendation.title}
             </h2>
             <p>{result.status}</p>
+            {!current && <Alert>The draft changed after this check. Run the check again for current results.</Alert>}
             <p>
               Local configuration: {result.localConfigurationStatus ?? result.status}
               <br />

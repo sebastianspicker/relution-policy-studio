@@ -48,7 +48,7 @@ export function WorkspaceToolbarPrimaryActions(props: {
       ) : null}
       <Button
         type="button"
-        disabled={!c.isDirty}
+        disabled={!c.isDirty || c.isSaving}
         className="btn-save"
         size="compact"
         variant="quiet"
@@ -70,8 +70,8 @@ export function WorkspaceToolbarPrimaryActions(props: {
         {c.isBuildLoading ? <span className="loading-spinner" aria-hidden="true" /> : null}
         Build archive
       </Button>
-      {c.hasFreshBuild ? (
-        <Button type="button" className="button-link" size="compact" variant="quiet" onClick={() => void downloadOutputArchive().catch((error) => reportDownloadError(error, c.setStatus))}>
+      {c.hasCurrentBuild ? (
+        <Button type="button" className="button-link" size="compact" variant="quiet" onClick={() => void downloadOutputArchive(c.state.revision).catch((error) => reportDownloadError(error, c.setStatus))}>
           Download
         </Button>
       ) : (

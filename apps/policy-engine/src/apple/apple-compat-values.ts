@@ -1,13 +1,13 @@
 /** Exposes Apple compatibility value conversion without coupling consumers to its internals. */
 export {
+  appleCompatHiddenContent,
   createAppleCompatConfiguration,
-  updateAppleCompatDetails,
-} from "./apple-compat-profile-creation.js";
-export {
   extractAppleCompatPayloadBodyJson,
+  extractAppleCompatValues,
+  storedCompatValues,
+  updateAppleCompatDetails,
   updateAppleCompatDetailsFromPayloadBodyJson,
 } from "./apple-compat-payload-body.js";
-export { extractAppleCompatValues } from "./apple-compat-values-normalization.js";
 export {
   appleCompatSettingsForPlatform,
   findAppleCompatSetting,

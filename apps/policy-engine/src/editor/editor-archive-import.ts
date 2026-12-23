@@ -1,7 +1,7 @@
 /** Adapts authenticated archive bytes into the editor's durable workspace-and-sidecar boundary. */
 import { importArchive, type ArchiveImportInput } from "../application/editor-archive-compliance.js";
 import { readRexpArchive } from "../archive/rexp-archive-reader.js";
-import { parseJson } from "../archive/rexp-crypto.js";
+import { parseEditableJson } from "../archive/rexp-crypto.js";
 import { decryptRexpProject } from "../archive/rexp-extraction.js";
 import { MAX_REXP_POLICY_ENTRIES, METADATA_JSON, REPORT_JSON } from "../archive/rexp-format.js";
 import type { RelutionTemplateBundle } from "../contracts/template.js";
@@ -46,7 +46,7 @@ export function importEditorArchive(options: EditorArchiveImportOptions): {
 function extractArchiveWorkspace(input: ArchiveImportInput): PolicyWorkspace {
   const archive = Buffer.from(input.archive.buffer, input.archive.byteOffset, input.archive.byteLength);
   const files = decryptRexpProject(readRexpArchive(archive), input.key);
-  const document = (name: string) => requireRecord(parseJson(files.get(name)!, name), name);
+  const document = (name: string) => requireRecord(parseEditableJson(files.get(name)!, name), name);
   const workspace: PolicyWorkspace = {
     metadata: document(METADATA_JSON),
     report: document(REPORT_JSON),

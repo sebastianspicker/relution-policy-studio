@@ -1,5 +1,6 @@
 /** Selects Apple schema entries for editor and workspace consumers. */
 import { appleProfileMetadata } from "./apple-profile.js";
+import { CUSTOM_SETTINGS_ID, customSettingsSchemaEntry } from "./apple-schema-custom-settings.js";
 import type { AppleSchemaCatalog, AppleSchemaEntry, AppleSchemaKind } from "./apple-schema-types.js";
 import type { JsonRecord } from "../platform/serialization/json-guards.js";
 
@@ -17,22 +18,11 @@ export function findAppleSchemaEntry(catalog: AppleSchemaCatalog, id: string): A
   return catalog.entries.find((entry) => entry.id === id);
 }
 
-export function findAppleSchemaProfileForDetails(
-  catalog: AppleSchemaCatalog,
-  details: JsonRecord | undefined,
-): AppleSchemaEntry | undefined {
-  if (details?.type !== "APPLE_MOBILECONFIG") {
-    return undefined;
-  }
-  const schemaId = appleProfileMetadata(details)?.schemaId;
-  if (typeof schemaId === "string") {
-    const entry = findAppleSchemaEntry(catalog, schemaId);
-    if (entry !== undefined) {
-      return entry;
-    }
-  }
-  const payloadType = details.secondLevelPayloadType;
-  return typeof payloadType === "string"
-    ? catalog.entries.find((entry) => entry.kind === "profile" && entry.identifier === payloadType)
-    : undefined;
+/** The schema entry whose editor wrote the profile. A matching payload type alone proves nothing about its content. */
+export function findAppleSchemaProfileForDetails(catalog: AppleSchemaCatalog, details: JsonRecord | undefined): AppleSchemaEntry | undefined {
+  const schemaId = details?.type === "APPLE_MOBILECONFIG" ? appleProfileMetadata(details)?.schemaId : undefined;
+  if (typeof schemaId !== "string") return undefined;
+  if (schemaId !== CUSTOM_SETTINGS_ID) return findAppleSchemaEntry(catalog, schemaId);
+  const { displayName } = details ?? {};
+  return customSettingsSchemaEntry({ domain: "com.example.app", settings: {}, ...(typeof displayName === "string" ? { displayName } : {}) });
 }

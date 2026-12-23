@@ -2,6 +2,7 @@
 
 export type {
   RelutionAssessmentIssue,
+  RelutionAssessmentOptions,
   RelutionAssessmentReport,
   RelutionDeviceAssessment,
   RelutionDeviceQueryInput,

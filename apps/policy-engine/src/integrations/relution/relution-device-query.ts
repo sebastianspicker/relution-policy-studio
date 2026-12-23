@@ -10,7 +10,7 @@ import type {
 } from "./relution-api-types.js";
 import { normalizeRelutionDeviceSummary } from "./relution-device-normalization.js";
 import { relutionFetch } from "./relution-transport.js";
-import { strictResponseJson } from "../../platform/network/strict-response-json.js";
+import { strictResponseJson, UnreadableServiceAnswerError } from "../../platform/network/strict-response-json.js";
 import { asRecord } from "../../platform/serialization/json-guards.js";
 
 const RELUTION_DEVICE_SORT_FIELDS: readonly RelutionDeviceSortField[] = [
@@ -93,12 +93,12 @@ export async function queryRelutionDevices(
   }, transportOptions);
   const body = relutionQueryResponse(await strictResponseJson(response, "Relution device query"));
   if (body.results.length > limit) {
-    throw new Error("Malformed Relution device query response: returned device count exceeds the requested limit.");
+    throw malformedDeviceAnswer("returned device count exceeds the requested limit.");
   }
   const devices = body.results.map(normalizeRelutionDeviceSummary);
   const total = relutionResultTotal(body);
   if (total !== undefined && total < devices.length) {
-    throw new Error("Malformed Relution device query response: total is smaller than the returned device count.");
+    throw malformedDeviceAnswer("total is smaller than the returned device count.");
   }
   return {
     baseUrl: connection.baseUrl,
@@ -113,13 +113,17 @@ function relutionResultTotal(body: RelutionQueryResponse): number | undefined {
   return typeof body.nonpagedCount === "number" ? body.nonpagedCount : body.total;
 }
 
+function malformedDeviceAnswer(problem: string): UnreadableServiceAnswerError {
+  return new UnreadableServiceAnswerError("Relution device query", `returned a malformed response: ${problem}`);
+}
+
 function relutionQueryResponse(value: unknown): RelutionQueryResponse {
   const body = asRecord(value);
   if (body === undefined || !Array.isArray(body.results)) {
-    throw new Error("Malformed Relution device query response: expected results array.");
+    throw malformedDeviceAnswer("expected results array.");
   }
   if (body.results.some((result) => asRecord(result) === undefined)) {
-    throw new Error("Malformed Relution device query response: each result must be an object.");
+    throw malformedDeviceAnswer("each result must be an object.");
   }
   const nonpagedCount = optionalDeviceCount(body.nonpagedCount, "nonpagedCount");
   const total = optionalDeviceCount(body.total, "total");
@@ -133,7 +137,7 @@ function relutionQueryResponse(value: unknown): RelutionQueryResponse {
 function optionalDeviceCount(value: unknown, field: string): number | undefined {
   if (value === undefined) return undefined;
   if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0) {
-    throw new Error(`Malformed Relution device query response: ${field} must be a non-negative safe integer.`);
+    throw malformedDeviceAnswer(`${field} must be a non-negative safe integer.`);
   }
   return value;
 }

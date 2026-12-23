@@ -1,120 +1,25 @@
-import {useState} from 'react';
-import {ATTESTED_ELSEWHERE, pickChoices} from 'rexp-studio/browser';
-import type {QuestionRecord, QuestionUnit, UnitResponse} from 'rexp-studio/browser';
+import {useEffect, useState} from 'react';
+import type {QuestionRecord, QuestionUnit} from 'rexp-studio/browser';
 import {Alert, Field, Stamp} from './ui';
-import {DepartmentBlock, VerifiedBlock} from './WizardUnitExtras';
-import {isRange, parseParameter, ParameterInput, sharedRange, startValue, type Choice} from './WizardParameter';
+import {canVerify, DepartmentBlock, VerifiedBlock} from './WizardUnitExtras';
+import {ParameterInput} from './WizardParameter';
+import {checkAnswer, choicesOf, givenChoice, itemUnit, toResponse} from './wizard-answers';
 import {
   catalogueTitle,
   currentAnswer,
-  displayValue,
-  distinctValues,
+  departmentKinds,
   kindLabel,
   linkStateOf,
-  stricterValue,
+  memberRecords,
+  QUESTION_HEADING_ID,
   strengthLabels,
   unitKinds,
   unitQuestion,
   unitRecords,
-  universalLabels,
   type WizardContext,
 } from './wizard-model';
-
-function choicesOf(ctx: WizardContext, unit: QuestionUnit, records: QuestionRecord[]): Choice[] {
-  const {file, index} = ctx;
-  const level = file.devices.protectionLevel;
-  const bundle = unit.type === 'bundle' ? index.bundles.get(unit.id) : undefined;
-  if (bundle) {
-    return bundle.answers.map(answer => ({
-      key: answer.id,
-      label: answer.label,
-      effect: answer.effect,
-      // A bundle answer may make one of its items deviate, and that item then needs a reason.
-      needsReason: unit.members.some(member => {
-        const id = answer.applyPer?.[member.item] ?? answer.apply;
-        return index.records.get(member.item)?.answers.find(option => option.id === id)?.needsReason === true;
-      }),
-      recommended: bundle.recommended[level] === answer.id,
-    }));
-  }
-  const first = records[0];
-  if (!first) return [];
-  const universal = Object.entries(universalLabels).map(([key, label]) => ({
-    key,
-    label,
-    needsReason: key === 'na',
-    recommended: false,
-  }));
-  const state = unit.type === 'group' ? linkStateOf(records) : 'agree';
-  const deviate = first.answers.find(option => option.id === 'deviate');
-  const own: Choice[] = [];
-  if (state === 'differ') {
-    const stricter = stricterValue(records);
-    for (const value of distinctValues(records))
-      own.push({
-        key: 'value:' + JSON.stringify(value),
-        label: `Use ${displayValue(value)}`,
-        effect: 'Items that ask for less are met as well.',
-        needsReason: false,
-        recommended: stricter !== undefined && JSON.stringify(stricter) === JSON.stringify(value),
-      });
-  } else if (state === 'contradict') {
-    pickChoices(ctx.catalog, file, unit).forEach(({pick, agrees}, position) => {
-      const record = index.records.get(pick);
-      if (!record) return;
-      const sources = agrees.flatMap(item => index.records.get(item) ?? []);
-      own.push({
-        key: 'pick:' + pick,
-        label: `Follow ${catalogueTitle(index, record.catalogue)} ${record.ref}: ${record.asks}`,
-        effect:
-          `Sources that comply: ${sources.map(source => `${catalogueTitle(index, source.catalogue)} ${source.ref}`).join(', ')}. ` +
-          'Sources that ask something else are recorded as deviations.',
-        needsReason: false,
-        recommended: position === 0,
-      });
-    });
-  } else {
-    for (const option of first.answers)
-      if (records.every(record => record.answers.some(other => other.id === option.id)))
-        own.push({
-          key: option.id,
-          label: option.label,
-          effect:
-            option.effect ??
-            (option.id === 'comply' ? first.effect.comply : option.id === 'deviate' ? first.effect.deviate : undefined),
-          needsReason: option.needsReason === true,
-          recommended: first.recommended[level] === option.id,
-          sets: option.sets,
-        });
-  }
-  if (state !== 'agree' && deviate)
-    own.push({
-      key: 'deviate',
-      label: deviate.label,
-      effect: first.effect.deviate,
-      needsReason: true,
-      recommended: false,
-    });
-  // Settings and parameters only; an attestation already offers its own "in place" answer.
-  const attestable =
-    records.every(record => record.kind !== 'attestation') && !own.some(c => c.key === ATTESTED_ELSEWHERE);
-  if (attestable)
-    own.push({
-      key: ATTESTED_ELSEWHERE,
-      label: 'Already in place by other means',
-      effect: 'The operating system or another function does this on these devices',
-      needsReason: true,
-      recommended: false,
-    });
-  return [...own, ...universal];
-}
-
-function toResponse(key: string, reason: string, value: unknown): UnitResponse {
-  const text = reason.trim() || undefined;
-  if (key.startsWith('value:')) return {value: JSON.parse(key.slice(6)), reason: text};
-  if (key.startsWith('pick:')) return {pick: key.slice(5), reason: text};
-  return {answer: key, value, reason: text};
-}
+import {isRange, parameterText, sharedRange, startValue} from './wizard-parameter';
+import {useUnsavedAnswer} from './unsaved-answers';
 
 /** Items that set only some of the same fields: shown for information, never answered together. */
 function PartialLinks({ctx, records}: {ctx: WizardContext; records: QuestionRecord[]}) {
@@ -160,38 +65,54 @@ export function UnitPanel({ctx, unit}: {ctx: WizardContext; unit: QuestionUnit})
   const bundle = unit.type === 'bundle' ? index.bundles.get(unit.id) : undefined;
   const records = unitRecords(index, unit);
   const first = records[0];
-  const choices = choicesOf(ctx, unit, records);
+  const choices = choicesOf(ctx, unit);
   const existing = currentAnswer(file, unit);
-  const prefill = unit.type === 'item' && existing?.by === 'user' ? existing : undefined;
-  const [choice, setChoice] = useState(prefill?.answer ?? '');
-  const [reason, setReason] = useState(prefill?.reason ?? '');
-  const [valueText, setValueText] = useState(prefill?.value === undefined ? '' : JSON.stringify(prefill.value));
+  const parameter =
+    unit.type === 'item'
+      ? first?.parameter
+      : unit.type === 'group'
+        ? sharedRange(memberRecords(index, unit))
+        : undefined;
+  const [given] = useState(() => givenChoice(ctx, unit, choices));
+  const [stored, setStored] = useState(() => {
+    const prefill = typeof given === 'object' ? given : undefined;
+    return {
+      choice: prefill?.key ?? '',
+      reason: prefill?.reason ?? '',
+      valueText: parameterText(parameter, prefill?.value),
+    };
+  });
+  const [choice, setChoice] = useState(stored.choice);
+  const [reason, setReason] = useState(stored.reason);
+  const [valueText, setValueText] = useState(stored.valueText);
   const [message, setMessage] = useState<{text: string; failed: boolean}>();
 
   const chosen = choices.find(entry => entry.key === choice);
-  const parameter = unit.type === 'item' ? first?.parameter : unit.type === 'group' ? sharedRange(records) : undefined;
-  const withValue = parameter !== undefined && (choice === 'comply' || choice === 'stricter');
-  let parsed: {value?: unknown; error?: string} = {};
-  try {
-    if (withValue) parsed = parseParameter(parameter, valueText);
-  } catch {
-    parsed = {error: 'The value is not valid.'};
-  }
-  const missingReason = chosen?.needsReason === true && reason.trim() === '';
+  const {asked, parsed, missingReason} = checkAnswer(chosen, parameter, reason, valueText);
   const kinds = unitKinds(unit);
   const catalogues = [...new Set(records.map(record => record.catalogue))];
   const answerOf = (kind: string, item: string) => file.answers[kind]?.[item];
   const answeredCount = unit.members.filter(member => answerOf(member.kind, member.item)?.by === 'user').length;
 
+  const unsaved =
+    choice !== stored.choice ||
+    (chosen?.needsReason === true && reason !== stored.reason) ||
+    (asked !== undefined && valueText !== stored.valueText);
+  useUnsavedAnswer(unsaved);
+
   function save() {
     if (!chosen) return;
-    const problem = ctx.answer([{unit, response: toResponse(chosen.key, reason, parsed.value)}]);
+    const problem = ctx.answer(unit, toResponse(chosen, reason, parsed.value));
+    if (!problem) setStored({choice, reason, valueText});
     setMessage(problem ? {text: problem, failed: true} : {text: 'Answer saved.', failed: false});
   }
 
   return (
     <div className="wizard-panel">
-      <h3>
+      <button className="wizard-back" onClick={ctx.backToList}>
+        ← Back to the questions
+      </button>
+      <h3 id={QUESTION_HEADING_ID} tabIndex={-1}>
         {unitQuestion(index, unit)}{' '}
         {(bundle ? false : records.some(record => record.draft)) && <Stamp tone="caution">Generated wording</Stamp>}
       </h3>
@@ -288,6 +209,9 @@ export function UnitPanel({ctx, unit}: {ctx: WizardContext; unit: QuestionUnit})
             ? `Default answer now: ${existing.answer}. Answer it yourself to replace it.`
             : 'No answer from you yet.'
           : `You answered ${answeredCount} of ${unit.members.length} items of this question.`}
+        {given === 'mixed' &&
+          stored.choice === '' &&
+          ' They have different answers; saving here gives all of them the same one.'}
       </p>
 
       <fieldset className="wizard-answers">
@@ -300,7 +224,7 @@ export function UnitPanel({ctx, unit}: {ctx: WizardContext; unit: QuestionUnit})
               checked={choice === entry.key}
               onChange={() => {
                 setChoice(entry.key);
-                if (parameter && isRange(parameter) && valueText === '' && ['comply', 'stricter'].includes(entry.key))
+                if (parameter && isRange(parameter) && valueText === '' && entry.key === 'comply')
                   setValueText(startValue(parameter));
                 setMessage(undefined);
               }}
@@ -320,7 +244,7 @@ export function UnitPanel({ctx, unit}: {ctx: WizardContext; unit: QuestionUnit})
           </label>
         ))}
       </fieldset>
-      {withValue && <ParameterInput parameter={parameter} value={valueText} onChange={setValueText} />}
+      {asked && <ParameterInput parameter={asked} value={valueText} onChange={setValueText} />}
       {parsed.error && <Alert>{parsed.error}</Alert>}
       {chosen?.needsReason && (
         <Field label="Reason (required for this answer)">
@@ -333,8 +257,41 @@ export function UnitPanel({ctx, unit}: {ctx: WizardContext; unit: QuestionUnit})
       {missingReason && <p className="muted">Write a reason to save this answer.</p>}
       {message?.failed && <Alert>{message.text}</Alert>}
       {message && !message.failed && <p role="status">{message.text}</p>}
-      {unit.type === 'item' && first && <DepartmentBlock ctx={ctx} unit={unit} record={first} choices={choices} />}
-      {mode === 'detailed' && unit.type === 'item' && first && <VerifiedBlock ctx={ctx} unit={unit} record={first} />}
+      {unit.type === 'item' && first && <ItemExtras ctx={ctx} unit={unit} record={first} />}
+      {unit.type !== 'item' &&
+        records.map(record => (
+          <ItemDetails key={record.item} ctx={ctx} unit={itemUnit(unit, record.item)} record={record} />
+        ))}
     </div>
+  );
+}
+
+type ItemProps = {ctx: WizardContext; unit: QuestionUnit; record: QuestionRecord};
+
+function hasExtras({ctx, unit, record}: ItemProps): boolean {
+  return departmentKinds(ctx.file, unit).length > 0 || (ctx.file.mode === 'detailed' && canVerify(ctx, unit, record));
+}
+
+function ItemExtras(props: ItemProps) {
+  return (
+    <>
+      <DepartmentBlock {...props} choices={choicesOf(props.ctx, props.unit)} />
+      {props.ctx.file.mode === 'detailed' && <VerifiedBlock {...props} />}
+    </>
+  );
+}
+
+/** One item of a linked group or bundle: departments and device checks belong to single items. */
+function ItemDetails(props: ItemProps) {
+  const [open, setOpen] = useState(false);
+  if (!hasExtras(props)) return null;
+  const {ctx, record} = props;
+  return (
+    <details onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>
+        Departments and checks for {catalogueTitle(ctx.index, record.catalogue)} {record.ref}
+      </summary>
+      {open && <ItemExtras {...props} />}
+    </details>
   );
 }

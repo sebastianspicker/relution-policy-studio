@@ -1,44 +1,49 @@
 import {useMemo, useState} from 'react';
-import {applyDefaults, splitOpenItems, validateAnswersFile} from 'rexp-studio/browser';
+import {
+  applyDefaults,
+  INSTITUTION_KIND,
+  setAsideUnknownAnswers,
+  splitOpenItems,
+  validateAnswersFile,
+  type WizardScore,
+} from 'rexp-studio/browser';
 import {download, request} from './api';
-import {INSTITUTION_KIND} from 'rexp-studio/browser';
+import type {Project} from './types';
 import {Alert, Field} from './ui';
-import {fetchFile, handOver, rowLabel, type BuildResult, type WizardContext} from './wizard-model';
+import {fetchFile, handOver, isStale, rowLabel, type BuildResult, type WizardContext} from './wizard-model';
 
 export function WizardBuild({ctx}: {ctx: WizardContext}) {
   const {catalog, file, project, units, c} = ctx;
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const {busy, error, built} = ctx.build;
+  const setError = (text: string) => ctx.setBuild({error: text});
   const [handing, setHanding] = useState('');
   const open = useMemo(() => splitOpenItems(catalog, file), [catalog, file]);
   const problems = useMemo(() => validateAnswersFile(catalog, file), [catalog, file]);
+  const unknown = useMemo(() => setAsideUnknownAnswers(catalog, file).moved.length, [catalog, file]);
+  const stale = useMemo(() => built !== undefined && isStale(built, file), [built, file]);
   const firstOpen = (institution: boolean) =>
     units.find(
-      unit =>
-        unit.asked &&
-        unit.state === 'open' &&
-        unit.members.some(member => (member.kind === INSTITUTION_KIND) === institution),
+      unit => unit.state === 'open' && unit.members.some(member => (member.kind === INSTITUTION_KIND) === institution),
     );
   const keySet = c?.state.keySet === true;
 
   async function build(draft: boolean) {
-    setBusy(true);
-    setError('');
+    // Files of an earlier build are not the result of this one.
+    ctx.setBuild({busy: true, error: '', built: undefined});
     try {
       // The mode's defaults become recorded answers before the server reads the saved file.
       ctx.edit(current => applyDefaults(catalog, current));
-      const saved = await ctx.flush();
-      const result = await request<BuildResult & {project: unknown}>('/api/wizard/build', {
-        projectId: project.id,
-        expectedRevision: saved?.revision ?? project.revision,
-        draft,
-      });
-      ctx.setBuilt({score: result.score, files: result.files, institutionOpen: result.institutionOpen});
-      await ctx.refreshSaved();
+      const result = await ctx.exclusive(saved =>
+        request<{project: Project; score: WizardScore | null; files: BuildResult['files']}>('/api/wizard/build', {
+          projectId: project.id,
+          expectedRevision: saved.revision,
+          draft,
+        }),
+      );
+      const {score, files} = result;
+      ctx.setBuild({busy: false, built: {score, files, draft, answers: result.project.wizard ?? file}});
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
-    } finally {
-      setBusy(false);
+      ctx.setBuild({busy: false, error: cause instanceof Error ? cause.message : String(cause)});
     }
   }
 
@@ -106,6 +111,17 @@ export function WizardBuild({ctx}: {ctx: WizardContext}) {
             {problems.length > 50 && <li>and {problems.length - 50} more</li>}
           </ul>
         )}
+        {unknown > 0 && (
+          <>
+            <p>
+              {unknown} answers belong to questions, departments or device kinds that no longer exist, for example after
+              a catalogue update. Set aside, they stay in the answers file but are neither built nor scored.
+            </p>
+            <button onClick={() => ctx.edit(current => setAsideUnknownAnswers(catalog, current).file)}>
+              Set these answers aside
+            </button>
+          </>
+        )}
       </section>
 
       <section>
@@ -148,11 +164,13 @@ export function WizardBuild({ctx}: {ctx: WizardContext}) {
       </div>
       {error && <Alert>{error}</Alert>}
 
-      {ctx.built && (
+      {built && (
         <section>
-          <h3>Built archives</h3>
+          <h3>Built archives{built.draft && ' (draft)'}</h3>
+          {built.draft && <p>This is a draft: questions that were open at the time are not decided in it.</p>}
+          {stale && <Alert>The answers changed after this build. Build again to get files with the new answers.</Alert>}
           <ul className="wizard-files">
-            {ctx.built.files.map(entry => {
+            {built.files.map(entry => {
               const [kind = entry.kind, department] = entry.kind.split('--');
               const isArchive = entry.name.endsWith('.rexp');
               const label = isArchive

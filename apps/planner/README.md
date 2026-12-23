@@ -34,7 +34,7 @@ intended business meaning.
 ## Prerequisites
 
 - Python 3.11 or newer on a POSIX system
-- Node.js 20.19 or newer for frontend tests and linting
+- Node.js 22.12 or newer for linting
 - zsh and curl only when using the separate transport helper
 
 Private artifact handling requires POSIX no-follow, directory-relative,
@@ -85,7 +85,6 @@ python3 scripts/validate_machine_docs.py
   never called by CampusWeave.
 - `docs/relution/` contains checked-in application resources: registries,
   schemas, templates, the profile, and the catalog placeholder.
-- `tests/` contains Python architecture/behavior tests and Node frontend tests.
 
 ## Development and documentation
 
@@ -95,7 +94,7 @@ are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Frontend-specific design
 rules are in [docs/FRONTEND.md](docs/FRONTEND.md), and the Relution contract
 pack starts at [docs/relution/README.md](docs/relution/README.md).
 
-Use [GitHub issues](https://github.com/sebastianspicker/campusweave/issues) only
+Use [GitHub issues](https://github.com/sebastianspicker/relution-policy-studio/issues) only
 for non-sensitive support and reproducible reports based on synthetic data.
 Read [SECURITY.md](SECURITY.md) before reporting a vulnerability or handling
 target-derived material.

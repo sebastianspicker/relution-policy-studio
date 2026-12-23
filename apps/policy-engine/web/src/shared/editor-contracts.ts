@@ -34,6 +34,8 @@ export interface AppState {
   active_project_id?: string | null;
   /** Workspace revision the output archive on disk was built from, when it is the active workspace's recorded build. */
   output_built_revision?: string | null;
+  /** SHA-256 of that archive; two builds of one revision differ in it. */
+  output_artifact_digest?: string | null;
   /** Catalog digest of the CampusWeave planner; null when CampusWeave is off. */
   campusweave_catalog_digest?: string | null;
 }
@@ -91,7 +93,9 @@ export interface EditorController {
   lastActionResult: EditorActionResult | undefined;
   isDirty: boolean;
   isBuildLoading: boolean;
-  hasFreshBuild: boolean;
+  isSaving: boolean;
+  /** The archive on disk was built from the revision shown, and the set passphrase opens it. */
+  hasCurrentBuild: boolean;
   canUndo: boolean;
   canRedo: boolean;
   rulesetReport: RulesetImportReport | undefined;
@@ -147,7 +151,7 @@ export interface EditorController {
   setMdmCommandSchemaId: (value: string) => void;
   saveWorkspace: () => Promise<void>;
   applyAssuranceSelection: (request: AssuranceSelectionApplyRequest) => Promise<AssuranceSelectionApplyResponse | undefined>;
-  addConfiguration: () => Promise<void>;
+  addConfiguration: (type: string) => Promise<void>;
   addPolicy: () => Promise<void>;
   removeConfiguration: (selection: Selection) => Promise<void>;
   moveConfiguration: (selection: Selection, direction: "up" | "down") => Promise<void>;

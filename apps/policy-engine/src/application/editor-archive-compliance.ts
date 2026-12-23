@@ -48,7 +48,6 @@ interface ArchiveBuildSnapshot<TSidecar> {
   readonly validationWorkspace: Readonly<PolicyWorkspace>;
   readonly sidecar: Readonly<TSidecar>;
   buildVerifiedArchive(key: string): VerificationResult;
-  dispose(): void;
 }
 
 export type ArchiveBuildResult<TSidecar> =
@@ -97,6 +96,15 @@ export function applyCompliance(input: ComplianceApplicationInput, dependencies:
   return { workspace, report: checkCompliance({ workspace, selection: input.selection, sources: input.sources }, dependencies) };
 }
 
+/** The passphrase was right and the archive is intact, but its content breaks a rule of this editor. */
+export class ImportedWorkspaceInvalidError extends Error {
+  constructor(errors: WorkspaceValidationResult["errors"]) {
+    const shown = errors.slice(0, 3).map((error) => `${error.path}: ${error.message}`).join("; ");
+    super(`The archive was opened, but its content is not accepted: ${shown}${errors.length > 3 ? `; and ${String(errors.length - 3)} more` : ""}`);
+    this.name = "ImportedWorkspaceInvalidError";
+  }
+}
+
 export function importArchive<TSidecar>(
   input: ArchiveImportInput,
   dependencies: ArchiveImportPort<TSidecar> & { readonly bundle: RelutionTemplateBundle },
@@ -104,7 +112,7 @@ export function importArchive<TSidecar>(
   const importedWorkspace = dependencies.extractWorkspace(input);
   const validation = validateWorkspace(importedWorkspace, dependencies.bundle);
   if (!validation.ok) {
-    throw new Error(`Imported archive workspace is invalid: ${validation.errors.map((error) => `${error.path}: ${error.message}`).join("; ")}`);
+    throw new ImportedWorkspaceInvalidError(validation.errors);
   }
   const persisted = dependencies.replaceImportedWorkspace(importedWorkspace, input.expectedRevision);
   return { ...persisted, validation, key: input.key };
@@ -116,16 +124,12 @@ export function buildVerifiedArchive<TSidecar>(
 ): ArchiveBuildResult<TSidecar> {
   assertNewArchiveKey(key);
   const snapshot = dependencies.archive.captureSnapshot();
-  try {
-    const validation = validateWorkspace(snapshot.validationWorkspace as PolicyWorkspace, dependencies.bundle);
-    const constraintsRemoved = getRemovedSchemaConstraints(dependencies.bundle);
-    if (!validation.ok) return { kind: "validation-failed", validation, constraintsRemoved };
-    const verification = snapshot.buildVerifiedArchive(key);
-    if (!verification.ok) return { kind: "verification-failed", validation, constraintsRemoved, verification };
-    return { kind: "built", validation, constraintsRemoved, sidecar: snapshot.sidecar, verification };
-  } finally {
-    snapshot.dispose();
-  }
+  const validation = validateWorkspace(snapshot.validationWorkspace as PolicyWorkspace, dependencies.bundle);
+  const constraintsRemoved = getRemovedSchemaConstraints(dependencies.bundle);
+  if (!validation.ok) return { kind: "validation-failed", validation, constraintsRemoved };
+  const verification = snapshot.buildVerifiedArchive(key);
+  if (!verification.ok) return { kind: "verification-failed", validation, constraintsRemoved, verification };
+  return { kind: "built", validation, constraintsRemoved, sidecar: snapshot.sidecar, verification };
 }
 
 export interface ComplianceDependencies {

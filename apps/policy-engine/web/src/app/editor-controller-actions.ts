@@ -1,4 +1,5 @@
 /** Composes editor actions while keeping state wiring separate from action domains. */
+import { reportEditorActionFailure } from "../shared/editor-action-failure.js";
 import type { PolicyWorkspace } from "../../../src/browser/workspace.js";
 import { pushUndoState } from "../shared/workspace-history.js";
 import { workspaceRequestGuardFor } from "../shared/editor-workspace-request-orthogonal.js";
@@ -22,7 +23,7 @@ export function createEditorControllerActions(input: UseEditorControllerActionsI
   } = input.workspace;
   const {
     setState, setSelection, setRawJsonState, setRawJsonDirty, setSelectedType, setNewPolicyName, setStatus, setLastActionResult,
-    setIsDirty, setHasFreshBuild, setRulesetReport, setInspectorTab, setIsBuildLoading,
+    setIsDirty, setRulesetReport, setInspectorTab, setIsBuildLoading, setIsSaving,
   } = input.workspaceSetters;
   const requestGuard = workspaceRequestGuardFor(setState);
   requestGuard.synchronizeSelection(selection === undefined ? "none" : `${String(selection.policyIndex)}:${String(selection.versionIndex)}:${String(selection.configurationIndex ?? "policy")}`);
@@ -31,44 +32,44 @@ export function createEditorControllerActions(input: UseEditorControllerActionsI
   const { setSelectedRecommendationId, setRecommendationSourceState, setRecommendationPlatform, setRecommendationQuery } = input.recommendationSetters;
   const { complianceSources, complianceReport } = input.compliance;
   const { setComplianceSources, setComplianceReportForWorkspace, setComplianceLoading, setComplianceError } = input.complianceSetters;
-  const historyInput = { currentState, isDirty, selection, undoStack, redoStack, setState, setSelection, setIsDirty, setHasFreshBuild, setStatus, setLastActionResult, setUndoStack, setRedoStack };
+  const historyInput = { currentState, isDirty, selection, undoStack, redoStack, setState, setSelection, setIsDirty, setStatus, setLastActionResult, setUndoStack, setRedoStack };
 
   function setActionSuccessStatus(message: string): void { setLastActionResult({ ok: true }); setStatus(message); }
   function setActionErrorStatus(message: string): void { setLastActionResult({ ok: false, error: message }); setStatus(message); }
   function markWorkspaceDirty(nextWorkspace: PolicyWorkspace, nextSelection: Selection | undefined, message: string): boolean {
     if (!requestGuard.recordEdit()) { setActionErrorStatus("A server workspace mutation is in progress"); return false; }
-    pushUndoState(historyInput); setState((current) => current === undefined ? current : { ...current, workspace: nextWorkspace }); setSelection(nextSelection);
-    setIsDirty(true); setHasFreshBuild(false); setLastActionResult({ ok: true }); setStatus(message);
+    pushUndoState(historyInput, document.activeElement); setState((current) => current === undefined ? current : { ...current, workspace: nextWorkspace }); setSelection(nextSelection);
+    setIsDirty(true); setLastActionResult({ ok: true }); setStatus(message);
     return true;
   }
 
   const { persistWorkspace, ensureSavedWorkspace } = createWorkspacePersistence({
-    currentState, isDirty, guard: requestGuard, historyInput, setState, setIsDirty,
+    currentState, isDirty, guard: requestGuard, historyInput, setState, setIsDirty, setIsSaving,
     onSavedBeforeAction: () => setActionSuccessStatus("Saved workspace before server action"),
   });
   const { postSidecarAction, postArtifactUpdate } = createSidecarRequester({ guard: requestGuard, expectedRevision: currentState.revision, setState, onSuccess: setActionSuccessStatus, onError: setActionErrorStatus });
-  const updateKey = createKeyRequester({ guard: requestGuard, setState, setHasFreshBuild, onSuccess: setActionSuccessStatus, onError: setActionErrorStatus });
+  const updateKey = createKeyRequester({ guard: requestGuard, setState, onSuccess: setActionSuccessStatus, onError: setActionErrorStatus });
   const policyActions = createPolicyEditingActions({ currentState, selection, policy, configuration, rawJson, canonicalRawJson, markWorkspaceDirty, setRawJsonState, setRawJsonDirty, setActionErrorStatus, setActionSuccessStatus });
   const complianceActions = createComplianceActions({
     currentState, selection, complianceSources, complianceReport, requestGuard, historyInput,
-    setState, setIsDirty, setHasFreshBuild, setComplianceLoading, setComplianceError,
+    setState, setIsDirty, setComplianceLoading, setComplianceError,
     setComplianceReportForWorkspace, setActionSuccessStatus, setActionErrorStatus, setLastActionResult, setStatus,
   });
   const historyActions = createWorkspaceHistoryActions({
     currentWorkspace: currentState.workspace, isDirty, selection, undoStack, redoStack, requestGuard,
-    pushUndoState: () => pushUndoState(historyInput), setState, setSelection, setIsDirty, setHasFreshBuild,
+    pushUndoState: () => pushUndoState(historyInput), setState, setSelection, setIsDirty,
     setUndoStack, setRedoStack, setActionSuccessStatus, setActionErrorStatus,
   });
   const mutationActions = createWorkspaceMutationActions({
     currentState, selection, selectedType, newPolicyPlatform, newPolicyName, requestGuard, ensureSavedWorkspace,
     historyInput, markWorkspaceDirty, setState, setSelection, setSelectedType, setNewPolicyName,
-    setIsDirty, setHasFreshBuild, setActionSuccessStatus, setActionErrorStatus, setLastActionResult, setStatus,
+    setIsDirty, setActionSuccessStatus, setActionErrorStatus, setLastActionResult, setStatus,
   });
   const importBuildActions = createImportBuildActions({
     currentState, isDirty, selection, configuration, details, keyValue, importFile, jsonTemplateFile, rulesetFile,
     recommendationCatalog, recommendationSummary, recommendationSource, recommendationPlatform, requestGuard, historyInput,
     persistWorkspace, updateSelectedConfiguration: policyActions.updateSelectedConfiguration, setState, setSelection, setIsDirty,
-    setHasFreshBuild, setIsBuildLoading, setSelectedType, setInspectorTab, setRulesetReport, setSelectedRecommendationId,
+    setIsBuildLoading, setSelectedType, setInspectorTab, setRulesetReport, setSelectedRecommendationId,
     setActionSuccessStatus, setActionErrorStatus, setLastActionResult, setStatus,
   });
   const recommendationSelectionActions = createRecommendationSelectionActions({
@@ -94,9 +95,13 @@ export function createEditorControllerActions(input: UseEditorControllerActionsI
   async function updateMdmCommandArtifact(uuid: string, valuesJson: string): Promise<void> { await postArtifactUpdate("/api/mdm-command/artifact/update", uuid, valuesJson, "Updated MDM command draft"); }
   async function saveWorkspace(nextWorkspace = currentState.workspace): Promise<void> {
     if (!requestGuard.canEditWorkspace()) { setActionErrorStatus("A server workspace mutation is in progress"); return; }
-    const request = requestGuard.begin();
-    try { if (await persistWorkspace(nextWorkspace, request) !== undefined) setActionSuccessStatus("Saved workspace"); }
-    catch (error) { if (requestGuard.isCurrent(request)) { const message = error instanceof Error ? error.message : String(error); setLastActionResult({ ok: false, error: message }); setStatus(`Save failed: ${message}`); } }
+    if (requestGuard.isSaving) return;
+    try {
+      const { unedited } = await persistWorkspace(nextWorkspace, requestGuard.begin());
+      setActionSuccessStatus(unedited ? "Saved workspace" : "Saved workspace, without newer changes");
+    } catch (error) {
+      reportEditorActionFailure({ setLastActionResult, setStatus }, "Save failed", error);
+    }
   }
 
   return {

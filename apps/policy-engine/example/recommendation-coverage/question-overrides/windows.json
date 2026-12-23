@@ -3446,7 +3446,7 @@
           "family": "relution-native",
           "target": "WINDOWS_UPDATE",
           "values": {
-            "autoUpdateType": "AUTO_INSTALL_AND_RESTART"
+            "autoUpdateType": "AUTO_INSTALL_AND_RESTART_AT_SPECIFIED_TIME"
           }
         }
       ],

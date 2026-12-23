@@ -27,8 +27,8 @@ export function EditorWorkspace({ controller }: { readonly controller: EditorCon
       onSelectedTypeChange={controller.setSelectedType}
       onQueryChange={controller.setAddQuery}
       onGroupChange={controller.setAddGroup}
-      onAdd={() => {
-        void controller.addConfiguration();
+      onAdd={(type) => {
+        void controller.addConfiguration(type);
         closePicker();
       }}
       onClose={closePicker}

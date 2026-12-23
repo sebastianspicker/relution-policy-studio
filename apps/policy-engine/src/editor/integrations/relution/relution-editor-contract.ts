@@ -2,6 +2,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type {
   RelutionAssessmentReport,
+  RelutionDeviceQueryInput,
   RelutionDeviceQueryResult,
   RelutionDeviceSummary,
 } from "../../../contracts/relution-assessment.js";
@@ -11,7 +12,7 @@ import type { HttpServiceTransportOptions } from "../../../platform/network/http
 export interface RelutionEditorRuntime {
   connection?: RelutionConnection;
   lastDevices: RelutionDeviceSummary[];
-  lastDeviceQuery?: Pick<RelutionDeviceQueryResult, "count" | "total" | "truncated">;
+  lastDeviceQuery?: { readonly input: RelutionDeviceQueryInput; readonly result: Pick<RelutionDeviceQueryResult, "count" | "total" | "truncated"> };
   assessments?: Map<string, RelutionAssessmentReport>;
 }
 

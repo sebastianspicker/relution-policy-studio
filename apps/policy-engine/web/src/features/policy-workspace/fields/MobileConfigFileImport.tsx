@@ -1,4 +1,5 @@
 /** Imports mobileconfig source files after their contents are parsed successfully. */
+import { errorMessage } from "../../../shared/editor-action-failure.js";
 import { useState, type ChangeEvent, type JSX } from "react";
 import { updateMobileConfigDetails } from "../../../shared/mobileconfig-editor.js";
 import type { JsonRecord } from "../../../shared/editor-contracts.js";
@@ -20,10 +21,10 @@ export function MobileConfigFileImport(props: {
         props.onChange(updateMobileConfigDetails(props.details, text));
         setFileName(file.name);
       } catch (error) {
-        props.onError(error instanceof Error ? error.message : String(error));
+        props.onError(errorMessage(error));
       }
     }).catch((error: unknown) => {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = errorMessage(error);
       props.onError(`Mobileconfig file read failed: ${message}`);
     });
   };

@@ -306,7 +306,14 @@
   display: block;
   color: var(--ink-2);
 }
+.wizard-back {
+  display: none;
+}
 @media (max-width: 900px) {
+  .wizard-back {
+    display: inline-block;
+    margin-bottom: var(--s-3);
+  }
   .wizard-questions {
     grid-template-columns: minmax(0, 1fr);
   }

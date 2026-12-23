@@ -1,4 +1,5 @@
 /** Updates archive-passphrase state without permitting an older response to win. */
+import { errorMessage } from "../../shared/editor-action-failure.js";
 import { postJson } from "../../shared/editor-api-client.js";
 import { readJsonResponse } from "../../shared/editor-record-utils.js";
 import type { WorkspaceRequestGuard } from "../../shared/editor-workspace-request-guard.js";
@@ -9,7 +10,6 @@ import type { EditorControllerWorkspaceSetters } from "../../shared/editor-contr
 interface KeyRequesterInput {
   readonly guard: WorkspaceRequestGuard;
   readonly setState: EditorControllerWorkspaceSetters["setState"];
-  readonly setHasFreshBuild: EditorControllerWorkspaceSetters["setHasFreshBuild"];
   readonly onSuccess: (message: string) => void;
   readonly onError: (message: string) => void;
 }
@@ -24,14 +24,9 @@ export function createKeyRequester(input: KeyRequesterInput) {
       if (!response.ok) { input.onError(`Passphrase update blocked: ${JSON.stringify(result)}`); return; }
       const next = keyResponseState(result);
       input.setState((current) => current === undefined ? current : { ...current, ...next });
-      input.setHasFreshBuild(false);
       input.onSuccess(keyStatusMessage(next));
     } catch (error) {
-      if (isCurrentKeyMutation(input.guard, request)) input.onError(`Passphrase update failed: ${actionErrorMessage(error)}`);
+      if (isCurrentKeyMutation(input.guard, request)) input.onError(`Passphrase update failed: ${errorMessage(error)}`);
     }
   };
-}
-
-function actionErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }

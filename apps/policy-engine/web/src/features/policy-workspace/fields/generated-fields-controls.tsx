@@ -1,9 +1,9 @@
 import type { JSX } from "react";
-import { parseIntegerValue } from "../../../shared/editor-field-values.js";
 import { BooleanFieldInput, FieldCaption, FieldResetActions, type FieldControlProps } from "./generated-fields-chrome.js";
+import { DraftNumberInput, UnlistedOption } from "./draft-inputs.js";
 import { fieldAccessibleName, fieldContainerClass } from "./generated-fields-tree.js";
 
-const NULL_OPTION_VALUE = "__NULL__";
+const NULL_OPTION_VALUE = "null";
 
 export function PrimitiveFieldInput(props: FieldControlProps): JSX.Element {
   if (props.field.enumValues.length > 0) {
@@ -25,15 +25,18 @@ export function PrimitiveFieldInput(props: FieldControlProps): JSX.Element {
 }
 
 function EnumFieldInput(props: FieldControlProps): JSX.Element {
-  const selectValue = props.field.nullable && (props.value === null || props.value === undefined) ? NULL_OPTION_VALUE : String(props.value ?? "");
+  const selectValue = props.value === null ? NULL_OPTION_VALUE : String(props.value ?? "");
+  const change = (value: string): void => {
+    if (value === "") props.onClear();
+    else if (value === NULL_OPTION_VALUE) props.onSetNull();
+    else props.onChange(value);
+  };
   return (
     <div className={fieldContainerClass(props.nested)}>
       <FieldCaption field={props.field} />
-      <select
-        aria-label={fieldAccessibleName(props.field)}
-        value={selectValue}
-        onChange={(event) => props.onChange(props.field.nullable && event.target.value === NULL_OPTION_VALUE ? null : event.target.value)}
-      >
+      <select aria-label={fieldAccessibleName(props.field)} value={selectValue} onChange={(event) => change(event.target.value)}>
+        {props.field.required || selectValue === "" ? null : <option value="">Not set</option>}
+        <UnlistedOption value={selectValue} options={[...props.field.enumValues, ...(props.field.nullable ? [NULL_OPTION_VALUE] : [])]} />
         {props.field.nullable ? <option value={NULL_OPTION_VALUE}>null</option> : null}
         {props.field.enumValues.map((value) => (
           <option key={value} value={value}>
@@ -47,36 +50,15 @@ function EnumFieldInput(props: FieldControlProps): JSX.Element {
 }
 
 function NumericFieldInput(props: FieldControlProps): JSX.Element {
-  function changeNumericValue(rawValue: string): void {
-    if (rawValue.length === 0) {
-      if (!props.field.required) {
-        props.onClear();
-        return;
-      }
-      if (props.field.nullable) {
-        props.onSetNull();
-        return;
-      }
-    }
-    if (props.field.kind === "integer") {
-      const parsed = parseIntegerValue(rawValue);
-      if (parsed !== undefined) {
-        props.onChange(parsed);
-      }
-      return;
-    }
-    props.onChange(Number(rawValue));
+  function change(value: number | undefined): void {
+    if (value !== undefined) props.onChange(value);
+    else if (!props.field.required) props.onClear();
+    else if (props.field.nullable) props.onSetNull();
   }
-
   return (
     <div className={fieldContainerClass(props.nested)}>
       <FieldCaption field={props.field} />
-      <input
-        aria-label={fieldAccessibleName(props.field)}
-        type="number"
-        value={props.value === undefined || props.value === null ? "" : String(props.value)}
-        onChange={(event) => changeNumericValue(event.target.value)}
-      />
+      <DraftNumberInput label={fieldAccessibleName(props.field)} kind={props.field.kind} value={props.value} onChange={change} />
       <FieldResetActions {...props} />
     </div>
   );

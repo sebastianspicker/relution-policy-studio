@@ -9,7 +9,7 @@ import type { ZipEntry } from "./zip.js";
 
 export function inspectRexp(filePath: string, password?: string): InspectResult {
   const entries = readRexpEntries(filePath);
-  validateArchiveJson(entries, password);
+  validateArchiveJson(entries);
   const metadata = parseJson(getRequiredEntry(entries, METADATA_JSON).data, METADATA_JSON);
   const report = parseJson(getRequiredEntry(entries, REPORT_JSON).data, REPORT_JSON);
   const names = policyEntries(entries).map((entry) => entry.name);
@@ -22,7 +22,7 @@ export function verifyRexp(filePath: string, password: string): VerificationResu
 }
 
 export function verifyRexpEntries(entries: ZipEntry[], password: string): VerificationResult {
-  validateArchiveJson(entries, password);
+  validateArchiveJson(entries);
   const hashes = decryptHashMap(entries, password);
   assertArchiveHashMapDomain(entries, hashes);
   const checkedEntries = [

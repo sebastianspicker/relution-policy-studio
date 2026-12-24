@@ -4,6 +4,7 @@ import type {EditorController, Project} from './types';
 import {digest, request, planner} from './api';
 import {orphanedMappings, withMappings} from './project-rules';
 import {Field, Alert, JsonView} from './ui';
+import {platformLabel} from './scope-model';
 
 export function Mapping({
   project,
@@ -164,7 +165,7 @@ export function Mapping({
           />
         </Field>
         <p>
-          Platform: {String(c.policy?.document.platform ?? 'Unresolved')}
+          Platform: {platformLabel(String(c.policy?.document.platform ?? 'Unresolved'))}
           <br />
           Configuration: {String(c.details?.type ?? 'Unresolved')}
         </p>

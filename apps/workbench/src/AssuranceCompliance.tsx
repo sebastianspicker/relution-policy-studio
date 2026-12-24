@@ -1,9 +1,10 @@
 import {useRef, useState} from 'react';
 import type {AssuranceCatalogBundle, AssuranceApplicabilityContext} from 'rexp-studio/browser';
 import type {EditorController, Project} from './types';
-import {Alert, Empty, Field, JsonView} from './ui';
+import {Alert, Empty, Field, Icon, JsonView} from './ui';
 import {RecommendationDetail, ValueTable} from './AssuranceDetail';
 import {AssuranceReview} from './AssuranceReview';
+import {platformLabel} from './scope-model';
 export function AssuranceCompliance({
   c,
   project,
@@ -126,7 +127,7 @@ export function AssuranceCompliance({
         {report ? (
           <>
             <p className="assurance-count" role="status">
-              {rows.length} results · {report.policyName} · {report.policyPlatform}
+              {rows.length} results · {report.policyName} · {platformLabel(report.policyPlatform)}
             </p>
             <div className="assurance-table-scroll">
               <table>
@@ -177,7 +178,8 @@ export function AssuranceCompliance({
             requestAnimationFrame(() => trigger.current?.focus());
           }}
         >
-          ← Back to compliance results
+          <Icon name="back" size={18} />
+          Back to compliance results
         </button>
         {result ? (
           <>

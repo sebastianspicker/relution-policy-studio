@@ -1,7 +1,12 @@
 import {createRoot} from 'react-dom/client';
 import {Component, type ReactNode} from 'react';
+import './tokens.css';
+import './base.css';
+import './shell.css';
+import './worksheet.css';
+import './tools.css';
+import './fields.css';
 import App from './App';
-import './styles.css';
 class ErrorBoundary extends Component<{children: ReactNode}, {error: string}> {
   state = {error: ''};
   static getDerivedStateFromError(error: Error) {

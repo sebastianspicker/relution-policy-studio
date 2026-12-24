@@ -1,0 +1,216 @@
+/* Field editors that the policy engine renders inside the workbench. */
+.field-grid {
+  display: grid;
+  gap: 18px;
+  margin: var(--s-4) 0;
+}
+.field-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* Label on its own line, then the control with its reset buttons beside it. */
+.field-grid .field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* A message that appears after the control must not push its reset buttons down. */
+  grid-auto-flow: dense;
+  align-items: start;
+  gap: 6px var(--s-2);
+  margin-bottom: 0;
+}
+/* Only reset buttons share the row with a control. Messages and footers go below it, or they would squeeze it. */
+.field-grid .field > :first-child,
+.field-grid .field > :is(.field-footer, .warning, [role='alert'], [role='status']),
+.field-grid .field > .field-control:not(:has(~ .inline-actions)) {
+  grid-column: 1 / -1;
+}
+.field-grid .field > .inline-actions {
+  grid-column: 2;
+  gap: var(--s-2);
+  margin: 0;
+}
+.field-grid :is(label input, label select, textarea) {
+  width: 100%;
+}
+.field-grid fieldset {
+  padding: var(--s-4);
+  border: var(--hairline);
+  border-radius: var(--radius);
+}
+.field-grid button svg {
+  width: 18px;
+  height: 18px;
+}
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.field-label-row > div {
+  min-width: 0;
+}
+.field-label {
+  font-weight: 500;
+}
+.field-description,
+.field-grid .warning {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.field-path {
+  display: inline-block;
+  margin-left: var(--s-2);
+  color: var(--ink-3);
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+.field-wide,
+.object-list-field {
+  grid-column: 1 / -1;
+}
+.field-wide .field-control > *,
+.object-list-field .field-control > * {
+  width: 100%;
+}
+.field-grid .switch-control {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: var(--control-height);
+  gap: var(--s-3);
+}
+.switch-control input[type='checkbox'] {
+  position: relative;
+  flex: none;
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rule-strong);
+  cursor: pointer;
+}
+.switch-control input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform var(--dur) var(--ease);
+}
+.switch-control input[type='checkbox']:checked {
+  background: var(--action);
+}
+.switch-control input[type='checkbox']:checked::after {
+  transform: translateX(20px);
+}
+.switch-control input[type='checkbox']:focus-visible {
+  outline-width: 2px;
+  outline-offset: 2px;
+}
+.compact-code-textarea,
+.payload-json-textarea,
+.mobileconfig-textarea {
+  min-height: 120px;
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+}
+.payload-json-textarea,
+.mobileconfig-textarea {
+  min-height: 180px;
+}
+.payload-json-editor,
+.object-list-rows,
+.object-list-fields,
+.key-value-list {
+  display: grid;
+  gap: 10px;
+}
+.object-list-row {
+  padding: 14px;
+  border: var(--hairline);
+  border-radius: var(--radius);
+}
+.object-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.object-list-fields {
+  margin-top: var(--s-3);
+}
+.key-value-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.info-popover {
+  position: relative;
+  display: inline-flex;
+}
+.info-button {
+  flex-shrink: 0;
+  width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-color: var(--rule);
+  border-radius: 50%;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+.field-grid .warning .info-button {
+  margin-left: var(--s-2);
+}
+.info-popover-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+  width: min(340px, calc(100vw - 48px));
+  padding: 14px;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.info-popover-title {
+  font-weight: 600;
+}
+.info-popover-facts {
+  display: grid;
+  gap: var(--s-1);
+  color: var(--ink-2);
+}
+.info-popover-source {
+  color: var(--ink-3);
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+}
+.info-popover-close {
+  justify-self: start;
+}
+.field-grid .field > .warning {
+  margin: 0;
+}
+.payload-json-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}

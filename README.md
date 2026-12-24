@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="apps/workbench/public/brand/lockup-dark.svg">
+  <img src="apps/workbench/public/brand/lockup.svg" alt="Policy Studio for Relution" height="56">
+</picture>
+
 # Relution Policy Studio
 
 Relution Policy Studio brings institutional planning, policy editing and
@@ -56,7 +61,7 @@ Archives, Device assessment and Settings remain directly accessible. Native and 
 
 Projects live under `~/.local/share/campusweave` by default, outside the repository. The launcher opens the studio through `open-studio.html`, a private file in the data directory that also reopens a closed tab; `--no-open` prints the capability URL instead. Keep that file, any printed URL and this private directory local.
 
-A revision conflict stops autosave and keeps unsaved changes in the tab. Export a recovery copy or download the latest saved version to compare, then discard your changes or keep them on top of the latest version. Restore an exported copy from Project tools.
+A revision conflict stops autosave and keeps unsaved changes in the tab. Export a recovery copy or download the latest saved version to compare, then discard your changes or keep them on top of the latest version. Restore an exported copy from the overview.
 
 Projects, workspace-plus-sidecar transactions and archive publication are separate persistence boundaries. Multi-workspace results report partial outcomes explicitly.
 

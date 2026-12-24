@@ -65,8 +65,13 @@ export function Icon({name, size = 22}: {name: string; size?: number}) {
         <path d="m9 2 6 0 1 3 3 1 3 3-2 3 2 3-3 3-3 1-1 3H9l-1-3-3-1-3-3 2-3-2-3 3-3 3-1z" />
       </>
     ),
-    arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
-    back: <path d="M19 12H5m6-6-6 6 6 6" />,
+    Wizard: (
+      <>
+        <path d="M3 5h3v3H3zM3 11h3v3H3zM3 17h3v3H3zM10 6.5h11M10 12.5h11M10 18.5h6" />
+      </>
+    ),
+    arrow: <path d="m9 5 7 7-7 7" />,
+    back: <path d="m15 5-7 7 7 7" />,
     search: (
       <>
         <circle cx="10" cy="10" r="7" />
@@ -75,6 +80,7 @@ export function Icon({name, size = 22}: {name: string; size?: number}) {
     ),
     menu: <path d="M3 5h18M3 12h18M3 19h18" />,
     plus: <path d="M12 4v16M4 12h16" />,
+    check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
     info: (
       <>
         <circle cx="12" cy="12" r="10" />

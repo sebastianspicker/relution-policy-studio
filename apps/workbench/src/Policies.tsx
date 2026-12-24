@@ -2,6 +2,9 @@ import {useEffect, useState} from 'react';
 import type {EditorController, Project, Section} from './types';
 import {Alert, Empty, Field, Icon, JsonEditor, JsonView} from './ui';
 import {request} from './api';
+import {PageHeading} from './Shell';
+import {pageTitle} from './navigation';
+import {platformLabel} from './scope-model';
 import {versionRecord, GeneratedFields, AppleSchemaFields, AppleCompatFields, MobileConfigFields} from 'rexp-studio/ui';
 import {Mapping} from './Mapping';
 import {Assurance} from './Assurance';
@@ -47,18 +50,27 @@ export function Policies({
   }
   return (
     <>
-      <div className="section-action">
-        <button onClick={() => void validate()} disabled={c.isDirty}>
-          Validate
-        </button>
-        <button
-          className="primary"
-          disabled={!fresh || !c.state.keySet || c.isBuildLoading}
-          onClick={() => void c.buildArchive()}
-        >
-          {c.isBuildLoading ? 'Building…' : 'Build archive'}
-        </button>
-      </div>
+      <PageHeading
+        section="Policies"
+        title={String(c.policy?.document.name ?? pageTitle('Policies'))}
+        actions={
+          <>
+            <button disabled={!project} onClick={() => navigate('Scope')}>
+              Guided change
+            </button>
+            <button onClick={() => void validate()} disabled={c.isDirty}>
+              Validate
+            </button>
+            <button
+              className="primary"
+              disabled={!fresh || !c.state.keySet || c.isBuildLoading}
+              onClick={() => void c.buildArchive()}
+            >
+              {c.isBuildLoading ? 'Building…' : 'Build archive'}
+            </button>
+          </>
+        }
+      />
       <div className="tabs">
         {['Editor', 'Baselines', 'Recommendations', 'Compliance', 'Workspaces'].map(t => (
           <button key={t} aria-pressed={t === tab} className={t === tab ? 'active' : ''} onClick={() => setTab(t)}>
@@ -201,7 +213,9 @@ export function Policies({
                 <select value={c.newPolicyPlatform} onChange={e => c.setNewPolicyPlatform(e.target.value)}>
                   <option value="">Select platform</option>
                   {c.creatablePlatforms.map(p => (
-                    <option key={p}>{p}</option>
+                    <option key={p} value={p}>
+                      {platformLabel(p)}
+                    </option>
                   ))}
                 </select>
               </Field>
@@ -245,7 +259,7 @@ export function Policies({
                   {c.template?.label ?? c.appleSchemaProfile?.title ?? c.appleCompatSetting?.label ?? 'Configuration'}
                 </h2>
                 <p>
-                  {String(c.policy?.document.platform ?? '')} ·{' '}
+                  {platformLabel(String(c.policy?.document.platform ?? ''))} ·{' '}
                   {c.appleSchemaProfile
                     ? 'Apple profile'
                     : c.appleCompatSetting
@@ -427,7 +441,9 @@ function WorkspaceManager({
         <select value={platform} onChange={e => setPlatform(e.target.value)}>
           <option value="">Select platform</option>
           {['MACOS', 'IOS', 'WINDOWS', 'ANDROID_ENTERPRISE'].map(v => (
-            <option key={v}>{v}</option>
+            <option key={v} value={v}>
+              {platformLabel(v)}
+            </option>
           ))}
         </select>
       </Field>

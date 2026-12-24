@@ -50,25 +50,6 @@ export type Section =
   | 'Save & map'
   | 'Artifacts';
 export type {EditorController} from 'rexp-studio/ui';
-export const sections: Section[] = [
-  'Overview',
-  'Wizard',
-  'Institution',
-  'Intent',
-  'Policies',
-  'Evidence',
-  'Review',
-  'Archives',
-  'Device assessment',
-  'Settings',
-];
-export const steps: Section[] = ['Scope', 'Changes', 'Save & map', 'Artifacts'];
-export const stepLabels: Record<string, string> = {
-  Scope: 'Scope',
-  Changes: 'Review',
-  'Save & map': 'Save & map',
-  Artifacts: 'Artifacts',
-};
 export const blankProfile = (name: string): Profile => ({
   schema_version: 2,
   id: crypto.randomUUID(),

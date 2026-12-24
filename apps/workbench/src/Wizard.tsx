@@ -8,6 +8,7 @@ import {
 } from 'rexp-studio/browser';
 import type {EditorController, Project, Section} from './types';
 import {Alert, Empty} from './ui';
+import {PageHeading, Stepper} from './Shell';
 import {WizardDevices} from './WizardDevices';
 import {WizardQuestions} from './WizardQuestions';
 import {WizardBuild} from './WizardBuild';
@@ -85,18 +86,38 @@ export function Wizard({project, update, flush, exclusive, reloadWorkspace, c}: 
     update(current => (current.wizard ? {...current, wizard: change(current.wizard)} : current));
   }
 
+  const pageHeading = (
+    <PageHeading
+      section="Wizard"
+      stepper={
+        <Stepper
+          label="Wizard steps"
+          steps={wizardSteps}
+          current={step}
+          disabled={name => name !== 'Devices' && !file}
+          onSelect={setStep}
+        />
+      }
+    />
+  );
   if (error)
     return (
-      <div className="page-body wizard">
-        <Alert>{error}</Alert>
-        <button onClick={load}>Try again</button>
-      </div>
+      <>
+        {pageHeading}
+        <div className="page-body wizard">
+          <Alert>{error}</Alert>
+          <button onClick={load}>Try again</button>
+        </div>
+      </>
     );
   if (!catalog || !index)
     return (
-      <p className="page-body" role="status">
-        Loading the question catalogue…
-      </p>
+      <>
+        {pageHeading}
+        <p className="page-body" role="status">
+          Loading the question catalogue…
+        </p>
+      </>
     );
 
   const context: WizardContext | undefined = file && {
@@ -156,41 +177,28 @@ export function Wizard({project, update, flush, exclusive, reloadWorkspace, c}: 
   };
 
   return (
-    <div className="page-body wizard">
-      <nav aria-label="Wizard steps" className="wizard-steps">
-        <ol>
-          {wizardSteps.map((name, position) => (
-            <li key={name}>
-              <button
-                aria-current={step === name ? 'step' : undefined}
-                disabled={name !== 'Devices' && !file}
-                onClick={() => setStep(name)}
-              >
-                <span className="wizard-step-no">{position + 1}</span>
-                {name}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <h2 ref={heading} tabIndex={-1} className="wizard-step-title">
-        {step}
-      </h2>
-      {step === 'Devices' ? (
-        <WizardDevices project={project} catalog={catalog} index={index} update={update} setStep={setStep} />
-      ) : !context ? (
-        <Empty title="Choose devices first">
-          <button className="primary" onClick={() => setStep('Devices')}>
-            Go to devices
-          </button>
-        </Empty>
-      ) : step === 'Questions' ? (
-        <WizardQuestions ctx={context} />
-      ) : step === 'Build' ? (
-        <WizardBuild ctx={context} />
-      ) : (
-        <WizardScoreStep ctx={context} />
-      )}
-    </div>
+    <>
+      {pageHeading}
+      <div className="page-body wizard">
+        <h2 ref={heading} tabIndex={-1} className="sr-only">
+          {step}
+        </h2>
+        {step === 'Devices' ? (
+          <WizardDevices project={project} catalog={catalog} index={index} update={update} setStep={setStep} />
+        ) : !context ? (
+          <Empty title="Choose devices first">
+            <button className="primary" onClick={() => setStep('Devices')}>
+              Go to devices
+            </button>
+          </Empty>
+        ) : step === 'Questions' ? (
+          <WizardQuestions ctx={context} />
+        ) : step === 'Build' ? (
+          <WizardBuild ctx={context} />
+        ) : (
+          <WizardScoreStep ctx={context} />
+        )}
+      </div>
+    </>
   );
 }

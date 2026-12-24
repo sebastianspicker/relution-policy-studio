@@ -192,7 +192,7 @@ export function WizardQuestions({ctx}: {ctx: WizardContext}) {
               <div key={name} className="wizard-section">
                 <div className="wizard-section-head">
                   <h4>{name}</h4>
-                  <button disabled={openCount === 0} onClick={() => answerSection(section)}>
+                  <button className="quiet" disabled={openCount === 0} onClick={() => answerSection(section)}>
                     Answer all open items in this section as recommended ({openCount})
                   </button>
                 </div>

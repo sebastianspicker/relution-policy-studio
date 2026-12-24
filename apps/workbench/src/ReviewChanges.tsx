@@ -9,7 +9,9 @@ import type {EditorController, Project} from './types';
 import {AssuranceReview} from './AssuranceReview';
 import {RecommendationDetail} from './AssuranceDetail';
 import {presetRows} from './assurance-model';
-import {Alert, Field} from './ui';
+import {Alert, Field, Icon} from './ui';
+import {PageHeading} from './Shell';
+import {platformLabel} from './scope-model';
 import {download, request} from './api';
 import {loadAssurance} from './assurance-load';
 import './assurance.css';
@@ -142,19 +144,18 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
   const sourceIds = new Set(recommendations.flatMap(row => row.provenance.evidence));
   const sources = bundle?.catalog.sources.filter(row => sourceIds.has(row.sourceId)) ?? [];
   const heading = (
+    <PageHeading section="Changes">{intent?.name || 'Choose the settings for your policy draft'}</PageHeading>
+  );
+  const setup = (
     <>
-      <header className="worksheet-heading">
-        <h1>Review changes</h1>
-        <p>{intent?.name || 'Choose the settings for your policy draft'}</p>
-        {selection && (
-          <div className="review-badges">
-            <span className="badge identifier">
-              {recommendation?.mapping?.target ?? preset?.title ?? recommendation?.sourceRecommendationId}
-            </span>
-            <span className="badge">{recommendation?.disposition ?? 'Relution Policy Studio preset'}</span>
-          </div>
-        )}
-      </header>
+      {selection && (
+        <div className="review-badges">
+          <span className="badge identifier">
+            {recommendation?.mapping?.target ?? preset?.title ?? recommendation?.sourceRecommendationId}
+          </span>
+          <span className="badge">{recommendation?.disposition ?? 'Relution Policy Studio preset'}</span>
+        </div>
+      )}
       {!c.policy && <TargetPolicySetup c={c} />}
     </>
   );
@@ -235,7 +236,7 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
                 )
                 .map(row => (
                   <option key={row.id} value={'recommendation:' + row.id}>
-                    {row.title} · {row.platform}
+                    {row.title} · {platformLabel(row.platform)}
                   </option>
                 ))}
             </optgroup>
@@ -262,7 +263,7 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
               checked={otherPlatforms}
               onChange={event => setOtherPlatforms(event.target.checked)}
             />
-            Show recommendations for other platforms than {targetPlatform}
+            Show recommendations for other platforms than {platformLabel(targetPlatform)}
           </label>
         )}
       </details>
@@ -314,7 +315,7 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
       <section className="review-scope-summary">
         <h3>Scope</h3>
         <p>
-          {[intent?.role, intent?.ownership, intent?.platform].filter(Boolean).join(' · ') ||
+          {[intent?.role, intent?.ownership, platformLabel(intent?.platform ?? '')].filter(Boolean).join(' · ') ||
             'Scope has not been specified'}
         </p>
         <p className="muted">{c.policy ? String(c.policy.document.name ?? c.policy.path) : 'No policy selected'}</p>
@@ -430,13 +431,14 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
           selection={selection}
           snapshot={snapshot}
           context={context}
-          worksheet={{heading, inspector, onContinue, onBack}}
+          worksheet={{heading, setup, inspector, onContinue, onBack}}
         />
       ) : (
         <>
+          {heading}
           <div className="worksheet-grid">
             <section className="review-main">
-              {heading}
+              {setup}
               {loading ? (
                 <p role="status">Loading assurance sources and snapshots…</p>
               ) : error ? (
@@ -469,7 +471,10 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
             <span className="muted">
               {c.isDirty ? 'Policy draft has unsaved changes' : 'Choose a selection to preview changes'}
             </span>
-            <button onClick={onContinue}>Continue to save &amp; map →</button>
+            <button onClick={onContinue}>
+              Continue to save &amp; map
+              <Icon name="arrow" size={18} />
+            </button>
           </div>
         </>
       )}
@@ -480,7 +485,10 @@ export function ReviewChanges({c, project, update, onContinue, onBack}: Props) {
           <button onClick={() => download(project.assurance_reviews, 'campusweave-assurance-reviews.json')}>
             Export review receipts
           </button>
-          <button onClick={onContinue}>Continue to save &amp; map →</button>
+          <button onClick={onContinue}>
+            Continue to save &amp; map
+            <Icon name="arrow" size={18} />
+          </button>
         </details>
       )}
     </div>
@@ -542,7 +550,7 @@ function CreateTargetPolicy({c}: {c: EditorController}) {
             <option value="">Select platform</option>
             {c.creatablePlatforms.map(platform => (
               <option key={platform} value={platform}>
-                {platform}
+                {platformLabel(platform)}
               </option>
             ))}
           </select>

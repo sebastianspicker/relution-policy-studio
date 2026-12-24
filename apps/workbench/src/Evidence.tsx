@@ -2,10 +2,12 @@ import {useEffect, useState} from 'react';
 import {MAX_PROJECT_LABEL_LENGTH, type CampusWeaveEvidence} from 'rexp-studio/browser';
 import type {EditorController, Project, Section} from './types';
 import {Alert, Empty, Field, Icon, JsonView, Stamp} from './ui';
+import {PageHeading} from './Shell';
+import type {StepReview} from './step-completion';
 import {digest, download, request} from './api';
 const evidenceKinds: readonly CampusWeaveEvidence['kind'][] = ['local', 'target', 'device', 'recovery'];
 type Currency = {current: boolean; assurance_currency?: string; reasons?: string[]};
-type BuildRecord = {workspace_id: string; artifact: {artifactDigest?: string} | null};
+type BuildRecord = {workspace_id: string; artifact: {artifactDigest?: string; policyRevision?: string} | null};
 const sha = async (f: File) =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))]
     .map(x => x.toString(16).padStart(2, '0'))
@@ -14,10 +16,12 @@ export function Evidence({
   project,
   update,
   c,
+  onReview,
 }: {
   project: Project;
   update: (fn: (p: Project) => Project) => void;
   c: EditorController;
+  onReview: (review: StepReview) => void;
 }) {
   const [intent, setIntent] = useState('');
   const [requirement, setRequirement] = useState('');
@@ -35,14 +39,17 @@ export function Evidence({
     let active = true;
     setCurrency(new Map());
     setCheckError('');
-    void request<{review: {evidence: Array<Currency & {id: string}>; artifact_manifest?: BuildRecord[]}}>(
-      '/api/campusweave/review',
-      {projectId: project.id, expectedRevision: project.revision},
-    )
+    void request<{
+      review: Omit<StepReview, 'evidence'> & {
+        evidence: Array<Currency & {id: string; intent_id?: string}>;
+        artifact_manifest?: BuildRecord[];
+      };
+    }>('/api/campusweave/review', {projectId: project.id, expectedRevision: project.revision})
       .then(result => {
         if (!active) return;
         setCurrency(new Map(result.review.evidence.map(e => [e.id, e])));
         setBuilds(result.review.artifact_manifest ?? []);
+        onReview(result.review);
       })
       .catch(e => {
         if (active) setCheckError(e instanceof Error ? e.message : String(e));
@@ -284,7 +291,17 @@ export function Evidence({
     </div>
   );
 }
-export function Review({project, navigate, saved}: {project: Project; saved: boolean; navigate: (s: Section) => void}) {
+export function Review({
+  project,
+  navigate,
+  saved,
+  onReview,
+}: {
+  project: Project;
+  saved: boolean;
+  navigate: (s: Section) => void;
+  onReview: (review: StepReview) => void;
+}) {
   const [error, setError] = useState('');
   const [report, setReport] = useState<unknown>();
   useEffect(() => {
@@ -292,9 +309,14 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
     setError('');
     if (!saved) return;
     let active = true;
-    void request('/api/campusweave/review', {projectId: project.id, expectedRevision: project.revision})
+    void request<{review?: StepReview}>('/api/campusweave/review', {
+      projectId: project.id,
+      expectedRevision: project.revision,
+    })
       .then(r => {
-        if (active) setReport(r);
+        if (!active) return;
+        setReport(r);
+        if (r.review) onReview(r.review);
       })
       .catch(e => {
         if (active) setError(String(e));
@@ -331,11 +353,14 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
   }
   return (
     <>
-      <div className="section-action">
-        <button className="primary" disabled={!saved} onClick={() => void exportReview()}>
-          Export review package
-        </button>
-      </div>
+      <PageHeading
+        section="Review"
+        actions={
+          <button className="primary" disabled={!saved} onClick={() => void exportReview()}>
+            Export review package
+          </button>
+        }
+      />
       <div className="review-layout">
         <section>
           <Alert>
@@ -434,7 +459,7 @@ export function Review({project, navigate, saved}: {project: Project; saved: boo
         <aside className="inspector">
           <h2>Open requirements</h2>
           {reviewed?.unresolved ? (
-            <ul>
+            <ul className="open-requirements" tabIndex={0} aria-label="Open requirements">
               {reviewed.unresolved.map((item, i) => (
                 <li key={i}>
                   {typeof item === 'object' && item !== null

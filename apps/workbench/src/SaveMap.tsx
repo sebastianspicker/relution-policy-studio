@@ -3,7 +3,9 @@ import {MAX_PROJECT_LABEL_LENGTH, type CampusWeaveMapping} from 'rexp-studio/bro
 import type {EditorController, Project} from './types';
 import {planner} from './api';
 import {withMappings} from './project-rules';
-import {Stamp, useOnChange} from './ui';
+import {Icon, Stamp, useOnChange} from './ui';
+import {PageHeading} from './Shell';
+import {platformLabel} from './scope-model';
 import './save-artifacts.css';
 
 interface SaveMapProps {
@@ -53,24 +55,6 @@ function configurationLabel(c: EditorController, configuration: Record<string, u
   const type = String(details?.type ?? '');
   return String(
     configuration.name ?? c.templatesByType.get(type)?.label ?? (type || `Configuration ${String(index + 1)}`),
-  );
-}
-
-function Arrow({back = false}: {back?: boolean}) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={back ? 'M19 12H5m6 6-6-6 6-6' : 'M5 12h14m-6-6 6 6-6 6'} />
-    </svg>
   );
 }
 
@@ -301,13 +285,11 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
 
   return (
     <div className="save-artifacts-screen">
+      <PageHeading section="Save & map" id="save-map-heading">
+        Link saved settings to their intended outcome.
+      </PageHeading>
       <div className="worksheet-grid">
         <section className="save-artifacts-main" aria-labelledby="save-map-heading">
-          <header className="worksheet-heading">
-            <h1 id="save-map-heading">Save &amp; map</h1>
-            <p>Link saved settings to their intended outcome.</p>
-          </header>
-
           <section className={`policy-save-strip ${c.isDirty ? 'is-pending' : 'is-saved'}`} aria-live="polite">
             <span className="status-mark" aria-hidden="true">
               {c.isDirty ? <Stamp tone="caution">Unsaved</Stamp> : <Stamp tone="ok">Saved</Stamp>}
@@ -540,7 +522,9 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
               <dt>Applicability</dt>
               <dd>
                 {applicability.trim() ||
-                  [intent?.role, intent?.ownership, intent?.platform].filter(Boolean).join(' · ') ||
+                  [intent?.role, intent?.ownership, platformLabel(intent?.platform ?? '')]
+                    .filter(Boolean)
+                    .join(' · ') ||
                   'Not recorded'}
               </dd>
             </div>
@@ -565,7 +549,7 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
 
       <footer className="worksheet-footer">
         <button className="back-action" onClick={onBack}>
-          <Arrow back />
+          <Icon name="back" />
           Back
         </button>
         {!savedMappings ? (
@@ -575,12 +559,12 @@ export function SaveMap({c, project, update, projectSaved, onContinue, onBack}: 
             onClick={() => void saveReviewedMappings()}
           >
             {savingMappings ? 'Compiling & saving…' : 'Save reviewed mappings'}
-            <Arrow />
+            <Icon name="arrow" />
           </button>
         ) : (
           <button className="primary" disabled={!mappingsPersisted} onClick={onContinue}>
             {mappingsPersisted ? 'Continue to artifacts' : 'Saving project…'}
-            <Arrow />
+            <Icon name="arrow" />
           </button>
         )}
       </footer>

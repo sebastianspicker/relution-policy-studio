@@ -1,7 +1,8 @@
 import {useMemo, useRef, useState} from 'react';
 import type {AssuranceCatalogBundle, AssuranceSelection, AssuranceApplicabilityContext} from 'rexp-studio/browser';
 import type {EditorController, Project} from './types';
-import {Empty, Field} from './ui';
+import {Empty, Field, Icon} from './ui';
+import {platformLabel} from './scope-model';
 import {RecommendationDetail, ValueTable} from './AssuranceDetail';
 import {AssuranceReview} from './AssuranceReview';
 import {AssuranceExclusions} from './AssuranceExclusions';
@@ -94,6 +95,8 @@ export function AssuranceCatalog({tab, c, project, update, bundle, snapshot, con
     setCurrency('');
     setPage(0);
   }
+  // A closed panel must not hide that one of its filters is narrowing the list.
+  const moreSet = [presetFilter, applicable, readiness, currency].filter(Boolean).length;
   const presetEntries = preset ? presetRows(preset, presets) : [];
   const parent = preset ? presets.find(p => p.id === preset.inherits) : undefined;
   const inheritedIds = new Set(parent ? presetRows(parent, presets).map(r => r.recommendationId) : []);
@@ -132,28 +135,41 @@ export function AssuranceCatalog({tab, c, project, update, bundle, snapshot, con
               label="Platform"
               value={platform}
               onChange={setPlatform}
-              values={[...new Set(bundle.catalog.recommendations.map(r => r.platform))]}
+              values={[...new Set(bundle.catalog.recommendations.map(r => r.platform))].map(value => ({
+                value,
+                label: platformLabel(value),
+              }))}
             />
-            <Filter
-              label="Relution Policy Studio preset"
-              value={presetFilter}
-              onChange={setPresetFilter}
-              values={presets.map(p => ({value: p.id, label: p.title}))}
-            />
-            <Filter
-              label="Applicability"
-              value={applicable}
-              onChange={setApplicable}
-              values={['Matches context', 'Excluded by context', 'Context required', 'Preview required']}
-            />
-            <Filter
-              label="Implementation readiness"
-              value={readiness}
-              onChange={setReadiness}
-              values={['supported', 'parameter', 'candidate', 'organizational', 'unsupported']}
-            />
-            <Filter label="Source currency" value={currency} onChange={setCurrency} values={['outdated', 'unknown']} />
             <button onClick={reset}>Reset filters</button>
+            <details className="assurance-more">
+              <summary>More filters{moreSet > 0 && ` (${moreSet} set)`}</summary>
+              <div>
+                <Filter
+                  label="Relution Policy Studio preset"
+                  value={presetFilter}
+                  onChange={setPresetFilter}
+                  values={presets.map(p => ({value: p.id, label: p.title}))}
+                />
+                <Filter
+                  label="Applicability"
+                  value={applicable}
+                  onChange={setApplicable}
+                  values={['Matches context', 'Excluded by context', 'Context required', 'Preview required']}
+                />
+                <Filter
+                  label="Implementation readiness"
+                  value={readiness}
+                  onChange={setReadiness}
+                  values={['supported', 'parameter', 'candidate', 'organizational', 'unsupported']}
+                />
+                <Filter
+                  label="Source currency"
+                  value={currency}
+                  onChange={setCurrency}
+                  values={['outdated', 'unknown']}
+                />
+              </div>
+            </details>
           </div>
         )}
         <div className="assurance-table-scroll">
@@ -207,7 +223,7 @@ export function AssuranceCatalog({tab, c, project, update, bundle, snapshot, con
                         <small className="identifier">{r.sourceRecommendationId}</small>
                       </td>
                       <td>
-                        {r.platform}
+                        {platformLabel(r.platform)}
                         <small>{r.sourceFamily.toUpperCase()}</small>
                       </td>
                       <td>
@@ -248,7 +264,8 @@ export function AssuranceCatalog({tab, c, project, update, bundle, snapshot, con
         aria-label={isBaseline ? 'Baseline inspector' : 'Recommendation inspector'}
       >
         <button className="assurance-back" onClick={back}>
-          ← Back to {isBaseline ? 'presets' : 'recommendations'}
+          <Icon name="back" size={18} />
+          Back to {isBaseline ? 'presets' : 'recommendations'}
         </button>
         {selection ? (
           <>
@@ -281,7 +298,7 @@ export function AssuranceCatalog({tab, c, project, update, bundle, snapshot, con
                           {inheritedIds.has(entry.recommendationId) ? 'inherited / reviewed overrides' : 'added'}
                         </summary>
                         <p>
-                          {r?.platform} · {r?.disposition}
+                          {platformLabel(r?.platform ?? '')} · {r?.disposition}
                         </p>
                         <ValueTable value={entry.fixedValues} />
                         {Object.keys(entry.parameterDefaults).length > 0 && (

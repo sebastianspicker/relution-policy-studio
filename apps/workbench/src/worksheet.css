@@ -1,0 +1,270 @@
+/* A main column with a side panel and a footer for the next action: overview and the four steps of a guided change. */
+.worksheet,
+.review-changes,
+.save-artifacts-screen,
+.review-worksheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.worksheet-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) var(--side-panel);
+}
+.worksheet-grid > :first-child {
+  min-width: 0;
+  padding: var(--s-5) var(--gutter);
+}
+.context-panel {
+  min-width: 0;
+  padding: var(--s-5);
+  border-left: var(--hairline);
+}
+.context-panel > p,
+.context-panel section > p {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.context-panel h2 {
+  font-size: var(--text-lg);
+}
+.context-section {
+  margin-top: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: var(--hairline);
+}
+.context-section > strong {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-family: var(--font-data);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.facts {
+  margin: 0 0 var(--s-4);
+  border-top: var(--hairline);
+}
+.facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 9px 0;
+  border-bottom: var(--hairline);
+}
+.facts dt {
+  color: var(--ink-2);
+}
+.facts dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+/* A hint or an error between the columns and the footer. */
+.review-worksheet > .alert {
+  margin: var(--s-3) var(--gutter);
+}
+.review-worksheet > p {
+  margin: 0;
+  padding: var(--s-3) var(--gutter);
+  border-top: var(--hairline);
+}
+.worksheet-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  min-height: 64px;
+  padding: var(--s-3) var(--gutter);
+  border-top: var(--hairline);
+  background: var(--paper);
+}
+.worksheet-footer .inline-actions {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+/* Scope */
+.scope-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4) var(--s-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.scope-fields .field {
+  margin: 0;
+}
+.scope-advanced .two-columns {
+  margin-top: var(--s-2);
+}
+.scope-advanced > p {
+  max-width: 72ch;
+}
+.scope-advanced > button {
+  margin-right: var(--s-2);
+}
+.workspace-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: var(--s-4) 0 0;
+  border: 0;
+  border-top: var(--hairline);
+}
+.workspace-choice legend {
+  float: left;
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.workspace-choice .checkbox {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border: var(--control-border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  cursor: pointer;
+  font-weight: 500;
+}
+.workspace-choice .checkbox:has(input:checked) {
+  border-color: var(--signal);
+  background: var(--select);
+  box-shadow: inset 0 0 0 1px var(--signal);
+}
+.workspace-choice .checkbox:has(input:disabled) {
+  border-color: var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+.workspace-choice .checkbox small {
+  display: block;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.workspace-choice .field {
+  grid-column: 1 / -1;
+  margin: var(--s-1) 0 0;
+}
+.recommendation-choice {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: var(--hairline);
+}
+
+/* Projects */
+.current-project {
+  margin-bottom: var(--s-6);
+  padding: var(--s-5);
+  border: var(--hairline);
+  border-radius: var(--radius);
+}
+.current-project h2 {
+  margin-bottom: var(--s-4);
+  font-size: var(--text-2xl);
+}
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 var(--s-4);
+  border-block: var(--hairline);
+}
+.ledger > div {
+  padding: var(--s-3) var(--s-4) var(--s-3) 0;
+}
+.ledger > div + div {
+  padding-left: var(--s-4);
+  border-left: var(--hairline);
+}
+.ledger dt {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.ledger dd {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.authority-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.project-register td {
+  vertical-align: middle;
+}
+.register-name {
+  display: block;
+  font-weight: 500;
+}
+.register-action {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 1340px) {
+  .workspace-choice {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .worksheet-grid {
+    display: block;
+  }
+  .context-panel {
+    padding: var(--s-5) var(--gutter);
+    border-top: var(--hairline);
+    border-left: 0;
+  }
+  .scope-fields {
+    grid-template-columns: 1fr;
+  }
+  .worksheet-footer {
+    position: static;
+    flex-wrap: wrap;
+  }
+  .worksheet-footer .inline-actions {
+    flex: 1 1 100%;
+  }
+  .worksheet-footer .inline-actions > .muted {
+    flex-basis: 100%;
+  }
+  .worksheet-footer .primary {
+    flex: 1;
+  }
+  .current-project {
+    padding: var(--s-4);
+  }
+  .current-project .primary {
+    width: 100%;
+  }
+  .ledger {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ledger > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .ledger > div:nth-child(n + 3) {
+    border-top: var(--hairline);
+  }
+  .project-register :is(th, td):nth-child(3) {
+    display: none;
+  }
+}

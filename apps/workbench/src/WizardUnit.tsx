@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import type {QuestionRecord, QuestionUnit} from 'rexp-studio/browser';
-import {Alert, Field, Stamp} from './ui';
+import {Alert, Field, Icon, Stamp} from './ui';
 import {canVerify, DepartmentBlock, VerifiedBlock} from './WizardUnitExtras';
 import {ParameterInput} from './WizardParameter';
 import {checkAnswer, choicesOf, givenChoice, itemUnit, toResponse} from './wizard-answers';
@@ -110,7 +110,8 @@ export function UnitPanel({ctx, unit}: {ctx: WizardContext; unit: QuestionUnit})
   return (
     <div className="wizard-panel">
       <button className="wizard-back" onClick={ctx.backToList}>
-        ← Back to the questions
+        <Icon name="back" size={18} />
+        Back to the questions
       </button>
       <h3 id={QUESTION_HEADING_ID} tabIndex={-1}>
         {unitQuestion(index, unit)}{' '}

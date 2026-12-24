@@ -24,8 +24,8 @@ export function withMappings(
     const name = project.profile.intents.find(intent => intent.id === owner.intent_id)?.name;
     throw new Error(
       name
-        ? `${mapping.field} is already owned by the intent “${name}”. Remove that mapping in Policy tools before saving.`
-        : `${mapping.field} is still mapped to a deleted intent. Remove that mapping in Policy tools before saving.`,
+        ? `${mapping.field} is already owned by the intent “${name}”. Remove that mapping in Policies before saving.`
+        : `${mapping.field} is still mapped to a deleted intent. Remove that mapping in Policies before saving.`,
     );
   }
   return {

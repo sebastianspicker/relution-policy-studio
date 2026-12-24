@@ -1,9 +1,13 @@
-import {Activity, useEffect, useRef, useState} from 'react';
+import {Activity, useEffect, useMemo, useRef, useState} from 'react';
 import {useEditorController} from 'rexp-studio/ui';
 import {useProject} from './useProject';
-import {sections, steps, stepLabels, type Project, type Section} from './types';
-import {Alert, Empty, Icon} from './ui';
-import {Institution, IntentScreen, Overview} from './Planning';
+import type {Project, Section} from './types';
+import {isGuided, sectionFromSearch} from './navigation';
+import {PageHeading, ShellContext, Sidebar, TopBar} from './Shell';
+import {completedSteps, type StepReview} from './step-completion';
+import {Alert, Empty} from './ui';
+import {Institution, IntentScreen} from './Planning';
+import {Overview} from './Overview';
 import {ProfileTools} from './ProfileTools';
 import {Policies} from './Policies';
 import {Archives} from './Artifacts';
@@ -17,29 +21,13 @@ import {download} from './api';
 import {usePendingAssuranceReceipt} from './assurance-receipts';
 import {Wizard} from './Wizard';
 import {mayLeaveAnswer} from './unsaved-answers';
-const descriptions: Partial<Record<Section, string>> = {
-  Wizard:
-    'Choose devices, answer the questions of one mode, build one archive per device kind and read the score of the built files.',
-  Institution:
-    'Organizations, locations, cohorts and blueprints that scope can refer to. Identifiers stay stable when names change.',
-  Intent: 'The outcomes policy has to achieve, recorded before any setting is chosen.',
-  Policies: 'Author configurations in a policy workspace, validate them and build the archive.',
-  Evidence: 'Attach archive and file hashes to the intent they support.',
-  Review: 'What is built, what is evidenced and what is still open, exported as one review package.',
-  Archives: 'Inspect, import and build authenticated .rexp archives. Editor sidecar artifacts stay separate.',
-  Settings: 'Theme, archive passphrase and read-only service sessions for this machine.',
-};
-function initialSection(): Section {
-  const value = new URLSearchParams(location.search).get('view');
-  return [...sections, ...steps].includes(value as Section) ? (value as Section) : 'Overview';
-}
 export default function App() {
   const editor = useEditorController();
   const p = useProject();
-  const [section, setSection] = useState<Section>(initialSection);
+  const [section, setSection] = useState<Section>(() => sectionFromSearch(location.search));
   const [scopeDirty, setScopeDirty] = useState(false);
+  const [review, setReview] = useState<{of: string; value: StepReview}>();
   const [theme, setTheme] = useState(() => localStorage.getItem('campusweave:theme') ?? 'light');
-  const tools = useRef<HTMLDetailsElement>(null);
   const main = useRef<HTMLElement>(null);
   const c = editor.kind === 'ready' ? editor.controller : undefined;
   const {store} = p;
@@ -53,11 +41,10 @@ export default function App() {
     store.setLoadError('');
     void action().catch(cause => store.setLoadError(String(cause)));
   }
-  const guided = steps.includes(section);
+  const guided = isGuided(section);
   function navigate(next: Section) {
     if (next !== section && !mayLeaveAnswer()) return;
     setSection(next);
-    if (tools.current) tools.current.open = false;
     const url = new URL(location.href);
     url.searchParams.set('view', next);
     history.pushState(null, '', url);
@@ -79,7 +66,7 @@ export default function App() {
     location.reload();
   }
   useEffect(() => {
-    const handler = () => setSection(initialSection());
+    const handler = () => setSection(sectionFromSearch(location.search));
     window.addEventListener('popstate', handler);
     return () => window.removeEventListener('popstate', handler);
   }, []);
@@ -103,23 +90,6 @@ export default function App() {
     window.addEventListener('beforeunload', guard);
     return () => window.removeEventListener('beforeunload', guard);
   }, [scopeDirty]);
-  useEffect(() => {
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && tools.current?.open) {
-        tools.current.open = false;
-        tools.current.querySelector('summary')?.focus();
-      }
-    };
-    const outside = (event: PointerEvent) => {
-      if (tools.current?.open && !tools.current.contains(event.target as Node)) tools.current.open = false;
-    };
-    document.addEventListener('keydown', escape);
-    document.addEventListener('pointerdown', outside);
-    return () => {
-      document.removeEventListener('keydown', escape);
-      document.removeEventListener('pointerdown', outside);
-    };
-  }, []);
   const saveText = scopeDirty
     ? 'Scope draft not saved'
     : c?.isDirty
@@ -135,279 +105,234 @@ export default function App() {
         : p.project && p.status === 'Saved locally'
           ? 'saved'
           : 'idle';
+  // Evidence and Review load the server's review for themselves; its answer counts while nothing it covers has changed.
+  const reviewed = JSON.stringify([projectId, p.project?.revision, c?.state.revision, c?.state.output_artifact_digest]);
+  const onReview = (value: StepReview) => setReview({of: reviewed, value});
+  const done = useMemo(
+    () =>
+      p.project
+        ? completedSteps(p.project, {
+            catalogDigest: c?.state.campusweave_catalog_digest,
+            openBuild:
+              c?.hasCurrentBuild && c.state.active_project_id === projectId && c.state.active_workspace_id
+                ? {workspace: c.state.active_workspace_id, revision: c.state.revision}
+                : undefined,
+            review: review?.of === reviewed && p.status === 'Saved locally' ? review.value : undefined,
+          })
+        : new Set<Section>(),
+    [p.project, p.status, c?.state, c?.hasCurrentBuild, review, reviewed],
+  );
+  const draftOpen = scopeDirty || !!c?.isDirty;
+  const switchBlocked = draftOpen || (p.status !== 'Saved locally' && !!p.project);
+  // The tools work without a project, but the policy ones need the editor, which can still be loading or have failed.
+  const worksAlone = section === 'Device assessment' || (!!c && ['Policies', 'Archives', 'Settings'].includes(section));
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main">
-        Skip to main content
-      </a>
-      <header className="masthead">
-        <button className="wordmark" onClick={() => navigate('Overview')} aria-label="Relution Policy Studio projects">
-          <span className="wordmark-kicker">Relution</span> <span className="wordmark-name">Policy Studio</span>
-        </button>
-        <div className="project-breadcrumb">
-          <button onClick={() => navigate('Overview')}>Projects</button>
-          <span aria-hidden="true">/</span>
-          <strong>{p.project?.name ?? 'No project open'}</strong>
-        </div>
-        <details className="project-tools" ref={tools}>
-          <summary>
-            Project tools
-            <Icon name="menu" size={17} />
-          </summary>
-          <div className="tools-panel">
-            <label className="field">
-              <span>Open project</span>
-              <select
-                disabled={scopeDirty || c?.isDirty || (p.status !== 'Saved locally' && !!p.project)}
-                value={p.project?.id ?? ''}
-                onChange={event => {
-                  const id = event.target.value;
-                  if (id) attempt(() => store.open(id).then(() => navigate('Scope')));
-                }}
-              >
-                <option value="">Choose a project</option>
-                {p.projects.map(project => (
-                  <option key={project.id} value={project.id}>
-                    {project.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>Restore recovery copy</span>
-              <input
-                type="file"
-                accept="application/json,.json"
-                disabled={!p.project}
-                onChange={event => {
-                  const file = event.target.files?.[0];
-                  event.target.value = '';
-                  if (file) attempt(() => store.restore(file));
-                }}
-              />
-            </label>
-            <nav aria-label="Project tools">
-              {sections.map(item => (
-                <button key={item} aria-current={section === item ? 'page' : undefined} onClick={() => navigate(item)}>
-                  <Icon name={item} size={18} />
-                  {item === 'Review'
-                    ? 'Review package'
-                    : item === 'Overview'
-                      ? 'Projects'
-                      : item === 'Policies'
-                        ? 'Policy tools'
-                        : item}
-                </button>
-              ))}
-            </nav>
-          </div>
-        </details>
-      </header>
-      <div className="sheet-bar">
-        <nav aria-label="Policy preparation">
-          <ol>
-            {steps.map((item, index) => (
-              <li key={item}>
-                <button
-                  disabled={!p.project}
-                  onClick={() => navigate(item)}
-                  aria-current={section === item ? 'step' : undefined}
-                >
-                  <span className="sheet-no">
-                    <span className="sheet-word">Sheet </span>
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="sheet-name">{stepLabels[item]}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className={'sheet-state is-' + saveState} role="status">
-          <span className="sheet-no">{p.project ? 'Revision ' + p.project.revision : 'Revision'}</span>
-          <span className="sheet-name">
-            <i aria-hidden="true" />
-            {saveText}
-          </span>
+    <ShellContext value={{navigate, hasProject: !!p.project, done}}>
+      <div className="app-shell">
+        <a className="skip-link" href="#main">
+          Skip to main content
+        </a>
+        <Sidebar
+          section={section}
+          project={p.project}
+          projects={p.projects}
+          switchDisabled={switchBlocked}
+          onOpen={id => attempt(() => store.open(id).then(() => navigate('Scope')))}
+        />
+        <div className="app-body">
+          <TopBar section={section} project={p.project} saveState={saveState} saveText={saveText} />
+          <main id="main" ref={main} tabIndex={-1}>
+            {p.loadError && <Alert>{p.loadError}</Alert>}
+            {p.saveError && (
+              <div className="recovery">
+                <Alert>{p.saveError}</Alert>
+                {p.conflicted ? (
+                  <>
+                    <button
+                      onClick={() =>
+                        attempt(async () => download(await store.latestSaved(), 'latest-saved-project.json'))
+                      }
+                    >
+                      Download latest saved version
+                    </button>
+                    <button onClick={() => attempt(store.discardAndLoadLatest)}>
+                      Discard my changes and load latest
+                    </button>
+                    <button onClick={() => attempt(store.keepOnTopOfLatest)}>Keep my changes on top of latest</button>
+                  </>
+                ) : (
+                  <button onClick={store.retry}>Retry save</button>
+                )}
+                {p.project && (
+                  <button onClick={() => download(p.project, 'unsaved-project-recovery.json')}>
+                    Export unsaved recovery copy
+                  </button>
+                )}
+                <p>
+                  {p.conflicted
+                    ? 'Another save changed this project. Your changes remain in this tab and will not save until you choose an option.'
+                    : 'Changes remain in this tab.'}
+                </p>
+              </div>
+            )}
+            {editor.kind === 'error' && <Alert>{editor.message}</Alert>}
+            {c?.status && (!guided || c.lastActionResult?.ok === false) && (
+              <div className="policy-status" role={c.lastActionResult?.ok === false ? 'alert' : 'status'}>
+                {c.status}
+                {c.isDirty ? ' · Policy changes unsaved' : ''}
+              </div>
+            )}
+            <div className="screen-content">
+              {c && p.project && (
+                <Activity mode={section === 'Scope' ? 'visible' : 'hidden'}>
+                  <Scope
+                    key={p.project.id}
+                    project={p.project}
+                    c={c}
+                    status={p.status}
+                    update={update}
+                    flush={store.flush}
+                    navigate={navigate}
+                    reloadWorkspace={reloadWorkspace}
+                    refreshSaved={store.refreshSaved}
+                    onDirtyChange={setScopeDirty}
+                  />
+                </Activity>
+              )}
+              {c && p.project && (
+                <Activity mode={section === 'Changes' ? 'visible' : 'hidden'}>
+                  <ReviewChanges
+                    key={p.project.id}
+                    project={p.project}
+                    c={c}
+                    update={update}
+                    onContinue={() => navigate('Save & map')}
+                    onBack={() => navigate('Scope')}
+                  />
+                </Activity>
+              )}
+              {c && p.project && (
+                <Activity mode={section === 'Save & map' ? 'visible' : 'hidden'}>
+                  <SaveMap
+                    key={p.project.id}
+                    c={c}
+                    project={p.project}
+                    update={update}
+                    projectSaved={p.status === 'Saved locally'}
+                    onContinue={() => navigate('Artifacts')}
+                    onBack={() => navigate('Changes')}
+                  />
+                </Activity>
+              )}
+              {c && p.project && (
+                <Activity mode={section === 'Artifacts' ? 'visible' : 'hidden'}>
+                  <ArtifactFlow
+                    key={p.project.id}
+                    c={c}
+                    project={p.project}
+                    projectSaved={p.status === 'Saved locally'}
+                    navigate={navigate}
+                  />
+                </Activity>
+              )}
+              {section === 'Overview' ? (
+                <Overview
+                  project={p.project}
+                  projects={p.projects}
+                  openBlocked={switchBlocked}
+                  open={store.open}
+                  create={async (name, reference) => {
+                    if (draftOpen)
+                      throw new Error('Save the current scope and policy drafts before creating another project.');
+                    await store.create(name, reference);
+                    navigate('Scope');
+                  }}
+                  restore={file => attempt(() => store.restore(file))}
+                  navigate={navigate}
+                />
+              ) : !p.project && !worksAlone ? (
+                <>
+                  <PageHeading section={section} />
+                  <Empty title={p.loading ? 'Loading projects…' : 'Open or create a project'}>
+                    <button className="primary" onClick={() => navigate('Overview')}>
+                      Go to projects
+                    </button>
+                  </Empty>
+                </>
+              ) : section === 'Device assessment' ? (
+                <>
+                  <PageHeading section={section} />
+                  <DeviceAssessment />
+                </>
+              ) : section === 'Wizard' && p.project ? (
+                <Wizard
+                  project={p.project}
+                  update={update}
+                  flush={store.flush}
+                  exclusive={store.exclusive}
+                  reloadWorkspace={reloadWorkspace}
+                  c={c}
+                />
+              ) : section === 'Institution' && p.project ? (
+                <>
+                  <PageHeading section={section} />
+                  <Institution project={p.project} update={update} />
+                  <ProfileTools project={p.project} update={update} />
+                </>
+              ) : section === 'Intent' && p.project ? (
+                <IntentScreen project={p.project} update={update} navigate={navigate} />
+              ) : section === 'Review' && p.project ? (
+                <Review
+                  project={p.project}
+                  navigate={navigate}
+                  saved={p.status === 'Saved locally'}
+                  onReview={onReview}
+                />
+              ) : !c ? (
+                <>
+                  <PageHeading section={section} />
+                  <p className="page-body" role="status">
+                    Loading policy workspace…
+                  </p>
+                </>
+              ) : section === 'Policies' ? (
+                <Policies
+                  c={c}
+                  projectSaved={p.status === 'Saved locally'}
+                  project={p.project}
+                  update={update}
+                  navigate={navigate}
+                  refreshSaved={store.refreshSaved}
+                  onWorkspaceChange={() => location.reload()}
+                />
+              ) : section === 'Evidence' && p.project ? (
+                <>
+                  <PageHeading section={section} />
+                  <Evidence project={p.project} update={update} c={c} onReview={onReview} />
+                </>
+              ) : section === 'Settings' ? (
+                <>
+                  <PageHeading section={section} />
+                  <Settings c={c} theme={theme} setTheme={setTheme} />
+                </>
+              ) : (
+                section === 'Archives' && (
+                  <>
+                    <PageHeading section={section} />
+                    <Archives c={c} />
+                  </>
+                )
+              )}
+            </div>
+          </main>
+          <footer className="colophon">
+            <span>
+              Local workbench <code>{location.host}</code>
+            </span>
+            <span>Scope describes intent, not device inventory. Relution stays read-only.</span>
+          </footer>
         </div>
       </div>
-      <main id="main" ref={main} tabIndex={-1}>
-        {p.loadError && <Alert>{p.loadError}</Alert>}
-        {p.saveError && (
-          <div className="recovery">
-            <Alert>{p.saveError}</Alert>
-            {p.conflicted ? (
-              <>
-                <button
-                  onClick={() => attempt(async () => download(await store.latestSaved(), 'latest-saved-project.json'))}
-                >
-                  Download latest saved version
-                </button>
-                <button onClick={() => attempt(store.discardAndLoadLatest)}>Discard my changes and load latest</button>
-                <button onClick={() => attempt(store.keepOnTopOfLatest)}>Keep my changes on top of latest</button>
-              </>
-            ) : (
-              <button onClick={store.retry}>Retry save</button>
-            )}
-            {p.project && (
-              <button onClick={() => download(p.project, 'unsaved-project-recovery.json')}>
-                Export unsaved recovery copy
-              </button>
-            )}
-            <p>
-              {p.conflicted
-                ? 'Another save changed this project. Your changes remain in this tab and will not save until you choose an option.'
-                : 'Changes remain in this tab.'}
-            </p>
-          </div>
-        )}
-        {editor.kind === 'error' && <Alert>{editor.message}</Alert>}
-        {c?.status && (!guided || c.lastActionResult?.ok === false) && (
-          <div className="policy-status" role={c.lastActionResult?.ok === false ? 'alert' : 'status'}>
-            {c.status}
-            {c.isDirty ? ' · Policy changes unsaved' : ''}
-          </div>
-        )}
-        {!guided && section !== 'Overview' && (
-          <header className="page-heading">
-            <h1 tabIndex={-1}>
-              {section === 'Wizard'
-                ? 'Policy wizard'
-                : section === 'Intent'
-                  ? 'Policy intent'
-                  : section === 'Review'
-                    ? 'Review package'
-                    : section === 'Policies' && c?.policy
-                      ? String(c.policy.document.name ?? 'Policy tools')
-                      : section}
-            </h1>
-            {descriptions[section] && <p>{descriptions[section]}</p>}
-          </header>
-        )}
-        <div className="screen-content">
-          {c && p.project && (
-            <Activity mode={section === 'Scope' ? 'visible' : 'hidden'}>
-              <Scope
-                key={p.project.id}
-                project={p.project}
-                c={c}
-                status={p.status}
-                update={update}
-                flush={store.flush}
-                navigate={navigate}
-                reloadWorkspace={reloadWorkspace}
-                refreshSaved={store.refreshSaved}
-                onDirtyChange={setScopeDirty}
-              />
-            </Activity>
-          )}
-          {c && p.project && (
-            <Activity mode={section === 'Changes' ? 'visible' : 'hidden'}>
-              <ReviewChanges
-                key={p.project.id}
-                project={p.project}
-                c={c}
-                update={update}
-                onContinue={() => navigate('Save & map')}
-                onBack={() => navigate('Scope')}
-              />
-            </Activity>
-          )}
-          {c && p.project && (
-            <Activity mode={section === 'Save & map' ? 'visible' : 'hidden'}>
-              <SaveMap
-                key={p.project.id}
-                c={c}
-                project={p.project}
-                update={update}
-                projectSaved={p.status === 'Saved locally'}
-                onContinue={() => navigate('Artifacts')}
-                onBack={() => navigate('Changes')}
-              />
-            </Activity>
-          )}
-          {c && p.project && (
-            <Activity mode={section === 'Artifacts' ? 'visible' : 'hidden'}>
-              <ArtifactFlow
-                key={p.project.id}
-                c={c}
-                project={p.project}
-                projectSaved={p.status === 'Saved locally'}
-                navigate={navigate}
-              />
-            </Activity>
-          )}
-          {section === 'Overview' ? (
-            <Overview
-              project={p.project}
-              projects={p.projects}
-              openBlocked={scopeDirty || !!c?.isDirty || (p.status !== 'Saved locally' && !!p.project)}
-              open={store.open}
-              create={async (name, reference) => {
-                if (scopeDirty || c?.isDirty)
-                  throw new Error('Save the current scope and policy drafts before creating another project.');
-                await store.create(name, reference);
-                navigate('Scope');
-              }}
-              navigate={navigate}
-            />
-          ) : section === 'Device assessment' ? (
-            <DeviceAssessment />
-          ) : section === 'Settings' && c ? (
-            <Settings c={c} theme={theme} setTheme={setTheme} />
-          ) : section === 'Archives' && c ? (
-            <Archives c={c} />
-          ) : section === 'Policies' && c ? (
-            <Policies
-              c={c}
-              projectSaved={p.status === 'Saved locally'}
-              project={p.project}
-              update={update}
-              navigate={navigate}
-              refreshSaved={store.refreshSaved}
-              onWorkspaceChange={() => location.reload()}
-            />
-          ) : !p.project ? (
-            <Empty title={p.loading ? 'Loading projects…' : 'Open or create a project'}>
-              <button className="primary" onClick={() => navigate('Overview')}>
-                Go to projects
-              </button>
-            </Empty>
-          ) : section === 'Wizard' ? (
-            <Wizard
-              project={p.project}
-              update={update}
-              flush={store.flush}
-              exclusive={store.exclusive}
-              reloadWorkspace={reloadWorkspace}
-              c={c}
-            />
-          ) : section === 'Institution' ? (
-            <>
-              <Institution project={p.project} update={update} />
-              <ProfileTools project={p.project} update={update} />
-            </>
-          ) : section === 'Intent' ? (
-            <IntentScreen project={p.project} update={update} navigate={navigate} />
-          ) : section === 'Evidence' && c ? (
-            <Evidence project={p.project} update={update} c={c} />
-          ) : section === 'Review' ? (
-            <Review project={p.project} navigate={navigate} saved={p.status === 'Saved locally'} />
-          ) : (
-            !c && (
-              <p className="page-body" role="status">
-                Loading policy workspace…
-              </p>
-            )
-          )}
-        </div>
-      </main>
-      <footer className="colophon">
-        <span>
-          Local workbench <code>{location.host}</code>
-        </span>
-        <span>Scope describes intent, not device inventory. Relution stays read-only.</span>
-      </footer>
-    </div>
+    </ShellContext>
   );
 }

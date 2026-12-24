@@ -3,6 +3,7 @@ import type {AssuranceRecommendation, AssuranceSource} from 'rexp-studio/browser
 import {request} from './api';
 import {Alert, JsonView} from './ui';
 import {textValue} from './assurance-model';
+import {platformLabel} from './scope-model';
 export function ValueTable({value}: {value: Record<string, unknown>}) {
   return (
     <dl className="assurance-values">
@@ -102,7 +103,7 @@ export function RecommendationDetail({
     <>
       <p className="identifier">{r.sourceRecommendationId}</p>
       <p>
-        <span className="assurance-badge">{r.disposition}</span> {r.platform} · {r.requirementStrength}
+        <span className="assurance-badge">{r.disposition}</span> {platformLabel(r.platform)} · {r.requirementStrength}
       </p>
       <h3>Rationale</h3>
       <p>{r.rationale ?? 'Not supplied by the source.'}</p>

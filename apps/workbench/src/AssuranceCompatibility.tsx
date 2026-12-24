@@ -3,6 +3,7 @@ import type {BaselineTemplateOption, BaselineTemplateOptionsResponse, Recommenda
 import type {EditorController} from './types';
 import {Alert, Empty, Field, JsonView} from './ui';
 import {request} from './api';
+import {platformLabel} from './scope-model';
 
 /** Keeps legacy workspace-replacement contracts separate from reviewed exact selections. */
 export function AssuranceCompatibility({tab, c}: {tab: string; c: EditorController}) {
@@ -97,7 +98,7 @@ function CompatibilityContent({tab, c}: {tab: string; c: EditorController}) {
               <option value="">Select platform, numeric tier, and shape</option>
               {options.map((o, i) => (
                 <option key={o.platform + o.tier + o.shape} value={i}>
-                  {o.platform} · Tier {o.tier} · {o.shape} · {o.tierLabel}
+                  {platformLabel(o.platform)} · Tier {o.tier} · {o.shape} · {o.tierLabel}
                 </option>
               ))}
             </select>
@@ -107,7 +108,7 @@ function CompatibilityContent({tab, c}: {tab: string; c: EditorController}) {
             <>
               <p>
                 <strong>
-                  {option.platform} · Tier {option.tier} · {option.shape}
+                  {platformLabel(option.platform)} · Tier {option.tier} · {option.shape}
                 </strong>
                 <br />
                 {option.sourcePolicy}
@@ -174,7 +175,7 @@ function CompatibilityContent({tab, c}: {tab: string; c: EditorController}) {
             <>
               <p>
                 {catalog.label} ·{' '}
-                {c.recommendationPlatform === 'ALL' ? 'all source platforms' : c.recommendationPlatform}
+                {c.recommendationPlatform === 'ALL' ? 'all source platforms' : platformLabel(c.recommendationPlatform)}
                 <br />
                 {catalog.recommendationCount} source recommendations · {selectedRows.length} in selected display scope ·{' '}
                 {actionable} marked importable via ruleset

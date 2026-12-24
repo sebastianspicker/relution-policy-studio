@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import type {AssuranceCatalogBundle, AssuranceCatalogLoadResult} from 'rexp-studio/browser';
 import type {EditorController, Project, Section} from './types';
 import {Alert, Field, Icon, JsonView} from './ui';
+import {PageHeading} from './Shell';
 import {download, planner, request} from './api';
 import {applyScopeDraft, platformOptions, scopeDraft, type ScopeDraft} from './scope-model';
 
@@ -141,9 +142,10 @@ export function Scope({
       if (workspace === 'new') {
         if (!platform && draft.platform === 'cross_platform_outcome')
           throw new Error(
-            'A cross-platform outcome needs a workspace per platform. Choose an existing workspace, or create one in Project tools.',
+            'A cross-platform outcome needs a workspace per platform. Choose an existing workspace, or create one under Policies, Workspaces.',
           );
-        if (!platform) throw new Error('Choose a supported policy platform, or manage workspaces in Project tools.');
+        if (!platform)
+          throw new Error('Choose a supported policy platform, or manage workspaces under Policies, Workspaces.');
         setBusy('Creating policy workspace…');
         await request('/api/campusweave/workspaces', {
           projectId: compiled.id,
@@ -181,12 +183,11 @@ export function Scope({
         void submit(true);
       }}
     >
+      <PageHeading section="Scope" title="Define the scope">
+        {draft.name || 'Define the intended policy outcome.'}
+      </PageHeading>
       <div className="worksheet-grid">
         <section>
-          <header className="worksheet-heading">
-            <h1>Define the scope</h1>
-            <p>{draft.name || 'Define the intended policy outcome.'}</p>
-          </header>
           {project.profile.intents.length > 1 && (
             <Field label="Selected intent">
               <select

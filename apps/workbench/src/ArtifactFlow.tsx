@@ -1,7 +1,8 @@
 import {useState} from 'react';
 import type {EditorController, Project, Section} from './types';
 import {download, downloadArchive, request} from './api';
-import {Stamp, useOnChange} from './ui';
+import {Icon, Stamp, useOnChange} from './ui';
+import {PageHeading} from './Shell';
 import './save-artifacts.css';
 
 interface ArtifactFlowProps {
@@ -52,24 +53,6 @@ const slug = (value: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '') || 'campusweave';
-
-function Arrow({back = false}: {back?: boolean}) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={back ? 'M19 12H5m6 6-6-6 6-6' : 'M5 12h14m-6-6 6 6-6 6'} />
-    </svg>
-  );
-}
 
 function FileIcon() {
   return (
@@ -251,7 +234,7 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
         </div>
         <button className="primary" disabled={buildDisabled} onClick={() => void c.buildArchive()}>
           {c.isBuildLoading ? 'Building…' : hasBuild ? 'Build again' : 'Build archive'}
-          <Arrow />
+          <Icon name="arrow" />
         </button>
       </li>
       <li className={reviewCurrent ? 'is-complete' : ''}>
@@ -278,17 +261,17 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
 
   return (
     <div className="save-artifacts-screen artifact-flow-screen">
+      <PageHeading
+        section="Artifacts"
+        id="artifact-flow-heading"
+        title={packagePrepared ? 'Local package prepared' : 'Prepare artifacts'}
+      >
+        {packagePrepared
+          ? 'Archive built and locally validated.'
+          : 'Validate the saved policy, then build the local archive.'}
+      </PageHeading>
       <div className="worksheet-grid">
         <section className="save-artifacts-main" aria-labelledby="artifact-flow-heading">
-          <header className="worksheet-heading">
-            <h1 id="artifact-flow-heading">{packagePrepared ? 'Local package prepared' : 'Prepare artifacts'}</h1>
-            <p>
-              {packagePrepared
-                ? 'Archive built and locally validated.'
-                : 'Validate the saved policy, then build the local archive.'}
-            </p>
-          </header>
-
           {!packagePrepared && preparationSteps}
 
           {packagePrepared && (
@@ -302,7 +285,7 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
                 </span>
                 <button className="primary" onClick={() => void getArchive()}>
                   Download archive
-                  <Arrow />
+                  <Icon name="arrow" />
                 </button>
               </div>
               <div className="download-row">
@@ -476,12 +459,12 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
           </dl>
           <button className="text-action" onClick={() => navigate('Evidence')}>
             Attach or review evidence
-            <Arrow />
+            <Icon name="arrow" />
           </button>
           {review?.complete === false && (
             <button className="text-action" onClick={() => navigate('Review')}>
               Open full review and export
-              <Arrow />
+              <Icon name="arrow" />
             </button>
           )}
           <p>Local preparation does not authorize deployment. External evidence requires human review.</p>
@@ -498,14 +481,14 @@ export function ArtifactFlow({c, project, projectSaved, navigate}: ArtifactFlowP
               </span>
             </span>
             <button onClick={() => navigate('Scope')}>
-              <Arrow back />
+              <Icon name="back" />
               Return to project
             </button>
           </>
         ) : (
           <>
             <button className="back-action" onClick={() => navigate('Save & map' as Section)}>
-              <Arrow back />
+              <Icon name="back" />
               Back to save &amp; map
             </button>
             <span>{projectSaved ? 'Policy and mappings saved locally' : 'Waiting for the project save to finish'}</span>

@@ -24,6 +24,7 @@ export interface AssuranceReviewProps {
   context: AssuranceApplicabilityContext;
   worksheet?: {
     heading: ReactNode;
+    setup: ReactNode;
     inspector: (acknowledgments: ReactNode) => ReactNode;
     onContinue: () => void;
     onBack: () => void;
@@ -390,15 +391,12 @@ export function AssuranceReview({c, project, bundle, selection, snapshot, contex
           disabled={!project || !preview || stale || !preview.value.ready || !!busy}
           onClick={() => void apply()}
         >
-          {busy === 'apply'
-            ? 'Applying to draft…'
-            : worksheet
-              ? 'Apply to draft →'
-              : 'Apply reviewed selection to draft'}
+          {busy === 'apply' ? 'Applying to draft…' : worksheet ? 'Apply to draft' : 'Apply reviewed selection to draft'}
         </button>
         {worksheet && receipt && (
           <button className="primary" disabled={!!busy} onClick={worksheet.onContinue}>
-            Continue to save &amp; map →
+            Continue to save &amp; map
+            <Icon name="arrow" size={18} />
           </button>
         )}
       </div>
@@ -407,9 +405,10 @@ export function AssuranceReview({c, project, bundle, selection, snapshot, contex
   if (worksheet)
     return (
       <section className="assurance-review review-worksheet">
+        {worksheet.heading}
         <div className="worksheet-grid">
           <div className="review-main">
-            {worksheet.heading}
+            {worksheet.setup}
             {displayedPreview ? (
               exactPreview
             ) : (

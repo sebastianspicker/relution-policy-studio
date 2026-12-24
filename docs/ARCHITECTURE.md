@@ -346,7 +346,7 @@ In the order a newcomer would read it:
 | [apps/policy-engine/src/archive/](../apps/policy-engine/src/archive/), [apple/](../apps/policy-engine/src/apple/), [mdm/](../apps/policy-engine/src/mdm/) | Policy domain: `.rexp` format, Apple payloads, LAB-only MDM generation |
 | [apps/policy-engine/src/browser/](../apps/policy-engine/src/browser/) | `rexp-studio/browser`: DTOs and canonical JSON shared with the workbench |
 | [apps/policy-engine/web/](../apps/policy-engine/web/) | Legacy editor UI; `web/src/studio-ui.ts` is the `rexp-studio/ui` entry the workbench embeds |
-| [apps/workbench/src/](../apps/workbench/src/) | React workbench: `App.tsx` (navigation), `useProject.ts` (autosave), one file per screen |
+| [apps/workbench/src/](../apps/workbench/src/) | React workbench: `App.tsx` (state and screens), `navigation.ts` and `Shell.tsx` (sections, steps, sidebar and page titles), `step-completion.ts` (when a project step carries a tick), `useProject.ts` (autosave), `tokens.css` (colours and type), one file per screen |
 | [apps/planner/campusweave/commands/stdio.py](../apps/planner/campusweave/commands/stdio.py) | Planner bridge: `reference`, `convert-v1`, `validate`, `compile` |
 | [apps/planner/campusweave/profiles_v2/](../apps/planner/campusweave/profiles_v2/) | v2 profile validation, compilation and v1 conversion |
 | [apps/planner/campusweave/](../apps/planner/campusweave/) (rest) | v1 planner, contracts, OpenAPI catalog, legacy server |

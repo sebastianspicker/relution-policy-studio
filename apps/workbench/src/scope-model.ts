@@ -8,6 +8,10 @@ export const platformOptions: ReadonlyArray<readonly [string, string, string | u
   ['android_enterprise', 'Android Enterprise', 'ANDROID_ENTERPRISE'],
   ['cross_platform_outcome', 'Cross-platform outcome', undefined],
 ];
+/** The readable name of a platform, stored in a profile or named by a catalogue; an unknown one is shown as it is. */
+export function platformLabel(value: string): string {
+  return platformOptions.find(([stored, , code]) => stored === value || code === value)?.[1] ?? value;
+}
 
 export interface ScopeDraft {
   intentId: string;

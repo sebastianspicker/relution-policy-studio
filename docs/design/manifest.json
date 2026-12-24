@@ -34,6 +34,12 @@
     "Policy save is explicit; validation and build use saved revisions",
     "No mockup configuration value is a real default",
     "Planning drafts autosave, including narrow layout; narrow concept Save changes is superseded",
-    "Guided navigation never prevents expert access"
+    "Guided navigation never prevents expert access",
+    "The name is Relution Policy Studio; the lockup in apps/workbench/public/brand replaces the CampusWeave wordmark",
+    "A project step carries a tick only when saved data proves it complete; the rules are in apps/workbench/src/step-completion.ts. The guided change and the wizard show numbers only",
+    "Wizard has its own sidebar entry and steps; the guided change (Scope, Review changes, Save & map, Artifacts) runs under Policies",
+    "A page shows one row of steps at most",
+    "Policies keeps the Workspaces tab",
+    "Input borders are darker than drawn, for a contrast of 3:1"
   ]
 }

@@ -13,10 +13,7 @@ const OWN_CEILINGS = new Map(
     'apps/planner/campusweave/targets/validation.py': 635,
     'apps/planner/web/styles/responsive.css': 664,
     'apps/planner/web/styles/screens.css': 616,
-    'apps/workbench/src/AssuranceReview.tsx': 668,
-    'apps/workbench/src/Planning.tsx': 744,
-    'apps/workbench/src/expert-styles.css': 693,
-    'apps/workbench/src/styles.css': 1550,
+    'apps/workbench/src/AssuranceReview.tsx': 664,
   }),
 );
 const HANDWRITTEN_EXTENSIONS = new Set([
